@@ -1,0 +1,30 @@
+The state history of the AWS host, read from CloudTrail (management events, region us-east-1)
+on 2026-11-29 at 16:52 UTC with "aws cloudtrail lookup-events" for the event names RunInstances,
+StartInstances and StopInstances, from 2026-11-28 00:00 UTC to 2026-11-29 23:59 UTC.
+Columns: time of the event (UTC), event name, who called, client, result.
+
+2026-11-28T15:05:07Z RunInstances Root APN/1.0 HashiCorp/1.0 Terraform/1.17.2 ( ok
+2026-11-28T23:24:54Z StopInstances Root aws-cli/2.42.3 md/awscrt#0.38.1 ua/2.1 o ok
+2026-11-28T23:25:47Z StartInstances Root aws-cli/2.42.3 md/awscrt#0.38.1 ua/2.1 o Client.IncorrectSpotRequestState
+2026-11-28T23:26:34Z StartInstances Root aws-cli/2.42.3 md/awscrt#0.38.1 ua/2.1 o ok
+2026-11-29T00:00:21Z StopInstances gbmi-host-scheduler AmazonEventBridgeScheduler aws-sdk-java/ ok
+2026-11-29T00:02:08Z StopInstances AWSServiceRoleForEC2Spot spot.amazonaws.com ok
+2026-11-29T08:00:20Z StartInstances gbmi-host-scheduler AmazonEventBridgeScheduler aws-sdk-java/ ok
+
+Who called:
+- Root: the commands of the work packages WP-11 and WP-12 on 2026-11-28 (the creation of the
+  instance by Terraform, and one stop and one start by command; the first start came 53 seconds
+  after the stop and was refused, the second start worked).
+- gbmi-host-scheduler: the role of the two schedules of EventBridge Scheduler (stop at 00:00 UTC,
+  start at 08:00 UTC).
+- AWSServiceRoleForEC2Spot: the service of the spot request, which follows the stop of the
+  instance.
+
+The instance at 16:52 UTC, from "aws ec2 describe-instances":
+state running, launch time 2026-11-29T08:00:20+00:00, lifecycle spot, type t4g.large,
+zone us-east-1d, no state transition reason.
+The spot request at 16:52 UTC, from "aws ec2 describe-spot-instance-requests":
+state active, status code fulfilled since 2026-11-29T08:00:20+00:00, type persistent,
+interruption behaviour stop.
+The host itself at 17:26:07 UTC: 33,961 seconds since its start, which gives 08:00:06 UTC.
+No event between 08:00:20 UTC and the reading stops or interrupts the instance.

@@ -1,0 +1,77 @@
+{
+  "label": "host-at-rest",
+  "mode": "sample",
+  "project": "gbmi",
+  "started_at": "2026-11-29T16:49:10+00:00",
+  "finished_at": "2026-11-29T16:51:24+00:00",
+  "interval_seconds": 30.0,
+  "docker": {
+    "server_version": "25.0.18",
+    "mem_total_bytes": 8187187200,
+    "cpus": 2,
+    "architecture": "aarch64",
+    "operating_system": "Amazon Linux 2023.12.20261127"
+  },
+  "containers": {
+    "airflow-apiserver": {
+      "samples": 5,
+      "mem_median_bytes": 394054860,
+      "mem_min_bytes": 394054860,
+      "mem_max_bytes": 394684006,
+      "cpu_median_percent": 0.12,
+      "cpu_max_percent": 4.19,
+      "limit_bytes": 734003200,
+      "cgroup_peak_bytes": 427896832
+    },
+    "airflow-dag-processor": {
+      "samples": 5,
+      "mem_median_bytes": 222927257,
+      "mem_min_bytes": 222927257,
+      "mem_max_bytes": 275251200,
+      "cpu_median_percent": 24.47,
+      "cpu_max_percent": 75.28,
+      "limit_bytes": 419430400,
+      "cgroup_peak_bytes": 419430400
+    },
+    "airflow-scheduler": {
+      "samples": 5,
+      "mem_median_bytes": 891394457,
+      "mem_min_bytes": 891184742,
+      "mem_max_bytes": 891709030,
+      "cpu_median_percent": 3.36,
+      "cpu_max_percent": 4.29,
+      "limit_bytes": 2097017782,
+      "cgroup_peak_bytes": 2101575680
+    },
+    "airflow-triggerer": {
+      "samples": 5,
+      "mem_median_bytes": 375180492,
+      "mem_min_bytes": 374656204,
+      "mem_max_bytes": 375180492,
+      "cpu_median_percent": 1.65,
+      "cpu_max_percent": 1.85,
+      "limit_bytes": 419430400,
+      "cgroup_peak_bytes": 419430400
+    },
+    "clickhouse": {
+      "samples": 5,
+      "mem_median_bytes": 377277644,
+      "mem_min_bytes": 376753356,
+      "mem_max_bytes": 377487360,
+      "cpu_median_percent": 3.53,
+      "cpu_max_percent": 5.96,
+      "limit_bytes": 2097017782,
+      "cgroup_peak_bytes": 1366896640
+    },
+    "postgres": {
+      "samples": 5,
+      "mem_median_bytes": 107479040,
+      "mem_min_bytes": 107269324,
+      "mem_max_bytes": 107688755,
+      "cpu_median_percent": 3.9,
+      "cpu_max_percent": 9.17,
+      "limit_bytes": 419430400,
+      "cgroup_peak_bytes": 195137536
+    }
+  }
+}

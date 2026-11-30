@@ -1,0 +1,23 @@
+# Connection profiles, configured entirely from the environment (blueprint 9.5).
+# Targets: local (Compose on the laptop), ci (service-container ClickHouse), prod (Compose on
+# the AWS host). The three connect in the same way; the setting DBT_TARGET of a stack selects
+# the target, and a model can read the name as target.name.
+gbmi:
+  target: "{{ env_var('DBT_TARGET', 'local') }}"
+  outputs:
+    local: &clickhouse
+      type: clickhouse
+      driver: http
+      host: "{{ env_var('DBT_CH_HOST', 'localhost') }}"
+      port: "{{ env_var('DBT_CH_PORT', '8123') | int }}"
+      user: "{{ env_var('DBT_CH_USER', 'dbt') }}"
+      password: "{{ env_var('DBT_CH_PASSWORD', '') }}"
+      # The default database. dbt-clickhouse creates it on connect if it is missing, so the
+      # user needs CREATE DATABASE on it; the SK3 tests point this at their own database.
+      schema: "{{ env_var('DBT_CH_SCHEMA', 'marts') }}"
+      secure: false
+      threads: 2
+    ci:
+      <<: *clickhouse
+    prod:
+      <<: *clickhouse

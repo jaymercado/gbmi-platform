@@ -1,0 +1,265 @@
+{
+ "label": "sec_xbrl_facts",
+ "started_at": "2026-11-29T16:51:35+00:00",
+ "finished_at": "2026-11-29T16:53:28+00:00",
+ "seconds": 113.2,
+ "interval_seconds": 0.2,
+ "samples": 566,
+ "ended_by": "stop file",
+ "container_limit_mib": 2000.0,
+ "container_at_start_mib": {
+  "total": 888.2,
+  "anonymous": 584.2,
+  "file": 203.6,
+  "swap": 331.8
+ },
+ "container_peak_mib": {
+  "total": 2000.0,
+  "anonymous": 1926.6,
+  "file": 203.6,
+  "swap": 692.3
+ },
+ "container_peak_at_second": {
+  "total": 72.7,
+  "anonymous": 69.9,
+  "file": 15.0,
+  "swap": 82.3
+ },
+ "anonymous_peak_above_start_mib": 1342.4,
+ "container_peak_since_its_start_mib": 2004.2,
+ "limit_events": {
+  "high": 0,
+  "max": 3202,
+  "oom": 0,
+  "oom_kill": 0
+ },
+ "new_processes": 10,
+ "largest_new_processes": [
+  {
+   "command": "/opt/venvs/gbmi/bin/python /tmp/venv-callesqdzhm_/script.py /tmp/venv-callesqdzhm_/script.in /tmp/venv-callesqdzhm_/script.out /tmp/venv-callesqdzhm_/string_arg",
+   "first_seen_second": 15.0,
+   "last_seen_second": 91.0,
+   "peak_resident_mib": 1653.2,
+   "peak_swap_mib": 77.1
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags trigger sec_xbrl_facts",
+   "first_seen_second": 10.2,
+   "last_seen_second": 15.6,
+   "peak_resident_mib": 194.7,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- 01a22838-5525-79ed-928c-4cc5881b1ed1",
+   "first_seen_second": 14.8,
+   "last_seen_second": 92.4,
+   "peak_resident_mib": 182.5,
+   "peak_swap_mib": 155.9
+  },
+  {
+   "command": "/opt/venvs/gbmi/bin/python /tmp/venv-callutapo40n/script.py /tmp/venv-callutapo40n/script.in /tmp/venv-callutapo40n/script.out /tmp/venv-callutapo40n/string_arg",
+   "first_seen_second": 96.8,
+   "last_seen_second": 99.0,
+   "peak_resident_mib": 140.2,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- LocalExecutor: 01a22838-5526-795e-b1e6-6ac1123457e5",
+   "first_seen_second": 93.2,
+   "last_seen_second": 99.2,
+   "peak_resident_mib": 118.4,
+   "peak_swap_mib": 146.9
+  },
+  {
+   "command": "curl --fail --silent http://localhost:8974/health",
+   "first_seen_second": 78.5,
+   "last_seen_second": 78.5,
+   "peak_resident_mib": 11.2,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "runc init",
+   "first_seen_second": 58.3,
+   "last_seen_second": 58.3,
+   "peak_resident_mib": 10.8,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "runc init",
+   "first_seen_second": 88.5,
+   "last_seen_second": 88.5,
+   "peak_resident_mib": 7.9,
+   "peak_swap_mib": 0.0
+  }
+ ],
+ "series_columns": [
+  "second",
+  "total_mib",
+  "anonymous_mib",
+  "file_mib",
+  "swap_mib"
+ ],
+ "series": [
+  [
+   0.0,
+   888.2,
+   584.2,
+   203.6,
+   331.8
+  ],
+  [
+   5.0,
+   888.6,
+   584.4,
+   203.6,
+   331.8
+  ],
+  [
+   10.0,
+   888.4,
+   584.4,
+   203.6,
+   331.8
+  ],
+  [
+   15.0,
+   1092.2,
+   786.1,
+   203.6,
+   331.8
+  ],
+  [
+   20.0,
+   1150.2,
+   843.5,
+   203.6,
+   331.8
+  ],
+  [
+   25.0,
+   1201.0,
+   889.5,
+   203.6,
+   331.8
+  ],
+  [
+   30.0,
+   1313.3,
+   994.2,
+   203.6,
+   331.8
+  ],
+  [
+   35.0,
+   1366.0,
+   1042.6,
+   203.6,
+   331.8
+  ],
+  [
+   40.1,
+   1417.7,
+   1090.9,
+   203.6,
+   331.8
+  ],
+  [
+   45.1,
+   1514.2,
+   1179.6,
+   203.6,
+   331.8
+  ],
+  [
+   50.1,
+   1584.2,
+   1245.8,
+   203.6,
+   331.8
+  ],
+  [
+   55.1,
+   1624.8,
+   1282.8,
+   203.6,
+   331.8
+  ],
+  [
+   60.1,
+   1703.0,
+   1357.5,
+   203.6,
+   331.8
+  ],
+  [
+   65.1,
+   1776.2,
+   1429.6,
+   203.6,
+   331.8
+  ],
+  [
+   70.1,
+   1999.8,
+   1924.1,
+   9.2,
+   398.1
+  ],
+  [
+   75.1,
+   1769.2,
+   1685.0,
+   11.8,
+   595.4
+  ],
+  [
+   80.1,
+   1971.5,
+   1858.7,
+   36.4,
+   595.2
+  ],
+  [
+   85.1,
+   1416.6,
+   1316.7,
+   55.9,
+   680.5
+  ],
+  [
+   90.2,
+   1406.6,
+   1305.7,
+   57.2,
+   669.7
+  ],
+  [
+   95.2,
+   440.8,
+   331.7,
+   67.0,
+   501.1
+  ],
+  [
+   100.2,
+   474.0,
+   309.6,
+   112.4,
+   496.6
+  ],
+  [
+   105.2,
+   474.1,
+   309.7,
+   112.4,
+   496.6
+  ],
+  [
+   110.2,
+   474.3,
+   309.8,
+   112.4,
+   496.5
+  ]
+ ]
+}

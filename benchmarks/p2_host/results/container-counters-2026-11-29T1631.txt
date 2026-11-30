@@ -1,0 +1,28 @@
+Read on the AWS host on 2026-11-29 at 16:31:02 UTC, before the manual runs of the day (the
+backfill of two GDELT days had started 45 seconds before). The lines are the files memory.max,
+memory.swap.max, memory.current, memory.swap.current, memory.peak, memory.events and memory.stat
+of the control group of each container, in bytes, and the swap of the host. A later reading is
+container-counters-2026-11-29.json, taken with benchmarks/p2_host/container_counters.py.
+
+== gbmi-airflow-scheduler-1 max=2097152000 swapmax=2097152000 current=1147662336 swap=347963392 peak=2101575680
+   events: low 0 high 0 max 47030 oom 0 oom_kill 0 oom_group_kill 0
+   stat: anon 819347456 file 213086208 shmem 24576
+== gbmi-airflow-dag-processor-1 max=419430400 swapmax=419430400 current=224845824 swap=81268736 peak=419430400
+   events: low 0 high 0 max 1206 oom 0 oom_kill 0 oom_group_kill 0
+   stat: anon 190201856 file 10555392 shmem 0
+== gbmi-airflow-triggerer-1 max=419430400 swapmax=419430400 current=414359552 swap=1286144 peak=419430400
+   events: low 0 high 0 max 65 oom 0 oom_kill 0 oom_group_kill 0
+   stat: anon 304041984 file 87986176 shmem 0
+== gbmi-airflow-apiserver-1 max=734003200 swapmax=734003200 current=422133760 swap=0 peak=427753472
+   events: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0
+   stat: anon 326205440 file 77787136 shmem 0
+== gbmi-clickhouse-1 max=2097152000 swapmax=2097152000 current=788041728 swap=0 peak=1366896640
+   events: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0
+   stat: anon 211197952 file 557461504 shmem 0
+== gbmi-postgres-1 max=419430400 swapmax=419430400 current=186769408 swap=0 peak=195137536
+   events: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0
+   stat: anon 34066432 file 143261696 shmem 41467904
+--- host swap
+Filename				Type		Size		Used		Priority
+/swapfile                               file		2097148		420428		-2
+pswpin 110210 pswpout 190788

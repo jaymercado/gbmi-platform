@@ -1,0 +1,20 @@
+# Metabase on the AWS host, on demand (week 3 plan, WP-10 step 4). An operator starts Metabase
+# with the four Compose files, in the order compose.yaml, compose.bi.yaml, compose.prod.yaml,
+# compose.prod.bi.yaml. The daily stack runs without Metabase: the limits of its six services
+# add up to 7,000 MiB of the 7,808 MiB of the host. With Metabase the limits add up to 8,300 MiB,
+# more than the host has: before Metabase runs on the host, phase P3 measures Metabase on the
+# host and lowers a limit (docs/reports/p2-host-measurements.md, "What phase P3 has to decide").
+#
+# Metabase listens on 127.0.0.1 of the host (compose.bi.yaml); an operator reaches the port
+# through a port forward of Session Manager.
+services:
+  metabase:
+    mem_limit: 1300m
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_DEFAULT_REGION:-us-east-1}
+        awslogs-group: ${GBMI_LOG_GROUP:?the name of the log group of the containers}
+        tag: "{{.Name}}"
+        mode: non-blocking
+        max-buffer-size: 4m

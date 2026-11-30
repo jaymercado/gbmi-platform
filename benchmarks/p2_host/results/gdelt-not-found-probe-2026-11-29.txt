@@ -1,0 +1,107 @@
+Requests for GDELT files from the AWS host and from the laptop on 2026-11-29 (UTC).
+Each request used the command line tool curl with the user agent "curl". The lines show the
+status and the headers of each answer.
+
+== 16:26:33 to 16:26:36: three export files and three mentions files, both machines
+laptop:
+20261129160000 export laptop: 200 age=2217 cache=public,max-age=3600
+20261129160000 mentions laptop: 200 age=2217 cache=public,max-age=3600
+20261129161500 export laptop: 200 age=1298 cache=public,max-age=3600
+20261129161500 mentions laptop: 200 age=1285 cache=public,max-age=3600
+20261129163000 export laptop: 200 age=396 cache=public,max-age=3600
+20261129163000 mentions laptop: 200 age=385 cache=public,max-age=3600
+host:
+20261129160000 export host: 404 age=2970 cache=public, max-age=3600
+20261129160000 mentions host: 200 age=2211 cache=public,max-age=3600
+20261129161500 export host: 404 age=2971 cache=public, max-age=3600
+20261129161500 mentions host: 200 age=1310 cache=public,max-age=3600
+20261129163000 export host: 404 age=2971 cache=public, max-age=3600
+20261129163000 mentions host: 200 age=409 cache=public,max-age=3600
+
+== 17:20:20: the newest export file which the ledger of the host held as "listed", from the host
+url: https://data.gdeltproject.org/gdeltv2/20261129171500.export.CSV.zip
+17:20:20
+--- plain
+HTTP/2 404 
+x-goog-generation: 1392436847053000
+x-goog-stored-content-length: 0
+x-goog-hash: crc32c=AAAAAA==
+x-goog-hash: md5=1B2M2Y8AsgTpgAmY7PhCfg==
+content-length: 0
+server: UploadServer
+via: 1.1 google
+date: Sun, 29 Nov 2026 16:52:12 GMT
+expires: Sun, 29 Nov 2026 17:52:12 GMT
+cache-control: public, max-age=3600
+age: 1688
+last-modified: Sat, 15 Feb 2014 04:00:46 GMT
+etag: "d41d8cd98f00b204e9800998ecf8427e"
+--- with a query string
+HTTP/2 404 
+x-goog-generation: 1392436847053000
+x-goog-stored-content-length: 0
+x-goog-hash: crc32c=AAAAAA==
+x-goog-hash: md5=1B2M2Y8AsgTpgAmY7PhCfg==
+content-length: 0
+server: UploadServer
+via: 1.1 google
+date: Sun, 29 Nov 2026 16:52:12 GMT
+expires: Sun, 29 Nov 2026 17:52:12 GMT
+cache-control: public, max-age=3600
+age: 1688
+last-modified: Sat, 15 Feb 2014 04:00:46 GMT
+etag: "d41d8cd98f00b204e9800998ecf8427e"
+--- mentions, plain
+HTTP/2 200 
+x-goog-generation: 1795971810491996
+x-goog-stored-content-length: 60410
+x-goog-hash: crc32c=PMeDHA==
+x-goog-hash: md5=SqNn6Smbu1U1vqzahGGUKQ==
+content-length: 60410
+server: UploadServer
+via: 1.1 google
+date: Sun, 29 Nov 2026 17:04:31 GMT
+last-modified: Sun, 29 Nov 2026 17:03:30 GMT
+etag: "4aa367e9299bbb5535beacda84619429"
+age: 949
+cache-control: public,max-age=3600
+2600:1901:0:5f1c:: data.gdeltproject.org
+
+== 17:20:24: the same file from the laptop
+17:20:24
+--- plain
+HTTP/2 200 
+content-length: 47200
+server: UploadServer
+via: 1.1 google
+date: Sun, 29 Nov 2026 17:04:24 GMT
+last-modified: Sun, 29 Nov 2026 17:03:30 GMT
+etag: "6b2cfb0b567fc132a2c98c6426710d3e"
+age: 961
+cache-control: public,max-age=3600
+--- mentions
+HTTP/2 200 
+content-length: 60410
+server: UploadServer
+via: 1.1 google
+date: Sun, 29 Nov 2026 17:05:06 GMT
+last-modified: Sun, 29 Nov 2026 17:03:30 GMT
+etag: "4aa367e9299bbb5535beacda84619429"
+age: 919
+cache-control: public,max-age=3600
+136.69.101.18
+
+== 17:21:07: the same file from the host, five ways
+plain:
+HTTP/2 404  content-length: 0 date: Sun, 29 Nov 2026 16:52:12 GMT cache-control: public, max-age=3600 age: 1735 last-modified: Sat, 15 Feb 2014 04:00:46 GMT 
+header no-cache:
+HTTP/2 404  content-length: 0 date: Sun, 29 Nov 2026 16:52:12 GMT cache-control: public, max-age=3600 age: 1735 last-modified: Sat, 15 Feb 2014 04:00:46 GMT 
+storage.googleapis.com:
+HTTP/2 200  content-length: 47200 date: Sun, 29 Nov 2026 17:12:26 GMT cache-control: public, max-age=3600 last-modified: Sun, 29 Nov 2026 17:03:30 GMT age: 522 
+http, not https:
+
+IPv4:
+HTTP/2 404  content-length: 0 date: Sun, 29 Nov 2026 16:52:12 GMT cache-control: public, max-age=3600 age: 1766 last-modified: Sat, 15 Feb 2014 04:00:46 GMT
+
+The line "http, not https" has no answer: the security group of the host allows outgoing
+connections to port 443 only.

@@ -1,0 +1,175 @@
+{
+  "benchmark": "B2",
+  "command": "gbmi silver build-day --day <day> --feed <feed>",
+  "day": "2026-11-27",
+  "label": "host-scheduler",
+  "machine": {
+    "container_memory_limit": "2097152000",
+    "cpus": 2,
+    "platform": "Linux-6.18.62-127.181.amzn2023.aarch64-aarch64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "measured_at": "2026-11-29T16:39:03+00:00",
+  "runs": [
+    {
+      "committed_rows": 260352,
+      "committed_rows_per_second": 3122,
+      "container_memory_samples": 831,
+      "container_peak_anonymous_mib": 1276.5,
+      "container_peak_mib": 1602.6,
+      "cpu_seconds": 36.99,
+      "cpu_system_seconds": 5.23,
+      "cpu_user_seconds": 31.76,
+      "day": "2026-11-27",
+      "error": null,
+      "exit_code": 0,
+      "feed": "gkg",
+      "label": "host-scheduler",
+      "peak_resident_mib": 756.7,
+      "raw_lines": 80766,
+      "raw_lines_per_second": 969,
+      "run": 1,
+      "started_at": "2026-11-29T16:35:05+00:00",
+      "tables": {
+        "gdelt_gkg_doc": {
+          "build_milliseconds": 81402,
+          "checksum_equals_the_version_before": true,
+          "committed_rows": 80766,
+          "duplicate_rows": 0,
+          "new_version": 197,
+          "raw_lines": 80766
+        },
+        "gdelt_gkg_org": {
+          "build_milliseconds": 81402,
+          "checksum_equals_the_version_before": true,
+          "committed_rows": 179586,
+          "duplicate_rows": null,
+          "new_version": 198,
+          "raw_lines": null
+        }
+      },
+      "wall_seconds": 83.38
+    },
+    {
+      "committed_rows": 260352,
+      "committed_rows_per_second": 3367,
+      "container_memory_samples": 770,
+      "container_peak_anonymous_mib": 1269.5,
+      "container_peak_mib": 1595.1,
+      "cpu_seconds": 36.86,
+      "cpu_system_seconds": 5.58,
+      "cpu_user_seconds": 31.28,
+      "day": "2026-11-27",
+      "error": null,
+      "exit_code": 0,
+      "feed": "gkg",
+      "label": "host-scheduler",
+      "peak_resident_mib": 749.6,
+      "raw_lines": 80766,
+      "raw_lines_per_second": 1045,
+      "run": 2,
+      "started_at": "2026-11-29T16:36:28+00:00",
+      "tables": {
+        "gdelt_gkg_doc": {
+          "build_milliseconds": 75257,
+          "checksum_equals_the_version_before": true,
+          "committed_rows": 80766,
+          "duplicate_rows": 0,
+          "new_version": 199,
+          "raw_lines": 80766
+        },
+        "gdelt_gkg_org": {
+          "build_milliseconds": 75257,
+          "checksum_equals_the_version_before": true,
+          "committed_rows": 179586,
+          "duplicate_rows": null,
+          "new_version": 200,
+          "raw_lines": null
+        }
+      },
+      "wall_seconds": 77.32
+    },
+    {
+      "committed_rows": 260352,
+      "committed_rows_per_second": 3367,
+      "container_memory_samples": 770,
+      "container_peak_anonymous_mib": 1266.5,
+      "container_peak_mib": 1589.3,
+      "cpu_seconds": 37.3,
+      "cpu_system_seconds": 5.11,
+      "cpu_user_seconds": 32.2,
+      "day": "2026-11-27",
+      "error": null,
+      "exit_code": 0,
+      "feed": "gkg",
+      "label": "host-scheduler",
+      "peak_resident_mib": 750.8,
+      "raw_lines": 80766,
+      "raw_lines_per_second": 1044,
+      "run": 3,
+      "started_at": "2026-11-29T16:37:46+00:00",
+      "tables": {
+        "gdelt_gkg_doc": {
+          "build_milliseconds": 75203,
+          "checksum_equals_the_version_before": true,
+          "committed_rows": 80766,
+          "duplicate_rows": 0,
+          "new_version": 201,
+          "raw_lines": 80766
+        },
+        "gdelt_gkg_org": {
+          "build_milliseconds": 75203,
+          "checksum_equals_the_version_before": true,
+          "committed_rows": 179586,
+          "duplicate_rows": null,
+          "new_version": 202,
+          "raw_lines": null
+        }
+      },
+      "wall_seconds": 77.33
+    }
+  ],
+  "summary": {
+    "gkg": {
+      "container_peak_anonymous_mib": {
+        "max": 1276.5,
+        "median": 1269.5,
+        "min": 1266.5
+      },
+      "container_peak_mib": {
+        "max": 1602.6,
+        "median": 1595.1,
+        "min": 1589.3
+      },
+      "cpu_seconds": {
+        "max": 37.3,
+        "median": 36.99,
+        "min": 36.86
+      },
+      "every_checksum_equals_the_version_before": true,
+      "every_run_ended_with_exit_code_0": true,
+      "peak_resident_mib": {
+        "max": 756.7,
+        "median": 750.8,
+        "min": 749.6
+      },
+      "raw_lines_per_second": {
+        "max": 1045,
+        "median": 1044,
+        "min": 969
+      },
+      "runs": 3,
+      "wall_seconds": {
+        "max": 83.38,
+        "median": 77.33,
+        "min": 77.32
+      }
+    }
+  },
+  "versions": {
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0"
+  },
+  "weekday": "Friday"
+}

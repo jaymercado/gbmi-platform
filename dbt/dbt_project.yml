@@ -1,0 +1,63 @@
+# dbt project for the ClickHouse warehouse (blueprint 7.6, 10).
+name: gbmi
+version: "0.0.1"
+config-version: 2
+profile: gbmi
+
+require-dbt-version: [">=1.12.0", "<2.0.0"]
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: ["target", "dbt_packages"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+# Each layer lands in the ClickHouse database of the same name (blueprint 7.1); the macro
+# generate_schema_name uses these names as they are.
+models:
+  gbmi:
+    staging:
+      +schema: staging
+      +materialized: view
+    # Without the block an intermediate model would land in the default database, marts.
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+    # Operational marts are rebuilt in full on every run (blueprint 7.6).
+    ops:
+      +schema: ops
+      +materialized: table
+
+# Seeds land in the database seeds with fixed column types (week 3 plan, WP-08 step 2). The
+# metric seed is written in WP-04: the recorded facts documents are shortened to its concepts
+# (change C13).
+seeds:
+  gbmi:
+    +schema: seeds
+    metric_concept_map:
+      +column_types:
+        metric: String
+        taxonomy: String
+        concept: String
+        priority: UInt8
+        flow_or_stock: String
+    # The watchlist: the SEC pipelines read the first rows of the same file (WP-06).
+    watchlist:
+      +column_types:
+        rank: UInt16
+        cik: Int64
+        name_at_selection: String
+        reason: String
+        added_on: Date
+
+vars:
+  # The feeds of the GDELT source: each has 96 slots in a UTC day (blueprint 8.2).
+  gdelt_feeds: ["export", "mentions", "gkg"]
+  slots_per_day: 96

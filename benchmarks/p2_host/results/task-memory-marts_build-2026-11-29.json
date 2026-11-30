@@ -1,0 +1,405 @@
+{
+ "label": "marts_build",
+ "started_at": "2026-11-29T17:12:14+00:00",
+ "finished_at": "2026-11-29T17:15:45+00:00",
+ "seconds": 210.9,
+ "interval_seconds": 0.2,
+ "samples": 1043,
+ "ended_by": "stop file",
+ "container_limit_mib": 2000.0,
+ "container_at_start_mib": {
+  "total": 617.5,
+  "anonymous": 332.2,
+  "file": 180.2,
+  "swap": 472.4
+ },
+ "container_peak_mib": {
+  "total": 1384.4,
+  "anonymous": 1061.4,
+  "file": 208.4,
+  "swap": 472.4
+ },
+ "container_peak_at_second": {
+  "total": 41.7,
+  "anonymous": 41.7,
+  "file": 130.8,
+  "swap": 0.0
+ },
+ "anonymous_peak_above_start_mib": 729.2,
+ "container_peak_since_its_start_mib": 2004.2,
+ "limit_events": {
+  "high": 0,
+  "max": 0,
+  "oom": 0,
+  "oom_kill": 0
+ },
+ "new_processes": 136,
+ "largest_new_processes": [
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags trigger marts_build",
+   "first_seen_second": 5.2,
+   "last_seen_second": 10.8,
+   "peak_resident_mib": 195.0,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/opt/venvs/gbmi/bin/python /tmp/venv-callxcf_n69s/script.py /tmp/venv-callxcf_n69s/script.in /tmp/venv-callxcf_n69s/script.out /tmp/venv-callxcf_n69s/string_arg",
+   "first_seen_second": 12.4,
+   "last_seen_second": 18.6,
+   "peak_resident_mib": 171.8,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- 01a2284b-29e5-7168-be5c-3db3ab9eca26",
+   "first_seen_second": 146.5,
+   "last_seen_second": 158.3,
+   "peak_resident_mib": 148.3,
+   "peak_swap_mib": 129.1
+  },
+  {
+   "command": "airflow worker -- LocalExecutor: 01a2284b-29dd-7dfc-a724-dba20070fe76",
+   "first_seen_second": 19.2,
+   "last_seen_second": 48.8,
+   "peak_resident_mib": 147.7,
+   "peak_swap_mib": 132.5
+  },
+  {
+   "command": "airflow worker -- LocalExecutor: 01a2284b-29cd-71e3-9a7d-63ad5afcc4b5",
+   "first_seen_second": 65.3,
+   "last_seen_second": 82.1,
+   "peak_resident_mib": 147.7,
+   "peak_swap_mib": 131.5
+  },
+  {
+   "command": "airflow worker -- LocalExecutor: 01a2284b-29db-73ed-b640-09c7a70dea48",
+   "first_seen_second": 96.0,
+   "last_seen_second": 102.6,
+   "peak_resident_mib": 147.0,
+   "peak_swap_mib": 132.1
+  },
+  {
+   "command": "airflow worker -- LocalExecutor: 01a2284b-29e9-799a-9c0f-c22e8643995f",
+   "first_seen_second": 56.1,
+   "last_seen_second": 79.8,
+   "peak_resident_mib": 147.0,
+   "peak_swap_mib": 131.3
+  },
+  {
+   "command": "airflow worker -- LocalExecutor: 01a2284b-29e3-7e74-add4-9e9469a686d0",
+   "first_seen_second": 111.0,
+   "last_seen_second": 126.6,
+   "peak_resident_mib": 146.8,
+   "peak_swap_mib": 132.1
+  }
+ ],
+ "series_columns": [
+  "second",
+  "total_mib",
+  "anonymous_mib",
+  "file_mib",
+  "swap_mib"
+ ],
+ "series": [
+  [
+   0.0,
+   617.5,
+   332.2,
+   180.2,
+   472.4
+  ],
+  [
+   5.0,
+   617.7,
+   332.5,
+   180.2,
+   472.4
+  ],
+  [
+   10.0,
+   777.5,
+   491.3,
+   180.2,
+   472.4
+  ],
+  [
+   15.0,
+   786.7,
+   491.2,
+   185.0,
+   472.4
+  ],
+  [
+   20.0,
+   778.0,
+   483.8,
+   185.0,
+   472.2
+  ],
+  [
+   25.1,
+   1075.1,
+   760.4,
+   197.4,
+   472.0
+  ],
+  [
+   30.1,
+   1297.6,
+   980.1,
+   198.0,
+   472.0
+  ],
+  [
+   35.0,
+   1318.9,
+   1001.0,
+   198.2,
+   472.0
+  ],
+  [
+   40.1,
+   1369.6,
+   1046.3,
+   202.7,
+   472.0
+  ],
+  [
+   45.2,
+   674.2,
+   333.5,
+   196.6,
+   471.7
+  ],
+  [
+   50.2,
+   993.4,
+   656.9,
+   201.5,
+   471.6
+  ],
+  [
+   55.1,
+   921.1,
+   591.3,
+   202.1,
+   471.5
+  ],
+  [
+   60.0,
+   1181.0,
+   846.8,
+   207.4,
+   471.4
+  ],
+  [
+   65.1,
+   1013.6,
+   675.4,
+   202.8,
+   471.4
+  ],
+  [
+   70.1,
+   1113.1,
+   775.4,
+   204.9,
+   471.4
+  ],
+  [
+   75.0,
+   1119.1,
+   783.4,
+   205.4,
+   471.4
+  ],
+  [
+   80.0,
+   676.4,
+   334.1,
+   197.3,
+   471.3
+  ],
+  [
+   85.1,
+   1023.1,
+   689.6,
+   207.1,
+   471.3
+  ],
+  [
+   90.0,
+   1265.9,
+   930.8,
+   207.5,
+   471.3
+  ],
+  [
+   95.1,
+   1022.2,
+   683.3,
+   203.1,
+   471.2
+  ],
+  [
+   100.2,
+   931.7,
+   591.0,
+   202.2,
+   471.2
+  ],
+  [
+   105.0,
+   1070.3,
+   735.2,
+   207.5,
+   471.1
+  ],
+  [
+   110.1,
+   1134.2,
+   799.8,
+   204.7,
+   471.1
+  ],
+  [
+   115.0,
+   1163.3,
+   831.0,
+   205.4,
+   471.1
+  ],
+  [
+   120.1,
+   846.6,
+   505.0,
+   200.1,
+   471.0
+  ],
+  [
+   125.1,
+   1021.3,
+   687.2,
+   204.7,
+   471.0
+  ],
+  [
+   130.0,
+   1260.9,
+   926.0,
+   207.3,
+   471.0
+  ],
+  [
+   135.1,
+   947.5,
+   612.5,
+   202.2,
+   470.9
+  ],
+  [
+   140.1,
+   1072.6,
+   742.5,
+   202.2,
+   470.9
+  ],
+  [
+   145.0,
+   1108.4,
+   776.8,
+   205.1,
+   470.9
+  ],
+  [
+   150.1,
+   1154.5,
+   820.2,
+   207.1,
+   470.9
+  ],
+  [
+   155.1,
+   1158.2,
+   827.0,
+   205.1,
+   470.9
+  ],
+  [
+   160.1,
+   677.0,
+   335.1,
+   197.3,
+   470.8
+  ],
+  [
+   165.1,
+   1108.6,
+   774.7,
+   207.1,
+   470.8
+  ],
+  [
+   170.2,
+   1305.6,
+   969.7,
+   208.0,
+   470.8
+  ],
+  [
+   175.1,
+   1218.6,
+   881.8,
+   205.9,
+   470.7
+  ],
+  [
+   180.2,
+   1199.7,
+   867.0,
+   204.8,
+   470.7
+  ],
+  [
+   185.1,
+   994.2,
+   656.1,
+   202.7,
+   470.7
+  ],
+  [
+   190.1,
+   1106.6,
+   771.6,
+   205.1,
+   470.7
+  ],
+  [
+   195.1,
+   843.8,
+   505.7,
+   200.3,
+   470.7
+  ],
+  [
+   200.1,
+   677.8,
+   335.6,
+   197.4,
+   470.6
+  ],
+  [
+   205.1,
+   677.6,
+   335.6,
+   197.4,
+   470.6
+  ],
+  [
+   210.1,
+   677.7,
+   335.6,
+   197.4,
+   470.6
+  ]
+ ]
+}

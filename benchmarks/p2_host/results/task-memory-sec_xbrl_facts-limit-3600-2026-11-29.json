@@ -1,0 +1,230 @@
+{
+ "label": "sec_xbrl_facts-with-a-limit-of-3600-mib",
+ "started_at": "2026-11-29T17:15:46+00:00",
+ "finished_at": "2026-11-29T17:17:24+00:00",
+ "seconds": 98.2,
+ "interval_seconds": 0.2,
+ "samples": 491,
+ "ended_by": "stop file",
+ "container_limit_mib": 3600.0,
+ "container_at_start_mib": {
+  "total": 676.8,
+  "anonymous": 334.8,
+  "file": 197.4,
+  "swap": 470.6
+ },
+ "container_peak_mib": {
+  "total": 2585.0,
+  "anonymous": 2154.9,
+  "file": 197.4,
+  "swap": 470.6
+ },
+ "container_peak_at_second": {
+  "total": 76.7,
+  "anonymous": 76.7,
+  "file": 83.2,
+  "swap": 0.0
+ },
+ "anonymous_peak_above_start_mib": 1820.2,
+ "container_peak_since_its_start_mib": 2592.0,
+ "limit_events": {
+  "high": 0,
+  "max": 0,
+  "oom": 0,
+  "oom_kill": 0
+ },
+ "new_processes": 6,
+ "largest_new_processes": [
+  {
+   "command": "/opt/venvs/gbmi/bin/python /tmp/venv-callm_oq3jhl/script.py /tmp/venv-callm_oq3jhl/script.in /tmp/venv-callm_oq3jhl/script.out /tmp/venv-callm_oq3jhl/string_arg",
+   "first_seen_second": 15.4,
+   "last_seen_second": 83.4,
+   "peak_resident_mib": 1883.2,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags trigger sec_xbrl_facts",
+   "first_seen_second": 10.2,
+   "last_seen_second": 15.6,
+   "peak_resident_mib": 194.6,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/opt/venvs/gbmi/bin/python /tmp/venv-calldkxey_s7/script.py /tmp/venv-calldkxey_s7/script.in /tmp/venv-calldkxey_s7/script.out /tmp/venv-calldkxey_s7/string_arg",
+   "first_seen_second": 84.8,
+   "last_seen_second": 86.2,
+   "peak_resident_mib": 140.4,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- 01a2284e-7692-7aec-9ea7-4778e3087346",
+   "first_seen_second": 84.6,
+   "last_seen_second": 86.6,
+   "peak_resident_mib": 122.1,
+   "peak_swap_mib": 124.2
+  },
+  {
+   "command": "airflow worker -- 01a2284e-7691-7145-bee2-e82d962d776f",
+   "first_seen_second": 15.2,
+   "last_seen_second": 84.0,
+   "peak_resident_mib": 120.7,
+   "peak_swap_mib": 133.8
+  },
+  {
+   "command": "runc init",
+   "first_seen_second": 67.7,
+   "last_seen_second": 67.7,
+   "peak_resident_mib": 11.6,
+   "peak_swap_mib": 0.0
+  }
+ ],
+ "series_columns": [
+  "second",
+  "total_mib",
+  "anonymous_mib",
+  "file_mib",
+  "swap_mib"
+ ],
+ "series": [
+  [
+   0.0,
+   676.8,
+   334.8,
+   197.4,
+   470.6
+  ],
+  [
+   5.0,
+   676.7,
+   335.0,
+   197.4,
+   470.6
+  ],
+  [
+   10.0,
+   677.2,
+   335.0,
+   197.4,
+   470.6
+  ],
+  [
+   15.0,
+   836.0,
+   493.5,
+   197.4,
+   470.6
+  ],
+  [
+   20.0,
+   895.5,
+   554.5,
+   197.4,
+   470.5
+  ],
+  [
+   25.0,
+   978.2,
+   632.5,
+   197.4,
+   470.5
+  ],
+  [
+   30.1,
+   1082.1,
+   730.5,
+   197.4,
+   470.5
+  ],
+  [
+   35.1,
+   1125.8,
+   768.5,
+   197.4,
+   470.5
+  ],
+  [
+   40.1,
+   1192.9,
+   829.9,
+   197.4,
+   470.5
+  ],
+  [
+   45.1,
+   1265.9,
+   897.7,
+   197.4,
+   470.5
+  ],
+  [
+   50.1,
+   1400.3,
+   1025.9,
+   197.4,
+   470.5
+  ],
+  [
+   55.1,
+   1406.9,
+   1029.9,
+   197.4,
+   470.5
+  ],
+  [
+   60.1,
+   1465.0,
+   1083.2,
+   197.4,
+   470.5
+  ],
+  [
+   65.1,
+   1533.1,
+   1149.8,
+   197.4,
+   470.5
+  ],
+  [
+   70.1,
+   1592.1,
+   1207.5,
+   197.4,
+   470.5
+  ],
+  [
+   75.1,
+   2043.4,
+   1645.9,
+   197.4,
+   470.5
+  ],
+  [
+   80.1,
+   1990.7,
+   1520.9,
+   197.4,
+   470.5
+  ],
+  [
+   85.2,
+   753.5,
+   410.1,
+   197.4,
+   470.5
+  ],
+  [
+   90.2,
+   677.2,
+   335.1,
+   197.4,
+   470.5
+  ],
+  [
+   95.2,
+   677.2,
+   335.1,
+   197.4,
+   470.5
+  ]
+ ]
+}

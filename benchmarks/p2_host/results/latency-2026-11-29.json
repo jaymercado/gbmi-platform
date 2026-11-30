@@ -1,0 +1,90 @@
+{
+  "evaluated_at": "2026-11-29T17:26:07+00:00",
+  "latency": {
+    "all": {
+      "listed_to_silver": {
+        "max_seconds": 4451.5,
+        "median_seconds": 197.2,
+        "p95_seconds": 2891.0,
+        "slots": 102
+      },
+      "listed_to_verified": {
+        "max_seconds": 4442.1,
+        "median_seconds": 1.2,
+        "p95_seconds": 2703.3,
+        "slots": 102
+      },
+      "upload_to_listed": {
+        "max_seconds": 794.6,
+        "median_seconds": 261.3,
+        "p95_seconds": 288.6,
+        "slots": 102
+      }
+    },
+    "export": {
+      "listed_to_silver": {
+        "max_seconds": 4451.5,
+        "median_seconds": 1984.2,
+        "p95_seconds": 3784.7,
+        "slots": 34
+      },
+      "listed_to_verified": {
+        "max_seconds": 4442.1,
+        "median_seconds": 1800.3,
+        "p95_seconds": 3601.3,
+        "slots": 34
+      },
+      "upload_to_listed": {
+        "max_seconds": 788.6,
+        "median_seconds": 260.0,
+        "p95_seconds": 288.6,
+        "slots": 34
+      }
+    },
+    "gkg": {
+      "listed_to_silver": {
+        "max_seconds": 3791.3,
+        "median_seconds": 196.4,
+        "p95_seconds": 3790.1,
+        "slots": 34
+      },
+      "listed_to_verified": {
+        "max_seconds": 3601.3,
+        "median_seconds": 1.2,
+        "p95_seconds": 3601.2,
+        "slots": 34
+      },
+      "upload_to_listed": {
+        "max_seconds": 794.6,
+        "median_seconds": 264.5,
+        "p95_seconds": 293.6,
+        "slots": 34
+      }
+    },
+    "mentions": {
+      "listed_to_silver": {
+        "max_seconds": 649.0,
+        "median_seconds": 193.0,
+        "p95_seconds": 275.0,
+        "slots": 34
+      },
+      "listed_to_verified": {
+        "max_seconds": 4.1,
+        "median_seconds": 0.9,
+        "p95_seconds": 1.4,
+        "slots": 34
+      },
+      "upload_to_listed": {
+        "max_seconds": 788.6,
+        "median_seconds": 260.0,
+        "p95_seconds": 288.6,
+        "slots": 34
+      }
+    }
+  },
+  "slots_by_state": {
+    "loaded": 102
+  },
+  "slots_from": "2026-11-29T08:00:00+00:00",
+  "slots_to": "2026-11-29T16:15:00+00:00"
+}
