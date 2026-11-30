@@ -175,10 +175,10 @@ host-status: ## The AWS host: instance, agent, deployed release, services
 host-deploy-log: ## The status and the output of the newest deployment on the AWS host
 	@AWS_PROFILE=$(AWS_PROFILE) tools/host.sh deploy-log
 
-host-start: ## Start the AWS host by hand and wait until it runs (the schedule starts it at 08:00 UTC)
+host-start: ## Start the AWS host by hand and wait until it runs (the schedule starts it at 16:00 UTC)
 	@AWS_PROFILE=$(AWS_PROFILE) tools/host.sh start
 
-host-stop: ## Stop the AWS host by hand and wait until it is stopped (the schedule stops it at 24:00 UTC)
+host-stop: ## Stop the AWS host by hand and wait until it is stopped (the schedule stops it at 08:00 UTC)
 	@AWS_PROFILE=$(AWS_PROFILE) tools/host.sh stop
 
 host-shell: ## A shell on the AWS host through Session Manager

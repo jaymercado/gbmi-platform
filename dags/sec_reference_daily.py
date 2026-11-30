@@ -2,11 +2,11 @@
 
     reference -> summary
 
-Each day at 09:30 UTC, one hour after the filings pipeline: the documents of the watchlist
-are in bronze then, and the bulk archive of the night is more than four hours old (week 3
-plan, finding F12). The first run and a Sunday run load the bulk archive; the parameter bulk
-asks for the archive on any day. The source comes from the setting GBMI_SEC_SOURCE of the
-stack.
+Each day at 06:00 UTC, half an hour after the filings pipeline: the documents of the watchlist
+are in bronze then. Finding F12 of the week 3 plan measured the nightly build of the bulk
+archive at 05:07 UTC; a run before the build of the night loads the archive of the night before.
+The first run and a Sunday run load the bulk archive; the parameter bulk asks for the archive
+on any day. The source comes from the setting GBMI_SEC_SOURCE of the stack.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ REFERENCE_TIMEOUT = timedelta(minutes=90)
 @dag(
     dag_id="sec_reference_daily",
     description="Build the snapshot of the company universe and the former names.",
-    schedule=schedule(CronTriggerTimetable("30 9 * * *", timezone="UTC")),
+    schedule=schedule(CronTriggerTimetable("0 6 * * *", timezone="UTC")),
     catchup=False,
     max_active_runs=1,
     default_args=SEC_ARGS,

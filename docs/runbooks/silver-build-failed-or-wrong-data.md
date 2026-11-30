@@ -64,13 +64,13 @@ make toolbox CMD="gbmi silver build-day --day 2026-11-25 --feed gkg"
 
 In Airflow the same build is a run of `gdelt_silver_daily` by hand with the parameter `day` set to `2026-11-25`.
 
-For a range of days use the backfill of Airflow. The two dates of the command are the times at which the runs may start, and the run which may start at 08:25 on one day builds the day before. So for the days A to B the command names the days A+1 to B+1. Always start with the dry run and compare the printed logical dates with the days to build:
+For a range of days use the backfill of Airflow. The two dates of the command are the times at which the runs may start, and the run which may start at 16:25 on one day builds the day before. So for the days A to B the command names the days A+1 to B+1. Always start with the dry run and compare the printed logical dates with the days to build:
 
 ```bash
 # The days 2026-11-20 to 2026-11-22.
 docker compose --project-name gbmi --project-directory . --env-file .env -f compose/compose.yaml exec airflow-scheduler \
   airflow backfill create --dag-id gdelt_silver_daily \
-  --from-date 2026-11-21T08:25:00+00:00 --to-date 2026-11-23T08:25:00+00:00 \
+  --from-date 2026-11-21T16:25:00+00:00 --to-date 2026-11-23T16:25:00+00:00 \
   --max-active-runs 1 --dry-run
 ```
 

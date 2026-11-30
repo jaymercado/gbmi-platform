@@ -28,7 +28,7 @@ variable "host_market" {
 }
 
 variable "host_schedule_enabled" {
-  description = "true: the host stops at 24:00 UTC and starts at 08:00 UTC each day (week 3 plan, difference D45)."
+  description = "true: the host stops at 08:00 UTC and starts at 16:00 UTC each day (week 3 plan, difference D45; hours since 2026-11-30)."
   type        = bool
   default     = true
 }

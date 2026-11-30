@@ -23,8 +23,8 @@ pytestmark = pytest.mark.e2e
 GDELT_DAGS = ("gdelt_ingest", "gdelt_silver_hourly", "gdelt_silver_daily")
 #: The clock of the recorded hour: the files of 08:00 to 08:45 are published.
 AS_OF = "2026-11-25T09:00:00+00:00"
-#: The run which may start at 08:25 on 26 November has the logical date of the day before.
-LOGICAL_DATE = "2026-11-25T08:25:00Z"
+#: The run which may start at 16:25 on 26 November has the logical date of the day before.
+LOGICAL_DATE = "2026-11-25T16:25:00Z"
 FIXTURE_DAY = Unit(date(2026, 11, 25))
 
 

@@ -1,5 +1,5 @@
 # The host of the platform (blueprint 9.2; week 3 plan 3.3): one arm64 instance which runs the
-# Compose stack, the two schedules which stop it at night, and the one command which the
+# Compose stack, the two schedules which stop and start it each day, and the one command which the
 # deployment workflow may send.
 
 # The newest Amazon Linux 2023 image for arm64. A newer image does not replace the instance
@@ -100,8 +100,8 @@ resource "aws_instance" "host" {
     # The public address: a stopped instance has none, and the AWS provider then reads
     # associate_public_ip_address as false (provider 6.74.0, ec2_instance.go: the value is
     # "the primary network interface has an association"). The attribute forces a new
-    # resource, and the host stops every night: without the entry, a plan at night would
-    # replace the instance.
+    # resource, and the host stops every day: without the entry, a plan while the host is
+    # stopped would replace the instance.
     ignore_changes = [ami, user_data, user_data_base64, associate_public_ip_address]
   }
 }
@@ -114,19 +114,19 @@ resource "aws_scheduler_schedule_group" "host" {
 
 # A start fails when no spot capacity is free, and AWS does not start a spot instance which
 # the schedule stopped: only a new start call does. The schedule therefore tries a failed
-# start again for 12 hours, until 20:00 UTC. A failed stop is tried again for one hour. An
+# start again for 12 hours, until 04:00 UTC. A failed stop is tried again for one hour. An
 # alarm of the module monitoring reports each failed call.
 locals {
   schedules = {
     start = {
-      expression      = "cron(0 8 * * ? *)"
+      expression      = "cron(0 16 * * ? *)"
       action          = "startInstances"
       what            = "Starts"
       attempts        = 185
       max_age_seconds = 43200
     }
     stop = {
-      expression      = "cron(0 0 * * ? *)"
+      expression      = "cron(0 8 * * ? *)"
       action          = "stopInstances"
       what            = "Stops"
       attempts        = 3

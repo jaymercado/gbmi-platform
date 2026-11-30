@@ -2,7 +2,7 @@
 
     filings -> summary
 
-Each day at 08:30 UTC, more than five hours after the SEC publishes the index file of the day
+Each day at 05:30 UTC, more than two hours after the SEC publishes the index file of the day
 before (week 3 plan, finding F10). The task is a thin wrapper around one function of the gbmi
 package, which runs in its own environment. A run reads the object ledger and does the work
 which is open: a run which starts late does the same work, so the DAG has no start date and
@@ -30,7 +30,7 @@ DAY_PATTERN = r"^\d{4}-\d{2}-\d{2}$"
 @dag(
     dag_id="sec_filings",
     description="Load the daily index files of the SEC and the filings of the watchlist.",
-    schedule=schedule(CronTriggerTimetable("30 8 * * *", timezone="UTC")),
+    schedule=schedule(CronTriggerTimetable("30 5 * * *", timezone="UTC")),
     catchup=False,
     max_active_runs=1,
     default_args=SEC_ARGS,

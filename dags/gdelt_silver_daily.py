@@ -4,12 +4,12 @@
 
 The DAG is a pure function of its logical date: the date of the logical date is the day to
 build, which makes a backfill of Airflow meaningful (blueprint 5.5). The run which starts at
-08:25 UTC has the logical date of the day before, 08:25, so the run builds the closed day. A
+16:25 UTC has the logical date of the day before, 16:25, so the run builds the closed day. A
 day build replaces the hourly files of the day with one file for each table.
 
 A run which is triggered by hand without a logical date names the day with the parameter
 ``day``. The DAG has no start date: after an unpause the first scheduled run is the next
-08:25 UTC, and no run for a past day appears beside a backfill (week 2 plan 3.5, change C3).
+16:25 UTC, and no run for a past day appears beside a backfill (week 2 plan 3.5, change C3).
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ FEEDS = ("export", "mentions", "gkg")
     dag_id="gdelt_silver_daily",
     description="Build one whole UTC day of the four silver tables: the day of the logical date.",
     schedule=schedule(
-        CronTriggerTimetable("25 8 * * *", timezone="UTC", interval=timedelta(days=1))
+        CronTriggerTimetable("25 16 * * *", timezone="UTC", interval=timedelta(days=1))
     ),
     catchup=False,
     max_active_runs=1,

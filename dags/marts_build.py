@@ -2,10 +2,11 @@
 
     pin_lake -> dbt (seeds, staging, intermediate models and marts, each with its tests) -> record
 
-Each day at 11:45 UTC, after the three SEC pipelines: the run pins the five silver tables of
-the SEC, builds the SEC models and the two operational models through Cosmos, and records the
-row counts of the five marts. Every model is rebuilt in full, so a rerun gives the same tables
-(blueprint 7.6). The news marts, the watermarks and the hourly schedule join in phase P3.
+Each day at 07:00 UTC, after the three SEC pipelines and one hour before the host stops: the run
+pins the five silver tables of the SEC, builds the SEC models and the two operational models
+through Cosmos, and records the row counts of the five marts. Every model is rebuilt in full,
+so a rerun gives the same tables (blueprint 7.6). The news marts, the watermarks and the hourly
+schedule join in phase P3.
 
 The dbt tasks leave out the unit tests: a unit test checks the code of a model on made-up rows
 and not the data of a run, and runs in make demo (week 3 plan 3.3). A test which reads two
@@ -53,7 +54,7 @@ EXCLUSION = ["resource_type:unit_test"]
 @dag(
     dag_id="marts_build",
     description="Pin the five SEC tables, build the SEC marts and the operational marts.",
-    schedule=schedule(CronTriggerTimetable("45 11 * * *", timezone="UTC")),
+    schedule=schedule(CronTriggerTimetable("0 7 * * *", timezone="UTC")),
     catchup=False,
     max_active_runs=1,
     default_args=DEFAULT_ARGS,

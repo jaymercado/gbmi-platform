@@ -1,6 +1,6 @@
 # Monitoring of the host (blueprint 5.10 and 9.2; week 3 plan 3.3): two log groups, one topic
-# for alerts and six alarms. The host stops each night, so missing data counts as healthy:
-# no alarm of the instance can report a host which does not start in the morning. The sixth
+# for alerts and six alarms. The host stops each day, so missing data counts as healthy:
+# no alarm of the instance can report a host which does not start at 16:00 UTC. The sixth
 # alarm watches the schedule itself and reports a start or a stop which failed. The heartbeat
 # of phase P4 closes the rest of the gap; make host-status is the check of each working day.
 
@@ -99,9 +99,9 @@ locals {
       dimensions  = { InstanceId = var.instance_id, path = "/" }
     }
     # AWS charges spent surplus credits when an instance stops, and the host stops every
-    # night: a stopped instance sends no data point for the charge itself. The alarm
+    # day: a stopped instance sends no data point for the charge itself. The alarm
     # therefore watches the balance which the next stop would charge. 150 credits are 2.5
-    # vCPU hours; the start of the stack in the morning stays far below.
+    # vCPU hours; the start of the stack after the daily start stays far below.
     surplus-credits = {
       description = "The host has spent more than 150 surplus CPU credits. AWS charges the balance when the host stops."
       namespace   = "AWS/EC2"
