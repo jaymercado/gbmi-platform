@@ -15,10 +15,10 @@ SEC EDGAR   → client (at most 8 requests a second, request log, circuit)      
 
 | | |
 |---|---|
-| What runs | Seven DAGs on the host. GDELT: `gdelt_ingest` and `gdelt_silver_hourly` every 15 minutes, `gdelt_silver_daily` at 08:25 UTC. SEC: `sec_filings` at 08:30, `sec_reference_daily` at 09:30, `sec_xbrl_facts` at 10:30. `marts_build` at 11:45. `make demo` runs each DAG once on recorded files, twelve GDELT files and the SEC files of five companies, and checks the result end to end |
+| What runs | Seven DAGs on the host. GDELT: `gdelt_ingest` and `gdelt_silver_hourly` every 15 minutes, `gdelt_silver_daily` at 16:25 UTC. SEC: `sec_filings` at 05:30, `sec_reference_daily` at 06:00, `sec_xbrl_facts` at 06:30. `marts_build` at 07:00. `make demo` runs each DAG once on recorded files, twelve GDELT files and the SEC files of five companies, and checks the result end to end |
 | The SEC data | One snapshot row a day for each of the 7,988 companies of the ticker file of the SEC, and 6,489 former names. The daily form index since 2026-10-26: 23 files with 127,763 rows. For a watchlist of 50 companies: 96,326 filings and 1,255,672 financial facts. Five marts: `dim_company`, `fct_filing`, `fct_filing_item`, `fct_financial_fact` and `fct_financial_metric`. The company dimension holds the history of a name from former-name data: "Facebook Inc" until 2021-10-27 and "Meta Platforms, Inc." afterwards. A fact carries the moment at which the public could know the fact, so a query can ask for the state of a past day |
 | Fair access to the SEC | One client sends every request: at most 8 requests in any second, a declared user agent, a log of each request, and a circuit which stops every request after a block. The host sent 177 requests in the first two days, at most 7 in any second, and the SEC blocked none. See [ADR-015](docs/adr/015-sec-fair-access.md) |
-| On AWS | One `t4g.large` spot instance (arm64, 8 GB) in `us-east-1`, reachable only through Session Manager: no inbound rule and no key pair. A schedule stops the host at 24:00 UTC and starts the host at 08:00 UTC. Terraform holds the network, the roles, the host and six alarms. See [ADR-011](docs/adr/011-cloud-topology-and-cost-controls.md) |
+| On AWS | One `t4g.large` spot instance (arm64, 8 GB) in `us-east-1`, reachable only through Session Manager: no inbound rule and no key pair. A schedule stops the host at 08:00 UTC and starts the host at 16:00 UTC. Terraform holds the network, the roles, the host and six alarms. See [ADR-011](docs/adr/011-cloud-topology-and-cost-controls.md) |
 | Delivered by a pipeline | A merge to `main` builds one image for the commit. `make deploy` starts a deployment, which waits for an approval in GitHub; the host then starts the release and runs a smoke test with 20 checks. A pull request runs `terraform plan` with a read-only role. See the [runbook](docs/runbooks/deploy-and-roll-back.md) |
 | Proven on the host | On 2026-11-29 the two GDELT jobs ran for 8 hours and 10 minutes without a person, 35 of 35 runs each, and every scheduled SEC run ended with success at the first try. Every row, every run record and every log line carries the Git commit of the release as the pipeline version. See the [P2 status report](docs/reports/p2-sec-and-deployment.md) |
 | Measured on the host | [Host measurement report](docs/reports/p2-host-measurements.md): the six containers use 2.2 GiB at rest; one GKG day builds in 77 seconds; the CPU credit balance grows during a day; a commit to an Iceberg table on S3 takes 2.4 seconds in the median. The host stays a `t4g.large` |
@@ -69,7 +69,7 @@ Four runbooks: [a slot is quarantined or overdue](docs/runbooks/gdelt-slot-quara
 
 ## Deploy to the AWS host
 
-The commands need an AWS sign-in and the Session Manager plugin of the AWS CLI; [infra/terraform/README.md](infra/terraform/README.md) has the steps. The host runs from 08:00 to 24:00 UTC.
+The commands need an AWS sign-in and the Session Manager plugin of the AWS CLI; [infra/terraform/README.md](infra/terraform/README.md) has the steps. The host runs from 16:00 to 08:00 UTC.
 
 ```bash
 make deploy           # start the workflow deploy for the head of main; the deployment waits for an approval in GitHub
@@ -116,7 +116,7 @@ The decision records, each with evidence, are in [docs/adr](docs/adr/).
 
 - **Two sources which are not linked yet.** News and companies meet in phase P3. The marts of phase P2 hold SEC data only, beside the events mart of phase P0.
 - **A watchlist of 50 companies.** The filing detail and the financial facts cover 50 companies. The full load of the facts holds every row in memory at once and needs 1.8 GiB; the load has to work in groups before the watchlist grows ([host measurement report](docs/reports/p2-host-measurements.md)).
-- **One host, 16 hours a day.** The host is stopped from 24:00 to 08:00 UTC, and the jobs catch up after the start. The host is one spot instance: AWS can stop the host at any time, and the host starts again when capacity is back.
+- **One host, 16 hours a day.** The host is stopped from 08:00 to 16:00 UTC, and the jobs catch up after the start. The host is one spot instance: AWS can stop the host at any time, and the host starts again when capacity is back.
 - **New GDELT files can arrive late on the host.** A cache between AWS and the file server of GDELT answers "not found" for a new file for up to an hour, when another client asked for the file name too early. On 2026-11-29 the 95th percentile from the listing of a file to silver was 48 minutes on the host; the target of the blueprint is 45 minutes. No file is lost: the next run asks again.
 - **No backup of the operational database.** The ledgers live in PostgreSQL on the disk of the host. Backups come in phase P4. The disk outlives the instance.
 - **No alert for a failed pipeline run.** The six alarms watch the machine: status, CPU, memory, disk, CPU credits and the schedule. A failed gate writes a log line and a row in `ops.dq_result`. Monitoring of the pipelines comes in phase P4.

@@ -46,7 +46,7 @@ variable "scheduler_role_arn" {
 }
 
 variable "schedule_enabled" {
-  description = "true: the host stops at 24:00 UTC and starts at 08:00 UTC each day. false: the two schedules exist and do nothing."
+  description = "true: the host stops at 08:00 UTC and starts at 16:00 UTC each day. false: the two schedules exist and do nothing."
   type        = bool
   default     = true
 }

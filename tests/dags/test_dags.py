@@ -156,13 +156,13 @@ class DagFilesTest(unittest.TestCase):
         )
         self.assertEqual(
             timetable_of(self.bag.dags["gdelt_silver_daily"]),
-            {**cron, "expression": "25 8 * * *", "interval": timedelta(days=1)},
+            {**cron, "expression": "25 16 * * *", "interval": timedelta(days=1)},
         )
         self.assertEqual(type(self.bag.dags[TRACER].timetable).__name__, "NullTimetable")
 
-    def test_the_daily_run_of_0825_builds_the_day_before(self) -> None:
-        # The scheduler class of the same timetable: the run which may start at 08:25 on
-        # 26 November has the data interval which starts at 08:25 on 25 November. The start
+    def test_the_daily_run_of_1625_builds_the_day_before(self) -> None:
+        # The scheduler class of the same timetable: the run which may start at 16:25 on
+        # 26 November has the data interval which starts at 16:25 on 25 November. The start
         # of the interval is the logical date, and its date is the day which the run builds.
         from airflow.timetables.trigger import CronTriggerTimetable
 
@@ -172,11 +172,11 @@ class DagFilesTest(unittest.TestCase):
         )
 
         interval = timetable.infer_manual_data_interval(
-            run_after=datetime(2026, 11, 26, 8, 25, tzinfo=UTC)
+            run_after=datetime(2026, 11, 26, 16, 25, tzinfo=UTC)
         )
 
-        self.assertEqual(interval.start, datetime(2026, 11, 25, 8, 25, tzinfo=UTC))
-        self.assertEqual(interval.end, datetime(2026, 11, 26, 8, 25, tzinfo=UTC))
+        self.assertEqual(interval.start, datetime(2026, 11, 25, 16, 25, tzinfo=UTC))
+        self.assertEqual(interval.end, datetime(2026, 11, 26, 16, 25, tzinfo=UTC))
 
     def test_no_scheduled_dag_has_a_start_date(self) -> None:
         # With a start date, an unpause would create a run for the most recent past time at
@@ -253,9 +253,9 @@ class SecDagsTest(unittest.TestCase):
         self.assertEqual(
             expressions,
             {
-                "sec_filings": {**cron, "expression": "30 8 * * *"},
-                "sec_reference_daily": {**cron, "expression": "30 9 * * *"},
-                "sec_xbrl_facts": {**cron, "expression": "30 10 * * *"},
+                "sec_filings": {**cron, "expression": "30 5 * * *"},
+                "sec_reference_daily": {**cron, "expression": "0 6 * * *"},
+                "sec_xbrl_facts": {**cron, "expression": "30 6 * * *"},
             },
         )
 
@@ -392,7 +392,7 @@ class MartsBuildTest(unittest.TestCase):
                 "timezone": "UTC",
                 "run_immediately": False,
                 "interval": timedelta(0),
-                "expression": "45 11 * * *",
+                "expression": "0 7 * * *",
             },
         )
 
@@ -547,12 +547,12 @@ class TemplatesTest(unittest.TestCase):
             logical_date=None, run_after=datetime(2026, 11, 26, 8, 9, tzinfo=UTC)
         )
         scheduled = SimpleNamespace(
-            logical_date=datetime(2026, 11, 25, 8, 25, tzinfo=UTC),
-            run_after=datetime(2026, 11, 26, 8, 25, tzinfo=UTC),
+            logical_date=datetime(2026, 11, 25, 16, 25, tzinfo=UTC),
+            run_after=datetime(2026, 11, 26, 16, 25, tzinfo=UTC),
         )
 
         self.assertEqual(render(self.logical_date, dag_run=manual), "")
-        self.assertEqual(render(self.logical_date, dag_run=scheduled), "2026-11-25T08:25:00+00:00")
+        self.assertEqual(render(self.logical_date, dag_run=scheduled), "2026-11-25T16:25:00+00:00")
 
 
 if __name__ == "__main__":

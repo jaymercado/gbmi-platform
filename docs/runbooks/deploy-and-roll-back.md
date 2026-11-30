@@ -48,7 +48,7 @@ Every command of the runbook runs on the laptop, in the repository folder, unles
 
    For another commit of `main`: `gh workflow run deploy.yml --ref main -f commit=<40 characters>`.
 
-4. The owner opens the run in GitHub (Actions, workflow `deploy`) and approves the deployment to the environment `prod`.
+4. The owner opens the run in GitHub (Actions, workflow `deploy`) and approves the deployment to the environment `prod`. The approval falls outside the daily SEC jobs (05:30 to 07:10 UTC) and outside the last hour before the stop at 08:00 UTC: a deployment stops a running task, and the stop cuts a deployment.
 5. Follow the run. The job asks the host for the status every 15 seconds, for 55 minutes at most, and ends with a summary: the commit and the status. The summary never shows output of the host.
 
    ```bash
@@ -84,7 +84,7 @@ The run of the workflow ends with a status other than `Success`. `DEPLOYED` stil
 
 | What the summary says | What to read | Likely cause |
 |---|---|---|
-| "Expected one running instance" | `make host-status` | The host is stopped (the schedule stops the host at 24:00 UTC), or the spot instance was interrupted |
+| "Expected one running instance" | `make host-status` | The host is stopped (the schedule stops the host at 08:00 UTC), or the spot instance was interrupted |
 | Status `Failed`, after less than a minute | `make host-deploy-log` | The commit is not part of `main`; the image of the commit is missing (the workflow `images` has not ended, or the image is private) or the registry did not answer: the log shows the answer of Docker; a parameter is missing; or the host still starts its stack after a boot (rule 7) |
 | Status `Failed`, after several minutes | `make host-deploy-log`; the line with `FAIL` names the check | A service did not become healthy, or a check of the smoke test failed |
 | Status `TimedOut`, or `InProgress` after 55 minutes | `make host-status`, then `make host-deploy-log` | The host is under memory pressure, or the tracer DAG of the smoke test did not end. The workflow stops asking after 55 minutes; the deployment can still end on the host |
@@ -114,21 +114,21 @@ cat /opt/gbmi/DEPLOYED
 sudo /opt/gbmi/releases/"$(cat /opt/gbmi/DEPLOYED)"/compose/host/stack-up
 ```
 
-The same happens at the next start of the host at 08:00 UTC.
+The same happens at the next start of the host at 16:00 UTC.
 
 Going back does not undo a migration (rule 3). When the failed release applied a migration, the older code runs on the newer schema. A migration only adds tables, columns and checks, so the older code keeps working in the cases which the tests of the migration cover; read the migration file before a decision.
 
-## The host did not start in the morning
+## The host did not start at 16:00 UTC
 
-The schedule starts the host at 08:00 UTC. A start fails when AWS has no free spot capacity for the instance type in the zone of the host.
+The schedule starts the host at 16:00 UTC. A start fails when AWS has no free spot capacity for the instance type in the zone of the host.
 
 - **Signs:** an email of the alarm `gbmi-prod-host-schedule-failed`; `make host-status` shows the state `stopped`.
-- **What happens by itself:** the schedule tries the start again for 12 hours, until 20:00 UTC. The alarm sends a second email when a call of the schedule works again.
+- **What happens by itself:** the schedule tries the start again for 12 hours, until 04:00 UTC. The alarm sends a second email when a call of the schedule works again.
 - **Start by hand:** `make host-start` sends one start call and waits. The call fails with the same error while no capacity is free. In the first minute after a stop, AWS refuses a start of a spot instance; the command waits until the spot request allows the start.
 - **After the start:** the unit `gbmi-stack.service` starts the deployed release. The DAGs then build the hours which the host missed, from the ledger.
 - **No capacity for more than a day:** the market of an existing host cannot be changed (see `infra/terraform/README.md`). A host on the on-demand market is a new instance, and the operational database has to move with its disk. No command of the repository moves the database to a new host: the owner decides the steps first.
 
-`make host-stop` stops the host by hand. The schedule starts the host again at 08:00 UTC.
+`make host-stop` stops the host by hand. The schedule starts the host again at 16:00 UTC.
 
 ## Secrets of the host
 

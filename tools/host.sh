@@ -56,7 +56,7 @@ case "${1:-}" in
     state="$(aws ec2 describe-instances --instance-ids "$id" \
       --query 'Reservations[0].Instances[0].State.Name' --output text)"
     if [ "$state" != "running" ]; then
-      echo "The host is $state: the schedule stops the host at 24:00 UTC and starts it at 08:00 UTC."
+      echo "The host is $state: the schedule stops the host at 08:00 UTC and starts it at 16:00 UTC."
       exit 0
     fi
     aws ssm describe-instance-information --filters "Key=InstanceIds,Values=$id" --output table \
@@ -119,7 +119,7 @@ case "${1:-}" in
     aws ec2 stop-instances --instance-ids "$id" \
       --query 'StoppingInstances[0].CurrentState.Name' --output text
     aws ec2 wait instance-stopped --instance-ids "$id"
-    echo "The host is stopped. The schedule starts the host at 08:00 UTC; make host-start starts it now."
+    echo "The host is stopped. The schedule starts the host at 16:00 UTC; make host-start starts it now."
     ;;
   *)
     echo "usage: tools/host.sh status | shell | forward [port] | deploy-log | start | stop" >&2

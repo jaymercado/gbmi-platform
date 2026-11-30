@@ -1,8 +1,9 @@
-# ADR-011 — Cloud topology and cost controls: one spot host which stops at night
+# ADR-011 — Cloud topology and cost controls: one spot host which stops for eight hours a day
 
 | | |
 |---|---|
 | **Date** | 2026-11-28 |
+| **Changed** | 2026-11-30: the hours of the host (decision 2) |
 | **Status** | **Provisional** until the cost report of phase P4. The network, the roles, the host and the monitoring were applied on 2026-11-28; the measurements of the host are recorded since 2026-11-29 |
 | **Sources** | Blueprint §5.9, §9.2, §9.4, §9.7, §12, technology decisions TD-12, TD-13 and TD-14; week 1 plan, differences D12 and D13; week 3 plan §3.3, differences D40 to D45, changes C16, C26 and C27 |
 | **Related** | Review 3 of the status report of phase P2; the runbook `docs/runbooks/deploy-and-roll-back.md`; `infra/terraform/README.md`; ADR-010 |
@@ -21,7 +22,7 @@ Five points need a decision: where the stack runs; how the machine reaches the i
 
 **1. One region and one machine.** Everything lives in `us-east-1`. One EC2 instance of the type `t4g.large` (arm64, 2 vCPUs, 8 GB) runs the whole Compose stack. The lake is on S3 with the Glue Data Catalog; the operational database and ClickHouse live on the encrypted disk of the instance.
 
-**2. A spot instance which stops at night.** The instance is a persistent spot request: on an interruption AWS stops the instance and keeps its disk. EventBridge Scheduler stops the instance at 24:00 UTC and starts it at 08:00 UTC each day, so the host runs 16 hours a day. The CPU credits are unlimited, so the host never slows down; an alarm watches the surplus credits which AWS would charge at the next stop.
+**2. A spot instance which stops for eight hours a day.** The instance is a persistent spot request: on an interruption AWS stops the instance and keeps its disk. EventBridge Scheduler stops the instance at 08:00 UTC and starts it at 16:00 UTC each day, so the host runs 16 hours a day, from 00:00 to 16:00 in UTC+8. The daily SEC jobs run before the stop, from 05:30 to 07:00 UTC, inside the freshness targets of the blueprint for the SEC. Until 2026-11-30 the host stopped at 24:00 UTC and started at 08:00 UTC. The CPU credits are unlimited, so the host never slows down; an alarm watches the surplus credits which AWS would charge at the next stop.
 
 **3. A public subnet without a way in.** The host has a public address and no NAT gateway. Its security group has no inbound rule and one outbound rule, HTTPS. The instance has no key pair. A person reaches the host through Session Manager only; a gateway endpoint keeps the traffic to S3 inside the network of AWS.
 
@@ -36,7 +37,7 @@ Five points need a decision: where the stack runs; how the machine reaches the i
 | Control | What it does |
 |---|---|
 | A monthly budget of 30 US dollars | Notifications at 50, 80 and 100 percent |
-| The nightly stop | A third of the instance hours is not bought |
+| The daily stop | A third of the instance hours is not bought |
 | The spot market | 0.0227 US dollars an hour in the zone of the host on 2026-11-28, against 0.0672 on demand: about a third. The spot price changes |
 | No NAT gateway, no load balancer, no managed database | The three largest fixed costs of a usual design are absent |
 | Lifecycle rules of the buckets and a log retention of 30 days | Old versions, temporary files and logs expire by themselves |
@@ -62,7 +63,7 @@ Five points need a decision: where the stack runs; how the machine reaches the i
 ## Consequences
 
 - **One machine is a single point of failure, by design.** A lost host means a lost operational database until phase P4 adds a backup. Three guards lower the risk: Terraform refuses to destroy or replace the instance, the instance ignores a newer image and a changed start script, and the disk outlives the instance.
-- **The platform is down for 8 hours each night.** Data which arrives in the night is loaded after the start: the ledger knows which files are missing.
+- **The platform is down for 8 hours each day, from 08:00 to 16:00 UTC.** Data which arrives in the stopped hours is loaded after the start: the ledger knows which files are missing.
 - **A start can fail.** AWS starts a stopped spot instance only when spot capacity is free. The schedule tries a failed start again for 12 hours, and an alarm reports the first failed call. The market, the zone and the type of the host are fixed when the host is created.
 - **The host is on the public internet.** The protection is the missing inbound rule, the missing key pair, version 2 of the metadata service, and one outbound rule.
 - **A container can use the role of the host.** The metadata service allows two network hops, so every container of the stack receives the rights of the host role. The split policies limit what that is. The two AWS policies for the agents allow more than the split; phase P4 replaces them.

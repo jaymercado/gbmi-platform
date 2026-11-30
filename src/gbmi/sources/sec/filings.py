@@ -18,7 +18,7 @@ The listing of a quarter is one object of the UTC day of the run: the first run 
 for the listing, and every later run of the day reads the stored one. The SEC publishes the
 index file of a day at about 03:00 UTC of the next day (finding F10), so a run before that
 time does not see the newest file, and the next run of the day does not either. The schedule
-is 08:30 UTC; do not start a run by hand between 00:00 and 03:30 UTC (review 2, R2-5).
+is 05:30 UTC; do not start a run by hand between 00:00 and 03:30 UTC (review 2, R2-5).
 """
 
 from __future__ import annotations

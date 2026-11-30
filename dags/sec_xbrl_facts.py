@@ -2,7 +2,7 @@
 
     facts -> summary
 
-Each day at 10:30 UTC, after the filings pipeline has loaded the filings of the watchlist:
+Each day at 06:30 UTC, after the filings pipeline has loaded the filings of the watchlist:
 the run asks for the facts document of each company with a new report since the last facts
 load of the company. A Sunday run, the first run and a run with the parameter full take every
 company. The source comes from the setting GBMI_SEC_SOURCE of the stack.
@@ -24,7 +24,7 @@ FACTS_TIMEOUT = timedelta(minutes=30)
 @dag(
     dag_id="sec_xbrl_facts",
     description="Load the facts documents of the watchlist companies with a new report.",
-    schedule=schedule(CronTriggerTimetable("30 10 * * *", timezone="UTC")),
+    schedule=schedule(CronTriggerTimetable("30 6 * * *", timezone="UTC")),
     catchup=False,
     max_active_runs=1,
     default_args=SEC_ARGS,

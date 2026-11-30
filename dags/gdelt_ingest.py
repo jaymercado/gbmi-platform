@@ -4,8 +4,9 @@
 
 Every 15 minutes, at the minutes 8, 23, 38 and 53: GDELT uploads the files of a slot about ten
 minutes before the time in the file name. The reconciliation against the master list does its
-work once in each UTC day from 08:00 and runs before the ingest, so the run at 08:08 lands what
-the reconciliation found before the daily build at 08:25. Each task is a thin wrapper around
+work once in each UTC day from 08:00 and runs before the ingest. The host is stopped from 08:00
+to 16:00 UTC, so the first run after the start, at 16:08, lands what the reconciliation found
+before the daily build at 16:25. Each task is a thin wrapper around
 one function of the gbmi package, which runs in its own environment (blueprint 5.5, 8.1).
 """
 
