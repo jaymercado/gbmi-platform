@@ -48,3 +48,71 @@ models:
         description: Lines which passed gate G2, for a loaded slot.
       - name: quarantined_rows
         description: Lines which gate G2 rejected, for a loaded slot.
+
+  - name: stg_ops__er_match_version
+    description: >
+      The registry of match versions (ops.er_match_version in PostgreSQL), read through the view
+      ops.v_er_match_version and the ClickHouse named collection pg_ops as the read-only role
+      gbmi_ro. A match version is one set of decisions of entity resolution; the registry allows one
+      published version at a time (week 4 plan 3.3).
+    meta:
+      owner: data-engineering
+      layer: staging
+      grain: "one row per match version (match_version)"
+      sensitivity: internal
+    columns:
+      - name: match_version
+        description: >
+          Identifier of the match version: the letter m and twelve hexadecimal characters of a hash
+          over the inputs of the decisions.
+        data_tests:
+          - not_null
+          - unique
+      - name: alias_snapshot_id
+        description: >
+          The alias snapshot from which the decisions of the version were made.
+      - name: state
+        description: >
+          building for a version whose first run has not ended, published for the version which the
+          bridge reads, retired for a version which another version replaced.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - building
+                  - published
+                  - retired
+      - name: review_threshold
+        description: >
+          The fuzzy score from which a string waits for a review.
+      - name: text_normalisation_version
+        description: >
+          Version of the frozen normal form of an organisation string.
+      - name: er_normalisation_version
+        description: >
+          Version of the normal form of matching: the place marker, the legal forms and the base
+          form.
+      - name: er_logic_version
+        description: >
+          Version of the rules of the cascade.
+      - name: created_at
+        description: >
+          When the version was registered (UTC).
+      - name: published_at
+        description: >
+          When the version was published the last time (UTC); NULL for a version which was never
+          published.
+      - name: retired_at
+        description: >
+          When the version was retired (UTC); NULL for a version which is not retired.
+      - name: run_id
+        description: >
+          Identifier of the orchestrator run which registered the version.
+      - name: pipeline_version
+        description: >
+          Version of the code which registered the version.
+      - name: inputs
+        description: >
+          The inputs of the decisions as one JSON text: the alias snapshot, the digests of the seed
+          files, the threshold and the three versions.

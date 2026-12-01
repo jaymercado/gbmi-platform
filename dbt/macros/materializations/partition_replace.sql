@@ -3,7 +3,7 @@
     spike SK3).
 
     Each run replaces exactly the partitions that were requested, whether or not the new data
-    contains rows for them:
+    contains rows for them. A run on an existing table:
 
       1. Build the model into a staging table with the target's structure.
       2. Refuse to continue if the staging table holds rows outside the requested partitions.
@@ -24,10 +24,14 @@
       partition_by          required; the table's partition expression
       partition_expression  the expression that selects partitions in a WHERE clause
                             (default: partition_by)
-      partitions            the requested partition values (default: var('partitions'))
+      partitions            the requested partition values (default: the entry of the model
+                            in var('model_partitions'), then var('partitions'))
       engine, order_by, ... as for any dbt-clickhouse table
 
-    The first build and --full-refresh build the whole table and ignore `partitions`.
+    The first build of a model takes the list too: with a list and without --full-refresh, the
+    new table holds the listed partitions only, so the first run on a lake with many days is
+    as bounded as every later run (week 4 plan 3.3). A first build without a list builds the
+    whole table, and so does --full-refresh, which ignores the list.
 -#}
 {% materialization partition_replace, adapter='clickhouse' %}
 
@@ -38,6 +42,8 @@
   {%- set partitions = config.get('partitions', requested_partitions()) -%}
   {%- set grant_config = config.get('grants') -%}
   {%- set full_refresh_mode = (should_full_refresh() or (existing_relation is not none and existing_relation.is_view)) -%}
+  {#- With a list and without --full-refresh the model returns the listed partitions only. -#}
+  {%- set listed = partitions is not none and not should_full_refresh() -%}
 
   {%- set intermediate_relation = make_intermediate_relation(target_relation) -%}
   {%- set backup_relation_type = 'table' if existing_relation is none else existing_relation.type -%}
@@ -50,16 +56,25 @@
   {% set to_drop = [] %}
 
   {% if existing_relation is none %}
-    {#- First build: create the table with every partition the model returns. -#}
+    {#- First build: create the table with every partition the model returns. With a list
+        the model returns the listed partitions; a model which returns more is refused, and
+        no table stays. -#}
     {% call statement('main') %}
         {{ get_create_table_as_sql(False, target_relation, sql) }}
     {% endcall %}
+    {% if listed %}
+      {% do partition_replace__refuse_rows_outside(target_relation, partition_expression, partitions) %}
+    {% endif %}
 
   {% elif full_refresh_mode %}
     {#- Full refresh: build beside the old table and swap atomically. -#}
     {% call statement('main') %}
         {{ get_create_table_as_sql(False, intermediate_relation, sql) }}
     {% endcall %}
+    {#- A view which becomes a table without --full-refresh is a first build with a list. -#}
+    {% if listed %}
+      {% do partition_replace__refuse_rows_outside(intermediate_relation, partition_expression, partitions) %}
+    {% endif %}
     {% if existing_relation.can_exchange %}
       {% do adapter.rename_relation(intermediate_relation, backup_relation) %}
       {% do exchange_tables_atomic(backup_relation, target_relation) %}
@@ -71,8 +86,9 @@
 
   {% elif partitions is none %}
     {% do exceptions.raise_compiler_error(
-        "partition_replace model " ~ this ~ " needs the partitions to replace: pass --vars "
-        ~ "'{\"partitions\": [...]}', or use --full-refresh to rebuild the whole table."
+        "partition_replace model " ~ this ~ " needs the partitions to replace: pass the variable "
+        ~ "model_partitions with an entry for the model, or the variable partitions, or use "
+        ~ "--full-refresh to rebuild the whole table."
     ) %}
 
   {% elif partitions | length == 0 %}
@@ -121,17 +137,7 @@
 
     {#- 2. The model must return rows of the requested partitions only; otherwise a partition
            that nobody asked for would be replaced. -#}
-    {% set outside_query %}
-        select count() as outside from {{ staging_relation }} where not ({{ requested_filter }})
-    {% endset %}
-    {% set outside = run_query(outside_query).rows[0]['outside'] %}
-    {% if outside > 0 %}
-        {% do adapter.drop_relation(staging_relation) %}
-        {% do exceptions.raise_compiler_error(
-            "partition_replace model " ~ this ~ " returned " ~ outside ~ " rows outside the requested "
-            ~ "partitions " ~ partitions ~ ". Restrict its input with requested_partitions_filter()."
-        ) %}
-    {% endif %}
+    {% do partition_replace__refuse_rows_outside(staging_relation, partition_expression, partitions) %}
 
     {#- 3. Partitions to replace: those with new data, and requested ones already in the
            target. The second set is what empties a partition whose rebuild returned no rows. -#}
@@ -163,4 +169,25 @@
 
     {#- 4. The staging table has served its purpose. -#}
     {% do adapter.drop_relation(staging_relation) %}
+{% endmacro %}
+
+
+{#-
+    Stops the build when a new table holds rows outside the requested partitions, and drops the
+    new table first. The table is the staging table of a partition run, or the table of a
+    first build with a list.
+-#}
+{% macro partition_replace__refuse_rows_outside(relation, partition_expression, partitions) %}
+    {%- set requested_filter = partition_in_filter(partition_expression, partitions) -%}
+    {% set outside_query %}
+        select count() as outside from {{ relation }} where not ({{ requested_filter }})
+    {% endset %}
+    {% set outside = run_query(outside_query).rows[0]['outside'] %}
+    {% if outside > 0 %}
+        {% do adapter.drop_relation(relation) %}
+        {% do exceptions.raise_compiler_error(
+            "partition_replace model " ~ this ~ " returned " ~ outside ~ " rows outside the requested "
+            ~ "partitions " ~ partitions ~ ". Restrict its input with requested_partitions_filter()."
+        ) %}
+    {% endif %}
 {% endmacro %}

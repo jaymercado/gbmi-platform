@@ -20,3 +20,181 @@ models:
         description: UTC date of the slot whose file carried the row.
         data_tests:
           - not_null
+
+  - name: stg_gdelt__gkg_doc
+    description: >
+      Articles of the GDELT Global Knowledge Graph as silver holds them, read through the pinned
+      table lake.gdelt_gkg_doc. The model has no data test: the silver build checks the key and the
+      types of every unit before the commit (gates G2 and G3), and a test over the whole table would
+      read every day in every run. Source: The GDELT Project, https://www.gdeltproject.org/.
+    meta:
+      owner: data-engineering
+      layer: staging
+      grain: "one row per article (gkg_record_id)"
+      sensitivity: public
+    columns:
+      - name: gkg_record_id
+        description: >
+          Identifier of the record (GKGRECORDID): the batch time, a hyphen and a sequence number. A
+          T before the number marks a translated document.
+      - name: slot_date
+        description: >
+          UTC date of the 15-minute slot whose file carried the row, as a Date. The partition of the
+          lake table.
+      - name: slot_hour
+        description: >
+          UTC hour of the slot, from 0 to 23. An hour unit replaces the rows of one slot_date and
+          slot_hour.
+      - name: slot_ts
+        description: >
+          Start of the slot in UTC: the time in the name of the source file.
+      - name: doc_date
+        description: >
+          Date which GDELT gives the record, in UTC (V2.1DATE): the time of the 15-minute batch, the
+          same for every row of a file. Equal to slot_ts.
+      - name: source_collection_identifier
+        description: >
+          Source collection of the article: 1 web, 2 citation only, 3 CORE, 4 DTIC, 5 JSTOR, 6
+          non-textual source (V2SOURCECOLLECTIONIDENTIFIER).
+      - name: source_common_name
+        description: >
+          Name of the source: for a web source the domain of the page (V2SOURCECOMMONNAME).
+      - name: document_url
+        description: >
+          External identifier of the article: the URL for a web source (V2DOCUMENTIDENTIFIER).
+      - name: page_title
+        description: >
+          Title of the article from the tag PAGE_TITLE of the extras: character references resolved,
+          white space collapsed. NULL when the record has no title.
+      - name: story_id
+        description: >
+          Identifier of the story: the first 16 hexadecimal characters of the SHA-256 hash of the
+          normalised title (normalisation version 1). Articles with the same normalised title are
+          one story. A document without a usable title takes the hash of 'url:' plus document_url.
+      - name: tone
+        description: >
+          Tone of the article: positive_score minus negative_score, from -100 to +100 (V1.5TONE,
+          value 1).
+      - name: positive_score
+        description: >
+          Share of words with a positive emotional connotation, in percent (V1.5TONE, value 2).
+      - name: negative_score
+        description: >
+          Share of words with a negative emotional connotation, in percent (V1.5TONE, value 3).
+      - name: polarity
+        description: >
+          Share of words which match the tonal dictionary of GDELT, in percent (V1.5TONE, value 4).
+      - name: activity_reference_density
+        description: >
+          Share of words which are active words, in percent (V1.5TONE, value 5).
+      - name: self_group_reference_density
+        description: >
+          Share of words which are pronouns, in percent (V1.5TONE, value 6).
+      - name: word_count
+        description: >
+          Number of words of the article (V1.5TONE, value 7).
+      - name: themes
+        description: >
+          Distinct theme codes of the article in sorted order (V1THEMES). Never NULL: an article
+          without themes has an empty list.
+      - name: countries
+        description: >
+          Distinct FIPS 10-4 country codes of the places in the article, two letters, in sorted
+          order (V1LOCATIONS). Never NULL: an article without places has an empty list.
+      - name: org_count
+        description: >
+          Number of rows of the article in gdelt_gkg_org: the distinct normalised organisation
+          strings of the article.
+      - name: is_translated
+        description: >
+          True when GDELT translated the document (the record identifier holds -T). False for every
+          record of the English feed.
+      - name: _source_file
+        description: >
+          Key of the bronze object which carried the row, relative to the lake root.
+      - name: _source_md5
+        description: >
+          MD5 of the bronze object, equal to the MD5 in the GDELT file list.
+      - name: _slot_ts
+        description: >
+          Slot of the source file. Equal to slot_ts.
+      - name: _ingested_at
+        description: >
+          Time of the build which wrote the row, in UTC. Differs between two builds of the same
+          unit.
+      - name: _run_id
+        description: >
+          Identifier of the orchestrator run which wrote the row. Differs between two builds of the
+          same unit.
+      - name: _pipeline_version
+        description: >
+          Version of the code which wrote the row: the Git commit in an image, the package version
+          elsewhere.
+
+  - name: stg_gdelt__gkg_org
+    description: >
+      Organisation strings of the articles of the GDELT Global Knowledge Graph as silver holds them,
+      read through the pinned table lake.gdelt_gkg_org. The model has no data test, for the reason
+      given at stg_gdelt__gkg_doc. Source: The GDELT Project, https://www.gdeltproject.org/.
+    meta:
+      owner: data-engineering
+      layer: staging
+      grain: "one row per article and normalised organisation string (gkg_record_id, org_string_id)"
+      sensitivity: public
+    columns:
+      - name: gkg_record_id
+        description: >
+          Identifier of the article: the key of gdelt_gkg_doc.
+      - name: org_string_id
+        description: >
+          Identifier of the organisation string: the first 16 hexadecimal characters of the SHA-256
+          hash of org_string_norm.
+      - name: slot_date
+        description: >
+          UTC date of the 15-minute slot whose file carried the row, as a Date. The partition of the
+          lake table.
+      - name: slot_hour
+        description: >
+          UTC hour of the slot, from 0 to 23. An hour unit replaces the rows of one slot_date and
+          slot_hour.
+      - name: slot_ts
+        description: >
+          Start of the slot in UTC: the time in the name of the source file.
+      - name: org_string_raw
+        description: >
+          The name in the spelling of GDELT: of the raw forms with the same normalised string, the
+          form with the smallest character offset.
+      - name: org_string_norm
+        description: >
+          The normalised name (normalisation version 1): Unicode NFKC, case-folded, without
+          diacritics, every character which is not a letter or a digit replaced by one space, spaces
+          collapsed.
+      - name: first_offset
+        description: >
+          Smallest character offset of the name in the article (V2ENHANCEDORGANIZATIONS). NULL when
+          the record fills only V1ORGANIZATIONS.
+      - name: mention_count
+        description: >
+          Number of entries of the name in V2ENHANCEDORGANIZATIONS. 1 when the record fills only
+          V1ORGANIZATIONS.
+      - name: _source_file
+        description: >
+          Key of the bronze object which carried the row, relative to the lake root.
+      - name: _source_md5
+        description: >
+          MD5 of the bronze object, equal to the MD5 in the GDELT file list.
+      - name: _slot_ts
+        description: >
+          Slot of the source file. Equal to slot_ts.
+      - name: _ingested_at
+        description: >
+          Time of the build which wrote the row, in UTC. Differs between two builds of the same
+          unit.
+      - name: _run_id
+        description: >
+          Identifier of the orchestrator run which wrote the row. Differs between two builds of the
+          same unit.
+      - name: _pipeline_version
+        description: >
+          Version of the code which wrote the row: the Git commit in an image, the package version
+          elsewhere.

@@ -39,7 +39,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 03 | Normal form, alias dictionary and seeds | 2026-12-01 | 2026-12-01 | #4 | Done |
 | 04 | Gold set v1: second sheet and labels | 2026-12-01 | 2026-12-01 | #5 | Done |
 | 05 | Cascade, fuzzy stage, match version, run and evaluation | 2026-12-01 | 2026-12-01 | #6 | Done |
-| 06 | dbt: news facts and the bridge | — | — | — | Open |
+| 06 | dbt: news facts and the bridge | 2026-12-01 | 2026-12-01 | #7 | Done |
 | 07 | dbt: dimensions, aggregates, events and operational marts | — | — | — | Open |
 | 08 | Review round trip | — | — | — | Open |
 | 09 | DAGs: `marts_build` each hour and each day, `er_resolve` | — | — | — | Open |
@@ -271,3 +271,49 @@ The run with the threshold 92 found the first version in the registry, published
 **The demo stack (step 7).** One run on the recorded hour publishes a match version. The strings of finding F21 are decided as expected: `instagram`, `facebook`, `nvidia`, `linkedin`, `microsoft` and `mattel` are accepted through curated aliases, and `reuters` waits for a review. Five end-to-end tests hold the result; one reads the published version from ClickHouse through the reader views.
 
 **Checks.** `make lint` passes. `make test`: 1,293 tests, with a coverage of 97% for the package `gbmi.er`. `make demo` passes on the demo stack with 39 end-to-end tests; the runtime image builds with RapidFuzz, and `gbmi version` runs in the image.
+
+## News facts and the bridge (WP-06)
+
+**The parts.** Ten dbt models with the tag `news`: four staging views over the pinned lake tables `gdelt_gkg_doc`, `gdelt_gkg_org`, `er_org_match` and `ref_company_alias`; the staging view `stg_ops__er_match_version` over the registry of match versions; `int_news__documents`, which turns the list of themes into seven flags, and `int_news__org_mentions`, which joins an organisation row to the article of the row; the facts `fct_news_document` and `fct_news_org_mention`, partition-replaced by day; and `bridge_org_company`, one row for each accepted string of the published match version. The three marts have a contract. No DAG selects the tag before WP-09.
+
+**One list of partitions for each model, and the first build with a list (step 1; change C33, difference D77).** `requested_partitions` reads the entry of the model in the variable `model_partitions` first and the variable `partitions` second, and accepts a JSON text. With a list and without `--full-refresh`, the first build of a model holds the listed partitions only; a model which returns a row outside the list is refused, on the first build as on every later build, and no table stays. A data test names its model and reads the partitions of the run. Test T1 of spike SK3 is unchanged. Eleven new tests of the test project run for the day grain and for the month grain; ADR-006 lists the tests and records the changed rule.
+
+**The first build on the working stack** (the toolbox of the working stack on 2026-12-01; the lake holds 33 days: 3,165,932 rows in `gdelt_gkg_doc` and 7,195,836 rows in `gdelt_gkg_org`; the list names one day, 2026-11-24; the numbers of a statement come from `system.query_log`).
+
+| | Value |
+|---|---|
+| `fct_news_document` | 111,522 rows in one partition, 71,395 stories. The statement read 111,522 rows in 0.2 seconds with 139 MiB |
+| `fct_news_org_mention` | 248,426 rows in one partition. The statement read 359,948 rows, the organisation rows and the articles of the one day, in 0.3 seconds with 159 MiB |
+| `bridge_org_company` | 5,631 rows for 4,091 companies, the accepted strings of the version `m9214e8aafdff` |
+| The dbt build: 10 models, 12 data tests, 2 unit tests | 1.4 seconds |
+
+The filter of the day reaches both lake tables through the two views: the build of the mentions read the rows of one day of each table and not the 7.2 million rows of the larger table. The two facts of the working stack hold the one day until the mart build of WP-09 plans the other days.
+
+**The theme flags.** The seven flags compare whole theme codes of the column `V1THEMES` (blueprint §4.2). Over the 33 days of the working stack:
+
+| Flag | Theme code | Articles of 3,165,932 |
+|---|---|---|
+| `has_bankruptcy_theme` | `ECON_BANKRUPTCY` | 3,638 |
+| `has_ipo_theme` | `ECON_IPO` | 17,821 |
+| `has_earnings_report_theme` | `ECON_EARNINGSREPORT` | 7,012 |
+| `has_outlook_cut_theme` | `ECON_CUTOUTLOOK` | 145 |
+| `has_venture_capital_theme` | `WB_383_ANGEL_AND_VENTURE_CAPITAL` | 0 |
+| `has_strike_theme` | `STRIKE` | 39,678 |
+| `has_unemployment_theme` | `UNEMPLOYMENT` | 27,630 |
+
+**The code for venture capital stands in no article of the 33 days,** and the theme list which GDELT serves (`LOOKUP-GKGTHEMES.TXT`, 59,315 lines, read on 2026-12-01) holds no code with the word VENTURE and no code which starts with `WB_383`. The flag is false in every row. The flag stays, because the plan lists the seven themes of the blueprint; which code of the feed names venture capital, or whether the flag goes, is an open point for the signals of phase P6. Two codes of the feed lie near the subject: `WB_344_PRIVATE_EQUITY_FUNDS` (637 articles in the 33 days) and `WB_1278_BUSINESS_ENTRY_AND_STARTUP` (334).
+
+**The content digest of a partition** (`gbmi.warehouse.digest`; §3.3). The digest is the sum of one hash for each row over the business columns. A row is hashed as one tuple: on ClickHouse 26.8.51.4, `cityHash64` over the columns as arguments gives NULL for a row with a NULL in one column, and a sum leaves the row out, so an article without a title would not count. The hash of a tuple exists for such a row.
+
+**The demo stack (step 6; changes C37 and C57).** The new module `tests/e2e/test_sec_news_facts.py` pins the four lake tables and builds the news models as a run of the mart build will: one list of days for each fact, the pinned snapshots and the published match version. Seven tests hold the result:
+
+- the two facts hold the rows of the recorded hour, 240 articles and 541 organisation rows, counted from the zip files by code which shares nothing with the pipeline, with the pinned snapshot and the version of the code in the provenance columns;
+- a second build replaces the day with rows of the same digest, and the rows carry the identifier of the second dbt run;
+- the theme flags equal the themes of the zip files (1 article with the code for an IPO, 4 with the code for a strike, 2 with the code for unemployment);
+- the bridge holds exactly the accepted strings of the published version, and a build without a variable reads the same version from the registry;
+- the articles of `facebook`, `instagram`, `nvidia`, `linkedin`, `microsoft` and `mattel` in the facts, joined through the bridge, equal the articles which name each string in the zip files;
+- the two unit tests of the news models pass.
+
+`marts_build` leaves out every test with the tag `news` (change C57): the test "every company of the bridge has a current row in `dim_company`" reads a model of each group, and the run of the core models builds no news model.
+
+**Checks.** `make lint` passes. `make test`: 1,303 tests, with a coverage of 97% for the package `gbmi.er`. `make test-dags`: 36 tests. `make integration`: 128 tests. `make demo` passes on the demo stack with 46 end-to-end tests, and a second run of the end-to-end tests on the same stack passes. `make dbt-build` (236 results) and `make docs` pass on the demo stack without a variable of a run.

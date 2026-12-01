@@ -1,0 +1,156 @@
+version: 2
+
+models:
+  - name: stg_er__org_match
+    description: >
+      The decisions of the cascade of entity resolution as the lake holds them, read through the
+      pinned table lake.er_org_match: every match version, with one decision for each organisation
+      string of the version. The model has no data test: the run of entity resolution checks the key
+      of every unit before the commit (gate G3). The strings come from the GDELT Global Knowledge
+      Graph: The GDELT Project, https://www.gdeltproject.org/.
+    meta:
+      owner: data-engineering
+      layer: staging
+      grain: "one row per match version and organisation string (match_version, org_string_id)"
+      sensitivity: public
+    columns:
+      - name: match_version
+        description: >
+          Identifier of the match version, 13 characters: the letter m and twelve hexadecimal
+          characters of a hash over the inputs of the decisions.
+      - name: org_string_id
+        description: >
+          Identifier of the organisation string: 16 hexadecimal characters of a hash of the normal
+          form, as in gdelt_gkg_org.
+      - name: org_string_norm
+        description: >
+          The organisation string in the frozen normal form.
+      - name: org_string_raw
+        description: >
+          One written form of the string: the smallest of the forms which the run read.
+      - name: cik
+        description: >
+          Central Index Key of the company of an accepted string: a company of the promoted alias
+          snapshot. NULL for every decision which is no acceptance.
+      - name: decision
+        description: >
+          One of auto_accept, accepted_override, rejected_negative, rejected_override, needs_review
+          and unmatched. The bridge holds the strings with the first two decisions.
+      - name: method
+        description: >
+          The stage which decided: negative_list, override, exact, fuzzy, or none for a string which
+          no stage matched.
+      - name: score
+        description: >
+          100 for an alias which equals the string; the fuzzy score of the best candidate, 0 to 100,
+          for a string which waits for a review after the fuzzy stage. NULL otherwise.
+      - name: alias_norm
+        description: >
+          The alias which carried the decision, or the best candidate of a string which waits for a
+          review. NULL when no alias took part.
+      - name: alias_type
+        description: >
+          The alias type of alias_norm, as in ref_company_alias. NULL when no alias took part.
+      - name: alias_kind
+        description: >
+          The alias kind of alias_norm: legal_name, short_name, brand or subsidiary. A reader can
+          leave out the brands and the subsidiaries. NULL when no alias took part.
+      - name: evidence
+        description: >
+          At most three candidates as one JSON text: alias, alias type, CIK and score of each. NULL
+          for a string without a candidate.
+      - name: bridge_revision
+        description: >
+          The revision of the bridge with which the decision became readable: a whole number which
+          grows with each run which adds a decision.
+      - name: decided_unit
+        description: >
+          The unit of the commit which holds the row: the text full, or the UTC date of an
+          incremental run.
+      - name: decided_at
+        description: >
+          Time of the run which made the decision, in UTC.
+      - name: _ingested_at
+        description: >
+          Time of the run which wrote the row, in UTC. An incremental run writes the rows of its
+          unit again, so the value can be newer than decided_at.
+      - name: _run_id
+        description: >
+          Identifier of the orchestrator run which wrote the row.
+      - name: _pipeline_version
+        description: >
+          Version of the code which wrote the row: the Git commit in an image, the package version
+          elsewhere.
+
+  - name: stg_ref__company_alias
+    description: >
+      The alias dictionary of entity resolution as the lake holds the dictionary, read through the
+      pinned table lake.ref_company_alias: every alias snapshot. The model has no data test: the
+      build of a snapshot checks the key before the commit (gate G3). The names come from the U.S.
+      Securities and Exchange Commission, EDGAR, https://www.sec.gov/, and from the curated seed
+      er_curated_alias.
+    meta:
+      owner: data-engineering
+      layer: staging
+      grain: "one row per alias snapshot, alias, company and alias type (alias_snapshot_id, alias_norm, cik, alias_type)"
+      sensitivity: public
+    columns:
+      - name: alias_snapshot_id
+        description: >
+          Identifier of the snapshot, 15 characters: the letter a, the date of the SEC snapshot as
+          eight digits, and six hexadecimal characters of a hash over the rows and over what the
+          build left out. Equal inputs give an equal identifier.
+      - name: alias_norm
+        description: >
+          The alias in the normal form of matching: the frozen normal form of an organisation
+          string; for a base type, without the words of a legal form at the end. A base type has a
+          row only when the base form differs from the normal form of the name.
+      - name: cik
+        description: >
+          Central Index Key of the company which the alias names: a company of the SEC snapshot.
+      - name: alias_type
+        description: >
+          One of sec_name, sec_name_base, former_name, former_name_base and curated. The exact stage
+          of the cascade takes the types in the order curated, sec_name, sec_name_base, former_name,
+          former_name_base.
+      - name: alias_raw
+        description: >
+          The alias as the source writes it: the name of the SEC without the marker at its end, or
+          the alias of the curated seed.
+      - name: alias_kind
+        description: >
+          legal_name for a name of the SEC; short_name, brand or subsidiary for a curated alias. A
+          reader can leave out the brands and the subsidiaries.
+      - name: source
+        description: >
+          Where the alias comes from: sec_company_snapshot, sec_company_former_name or
+          er_curated_alias.
+      - name: is_ambiguous
+        description: >
+          True when one reason or more of ambiguity_reasons holds: the exact stage of the cascade
+          then sends an equal string to the review queue.
+      - name: ambiguity_reasons
+        description: >
+          The reasons which follow from the alias alone, joined by a comma, or an empty text:
+          shared_by_companies (more than one company of the snapshot holds the alias, in any alias
+          type), one_word (a base form of one word), former_name, marked_in_seed.
+      - name: valid_from
+        description: >
+          First day of the alias: for a former name the first day which the SEC gives; for a curated
+          alias the day from which the alias belongs to the company. NULL when no day is known. A
+          curated alias whose first day lies after the date of the SEC snapshot has no row.
+      - name: valid_to
+        description: >
+          Last day of a former name, as the SEC gives the day. NULL for every other alias and when
+          the SEC gives none.
+      - name: _ingested_at
+        description: >
+          Time of the run which wrote the row, in UTC. Differs between two builds of the same unit.
+      - name: _run_id
+        description: >
+          Identifier of the orchestrator run which wrote the row. Differs between two builds of the
+          same unit.
+      - name: _pipeline_version
+        description: >
+          Version of the code which wrote the row: the Git commit in an image, the package version
+          elsewhere.

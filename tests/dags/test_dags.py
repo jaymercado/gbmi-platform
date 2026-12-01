@@ -457,6 +457,31 @@ class MartsBuildTest(unittest.TestCase):
             commands, {"DbtRunLocalOperator", "DbtSeedLocalOperator", "DbtTestLocalOperator"}
         )
 
+    def test_no_task_runs_a_test_of_the_group_news(self) -> None:
+        # A test which reads a model of each group carries the tag news (week 4 plan 3.3): the
+        # run leaves the test out, because the run builds no model of the group news.
+        manifest = json.loads(DBT_MANIFEST.read_text(encoding="utf-8"))
+        groups = {
+            node_id: set(node["tags"]) & {"core", "news"}
+            for node_id, node in manifest["nodes"].items()
+            if node["resource_type"] in ("model", "seed")
+        }
+        across = set()
+        for node in manifest["nodes"].values():
+            if node["resource_type"] != "test":
+                continue
+            read = [groups.get(parent, set()) for parent in node["depends_on"]["nodes"]]
+            if {"news"} in read and {"core"} in read:
+                across.add(node["name"])
+                self.assertIn("news", node["tags"], node["name"])
+        self.assertIn("assert_bridge_org_company_companies_are_current", across)
+
+        tasks = {task.task_id for task in self.dag.tasks}
+        self.assertEqual({name for name in across if f"dbt.{name}_test" in tasks}, set())
+        for task in self.kind("DbtTestLocalOperator"):
+            with self.subTest(task=task.task_id):
+                self.assertIn("tag:news", (task.exclude or "").split())
+
     def test_a_test_which_reads_two_models_runs_after_both(self) -> None:
         for task_id, parents in self.DETACHED.items():
             with self.subTest(task=task_id):

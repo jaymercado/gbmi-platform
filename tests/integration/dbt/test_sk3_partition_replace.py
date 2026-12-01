@@ -12,6 +12,10 @@ Two strategies are exercised:
   present in the new data, so T4 is a strict expected failure: if a later adapter release
   empties a partition whose rebuild returns no rows, that test passes and the suite fails.
 
+A second part holds the rules of the week 4 plan (3.3): one list of partitions for each model
+in the variable ``model_partitions``, a first build which takes the list, and a data test which
+reads the partitions of the run.
+
 The tests need ClickHouse and the dbt environment: ``make integration`` locally, the ``dbt``
 workflow in CI.
 """
@@ -22,8 +26,8 @@ import json
 import os
 import subprocess
 import uuid
-from collections.abc import Iterator
-from dataclasses import dataclass
+from collections.abc import Iterator, Sequence
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -72,6 +76,13 @@ class Grain:
         if self.name == "day":
             return str((day - date(1970, 1, 1)).days)
         return day.strftime("%Y%m")
+
+    def predicate(self, days: Sequence[date]) -> str:
+        """A condition on the source rows which is true for the partitions of the days."""
+        if self.name == "day":
+            return "slot_date IN (" + ", ".join(f"'{day.isoformat()}'" for day in days) + ")"
+        months = sorted({day.year * 100 + day.month for day in days})
+        return "toYYYYMM(slot_date) IN (" + ", ".join(str(month) for month in months) + ")"
 
 
 def dbt_executable() -> str:
@@ -134,6 +145,20 @@ class Sk3:
         ).result_rows
         return {row[0]: (row[1], row[2]) for row in result}
 
+    def exists(self) -> bool:
+        result = self.admin.query(
+            "SELECT count() FROM system.tables WHERE database = %(database)s AND name = %(name)s",
+            parameters={"database": self.database, "name": self.model},
+        ).result_rows
+        return bool(result[0][0])
+
+    def entry(self, days: Sequence[date]) -> dict[str, Any]:
+        """The variable model_partitions with one entry: the partitions of the days."""
+        return {"model_partitions": {self.model: self.values(days)}}
+
+    def values(self, days: Sequence[date]) -> list[str | int]:
+        return sorted({self.grain.value(day) for day in days}, key=str)
+
     def staging_tables(self) -> list[str]:
         result = self.admin.query(
             "SELECT name FROM system.tables "
@@ -151,15 +176,20 @@ class Sk3:
         full_refresh: bool = False,
         user: str = "rw",
         check: bool = True,
+        extra: dict[str, Any] | None = None,
+        select: Sequence[str] | None = None,
+        verb: str = "run",
     ) -> subprocess.CompletedProcess[str]:
-        variables: dict[str, Any] = {"sk3_database": self.database}
+        """Run dbt for the model. ``partitions`` becomes the variable of the same name;
+        ``extra`` holds more variables, ``select`` other nodes than the model."""
+        variables: dict[str, Any] = {"sk3_database": self.database, **(extra or {})}
         if partitions is not None:
-            variables["partitions"] = sorted({self.grain.value(day) for day in partitions}, key=str)
+            variables["partitions"] = self.values(partitions)
         command = [
-            dbt_executable(), "run",
+            dbt_executable(), verb,
             "--project-dir", str(PROJECT_DIR),
             "--profiles-dir", str(PROFILES_DIR),
-            "--select", self.model,
+            "--select", *(select or [self.model]),
             "--vars", json.dumps(variables),
         ]  # fmt: skip
         if full_refresh:
@@ -382,6 +412,177 @@ def test_empty_partition_list_is_a_no_op(custom: Sk3) -> None:
     custom.run([])
 
     assert custom.partitions() == before
+
+
+# --- One list for each model, and the first build with a list (week 4 plan 3.3) ---------------
+
+
+def tripled() -> list[tuple[date, int, str, float]]:
+    """The source rows with another amount in every partition."""
+    return [(day, i, cat, amount * 3) for day, i, cat, amount in SOURCE_ROWS]
+
+
+def test_first_build_with_a_list_holds_the_listed_partitions_only(custom: Sk3) -> None:
+    custom.run([OCT_30])
+
+    assert set(custom.partitions()) == {custom.grain.partition_id(OCT_30)}
+    assert custom.rows() == custom.expected(custom.grain.predicate([OCT_30]))
+    assert custom.rows()
+
+    # The next run builds the other partitions, and the table is complete.
+    custom.run([OCT_31, NOV_01])
+    assert custom.rows() == custom.expected()
+
+
+def test_first_build_with_an_empty_list_creates_an_empty_table(custom: Sk3) -> None:
+    custom.run([])
+
+    assert custom.exists()
+    assert custom.rows() == []
+
+    custom.run([OCT_30, OCT_31, NOV_01])
+    assert custom.rows() == custom.expected()
+
+
+def test_first_build_with_a_list_and_a_full_refresh_builds_every_partition(custom: Sk3) -> None:
+    custom.run([NOV_01], full_refresh=True)
+
+    assert custom.rows() == custom.expected()
+
+
+def test_first_build_of_a_model_that_ignores_the_list_is_refused(make_case: Any) -> None:
+    unfiltered: Sk3 = make_case("unfiltered")
+
+    result = unfiltered.run([OCT_30], check=False)
+
+    assert result.returncode != 0
+    assert "outside the requested" in result.stdout
+    # No table stays: the next run is a first build again.
+    assert not unfiltered.exists()
+
+
+def test_the_entry_of_a_model_comes_before_the_list_of_the_run(custom: Sk3) -> None:
+    custom.run()
+    before = custom.partitions()
+    in_entry, in_list = (custom.grain.partition_id(day) for day in (NOV_01, OCT_30))
+    custom.load_source(tripled())
+
+    custom.run([OCT_30], extra=custom.entry([NOV_01]))
+    after = custom.partitions()
+
+    assert after[in_entry] != before[in_entry]
+    assert custom.rows(custom.grain.predicate([NOV_01])) == custom.expected(
+        custom.grain.predicate([NOV_01])
+    )
+    assert {key: value for key, value in after.items() if key != in_entry} == {
+        key: value for key, value in before.items() if key != in_entry
+    }
+    assert after[in_list] == before[in_list]
+
+
+def test_a_model_without_an_entry_takes_the_list_of_the_run(custom: Sk3) -> None:
+    custom.run()
+    before = custom.partitions()
+    in_list = custom.grain.partition_id(OCT_30)
+    custom.load_source(tripled())
+
+    # The mapping names another model only: the variable partitions decides.
+    custom.run([OCT_30], extra={"model_partitions": {"another_model": custom.values([NOV_01])}})
+    after = custom.partitions()
+
+    assert after[in_list] != before[in_list]
+    assert {key: value for key, value in after.items() if key != in_list} == {
+        key: value for key, value in before.items() if key != in_list
+    }
+
+
+def test_a_model_without_an_entry_and_without_a_list_is_an_error(custom: Sk3) -> None:
+    custom.run()
+    before = custom.partitions()
+    custom.load_source(tripled())
+
+    result = custom.run(
+        extra={"model_partitions": {"another_model": custom.values([NOV_01])}}, check=False
+    )
+
+    assert result.returncode != 0
+    assert "needs the partitions to replace" in result.stdout
+    assert custom.partitions() == before
+
+
+def test_the_mapping_may_arrive_as_a_json_text(custom: Sk3) -> None:
+    custom.run()
+    before = custom.partitions()
+    requested = custom.grain.partition_id(NOV_01)
+    custom.load_source(tripled())
+
+    custom.run(extra={"model_partitions": json.dumps(custom.entry([NOV_01])["model_partitions"])})
+    after = custom.partitions()
+
+    assert after[requested] != before[requested]
+    assert {key: value for key, value in after.items() if key != requested} == {
+        key: value for key, value in before.items() if key != requested
+    }
+
+
+def test_an_entry_which_is_no_list_stops_the_build(custom: Sk3) -> None:
+    custom.run()
+    before = custom.partitions()
+    custom.load_source(tripled())
+
+    # One value in place of a list of values.
+    result = custom.run(
+        extra={"model_partitions": {custom.model: custom.grain.value(NOV_01)}}, check=False
+    )
+
+    assert result.returncode != 0
+    assert f"model_partitions.{custom.model}" in result.stdout
+    assert custom.partitions() == before
+
+
+def test_each_model_takes_its_own_list_in_one_run(make_case: Any) -> None:
+    first: Sk3 = make_case("custom")
+    other = Grain("month" if first.grain.name == "day" else "day")
+    second = replace(first, model=f"sk3_custom_by_{other.name}", grain=other)
+    both = [first.model, second.model]
+    first.run(select=both)
+    before = (first.partitions(), second.partitions())
+    first.load_source(tripled())
+
+    # One dbt run, two models, two lists.
+    lists = {first.model: first.values([OCT_30]), second.model: second.values([NOV_01])}
+    first.run(select=both, extra={"model_partitions": lists})
+
+    for case, day, old in ((first, OCT_30, before[0]), (second, NOV_01, before[1])):
+        requested = case.grain.partition_id(day)
+        new = case.partitions()
+        assert new[requested] != old[requested], case.model
+        assert case.rows(case.grain.predicate([day])) == case.expected(
+            case.grain.predicate([day])
+        ), case.model
+        assert {key: value for key, value in new.items() if key != requested} == {
+            key: value for key, value in old.items() if key != requested
+        }, case.model
+
+
+def test_a_data_test_reads_the_partitions_of_the_run(custom: Sk3) -> None:
+    custom.load_source([*SOURCE_ROWS, (OCT_30, 9, "marked", 1.0)])
+    custom.run()
+    data_test = [f"{custom.model}_holds_no_marked_row"]
+
+    def passes(partitions: list[date] | None = None, extra: dict[str, Any] | None = None) -> bool:
+        result = custom.run(partitions, extra=extra, select=data_test, verb="test", check=False)
+        assert "1 of 1" in result.stdout, result.stdout[-2000:]
+        return result.returncode == 0
+
+    # The marked row lies outside the partitions of the run, then inside.
+    assert passes(extra=custom.entry([NOV_01]))
+    assert not passes(extra=custom.entry([OCT_30]))
+    # The variable partitions is read in the same way.
+    assert passes([NOV_01])
+    assert not passes([OCT_30])
+    # A run without a list tests the whole model.
+    assert not passes()
 
 
 # --- The adapter's insert_overwrite: why it was not adopted -----------------------------------
