@@ -65,3 +65,354 @@ models:
         description: When the model was built (UTC).
       - name: _dbt_invocation_id
         description: The dbt run that built the model.
+
+  - name: ops_pipeline_runs
+    description: >
+      The runs of each entry point of the package for each UTC day: runs, successes, failures and
+      durations (blueprint 7.6). The pipeline health dashboard reads the model. The day is the UTC
+      day on which a run started.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: ops
+      grain: "one row per entry point and UTC day (entry_point, run_date)"
+      sensitivity: internal
+      build: full rebuild
+    columns:
+      - name: entry_point
+        data_type: String
+        description: >
+          The function of the package which ran, for example gdelt.ingest, sec.facts or marts.build.
+      - name: run_date
+        data_type: Date
+        description: >
+          UTC day on which the runs started.
+      - name: runs
+        data_type: UInt32
+        description: >
+          Runs which started on the day.
+      - name: succeeded
+        data_type: UInt32
+        description: >
+          Runs which ended with the status success.
+      - name: failed
+        data_type: UInt32
+        description: >
+          Runs which ended with the status failed.
+      - name: median_duration_ms
+        data_type: UInt32
+        description: >
+          Median duration of the runs in milliseconds.
+      - name: max_duration_ms
+        data_type: UInt32
+        description: >
+          Longest duration of a run in milliseconds.
+      - name: row_count
+        data_type: Int64
+        description: >
+          Rows which the runs wrote, for the entry points which count rows.
+      - name: last_started_at
+        data_type: "DateTime64(6, 'UTC')"
+        description: >
+          When the newest run of the day started (UTC).
+      - name: last_status
+        data_type: String
+        description: >
+          Status of the newest run of the day.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the model was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the model.
+
+  - name: ops_dq_results
+    description: >
+      The results of the quality gates for each check and UTC day, by status (blueprint 5.7 and
+      7.6). The pipeline health dashboard reads the model. The model shows the results which exist:
+      the gates G1 to G3 and G6 of the pipelines, and the checks of the mart build.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: ops
+      grain: "one row per gate, check and UTC day (gate, check_name, result_date)"
+      sensitivity: internal
+      build: full rebuild
+    columns:
+      - name: gate
+        data_type: String
+        description: >
+          The quality gate of the check, G1 to G7.
+      - name: check_name
+        data_type: String
+        description: >
+          Name of the check.
+      - name: result_date
+        data_type: Date
+        description: >
+          UTC day on which the results were written.
+      - name: results
+        data_type: UInt32
+        description: >
+          Results of the check on the day.
+      - name: passed
+        data_type: UInt32
+        description: >
+          Results with the status passed.
+      - name: failed
+        data_type: UInt32
+        description: >
+          Results with the status failed.
+      - name: skipped
+        data_type: UInt32
+        description: >
+          Results with the status skipped: the check had nothing to compare.
+      - name: accepted
+        data_type: UInt32
+        description: >
+          Failed results which an operator accepted.
+      - name: last_result_at
+        data_type: "DateTime64(6, 'UTC')"
+        description: >
+          When the newest result of the day was written (UTC).
+      - name: last_status
+        data_type: String
+        description: >
+          Status of the newest result of the day.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the model was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the model.
+
+  - name: ops_er_metrics
+    description: >
+      The numbers of entity resolution for each publication: the decisions of the match version
+      after the run, by kind, and the evaluation on the gold set which was the newest of the version
+      when the run published (blueprint 7.6; week 4 plan 3.3). The evaluation is the variant
+      automatic, the cascade without the overrides. The row with is_latest shows the state of today.
+      Limits of the gold labels: one source made the labels of both sheets, the curated lists and
+      the review decisions; the labels are not reviewed; the gate is advisory in P3.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: ops
+      grain: "one row per publication (publication_id)"
+      sensitivity: internal
+      build: full rebuild
+    columns:
+      - name: publication_id
+        data_type: Int64
+        description: >
+          Identifier of the publication; a later publication has a higher number.
+        data_tests:
+          - not_null
+          - unique
+      - name: match_version
+        data_type: String
+        description: >
+          The match version which the run published.
+      - name: bridge_revision
+        data_type: Int64
+        description: >
+          The revision of the bridge after the run.
+      - name: run_kind
+        data_type: String
+        description: >
+          full for a run which decided every string of a new version, incremental for a run which
+          decided new strings.
+      - name: decided_unit
+        data_type: "Nullable(String)"
+        description: >
+          The unit of the decision table which the run replaced: full or a UTC date. NULL when the
+          run added no decision.
+      - name: units_read
+        data_type: Int32
+        description: >
+          Units of gdelt_gkg_org which the run read.
+      - name: strings_added
+        data_type: Int64
+        description: >
+          Decisions which the run added.
+      - name: auto_accept
+        data_type: Int64
+        description: >
+          Strings of the version which the cascade accepted.
+      - name: accepted_override
+        data_type: Int64
+        description: >
+          Strings of the version which a review decision accepted.
+      - name: rejected_negative
+        data_type: Int64
+        description: >
+          Strings of the version which the negative list rejected.
+      - name: rejected_override
+        data_type: Int64
+        description: >
+          Strings of the version which a review decision rejected.
+      - name: needs_review
+        data_type: Int64
+        description: >
+          Strings of the version which wait for a review: the size of the review queue.
+      - name: unmatched
+        data_type: Int64
+        description: >
+          Strings of the version without a match.
+      - name: decisions
+        data_type: Int64
+        description: >
+          Strings of the version with a decision: the sum of the six kinds.
+      - name: published_at
+        data_type: "DateTime64(6, 'UTC')"
+        description: >
+          When the run published (UTC).
+      - name: is_latest
+        data_type: Bool
+        description: >
+          True for the newest publication.
+      - name: evaluation_id
+        data_type: String
+        description: >
+          The evaluation of the row: the newest evaluation of the match version at the time of the
+          publication. Empty when the version had no evaluation yet.
+      - name: evaluated_at
+        data_type: "Nullable(DateTime64(6, 'UTC'))"
+        description: >
+          When the evaluation ran (UTC); NULL without an evaluation.
+      - name: held_out_gold_strings
+        data_type: UInt32
+        description: >
+          Labelled strings of the held-out half of the gold set.
+      - name: held_out_accepted
+        data_type: UInt32
+        description: >
+          Strings of the held-out half which the cascade accepts.
+      - name: held_out_correct
+        data_type: UInt32
+        description: >
+          Accepted strings of the held-out half with the company of the label.
+      - name: held_out_precision
+        data_type: "Nullable(Float64)"
+        description: >
+          Precision on the held-out half of the gold sample: correct divided by accepted. NULL when
+          nothing is accepted. Limits of the gold labels: one source made the labels of both sheets,
+          the curated lists and the review decisions; the labels are not reviewed; the gate is
+          advisory in P3.
+      - name: held_out_precision_low
+        data_type: "Nullable(Float64)"
+        description: >
+          Lower end of the 95% Wilson interval of the precision on the held-out half.
+      - name: held_out_precision_high
+        data_type: "Nullable(Float64)"
+        description: >
+          Upper end of the 95% Wilson interval of the precision on the held-out half.
+      - name: held_out_recall
+        data_type: "Nullable(Float64)"
+        description: >
+          Recall on the held-out half: correct divided by the strings with the label
+          company_in_universe.
+      - name: held_out_verdict
+        data_type: "Nullable(String)"
+        description: >
+          Verdict of the gate on the held-out half: gate_passed, gate_failed, or gate_advisory when
+          fewer than 150 strings are accepted.
+      - name: tuning_accepted
+        data_type: UInt32
+        description: >
+          Strings of the tuning half which the cascade accepts.
+      - name: tuning_correct
+        data_type: UInt32
+        description: >
+          Accepted strings of the tuning half with the company of the label.
+      - name: tuning_precision
+        data_type: "Nullable(Float64)"
+        description: >
+          Precision on the tuning half of the gold sample. Limits of the gold labels: one source
+          made the labels of both sheets, the curated lists and the review decisions; the labels are
+          not reviewed; the gate is advisory in P3.
+      - name: tuning_verdict
+        data_type: "Nullable(String)"
+        description: >
+          The rule which refuses a publication, on the tuning half: publication_allowed or
+          publication_refused.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the model was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the model.
+
+  - name: ops_mart_freshness
+    description: >
+      The age of each mart: one row for each model with a watermark, with the newest partition, the
+      time of the newest recorded build and the rows of the recorded partitions (week 4 plan 3.3).
+      The pipeline health dashboard subtracts last_built_at from the time of the reading. A model
+      has a row after the first recorded build of the mart build.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: ops
+      grain: "one row per model (model)"
+      sensitivity: internal
+      build: full rebuild
+    columns:
+      - name: model
+        data_type: String
+        description: >
+          Name of the dbt model.
+        data_tests:
+          - not_null
+          - unique
+      - name: partitions
+        data_type: UInt32
+        description: >
+          Partitions of the model with a recorded build.
+      - name: newest_partition
+        data_type: String
+        description: >
+          The highest partition value with a recorded build: a day such as 2026-11-25 or a month
+          such as 202611.
+      - name: newest_partition_built_at
+        data_type: "DateTime64(6, 'UTC')"
+        description: >
+          When the newest partition was built the last time (UTC).
+      - name: last_built_partition
+        data_type: String
+        description: >
+          The partition of the newest recorded build.
+      - name: last_built_at
+        data_type: "DateTime64(6, 'UTC')"
+        description: >
+          When the newest build of the model was recorded (UTC).
+      - name: oldest_built_at
+        data_type: "DateTime64(6, 'UTC')"
+        description: >
+          The oldest of the newest builds of the partitions (UTC): no partition of the model is
+          older.
+      - name: row_count
+        data_type: Int64
+        description: >
+          Rows of the recorded partitions.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the model was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the model.
