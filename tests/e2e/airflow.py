@@ -23,6 +23,8 @@ import httpx
 TRACER_DAG = "tracer_gdelt_events"
 FIXTURE_HOUR = "2026-11-25T08"
 FINAL_STATES = {"success", "failed"}
+#: Task instances for one request: the highest page size which the API allows by default.
+PAGE_SIZE = 100
 
 
 class DagRunError(RuntimeError):
@@ -103,8 +105,24 @@ class AirflowClient:
         return run_id
 
     def task_states(self, dag_id: str, run_id: str) -> dict[str, str]:
-        instances = self._get(f"/dags/{dag_id}/dagRuns/{run_id}/taskInstances")["task_instances"]
-        return {instance["task_id"]: instance["state"] or "none" for instance in instances}
+        """The state of each task of a run.
+
+        The API gives one page of task instances for a request, 50 without a limit: the mart
+        build has more tasks, so the method reads page after page.
+        """
+        states: dict[str, str] = {}
+        read = 0
+        while True:
+            page = self._get(
+                f"/dags/{dag_id}/dagRuns/{run_id}/taskInstances", limit=PAGE_SIZE, offset=read
+            )
+            instances = page["task_instances"]
+            states.update(
+                {instance["task_id"]: instance["state"] or "none" for instance in instances}
+            )
+            read += len(instances)
+            if not instances or read >= int(page.get("total_entries", read)):
+                return states
 
     def xcom(self, dag_id: str, run_id: str, task_id: str) -> Any:
         """What a task returned."""

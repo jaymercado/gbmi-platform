@@ -120,6 +120,266 @@ models:
         description: >
           The dbt run which built the model.
 
+  - name: dim_industry
+    description: >
+      The industry dimension: one row for each SIC code, with the title of the industry, the major
+      group (the first two digits of the code) and the division of the SIC manual. A code which a
+      current company carries and the seed of the codes does not hold has a row with the description
+      of the company data, and one row with an empty code stands for a company without a SIC code,
+      so every current company of dim_company finds a row. Sources: U.S. Securities and Exchange
+      Commission, EDGAR, https://www.sec.gov/; U.S. Department of Labor, SIC Manual,
+      https://www.osha.gov/data/sic-manual.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: marts
+      grain: "one row per SIC code (sic)"
+      sensitivity: public
+      build: full rebuild
+    columns:
+      - name: sic
+        data_type: String
+        description: >
+          Standard Industrial Classification code, four digits, as text. Empty for the row of the
+          companies without a code.
+        data_tests:
+          - not_null
+          - unique
+      - name: industry_title
+        data_type: String
+        description: >
+          Title of the industry. "Not classified" for the row without a code and for a code without
+          a description.
+        data_tests:
+          - not_null
+      - name: office
+        data_type: "Nullable(String)"
+        description: >
+          The office of the SEC which reviews the filings of the industry. NULL while the seed of
+          the codes comes from the company snapshot, and for a code which the seed does not hold.
+      - name: major_group
+        data_type: String
+        description: >
+          The first two digits of the code: the major group of the SIC manual. Empty for the row
+          without a code.
+      - name: division
+        data_type: String
+        description: >
+          Letter of the division of the SIC manual, A to J. Empty when the major group lies in no
+          division.
+      - name: division_title
+        data_type: String
+        description: >
+          Title of the division, for example Manufacturing. "Not classified" when the major group
+          lies in no division.
+        data_tests:
+          - not_null
+      - name: is_in_code_list
+        data_type: Bool
+        description: >
+          True for a code of the seed sic_code. False for a code which only a company carries, and
+          for the row without a code.
+      - name: _silver_snapshot_id
+        data_type: Int64
+        description: >
+          Iceberg snapshot of the silver table sec_company_snapshot from which the model was built;
+          0 for a build without a pinned snapshot.
+      - name: _pipeline_version
+        data_type: String
+        description: >
+          Version of the pipeline code which built the model: the Git commit on the host.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the model was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the model.
+
+  - name: dim_date
+    description: >
+      The date dimension: one row for each calendar day from 2015-01-01, the year in which GDELT 2.0
+      starts, to the end of the year after the build. A week starts on Monday. The dimension has a
+      weekday flag and no business-day flag: the platform has no holiday calendar.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: marts
+      grain: "one row per calendar day (date)"
+      sensitivity: public
+      build: full rebuild
+    columns:
+      - name: date
+        data_type: Date
+        description: >
+          The calendar day.
+        data_tests:
+          - not_null
+          - unique
+      - name: year
+        data_type: UInt16
+        description: >
+          Calendar year of the day.
+      - name: quarter
+        data_type: UInt8
+        description: >
+          Quarter of the calendar year, 1 to 4.
+      - name: month
+        data_type: UInt8
+        description: >
+          Month of the calendar year, 1 to 12.
+      - name: month_start
+        data_type: Date
+        description: >
+          First day of the month of the day.
+      - name: week_start
+        data_type: Date
+        description: >
+          The Monday of the week of the day.
+      - name: iso_year
+        data_type: UInt16
+        description: >
+          Year of the ISO week of the day; differs from the calendar year in the first and the last
+          days of some years.
+      - name: iso_week
+        data_type: UInt8
+        description: >
+          Number of the ISO week, 1 to 53.
+      - name: day_of_week
+        data_type: UInt8
+        description: >
+          Day of the week, 1 for Monday to 7 for Sunday.
+      - name: is_weekday
+        data_type: Bool
+        description: >
+          True from Monday to Friday. A public holiday on a weekday is a weekday here.
+      - name: _silver_snapshot_id
+        data_type: Int64
+        description: >
+          Always 0: the model reads a seed and no silver table.
+      - name: _pipeline_version
+        data_type: String
+        description: >
+          Version of the pipeline code which built the model: the Git commit on the host.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the model was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the model.
+
+  - name: dim_cameo_event
+    description: >
+      The event codes of the CAMEO taxonomy as GDELT uses the codes: one row for each code, with the
+      base code, the root code and the descriptions. The 20 root codes have two digits, for example
+      14 for a protest. Source: The GDELT Project, https://www.gdeltproject.org/.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: marts
+      grain: "one row per CAMEO event code (event_code)"
+      sensitivity: public
+      build: full rebuild
+    columns:
+      - name: event_code
+        data_type: String
+        description: >
+          CAMEO event code, two to four digits, as text.
+        data_tests:
+          - not_null
+          - unique
+      - name: event_base_code
+        data_type: String
+        description: >
+          The first three digits of the code; the code itself for a root code.
+      - name: event_root_code
+        data_type: String
+        description: >
+          The first two digits of the code: one of the 20 root codes. The join key to
+          fct_gdelt_event_daily.
+      - name: description
+        data_type: String
+        description: >
+          Description of the code.
+      - name: root_description
+        data_type: String
+        description: >
+          Description of the root code of the code.
+      - name: is_root_code
+        data_type: Bool
+        description: >
+          True for the 20 codes of two digits.
+      - name: _silver_snapshot_id
+        data_type: Int64
+        description: >
+          Always 0: the model reads a seed and no silver table.
+      - name: _pipeline_version
+        data_type: String
+        description: >
+          Version of the pipeline code which built the model: the Git commit on the host.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the model was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the model.
+
+  - name: dim_country
+    description: >
+      The countries and areas of GDELT: one row for each FIPS 10-4 country code. GDELT codes the
+      place of an event with FIPS 10-4, not with ISO 3166: CH is China and SZ is Switzerland. A
+      chart shows the name of the dimension, never the bare code. Source: The GDELT Project,
+      https://www.gdeltproject.org/.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: marts
+      grain: "one row per FIPS 10-4 country code (country_code)"
+      sensitivity: public
+      build: full rebuild
+    columns:
+      - name: country_code
+        data_type: String
+        description: >
+          FIPS 10-4 country code, two capital letters. The join key to action_geo_country_code of
+          fct_gdelt_event_daily.
+        data_tests:
+          - not_null
+          - unique
+      - name: country_name
+        data_type: String
+        description: >
+          Name of the country or area.
+      - name: _silver_snapshot_id
+        data_type: Int64
+        description: >
+          Always 0: the model reads a seed and no silver table.
+      - name: _pipeline_version
+        data_type: String
+        description: >
+          Version of the pipeline code which built the model: the Git commit on the host.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the model was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the model.
+
 unit_tests:
   - name: dim_company_joins_former_names_and_snapshots_without_an_overlap
     description: >

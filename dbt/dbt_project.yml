@@ -24,14 +24,16 @@ flags:
 # the seeds, the SEC models and the dimensions which change once a day; "news" for every model
 # which a new GDELT file or a new match decision changes. A tag is set for each model and each
 # seed by name, never for a folder: dbt adds the tags of a folder to the tags of a model, so a
-# tag of a folder could not be taken away further down (week 4 plan, change C31). A model
-# without a tag joins no run of marts_build.
+# tag of a folder could not be taken away further down (week 4 plan, change C31). Every model
+# and every seed carries exactly one of the two tags; a DAG test holds the rule.
 models:
   gbmi:
     staging:
       +schema: staging
       +materialized: view
       gdelt:
+        stg_gdelt__event:
+          +tags: [news]
         stg_gdelt__gkg_doc:
           +tags: [news]
         stg_gdelt__gkg_org:
@@ -57,6 +59,16 @@ models:
           +tags: [core]
         stg_ops__er_match_version:
           +tags: [news]
+        stg_ops__pipeline_run:
+          +tags: [news]
+        stg_ops__dq_result:
+          +tags: [news]
+        stg_ops__er_publication:
+          +tags: [news]
+        stg_ops__er_eval_run:
+          +tags: [news]
+        stg_ops__mart_watermark:
+          +tags: [news]
     # Without the block an intermediate model would land in the default database, marts.
     intermediate:
       +schema: intermediate
@@ -78,10 +90,20 @@ models:
           +tags: [news]
         int_news__org_mentions:
           +tags: [news]
+        int_news__company_mentions:
+          +tags: [news]
     marts:
       +schema: marts
       core:
         dim_company:
+          +tags: [core]
+        dim_industry:
+          +tags: [core]
+        dim_date:
+          +tags: [core]
+        dim_cameo_event:
+          +tags: [core]
+        dim_country:
           +tags: [core]
       filings:
         fct_filing:
@@ -100,12 +122,30 @@ models:
           +tags: [news]
         bridge_org_company:
           +tags: [news]
+        fct_company_news_daily:
+          +tags: [news]
+        fct_company_news_story_daily:
+          +tags: [news]
+        fct_industry_news_daily:
+          +tags: [news]
+        fct_gdelt_event_daily:
+          +tags: [news]
+        dim_news_source:
+          +tags: [news]
     # Operational marts are rebuilt in full on every run (blueprint 7.6).
     ops:
       +schema: ops
       +materialized: table
       ops_slot_status_daily:
         +tags: [core]
+      ops_pipeline_runs:
+        +tags: [news]
+      ops_dq_results:
+        +tags: [news]
+      ops_er_metrics:
+        +tags: [news]
+      ops_mart_freshness:
+        +tags: [news]
 
 # Seeds land in the database seeds with fixed column types (week 3 plan, WP-08 step 2). The
 # metric seed is written in WP-04: the recorded facts documents are shortened to its concepts
@@ -130,6 +170,79 @@ seeds:
         name_at_selection: String
         reason: String
         added_on: Date
+    # The lookup seeds of the news marts (week 4 plan 3.3). dbt/seeds/ATTRIBUTION.md names the
+    # source of each file. A code is a text: a number would lose the zero at the start.
+    sic_code:
+      +tags: [core]
+      +column_types:
+        sic: String
+        office: Nullable(String)
+        industry_title: String
+    sic_division:
+      +tags: [core]
+      +column_types:
+        division: String
+        division_title: String
+        first_major_group: UInt8
+        last_major_group: UInt8
+    cameo_event_code:
+      +tags: [core]
+      +column_types:
+        event_code: String
+        description: String
+    fips_country:
+      +tags: [core]
+      +column_types:
+        country_code: String
+        country_name: String
+    # The seeds of entity resolution (week 4 plan 3.3): the package gbmi.er reads the same
+    # files. An empty cell of a text column is NULL in the warehouse.
+    er_curated_alias:
+      +tags: [core]
+      +column_types:
+        alias: String
+        cik: Int64
+        alias_kind: String
+        is_ambiguous: Bool
+        valid_from: Nullable(Date)
+        note: Nullable(String)
+        added_on: Date
+    er_negative_list:
+      +tags: [core]
+      +column_types:
+        org_string_norm: String
+        reason: String
+        note: Nullable(String)
+        added_on: Date
+    er_ambiguous_alias:
+      +tags: [core]
+      +column_types:
+        alias_norm: String
+        reason: String
+        added_on: Date
+    er_override:
+      +tags: [core]
+      +column_types:
+        org_string_norm: String
+        decision: String
+        cik: Nullable(Int64)
+        reviewed_on: Date
+        queue_file: String
+        note: Nullable(String)
+    er_gold_label:
+      +tags: [core]
+      +column_types:
+        org_string_id: String
+        org_string_norm: String
+        org_string: String
+        sheet: String
+        stratum: String
+        doc_count: UInt32
+        doc_count_basis: String
+        label: String
+        cik: Nullable(Int64)
+        note_marker: Nullable(String)
+        half: String
 
 vars:
   # The feeds of the GDELT source: each has 96 slots in a UTC day (blueprint 8.2).

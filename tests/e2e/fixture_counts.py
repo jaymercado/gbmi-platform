@@ -176,9 +176,18 @@ def theme_documents(codes: tuple[str, ...]) -> dict[str, int]:
     return {code: sum(1 for themes in carried if code in themes) for code in codes}
 
 
-def documents_naming(name: str) -> int:
-    """The documents which name an organisation with the given normal form."""
-    return sum(1 for fields in documents() if name in _organisations(fields))
+def documents_naming(*names: str) -> int:
+    """The documents which name an organisation with one of the given normal forms.
+
+    A document which names two of the forms counts once.
+    """
+    wanted = set(names)
+    return sum(1 for fields in documents() if wanted & _organisations(fields))
+
+
+def source_names() -> set[str]:
+    """The distinct source names of the documents; an empty text for a document without one."""
+    return {fields[3] for fields in documents()}
 
 
 def silver_rows() -> dict[str, int]:

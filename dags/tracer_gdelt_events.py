@@ -135,7 +135,9 @@ def tracer_gdelt_events() -> None:
             "vars": {
                 "partitions": BUILT % "mart_partitions",
                 "pipeline_version": BUILT % "pipeline_version",
-                "silver_snapshot_id": PINNED % "snapshot_id",
+                # The mapping which every mart reads its snapshot from (macro mart_provenance):
+                # the tracer pins one table.
+                "silver_snapshot_ids": {"gdelt_event": PINNED % "snapshot_id"},
             },
         },
     )

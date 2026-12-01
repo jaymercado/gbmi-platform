@@ -152,8 +152,17 @@ seeds:
     columns:
       - name: org_string_norm
         description: The string in the normal form.
+        data_tests:
+          - not_null
       - name: decision
         description: accept or reject.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - accept
+                  - reject
       - name: cik
         description: Central Index Key of the company for an accepted string; empty for a rejected string.
       - name: reviewed_on
@@ -218,3 +227,87 @@ seeds:
                 values:
                   - tuning
                   - held_out
+  - name: sic_code
+    description: >
+      The SIC codes of the SEC with the industry title of each code (blueprint 4.4). Until the SIC
+      code list of the SEC is recorded, the seed holds the codes of the company snapshot of
+      2026-11-28, and the column office is empty (week 4 plan 3.3). Source: U.S. Securities and
+      Exchange Commission, EDGAR, https://www.sec.gov/. dbt/seeds/ATTRIBUTION.md says how the file
+      is built.
+    columns:
+      - name: sic
+        description: >
+          Standard Industrial Classification code, four digits, as text.
+        data_tests:
+          - not_null
+          - unique
+      - name: office
+        description: >
+          The office of the SEC which reviews the filings of the industry. Empty while the seed
+          comes from the company snapshot.
+      - name: industry_title
+        description: >
+          Title of the industry as the SEC writes the title.
+        data_tests:
+          - not_null
+  - name: sic_division
+    description: >
+      The ten divisions of the Standard Industrial Classification, each with the range of its major
+      groups: the first two digits of a SIC code. Source: U.S. Department of Labor, SIC Manual,
+      https://www.osha.gov/data/sic-manual.
+    columns:
+      - name: division
+        description: >
+          Letter of the division, A to J.
+        data_tests:
+          - not_null
+          - unique
+      - name: division_title
+        description: >
+          Title of the division in the manual.
+        data_tests:
+          - not_null
+      - name: first_major_group
+        description: >
+          The lowest major group of the division.
+        data_tests:
+          - not_null
+      - name: last_major_group
+        description: >
+          The highest major group of the division.
+        data_tests:
+          - not_null
+  - name: cameo_event_code
+    description: >
+      The event codes of the CAMEO taxonomy as GDELT uses the codes, with the description of each
+      code: 20 root codes of two digits, and the codes of three and four digits below the root
+      codes. Source: The GDELT Project, https://www.gdeltproject.org/.
+    columns:
+      - name: event_code
+        description: >
+          CAMEO event code, two to four digits, as text.
+        data_tests:
+          - not_null
+          - unique
+      - name: description
+        description: >
+          Description of the code.
+        data_tests:
+          - not_null
+  - name: fips_country
+    description: >
+      The country codes which GDELT uses for the place of an event, with the name of each country.
+      The codes are FIPS 10-4 codes, not ISO 3166 codes: CH is China and SZ is Switzerland. Source:
+      The GDELT Project, https://www.gdeltproject.org/.
+    columns:
+      - name: country_code
+        description: >
+          FIPS 10-4 country code, two capital letters.
+        data_tests:
+          - not_null
+          - unique
+      - name: country_name
+        description: >
+          Name of the country or area.
+        data_tests:
+          - not_null

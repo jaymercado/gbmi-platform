@@ -22,6 +22,10 @@ files holds the first 60 records of the real file, unchanged byte for byte
 (tests/fixtures/gdelt/ATTRIBUTION.md). The platform stores GDELT metadata,
 article titles and URLs only; it never fetches or stores article text.
 
+The seeds dbt/seeds/cameo_event_code.csv and dbt/seeds/fips_country.csv hold
+two lookup files of GDELT and are redistributed under the same terms
+(dbt/seeds/ATTRIBUTION.md).
+
 SEC EDGAR
 
 This project uses public data from the EDGAR system of the U.S. Securities and
@@ -30,3 +34,13 @@ by or sponsored by the SEC, and it does not use SEC marks. Automated access
 follows the SEC's fair-access policy: a declared user agent and a request rate
 below the published limit of 10 requests per second
 (https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data).
+
+The seed dbt/seeds/sic_code.csv holds SIC codes with their descriptions from
+the company data of EDGAR (dbt/seeds/ATTRIBUTION.md).
+
+SIC Manual
+
+The ten divisions of the Standard Industrial Classification in
+dbt/seeds/sic_division.csv follow the SIC Manual which the U.S. Department of
+Labor, Occupational Safety and Health Administration, publishes
+(https://www.osha.gov/data/sic-manual).

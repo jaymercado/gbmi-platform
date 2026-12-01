@@ -116,3 +116,391 @@ models:
         description: >
           The inputs of the decisions as one JSON text: the alias snapshot, the digests of the seed
           files, the threshold and the three versions.
+
+  - name: stg_ops__pipeline_run
+    description: >
+      The record of the runs (ops.pipeline_run in PostgreSQL, through the view ops.v_pipeline_run),
+      read through the ClickHouse named collection pg_ops as the read-only role gbmi_ro. One row for
+      each run of an entry point of the package, with the status and the duration (blueprint 7.3).
+    meta:
+      owner: data-engineering
+      layer: staging
+      grain: "one row per run of an entry point (pipeline_run_id)"
+      sensitivity: internal
+    columns:
+      - name: pipeline_run_id
+        description: >
+          Identifier of the row.
+        data_tests:
+          - not_null
+          - unique
+      - name: entry_point
+        description: >
+          The function of the package which ran, for example gdelt.ingest or marts.build.
+        data_tests:
+          - not_null
+      - name: dag_id
+        description: >
+          The DAG of the run; NULL for a run outside the orchestrator.
+      - name: task_id
+        description: >
+          The task of the run.
+      - name: run_id
+        description: >
+          Identifier of the orchestrator run.
+      - name: try_number
+        description: >
+          Number of the attempt of the task.
+      - name: as_of
+        description: >
+          The clock with which the run worked (UTC).
+      - name: started_at
+        description: >
+          When the run started (UTC).
+        data_tests:
+          - not_null
+      - name: ended_at
+        description: >
+          When the run ended (UTC).
+      - name: duration_ms
+        description: >
+          Duration of the run in milliseconds.
+      - name: status
+        description: >
+          success or failed.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - success
+                  - failed
+      - name: row_count
+        description: >
+          Rows which the run wrote, when the entry point counts rows.
+      - name: byte_count
+        description: >
+          Bytes which the run wrote, when the entry point counts bytes.
+      - name: pipeline_version
+        description: >
+          Version of the code which ran.
+      - name: error
+        description: >
+          The error of a failed run.
+      - name: detail
+        description: >
+          More numbers of the run as one JSON text.
+
+  - name: stg_ops__dq_result
+    description: >
+      The results of the quality gates (ops.dq_result in PostgreSQL, through the view
+      ops.v_dq_result), read through the ClickHouse named collection pg_ops as the read-only role
+      gbmi_ro. One row for each check which a run made (blueprint 5.7).
+    meta:
+      owner: data-engineering
+      layer: staging
+      grain: "one row per result of a check (dq_result_id)"
+      sensitivity: internal
+    columns:
+      - name: dq_result_id
+        description: >
+          Identifier of the row.
+        data_tests:
+          - not_null
+          - unique
+      - name: gate
+        description: >
+          The quality gate of the check, G1 to G7.
+        data_tests:
+          - not_null
+      - name: check_name
+        description: >
+          Name of the check.
+        data_tests:
+          - not_null
+      - name: status
+        description: >
+          passed, failed, skipped or accepted. accepted marks a failed result which an operator
+          accepted.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - passed
+                  - failed
+                  - skipped
+                  - accepted
+      - name: observed_value
+        description: >
+          The number which the check measured.
+      - name: threshold
+        description: >
+          The rule of the check in words, for example "at most 0.01".
+      - name: source
+        description: >
+          The source system of the checked data.
+      - name: feed
+        description: >
+          The feed of the checked data.
+      - name: table_name
+        description: >
+          The table of the checked data.
+      - name: unit
+        description: >
+          The unit of the checked data: an hour, a day or the stamp of one slot.
+      - name: run_id
+        description: >
+          Identifier of the orchestrator run.
+      - name: detail
+        description: >
+          More numbers of the check as one JSON text.
+      - name: created_at
+        description: >
+          When the result was written (UTC).
+        data_tests:
+          - not_null
+
+  - name: stg_ops__er_publication
+    description: >
+      The publications of entity resolution (ops.er_publication in PostgreSQL, through the view
+      ops.v_er_publication), read through the ClickHouse named collection pg_ops as the read-only
+      role gbmi_ro. One row for each run which published decisions, with the decisions of the match
+      version after the run by kind (week 4 plan 3.3).
+    meta:
+      owner: data-engineering
+      layer: staging
+      grain: "one row per publication (publication_id)"
+      sensitivity: internal
+    columns:
+      - name: publication_id
+        description: >
+          Identifier of the publication; a later publication has a higher number.
+        data_tests:
+          - not_null
+          - unique
+      - name: match_version
+        description: >
+          The match version which the run published.
+        data_tests:
+          - not_null
+      - name: bridge_revision
+        description: >
+          The revision of the bridge after the run: a whole number which grows with each publication
+          which changes the readable decisions.
+      - name: run_kind
+        description: >
+          full for a run which decided every string of a new version, incremental for a run which
+          decided new strings.
+      - name: decided_unit
+        description: >
+          The unit of the decision table which the run replaced: full or a UTC date. NULL when the
+          run added no decision.
+      - name: lake_snapshot_id
+        description: >
+          The Iceberg snapshot of the decision table after the run.
+      - name: read_through_version_id
+        description: >
+          The newest partition version of gdelt_gkg_org which the run has read.
+      - name: units_read
+        description: >
+          Units of gdelt_gkg_org which the run read.
+      - name: strings_added
+        description: >
+          Decisions which the run added.
+      - name: auto_accept
+        description: >
+          Strings of the version which the cascade accepted.
+      - name: accepted_override
+        description: >
+          Strings of the version which a review decision accepted.
+      - name: rejected_negative
+        description: >
+          Strings of the version which the negative list rejected.
+      - name: rejected_override
+        description: >
+          Strings of the version which a review decision rejected.
+      - name: needs_review
+        description: >
+          Strings of the version which wait for a review.
+      - name: unmatched
+        description: >
+          Strings of the version without a match.
+      - name: detail
+        description: >
+          More counts of the run as one JSON text.
+      - name: published_at
+        description: >
+          When the run published (UTC).
+        data_tests:
+          - not_null
+      - name: run_id
+        description: >
+          Identifier of the orchestrator run.
+      - name: pipeline_version
+        description: >
+          Version of the code which ran.
+
+  - name: stg_ops__er_eval_run
+    description: >
+      The evaluations of entity resolution on the gold set (ops.er_eval_run in PostgreSQL, through
+      the view ops.v_er_eval_run), read through the ClickHouse named collection pg_ops as the
+      read-only role gbmi_ro. One row for each evaluation, variant and half of the gold set (week 4
+      plan 3.3). Limits of the gold labels: one source made the labels of both sheets, the curated
+      lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.
+    meta:
+      owner: data-engineering
+      layer: staging
+      grain: "one row per evaluation, variant and half (eval_run_id)"
+      sensitivity: internal
+    columns:
+      - name: eval_run_id
+        description: >
+          Identifier of the row.
+        data_tests:
+          - not_null
+          - unique
+      - name: evaluation_id
+        description: >
+          One value for the rows of one evaluation.
+        data_tests:
+          - not_null
+      - name: match_version
+        description: >
+          The match version which was evaluated.
+        data_tests:
+          - not_null
+      - name: variant
+        description: >
+          automatic for the cascade without the overrides, without_lists for the cascade without the
+          overrides and the two lists, effective for the cascade with the overrides.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - automatic
+                  - without_lists
+                  - effective
+      - name: half
+        description: >
+          tuning for the first sheet of the gold set, held_out for the second sheet.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - tuning
+                  - held_out
+      - name: gold_strings
+        description: >
+          Labelled strings of the half.
+      - name: in_universe
+        description: >
+          Strings of the half with the label company_in_universe.
+      - name: accepted
+        description: >
+          Strings of the half which the cascade accepts in the variant.
+      - name: correct
+        description: >
+          Accepted strings with the label company_in_universe and the CIK of the label.
+      - name: needs_review
+        description: >
+          Strings of the half which wait for a review in the variant.
+      - name: precision_observed
+        description: >
+          correct divided by accepted: the precision on the gold sample. NULL when nothing is
+          accepted.
+      - name: precision_low
+        description: >
+          Lower end of the 95% Wilson interval of the precision.
+      - name: precision_high
+        description: >
+          Upper end of the 95% Wilson interval of the precision.
+      - name: recall
+        description: >
+          correct divided by in_universe.
+      - name: review_queue_rate
+        description: >
+          needs_review divided by gold_strings.
+      - name: verdict
+        description: >
+          On the held-out half the verdict of the gate: gate_passed, gate_failed or gate_advisory.
+          On the tuning half the rule which refuses a publication: publication_allowed or
+          publication_refused. NULL for a variant which carries neither.
+      - name: detail
+        description: >
+          Counts by stratum and by alias type as one JSON text.
+      - name: gold_digest
+        description: >
+          Digest of the gold seed which the evaluation read.
+      - name: evaluated_at
+        description: >
+          When the evaluation ran (UTC).
+        data_tests:
+          - not_null
+      - name: run_id
+        description: >
+          Identifier of the orchestrator run.
+      - name: pipeline_version
+        description: >
+          Version of the code which ran.
+
+  - name: stg_ops__mart_watermark
+    description: >
+      The watermarks of the mart partitions (ops.mart_watermark in PostgreSQL, through the view
+      ops.v_mart_watermark), read through the ClickHouse named collection pg_ops as the read-only
+      role gbmi_ro. One row for each partition of a model: the newest recorded build of the
+      partition, with the inputs of the build (blueprint 7.7; week 4 plan 3.3).
+    meta:
+      owner: data-engineering
+      layer: staging
+      grain: "one row per model and partition (model, partition_id)"
+      sensitivity: internal
+    columns:
+      - name: model
+        description: >
+          Name of the dbt model.
+        data_tests:
+          - not_null
+      - name: partition_id
+        description: >
+          The value of the partition expression as a text: 2026-11-25 for a day, 202611 for a month.
+        data_tests:
+          - not_null
+      - name: silver_tables
+        description: >
+          The silver tables of the build, in alphabetical order, joined by a comma.
+      - name: silver_partition_version_id
+        description: >
+          The highest partition version of the silver tables which the build read for the partition.
+      - name: match_version
+        description: >
+          The match version of the build; NULL for a model which reads no decision.
+      - name: bridge_revision
+        description: >
+          The revision of the bridge of the build; NULL for a model which reads no decision.
+      - name: other_inputs
+        description: >
+          Inputs of the build which are no silver data, as one JSON text.
+      - name: silver_snapshot_ids
+        description: >
+          The pinned Iceberg snapshot of each silver table of the build, as one JSON text.
+      - name: row_count
+        description: >
+          Rows of the partition after the build.
+      - name: content_digest
+        description: >
+          Digest over the business columns of the partition after the build.
+      - name: built_at
+        description: >
+          When the build was recorded (UTC).
+      - name: mart_build_id
+        description: >
+          The row of ops.mart_build which planned the build.
+      - name: run_id
+        description: >
+          Identifier of the orchestrator run.
+      - name: pipeline_version
+        description: >
+          Version of the code which built the partition.

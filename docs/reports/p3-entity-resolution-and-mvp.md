@@ -40,7 +40,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 04 | Gold set v1: second sheet and labels | 2026-12-01 | 2026-12-01 | #5 | Done |
 | 05 | Cascade, fuzzy stage, match version, run and evaluation | 2026-12-01 | 2026-12-01 | #6 | Done |
 | 06 | dbt: news facts and the bridge | 2026-12-01 | 2026-12-01 | #7 | Done |
-| 07 | dbt: dimensions, aggregates, events and operational marts | — | — | — | Open |
+| 07 | dbt: dimensions, aggregates, events and operational marts | 2026-12-01 | 2026-12-01 | #8 | Done |
 | 08 | Review round trip | — | — | — | Open |
 | 09 | DAGs: `marts_build` each hour and each day, `er_resolve` | — | — | — | Open |
 | 10 | Demo, end-to-end tests and drills | — | — | — | Open |
@@ -317,3 +317,38 @@ The filter of the day reaches both lake tables through the two views: the build 
 `marts_build` leaves out every test with the tag `news` (change C57): the test "every company of the bridge has a current row in `dim_company`" reads a model of each group, and the run of the core models builds no news model.
 
 **Checks.** `make lint` passes. `make test`: 1,303 tests, with a coverage of 97% for the package `gbmi.er`. `make test-dags`: 36 tests. `make integration`: 128 tests. `make demo` passes on the demo stack with 46 end-to-end tests, and a second run of the end-to-end tests on the same stack passes. `make dbt-build` (236 results) and `make docs` pass on the demo stack without a variable of a run.
+
+## Dimensions, aggregates, events and operational marts (WP-07)
+
+**The parts.** Four lookup seeds with an attribution file; the dimensions `dim_industry`, `dim_date`, `dim_cameo_event`, `dim_country` (tag `core`) and `dim_news_source` (tag `news`); `int_news__company_mentions` and the three aggregates `fct_company_news_daily`, `fct_company_news_story_daily` and `fct_industry_news_daily`, partition-replaced by month; the contract of `fct_gdelt_event_daily`; five more staging models over the reader views and the operational marts `ops_pipeline_runs`, `ops_dq_results`, `ops_er_metrics` and `ops_mart_freshness`. The dbt project now has 47 models and 11 seeds, and each carries exactly one of the tags `core` and `news` (change C31): a DAG test holds the rule.
+
+**Seeds (step 1).** `tools/build_lookup_seeds.py` builds three of the files and checks the four; `dbt/seeds/ATTRIBUTION.md` names each source.
+
+| Seed | Rows | Source |
+|---|---|---|
+| `cameo_event_code.csv` | 310 codes, 20 of the codes are root codes | The lookup file of GDELT, read on 2026-12-01 (12,157 bytes, as finding F24 says) |
+| `fips_country.csv` | 274 codes | The lookup file of GDELT, read on 2026-12-01 (4,268 bytes). `CH` is China and `SZ` is Switzerland |
+| `sic_division.csv` | 10 divisions | The SIC manual page of the U.S. Department of Labor, read on 2026-12-01. The ranges of the plan hold: A 01 to 09, B 10 to 14, C 15 to 17, D 20 to 39, E 40 to 49, F 50 to 51, G 52 to 59, H 60 to 67, I 70 to 89, J 91 to 99; major group 99 belongs to division J |
+| `sic_code.csv` | 400 codes | The fallback of §3.3: the codes of the company snapshot of 2026-11-28. Of the 7,988 companies, 6,886 carry a code; 11 carry the code `0000`, which has no description and no row |
+
+The request for the SIC page of the SEC is not sent yet: the request needs a sign-in of the owner and the hours of change C44. The seed and `dim_industry` keep the column `office`, empty until the page is recorded (change C58). The nine seeds which had no tag, the four new seeds and the five seeds of entity resolution, now carry the tag `core` with fixed column types; an empty cell of a text column is NULL in the warehouse, and the empty file `er_override.csv` loads with zero rows.
+
+**Dimensions (step 2).** On the demo stack: `dim_industry` has 401 rows, the 400 codes and the row with the empty code for a company without a code; each code lies in one of the ten divisions. A code which a current company carries and the seed does not hold gets a row from the company data, so every current company finds an industry; a singular test holds the rule. `dim_date` has one row for each day from 2015-01-01 to 2027-12-31. `dim_cameo_event` gives each of the 310 codes its base code, its root code and the description of the root code. Every root code and every country code of the events of the recorded hour finds a row in the two dimensions.
+
+**Aggregates (step 3).** `int_news__company_mentions` joins the mentions to the bridge and has one row for each company and article. The three aggregates read the view for the months which a run names:
+
+- `fct_company_news_daily`: stories, articles, sources and the mean tone over the articles; `completeness_pct` is the value of `ops_slot_status_daily` for the GKG feed of the day, and NULL for a day without a row in the ledger.
+- `fct_company_news_story_daily`: one row for each story of a company and day, with the title, the link, the source and the slot of the earliest article.
+- `fct_industry_news_daily`: stories, articles and companies mentioned by the SIC code of the current row of each company; an article which names two companies of one industry counts once.
+
+Each aggregate carries the newest revision and the match version of the bridge. Two facts of ClickHouse 26.8.51.4 shaped the SQL, and a comment in the model records each: a scalar subquery gives a Nullable type, which a contract refuses; and in a join, a column of the right table takes the name `table.column` when the left table has a column of the same name, and a column alias hides a table of the same name.
+
+**Events (step 4; change C34).** `fct_gdelt_event_daily` has a contract and reads its snapshot through the macro `mart_provenance`; the tracer DAG passes the mapping `silver_snapshot_ids` with the one table `gdelt_event`. The contract declares the structure which the table has: `date Date`, three `String` codes, `events UInt64`, `mentions Int64`, `mean_tone Nullable(Float64)` and the four provenance columns, with the order `(date, action_geo_country_code, event_root_code, actor1_type1_code)` and the partition `toYYYYMM(date)`. The structure was read on the demo stack and on the working stack on 2026-12-01: both equal the contract. The reading on the host comes before the first deployment.
+
+**Operational marts (step 5).** On the demo stack on 2026-12-01: `ops_pipeline_runs` shows the runs of 14 entry points, `ops_dq_results` 22 checks of the gates G1, G2, G3 and G6, `ops_er_metrics` one row for each publication with the decisions of the version and the evaluation which was the newest when the run published. `ops_mart_freshness` is empty until the mart build of WP-09 records a watermark. **Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.** The descriptions of `ops_er_metrics` and of its precision columns carry the same sentence.
+
+**Tests (step 6).** Four new dbt unit tests, six for the news models in all: an article which names two strings of a company counts once; two articles with one title are one story, and the mean tone is the mean over the articles; the completeness of the day reaches the aggregate; the story takes the title of the earliest article; an article which names two companies of an industry counts once for the industry. Singular tests hold the grain of each aggregate in the partitions of the run, and compare the articles of `fct_company_news_daily` with a direct count over the mentions and the bridge. The module `tests/e2e/test_sec_news_facts.py` now builds every model with the tag `news` twice, with one list for each of the six partition-replaced models, and has 12 tests: the articles of each company and of each industry equal the counts from the zip files, the source dimension holds the 184 source names of the recorded hour, and the operational marts show the published version.
+
+**Not measured yet.** The three aggregates were built on the recorded hour only. The 30 days of the working stack follow in WP-12, when the facts of the working stack hold every day.
+
+**Checks.** `make lint` passes. `make test`: 1,336 tests, with a coverage of 97% for the package `gbmi.er`. `make test-dags`: 38 tests. `make integration`: 128 tests. `make demo` passes on the demo stack with 51 end-to-end tests, and a second run of the end-to-end tests on the same stack passes. `make dbt-build` (324 results) and `make docs` pass on the demo stack without a variable of a run.

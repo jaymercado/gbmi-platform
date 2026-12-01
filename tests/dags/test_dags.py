@@ -351,6 +351,10 @@ class MartsBuildTest(unittest.TestCase):
             "int_financials__metric_facts",
             "int_financials__quarters",
             "dim_company",
+            "dim_industry",
+            "dim_date",
+            "dim_cameo_event",
+            "dim_country",
             "fct_filing",
             "fct_filing_item",
             "fct_financial_fact",
@@ -358,12 +362,32 @@ class MartsBuildTest(unittest.TestCase):
             "ops_slot_status_daily",
         }
     )
-    SEEDS: frozenset[str] = frozenset({"watchlist", "metric_concept_map"})
+    SEEDS: frozenset[str] = frozenset(
+        {
+            "watchlist",
+            "metric_concept_map",
+            # The lookup seeds of the news marts and the seeds of entity resolution (week 4
+            # plan, WP-07): a seed is loaded in the daily run.
+            "sic_code",
+            "sic_division",
+            "cameo_event_code",
+            "fips_country",
+            "er_curated_alias",
+            "er_negative_list",
+            "er_ambiguous_alias",
+            "er_override",
+            "er_gold_label",
+        }
+    )
     #: The tests which read two models, each with the tasks which have to end first.
     DETACHED: dict[str, set[str]] = {  # noqa: RUF012 (a table of the test, never changed)
         "dbt.assert_dim_company_covers_every_snapshot_company_test": {
             "dbt.dim_company.test",
             "dbt.stg_sec__company_snapshot.test",
+        },
+        "dbt.assert_dim_industry_covers_every_company_code_test": {
+            "dbt.dim_company.test",
+            "dbt.dim_industry.test",
         },
         "dbt.assert_fct_filing_covers_index_and_submissions_test": {
             "dbt.fct_filing.test",
@@ -456,6 +480,18 @@ class MartsBuildTest(unittest.TestCase):
         self.assertEqual(
             commands, {"DbtRunLocalOperator", "DbtSeedLocalOperator", "DbtTestLocalOperator"}
         )
+
+    def test_every_model_and_every_seed_carries_exactly_one_tag(self) -> None:
+        # Week 4 plan, change C31: from WP-07 on, no model and no seed is without a group.
+        manifest = json.loads(DBT_MANIFEST.read_text(encoding="utf-8"))
+        tags = {
+            node["name"]: sorted(set(node["tags"]) & {"core", "news"})
+            for node in manifest["nodes"].values()
+            if node["resource_type"] in ("model", "seed") and node["package_name"] == "gbmi"
+        }
+
+        self.assertGreater(len(tags), 40)
+        self.assertEqual({name: found for name, found in tags.items() if len(found) != 1}, {})
 
     def test_no_task_runs_a_test_of_the_group_news(self) -> None:
         # A test which reads a model of each group carries the tag news (week 4 plan 3.3): the
@@ -578,6 +614,27 @@ class TracerTest(unittest.TestCase):
         for task in tests:
             with self.subTest(task=task.task_id):
                 self.assertIn("resource_type:unit_test", (task.exclude or "").split())
+
+    def test_dbt_receives_the_pinned_snapshot_as_a_mapping_of_one_table(self) -> None:
+        # The events mart reads the snapshot through the macro mart_provenance, like every
+        # other mart (week 4 plan, WP-07 step 4): the tracer passes a mapping with one entry.
+        from jinja2.nativetypes import NativeEnvironment
+
+        self.assertIs(self.dag.render_template_as_native_obj, True)
+        snapshot = "{{ ti.xcom_pull(task_ids='pin_lake')['snapshot_id'] }}"
+        expected = {
+            "partitions": "{{ ti.xcom_pull(task_ids='build_silver')['mart_partitions'] }}",
+            "pipeline_version": "{{ ti.xcom_pull(task_ids='build_silver')['pipeline_version'] }}",
+            "silver_snapshot_ids": {"gdelt_event": snapshot},
+        }
+        for task in self.dag.tasks:
+            if task.task_id.startswith("dbt."):
+                with self.subTest(task=task.task_id):
+                    self.assertEqual(task.vars, expected)
+        # An Iceberg snapshot is a number of 63 bits: the rendered value keeps every digit.
+        instance = SimpleNamespace(xcom_pull=lambda task_ids: {"snapshot_id": 9115200626639295309})
+        rendered = NativeEnvironment().from_string(snapshot).render(ti=instance)
+        self.assertEqual(rendered, 9115200626639295309)
 
 
 class SchedulesOffTest(unittest.TestCase):
