@@ -801,15 +801,77 @@ def er_build_aliases(
 
 
 @er_app.command("status")
-def er_status() -> None:
+def er_status(
+    check: Annotated[
+        bool,
+        typer.Option(
+            "--check",
+            help="Also read the lake: the strings of the news without a decision and with two.",
+        ),
+    ] = False,
+) -> None:
     """Show the promoted alias snapshot, the published match version and the newest publication."""
+    from gbmi.er.resolve import ResolveError
     from gbmi.er.tasks import status_task
     from gbmi.ledger.db import LedgerConfigurationError
 
     try:
-        _print(status_task())
-    except LedgerConfigurationError as error:
+        _print(status_task(check))
+    except (LedgerConfigurationError, ResolveError) as error:
         raise _fail("er status", error) from error
+
+
+def _er_run(command: str, run: Callable[[], object]) -> None:
+    """Run one step of entity resolution; a refused step is one line and exit code 1."""
+    from gbmi.er.resolve import ResolveError
+    from gbmi.ledger.db import LedgerConfigurationError
+    from gbmi.ops.er import RegistryError
+    from gbmi.quality.audit import AuditError
+
+    try:
+        _print(run())
+    except (ValueError, ResolveError, AuditError, RegistryError, LedgerConfigurationError) as error:
+        raise _fail(command, error) from error
+
+
+@er_app.command("resolve")
+def er_resolve(
+    max_units: Annotated[
+        int | None,
+        typer.Option(help="Units of gdelt_gkg_org of one run at most (default: 48)."),
+    ] = None,
+    max_strings: Annotated[
+        int | None,
+        typer.Option(
+            help="The run takes no further unit when the new strings reach the number "
+            "(default: 250000)."
+        ),
+    ] = None,
+    as_of: AsOf = None,
+    run_id: RunId = None,
+) -> None:
+    """One run of entity resolution on the strings of the news.
+
+    When the inputs of the decisions are new, the run decides every string under a new match
+    version, evaluates the version on the gold set and publishes the version. Otherwise the
+    run decides the strings of the units which no run has read. Without a promoted alias
+    snapshot the run has nothing to do.
+    """
+    from gbmi.er.tasks import resolve_task
+
+    _er_run("er resolve", lambda: resolve_task(as_of, max_units, run_id, max_strings))
+
+
+@er_app.command("evaluate")
+def er_evaluate(run_id: RunId = None) -> None:
+    """Evaluate the match version of the inputs of the stack on the gold set.
+
+    Three variants for each half of the gold set; one row for each goes to ops.er_eval_run.
+    The result lists the errors of the tuning half and counts the errors of the held-out half.
+    """
+    from gbmi.er.tasks import evaluate_task
+
+    _er_run("er evaluate", lambda: evaluate_task(run_id))
 
 
 @er_app.command("sample-gold")

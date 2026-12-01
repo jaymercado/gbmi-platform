@@ -9,8 +9,8 @@ file. Two are partitioned by a date, one by the company, two have no partition. 
 carry the provenance columns without ``_slot_ts``, which belongs to GDELT.
 
 The tables of entity resolution (week 4 plan 3.3) are derived from silver tables and from
-seed files. ``ref_company_alias`` is partitioned by the alias snapshot; a row carries the
-provenance columns of the run, and no source file.
+seed files. ``ref_company_alias`` is partitioned by the alias snapshot and ``er_org_match`` by
+the match version; a row carries the provenance columns of the run, and no source file.
 """
 
 from __future__ import annotations
@@ -425,12 +425,46 @@ REF_COMPANY_ALIAS_SCHEMA = _schema(
     slot_ts=False,
 )
 
+ER_ORG_MATCH = "er_org_match"
+
+#: One row for each organisation string in one match version: the decision of the cascade;
+#: key (``match_version``, ``org_string_id``); partitioned by ``match_version``. One version and
+#: one value of ``decided_unit`` are the unit of a commit: the text ``full`` for the run which
+#: decides every string of a new version, or the UTC date of an incremental run.
+ER_ORG_MATCH_SCHEMA = _schema(
+    [
+        ("match_version", StringType(), True),
+        ("org_string_id", StringType(), True),
+        ("org_string_norm", StringType(), True),
+        ("org_string_raw", StringType(), True),
+        ("cik", LongType(), False),
+        ("decision", StringType(), True),
+        ("method", StringType(), True),
+        ("score", DoubleType(), False),
+        ("alias_norm", StringType(), False),
+        ("alias_type", StringType(), False),
+        ("alias_kind", StringType(), False),
+        ("evidence", StringType(), False),
+        ("bridge_revision", LongType(), True),
+        ("decided_unit", StringType(), True),
+        ("decided_at", TimestamptzType(), True),
+    ],
+    slot_ts=False,
+)
+
 #: The tables of entity resolution stand apart from the source-shaped tables.
-ER_SCHEMAS: dict[str, Schema] = {REF_COMPANY_ALIAS: REF_COMPANY_ALIAS_SCHEMA}
+ER_SCHEMAS: dict[str, Schema] = {
+    REF_COMPANY_ALIAS: REF_COMPANY_ALIAS_SCHEMA,
+    ER_ORG_MATCH: ER_ORG_MATCH_SCHEMA,
+}
 ER_TABLE_KEYS: dict[str, tuple[str, ...]] = {
     REF_COMPANY_ALIAS: ("alias_snapshot_id", "alias_norm", "cik", "alias_type"),
+    ER_ORG_MATCH: ("match_version", "org_string_id"),
 }
-ER_PARTITIONS: dict[str, str | None] = {REF_COMPANY_ALIAS: "alias_snapshot_id"}
+ER_PARTITIONS: dict[str, str | None] = {
+    REF_COMPANY_ALIAS: "alias_snapshot_id",
+    ER_ORG_MATCH: "match_version",
+}
 
 # --- every silver table -----------------------------------------------------------------------
 

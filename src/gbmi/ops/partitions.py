@@ -166,3 +166,42 @@ def label_rows(
         (source, table_name, unit_label),
     ).fetchone()
     return int(row[0]) if row is not None else None
+
+
+@dataclass(frozen=True)
+class UnitVersion:
+    """One version of a dated unit of a table: a slot-hour, or a whole slot-date."""
+
+    partition_version_id: int
+    slot_date: date
+    slot_hour: int | None
+
+
+def versions_above(
+    connection: Connection, *, source: str, table_name: str, above: int
+) -> list[UnitVersion]:
+    """The versions of the dated units of a table with an identifier above ``above``, oldest first.
+
+    A reader which has read every version up to an identifier asks for the versions above the
+    identifier. The reader and every writer of the table take the same pool, so no version
+    with a lower identifier appears later (week 4 plan 3.3).
+    """
+    rows = connection.execute(
+        "SELECT partition_version_id, slot_date, slot_hour FROM ops.silver_partition "
+        "WHERE source = %s AND table_name = %s AND partition_version_id > %s "
+        "AND slot_date IS NOT NULL ORDER BY partition_version_id",
+        (source, table_name, above),
+    ).fetchall()
+    return [
+        UnitVersion(int(row[0]), row[1], None if row[2] is None else int(row[2])) for row in rows
+    ]
+
+
+def newest_version_id(connection: Connection, *, source: str, table_name: str) -> int:
+    """The highest identifier of a version of a table; 0 for a table without a version."""
+    row = connection.execute(
+        "SELECT coalesce(max(partition_version_id), 0) FROM ops.silver_partition "
+        "WHERE source = %s AND table_name = %s",
+        (source, table_name),
+    ).fetchone()
+    return int(row[0]) if row is not None else 0

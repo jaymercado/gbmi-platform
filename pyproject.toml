@@ -24,6 +24,7 @@ dependencies = [
     # The IANA time-zone database. PyArrow needs one to return timestamptz values, and minimal
     # Linux images have none; where the system has its own, Python uses that one first.
     "tzdata>=2025.2",
+    "rapidfuzz>=3.14,<4",
 ]
 
 [project.scripts]

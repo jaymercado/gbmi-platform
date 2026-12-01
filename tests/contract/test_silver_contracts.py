@@ -90,6 +90,7 @@ def test_the_partition_of_each_table() -> None:
     }
     # One partition for each alias snapshot: a commit replaces one snapshot as a whole.
     assert PARTITIONS["ref_company_alias"] == "alias_snapshot_id"
+    assert PARTITIONS["er_org_match"] == "match_version"
 
 
 def test_every_table_carries_the_provenance_columns_and_a_list_is_never_null() -> None:
