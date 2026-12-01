@@ -45,3 +45,308 @@ models:
         description: When the partition was built (UTC).
       - name: _dbt_invocation_id
         description: The dbt run that built the partition.
+
+  - name: fct_news_document
+    description: >
+      One row for each article of the GDELT Global Knowledge Graph (English): the day, the story,
+      the source, the title, the link, the tone, the word count and seven theme flags. The
+      attributes of an article stand here once; fct_news_org_mention holds one row for each
+      organisation string of an article. Use case UC-1 reads the title and the link of a story from
+      here. Source: The GDELT Project, https://www.gdeltproject.org/.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: marts
+      grain: "one row per article (gkg_record_id)"
+      sensitivity: public
+      build: partition replace by day
+    columns:
+      - name: slot_date
+        data_type: Date
+        description: >
+          UTC day of the 15-minute slot in which GDELT published the article. The partition of the
+          table.
+      - name: story_id
+        data_type: String
+        description: >
+          Identifier of the story: the first 16 hexadecimal characters of a hash of the normalised
+          title, or of the link when the title is not usable. Articles with the same normalised
+          title are one story; syndicated copies of one text share a story.
+      - name: gkg_record_id
+        data_type: String
+        description: >
+          Identifier of the article in the Global Knowledge Graph: the batch time, a hyphen and a
+          sequence number. The key of the table.
+      - name: slot_ts
+        data_type: "DateTime('UTC')"
+        description: >
+          Start of the 15-minute slot in which GDELT published the article (UTC).
+      - name: source
+        data_type: String
+        description: >
+          Name of the source: for a web source the domain of the page. An empty text when GDELT
+          gives none.
+      - name: title
+        data_type: "Nullable(String)"
+        description: >
+          Title of the article, cleaned. NULL when the record of GDELT has no title.
+      - name: url
+        data_type: String
+        description: >
+          Link to the article at the source.
+      - name: tone
+        data_type: "Nullable(Float64)"
+        description: >
+          Tone of the article, from -100 (negative) to +100 (positive), as GDELT computes the value.
+      - name: word_count
+        data_type: "Nullable(Int32)"
+        description: >
+          Number of words of the article.
+      - name: has_bankruptcy_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code ECON_BANKRUPTCY of the GKG theme list:
+          bankruptcy.
+      - name: has_ipo_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code ECON_IPO of the GKG theme list: an initial
+          public offering.
+      - name: has_earnings_report_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code ECON_EARNINGSREPORT of the GKG theme list: an
+          earnings report.
+      - name: has_outlook_cut_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code ECON_CUTOUTLOOK of the GKG theme list: a cut
+          of an outlook.
+      - name: has_venture_capital_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code WB_383_ANGEL_AND_VENTURE_CAPITAL, which the
+          blueprint names for angel and venture capital. No article from 2026-10-26 to 2026-11-27
+          carries the code, so the flag is false there.
+      - name: has_strike_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code STRIKE of the GKG theme list: a strike.
+      - name: has_unemployment_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code UNEMPLOYMENT of the GKG theme list:
+          unemployment.
+      - name: _silver_snapshot_id
+        data_type: Int64
+        description: >
+          Iceberg snapshot of the silver table gdelt_gkg_doc from which the partition was built; 0
+          for a build without a pinned snapshot.
+      - name: _pipeline_version
+        data_type: String
+        description: >
+          Version of the pipeline code which built the partition: the Git commit on the host.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the partition was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the partition.
+
+  - name: fct_news_org_mention
+    description: >
+      One row for each organisation string and article of the GDELT Global Knowledge Graph: which
+      string an article names, with the story, the source, the tone and the theme flags of the
+      article. A string is the normalised name of an organisation as GDELT extracted the name;
+      bridge_org_company links an accepted string to a company. Source: The GDELT Project,
+      https://www.gdeltproject.org/.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: marts
+      grain: "one row per organisation string and article (org_string_id, gkg_record_id)"
+      sensitivity: public
+      build: partition replace by day
+    columns:
+      - name: org_string_id
+        data_type: String
+        description: >
+          Identifier of the organisation string: the first 16 hexadecimal characters of a hash of
+          the normal form of the name. The join key to bridge_org_company.
+      - name: slot_date
+        data_type: Date
+        description: >
+          UTC day of the 15-minute slot in which GDELT published the article. The partition of the
+          table.
+      - name: gkg_record_id
+        data_type: String
+        description: >
+          Identifier of the article: the key of fct_news_document.
+      - name: story_id
+        data_type: String
+        description: >
+          Identifier of the story of the article.
+      - name: source
+        data_type: String
+        description: >
+          Name of the source of the article; an empty text when GDELT gives none.
+      - name: tone
+        data_type: "Nullable(Float64)"
+        description: >
+          Tone of the article, from -100 (negative) to +100 (positive).
+      - name: mention_count
+        data_type: Int32
+        description: >
+          How often the article names the string; 1 when GDELT gives the name without a position.
+      - name: has_bankruptcy_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code ECON_BANKRUPTCY of the GKG theme list:
+          bankruptcy.
+      - name: has_ipo_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code ECON_IPO of the GKG theme list: an initial
+          public offering.
+      - name: has_earnings_report_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code ECON_EARNINGSREPORT of the GKG theme list: an
+          earnings report.
+      - name: has_outlook_cut_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code ECON_CUTOUTLOOK of the GKG theme list: a cut
+          of an outlook.
+      - name: has_venture_capital_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code WB_383_ANGEL_AND_VENTURE_CAPITAL, which the
+          blueprint names for angel and venture capital. No article from 2026-10-26 to 2026-11-27
+          carries the code, so the flag is false there.
+      - name: has_strike_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code STRIKE of the GKG theme list: a strike.
+      - name: has_unemployment_theme
+        data_type: Bool
+        description: >
+          True when the article carries the theme code UNEMPLOYMENT of the GKG theme list:
+          unemployment.
+      - name: _silver_snapshot_id
+        data_type: Int64
+        description: >
+          Iceberg snapshot of the silver table gdelt_gkg_org from which the partition was built; 0
+          for a build without a pinned snapshot.
+      - name: _pipeline_version
+        data_type: String
+        description: >
+          Version of the pipeline code which built the partition: the Git commit on the host.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the partition was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the partition.
+
+  - name: bridge_org_company
+    description: >
+      The bridge from an organisation string of the news to a company of the universe: one row for
+      each string which the published match version of entity resolution accepts. A string which
+      waits for a review, a rejected string and a string without a match have no row; the decision
+      table er_org_match holds every string. The strings come from the GDELT Global Knowledge Graph
+      (The GDELT Project, https://www.gdeltproject.org/); the companies come from the U.S.
+      Securities and Exchange Commission, EDGAR, https://www.sec.gov/.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: marts
+      grain: "one row per accepted organisation string of the published match version (org_string_id)"
+      sensitivity: public
+      build: full rebuild
+    columns:
+      - name: org_string_id
+        data_type: String
+        description: >
+          Identifier of the organisation string: the join key to fct_news_org_mention.
+        data_tests:
+          - not_null
+          - unique
+      - name: org_string_norm
+        data_type: String
+        description: >
+          The organisation string in the frozen normal form.
+      - name: cik
+        data_type: Int64
+        description: >
+          Central Index Key of the company which the string names: the join key to dim_company.
+      - name: decision
+        data_type: String
+        description: >
+          auto_accept for a string which the cascade accepted, accepted_override for a string which
+          a review decision accepted.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - auto_accept
+                  - accepted_override
+      - name: method
+        data_type: String
+        description: >
+          The stage of the cascade which decided: exact for an alias which equals the string,
+          override for a review decision.
+      - name: score
+        data_type: "Nullable(Float64)"
+        description: >
+          100 for an alias which equals the string; NULL for a review decision.
+      - name: alias_norm
+        data_type: "Nullable(String)"
+        description: >
+          The alias which carried the decision; NULL when no alias took part.
+      - name: alias_type
+        data_type: "Nullable(String)"
+        description: >
+          The alias type of alias_norm: curated, sec_name, sec_name_base, former_name or
+          former_name_base.
+      - name: alias_kind
+        data_type: "Nullable(String)"
+        description: >
+          The alias kind of alias_norm: legal_name, short_name, brand or subsidiary. A reader can
+          leave out the brands and the subsidiaries.
+      - name: match_version
+        data_type: String
+        description: >
+          The match version of the row: the published version at the time of the build.
+      - name: bridge_revision
+        data_type: Int64
+        description: >
+          The revision of the bridge with which the decision became readable: a whole number which
+          grows with each run of entity resolution which adds a decision.
+      - name: _silver_snapshot_id
+        data_type: Int64
+        description: >
+          Iceberg snapshot of the silver table er_org_match from which the model was built; 0 for a
+          build without a pinned snapshot.
+      - name: _pipeline_version
+        data_type: String
+        description: >
+          Version of the pipeline code which built the model: the Git commit on the host.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the model was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the model.

@@ -10,7 +10,8 @@ schedule join in phase P3.
 
 The dbt tasks leave out the unit tests: a unit test checks the code of a model on made-up rows
 and not the data of a run, and runs in make demo (week 3 plan 3.3). A test which reads two
-models runs after both, as a task of its own.
+models runs after both, as a task of its own. A test with the tag news reads a model which the
+run does not build, and is left out too.
 """
 
 from __future__ import annotations
@@ -40,8 +41,9 @@ PINNED = "{{ ti.xcom_pull(task_ids='pin_lake')['%s'] }}"
 #: the two seeds (week 3 plan 3.3). The selection is a tag, so a new dbt file joins the run
 #: only when dbt_project.yml gives the file the tag (week 4 plan 3.3, change C31).
 SELECTION = ["tag:core"]
-#: dbt selectors which no task of the DAG runs.
-EXCLUSION = ["resource_type:unit_test"]
+#: dbt selectors which no task of the DAG runs. A test which reads a model of the group news
+#: carries the tag news: the test belongs to the build of the news models (week 4 plan 3.3).
+EXCLUSION = ["resource_type:unit_test", "tag:news"]
 
 
 @dag(

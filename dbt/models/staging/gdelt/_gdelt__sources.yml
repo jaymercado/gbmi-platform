@@ -33,3 +33,13 @@ sources:
             description: Mentions of the event in the first 15 minutes it was seen.
           - name: avg_tone
             description: Average tone of the documents mentioning the event, from -100 to +100.
+      - name: gdelt_gkg_doc
+        description: >
+          One row per article of the GDELT 2.0 Global Knowledge Graph feed (English), typed and
+          deduplicated on gkg_record_id. Source: The GDELT Project,
+          https://www.gdeltproject.org/. The columns are described at the staging model.
+      - name: gdelt_gkg_org
+        description: >
+          One row per article and normalised organisation string of the Global Knowledge Graph
+          feed; key (gkg_record_id, org_string_id). Source: The GDELT Project,
+          https://www.gdeltproject.org/. The columns are described at the staging model.

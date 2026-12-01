@@ -1,0 +1,183 @@
+version: 2
+
+models:
+  - name: int_news__documents
+    description: >
+      The articles of the GDELT Global Knowledge Graph with the attributes which the news marts use:
+      the story, the source, the title, the link, the tone, the word count and seven theme flags in
+      place of the list of themes. Source: The GDELT Project, https://www.gdeltproject.org/.
+    meta:
+      owner: data-engineering
+      layer: intermediate
+      grain: "one row per article (gkg_record_id)"
+      sensitivity: public
+    columns:
+      - name: slot_date
+        description: >
+          UTC date of the 15-minute slot in which GDELT published the article.
+      - name: gkg_record_id
+        description: >
+          Identifier of the article in the Global Knowledge Graph.
+      - name: story_id
+        description: >
+          Identifier of the story: articles with the same normalised title are one story.
+      - name: slot_ts
+        description: >
+          Start of the 15-minute slot (UTC), to the second.
+      - name: source
+        description: >
+          Name of the source: for a web source the domain of the page. An empty text when GDELT
+          gives none.
+      - name: title
+        description: >
+          Title of the article; NULL when the record has none.
+      - name: url
+        description: >
+          Link to the article.
+      - name: tone
+        description: >
+          Tone of the article, from -100 (negative) to +100 (positive).
+      - name: word_count
+        description: >
+          Number of words of the article.
+      - name: has_bankruptcy_theme
+        description: >
+          True when the article carries the theme code ECON_BANKRUPTCY of the GKG theme list:
+          bankruptcy.
+      - name: has_ipo_theme
+        description: >
+          True when the article carries the theme code ECON_IPO of the GKG theme list: an initial
+          public offering.
+      - name: has_earnings_report_theme
+        description: >
+          True when the article carries the theme code ECON_EARNINGSREPORT of the GKG theme list: an
+          earnings report.
+      - name: has_outlook_cut_theme
+        description: >
+          True when the article carries the theme code ECON_CUTOUTLOOK of the GKG theme list: a cut
+          of an outlook.
+      - name: has_venture_capital_theme
+        description: >
+          True when the article carries the theme code WB_383_ANGEL_AND_VENTURE_CAPITAL, which the
+          blueprint names for angel and venture capital. No article from 2026-10-26 to 2026-11-27
+          carries the code, so the flag is false there.
+      - name: has_strike_theme
+        description: >
+          True when the article carries the theme code STRIKE of the GKG theme list: a strike.
+      - name: has_unemployment_theme
+        description: >
+          True when the article carries the theme code UNEMPLOYMENT of the GKG theme list:
+          unemployment.
+
+  - name: int_news__org_mentions
+    description: >
+      The organisation strings of the articles, each with the story, the source, the tone and the
+      theme flags of the article which names the string. Source: The GDELT Project,
+      https://www.gdeltproject.org/.
+    meta:
+      owner: data-engineering
+      layer: intermediate
+      grain: "one row per organisation string and article (org_string_id, gkg_record_id)"
+      sensitivity: public
+    columns:
+      - name: org_string_id
+        description: >
+          Identifier of the organisation string: a hash of the normal form of the name.
+      - name: slot_date
+        description: >
+          UTC date of the 15-minute slot in which GDELT published the article.
+      - name: gkg_record_id
+        description: >
+          Identifier of the article in the Global Knowledge Graph.
+      - name: story_id
+        description: >
+          Identifier of the story of the article.
+      - name: source
+        description: >
+          Name of the source of the article; an empty text when GDELT gives none.
+      - name: tone
+        description: >
+          Tone of the article, from -100 (negative) to +100 (positive).
+      - name: mention_count
+        description: >
+          How often the article names the string.
+      - name: has_bankruptcy_theme
+        description: >
+          True when the article carries the theme code ECON_BANKRUPTCY of the GKG theme list:
+          bankruptcy.
+      - name: has_ipo_theme
+        description: >
+          True when the article carries the theme code ECON_IPO of the GKG theme list: an initial
+          public offering.
+      - name: has_earnings_report_theme
+        description: >
+          True when the article carries the theme code ECON_EARNINGSREPORT of the GKG theme list: an
+          earnings report.
+      - name: has_outlook_cut_theme
+        description: >
+          True when the article carries the theme code ECON_CUTOUTLOOK of the GKG theme list: a cut
+          of an outlook.
+      - name: has_venture_capital_theme
+        description: >
+          True when the article carries the theme code WB_383_ANGEL_AND_VENTURE_CAPITAL, which the
+          blueprint names for angel and venture capital. No article from 2026-10-26 to 2026-11-27
+          carries the code, so the flag is false there.
+      - name: has_strike_theme
+        description: >
+          True when the article carries the theme code STRIKE of the GKG theme list: a strike.
+      - name: has_unemployment_theme
+        description: >
+          True when the article carries the theme code UNEMPLOYMENT of the GKG theme list:
+          unemployment.
+
+unit_tests:
+  - name: documents_set_a_theme_flag_for_a_whole_theme_code_only
+    description: >
+      Article 1 carries two of the seven codes, among other themes. Article 2 carries two
+      longer codes which hold the letters of a code: no flag. Article 3 has no theme, no title
+      and no source: no flag, a NULL title and an empty source. Article 4 carries the seven
+      codes.
+    model: int_news__documents
+    config:
+      tags: [news]
+    given:
+      - input: ref('stg_gdelt__gkg_doc')
+        rows:
+          - {gkg_record_id: "20261125080000-1", slot_date: "2026-11-25", slot_ts: "2026-11-25 08:00:00", story_id: "a1", source_common_name: "example.com", document_url: "https://example.com/1", page_title: "One", tone: -2.5, word_count: 300, themes: ["ECON_BANKRUPTCY", "STRIKE", "TAX_FNCACT"]}
+          - {gkg_record_id: "20261125080000-2", slot_date: "2026-11-25", slot_ts: "2026-11-25 08:00:00", story_id: "a2", source_common_name: "example.com", document_url: "https://example.com/2", page_title: "Two", tone: 1.0, word_count: 120, themes: ["ECON_BANKRUPTCY_LAW", "GENERAL_STRIKE"]}
+          - {gkg_record_id: "20261125081500-3", slot_date: "2026-11-25", slot_ts: "2026-11-25 08:15:00", story_id: "a3", source_common_name: null, document_url: "https://example.org/3", page_title: null, tone: 0.0, word_count: 80, themes: []}
+          - {gkg_record_id: "20261125081500-4", slot_date: "2026-11-25", slot_ts: "2026-11-25 08:15:00", story_id: "a4", source_common_name: "example.org", document_url: "https://example.org/4", page_title: "Four", tone: 3.25, word_count: 900, themes: ["ECON_BANKRUPTCY", "ECON_CUTOUTLOOK", "ECON_EARNINGSREPORT", "ECON_IPO", "STRIKE", "UNEMPLOYMENT", "WB_383_ANGEL_AND_VENTURE_CAPITAL"]}
+    expect:
+      rows:
+        - {gkg_record_id: "20261125080000-1", slot_ts: "2026-11-25 08:00:00", source: "example.com", title: "One", url: "https://example.com/1", has_bankruptcy_theme: true, has_ipo_theme: false, has_earnings_report_theme: false, has_outlook_cut_theme: false, has_venture_capital_theme: false, has_strike_theme: true, has_unemployment_theme: false}
+        - {gkg_record_id: "20261125080000-2", slot_ts: "2026-11-25 08:00:00", source: "example.com", title: "Two", url: "https://example.com/2", has_bankruptcy_theme: false, has_ipo_theme: false, has_earnings_report_theme: false, has_outlook_cut_theme: false, has_venture_capital_theme: false, has_strike_theme: false, has_unemployment_theme: false}
+        - {gkg_record_id: "20261125081500-3", slot_ts: "2026-11-25 08:15:00", source: "", title: null, url: "https://example.org/3", has_bankruptcy_theme: false, has_ipo_theme: false, has_earnings_report_theme: false, has_outlook_cut_theme: false, has_venture_capital_theme: false, has_strike_theme: false, has_unemployment_theme: false}
+        - {gkg_record_id: "20261125081500-4", slot_ts: "2026-11-25 08:15:00", source: "example.org", title: "Four", url: "https://example.org/4", has_bankruptcy_theme: true, has_ipo_theme: true, has_earnings_report_theme: true, has_outlook_cut_theme: true, has_venture_capital_theme: true, has_strike_theme: true, has_unemployment_theme: true}
+
+  - name: org_mentions_take_the_story_and_the_flags_of_their_article
+    description: >
+      Two strings of article 1 take the story, the source, the tone and the flag of article 1.
+      The string of article 2 takes the values of article 2. A string whose article is not in
+      the documents gives no row, and an article with the same identifier on another day is not
+      the article of the string.
+    model: int_news__org_mentions
+    config:
+      tags: [news]
+    given:
+      - input: ref('stg_gdelt__gkg_org')
+        rows:
+          - {gkg_record_id: "20261125080000-1", org_string_id: "aaaa", slot_date: "2026-11-25", mention_count: 3}
+          - {gkg_record_id: "20261125080000-1", org_string_id: "bbbb", slot_date: "2026-11-25", mention_count: 1}
+          - {gkg_record_id: "20261125080000-2", org_string_id: "aaaa", slot_date: "2026-11-25", mention_count: 2}
+          - {gkg_record_id: "20261125080000-9", org_string_id: "cccc", slot_date: "2026-11-25", mention_count: 1}
+          - {gkg_record_id: "20261124080000-5", org_string_id: "dddd", slot_date: "2026-11-25", mention_count: 1}
+      - input: ref('int_news__documents')
+        rows:
+          - {gkg_record_id: "20261125080000-1", slot_date: "2026-11-25", story_id: "s1", source: "example.com", tone: -2.5, has_bankruptcy_theme: true, has_strike_theme: false}
+          - {gkg_record_id: "20261125080000-2", slot_date: "2026-11-25", story_id: "s2", source: "example.org", tone: 4.0, has_bankruptcy_theme: false, has_strike_theme: true}
+          - {gkg_record_id: "20261124080000-5", slot_date: "2026-11-24", story_id: "s5", source: "example.net", tone: 0.5, has_bankruptcy_theme: false, has_strike_theme: false}
+    expect:
+      rows:
+        - {org_string_id: "aaaa", slot_date: "2026-11-25", gkg_record_id: "20261125080000-1", story_id: "s1", source: "example.com", tone: -2.5, mention_count: 3, has_bankruptcy_theme: true, has_strike_theme: false}
+        - {org_string_id: "bbbb", slot_date: "2026-11-25", gkg_record_id: "20261125080000-1", story_id: "s1", source: "example.com", tone: -2.5, mention_count: 1, has_bankruptcy_theme: true, has_strike_theme: false}
+        - {org_string_id: "aaaa", slot_date: "2026-11-25", gkg_record_id: "20261125080000-2", story_id: "s2", source: "example.org", tone: 4.0, mention_count: 2, has_bankruptcy_theme: false, has_strike_theme: true}

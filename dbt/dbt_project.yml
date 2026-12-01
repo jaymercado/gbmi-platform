@@ -31,6 +31,16 @@ models:
     staging:
       +schema: staging
       +materialized: view
+      gdelt:
+        stg_gdelt__gkg_doc:
+          +tags: [news]
+        stg_gdelt__gkg_org:
+          +tags: [news]
+      er:
+        stg_er__org_match:
+          +tags: [news]
+        stg_ref__company_alias:
+          +tags: [news]
       sec:
         stg_sec__company_snapshot:
           +tags: [core]
@@ -45,6 +55,8 @@ models:
       ops:
         stg_ops__source_slot:
           +tags: [core]
+        stg_ops__er_match_version:
+          +tags: [news]
     # Without the block an intermediate model would land in the default database, marts.
     intermediate:
       +schema: intermediate
@@ -61,6 +73,11 @@ models:
           +tags: [core]
         int_financials__quarters:
           +tags: [core]
+      news:
+        int_news__documents:
+          +tags: [news]
+        int_news__org_mentions:
+          +tags: [news]
     marts:
       +schema: marts
       core:
@@ -76,6 +93,13 @@ models:
           +tags: [core]
         fct_financial_metric:
           +tags: [core]
+      news:
+        fct_news_document:
+          +tags: [news]
+        fct_news_org_mention:
+          +tags: [news]
+        bridge_org_company:
+          +tags: [news]
     # Operational marts are rebuilt in full on every run (blueprint 7.6).
     ops:
       +schema: ops

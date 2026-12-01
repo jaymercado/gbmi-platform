@@ -1,0 +1,20 @@
+version: 2
+
+# The two tables of entity resolution as ClickHouse reads them (week 4 plan 3.3). The package
+# gbmi.er derives the rows from the silver tables and from the seed files. A mart build binds
+# each table to one exact Iceberg metadata file before the models are built (blueprint 5.12).
+# The columns are described at the staging models.
+sources:
+  - name: lake
+    schema: lake
+    tables:
+      - name: er_org_match
+        description: >
+          One row per organisation string and match version: the decision of the cascade; key
+          (match_version, org_string_id). The strings come from the GDELT Global Knowledge Graph:
+          The GDELT Project, https://www.gdeltproject.org/.
+      - name: ref_company_alias
+        description: >
+          One row per alias of a company in one alias snapshot; key (alias_snapshot_id,
+          alias_norm, cik, alias_type). The names come from the U.S. Securities and Exchange
+          Commission, EDGAR, https://www.sec.gov/, and from the curated seed er_curated_alias.
