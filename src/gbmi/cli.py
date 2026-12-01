@@ -810,3 +810,40 @@ def er_status() -> None:
         _print(status_task())
     except LedgerConfigurationError as error:
         raise _fail("er status", error) from error
+
+
+@er_app.command("sample-gold")
+def er_sample_gold(
+    first: Annotated[
+        str, typer.Option("--from", help="First UTC day of the range, YYYY-MM-DD.")
+    ] = "2026-10-26",
+    last: Annotated[
+        str, typer.Option("--to", help="Last UTC day of the range, YYYY-MM-DD.")
+    ] = "2026-11-24",
+    sheet: Annotated[
+        str, typer.Option(help="The sheet to write, without labels.")
+    ] = "config/labelling/gold_sheet_v1_draw2.csv",
+    key: Annotated[
+        str, typer.Option(help="The key file to write: the stratum of each row.")
+    ] = "config/labelling/gold_sheet_v1_draw2.key.csv",
+    first_sheet: Annotated[
+        str, typer.Option(help="The first sheet: its strings are left out.")
+    ] = "config/labelling/gold_sheet_v0.csv",
+    lookup: Annotated[
+        str | None,
+        typer.Option(help="Also write the companies of the universe, for the lookup of a CIK."),
+    ] = None,
+) -> None:
+    """Draw the second sheet of the gold set from the strings of the held-out side.
+
+    The command prints counts and no string, and refuses to overwrite a sheet which holds
+    labels. The key file is not opened before the labels of the sheet are committed.
+    """
+    from gbmi.er.gold import GoldError
+    from gbmi.er.tasks import sample_gold_task
+    from gbmi.ledger.db import LedgerConfigurationError
+
+    try:
+        _print(sample_gold_task(first, last, sheet, key, first_sheet, lookup))
+    except (ValueError, GoldError, LedgerConfigurationError, OSError) as error:
+        raise _fail("er sample-gold", error) from error

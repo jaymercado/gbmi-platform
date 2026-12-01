@@ -1,0 +1,1367 @@
+{
+  "snapshot_date": "2026-11-28",
+  "universe": 7988,
+  "rows_with_a_cik": 151,
+  "in_universe": 151,
+  "rows": [
+    {
+      "org_string": "Instagram",
+      "label": "company_in_universe",
+      "cik": 1326801,
+      "in_universe": true,
+      "sec_name": "Meta Platforms, Inc.",
+      "primary_ticker": "META",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Reuters",
+      "label": "company_in_universe",
+      "cik": 1075124,
+      "in_universe": true,
+      "sec_name": "THOMSON REUTERS CORP /CAN/",
+      "primary_ticker": "TRI",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Nvidia",
+      "label": "company_in_universe",
+      "cik": 1045810,
+      "in_universe": true,
+      "sec_name": "NVIDIA CORP",
+      "primary_ticker": "NVDA",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Google",
+      "label": "company_in_universe",
+      "cik": 1652044,
+      "in_universe": true,
+      "sec_name": "Alphabet Inc.",
+      "primary_ticker": "GOOGL",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Facebook",
+      "label": "company_in_universe",
+      "cik": 1326801,
+      "in_universe": true,
+      "sec_name": "Meta Platforms, Inc.",
+      "primary_ticker": "META",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Youtube",
+      "label": "company_in_universe",
+      "cik": 1652044,
+      "in_universe": true,
+      "sec_name": "Alphabet Inc.",
+      "primary_ticker": "GOOGL",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Espn",
+      "label": "company_in_universe",
+      "cik": 1744489,
+      "in_universe": true,
+      "sec_name": "Walt Disney Co",
+      "primary_ticker": "DIS",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Amazon Autos International",
+      "label": "company_in_universe",
+      "cik": 1018724,
+      "in_universe": true,
+      "sec_name": "AMAZON COM INC",
+      "primary_ticker": "AMZN",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Easyjet",
+      "label": "company_in_universe",
+      "cik": 1470419,
+      "in_universe": true,
+      "sec_name": "easyJet plc",
+      "primary_ticker": "ESYJY",
+      "primary_exchange": "OTC"
+    },
+    {
+      "org_string": "Nasdaq",
+      "label": "company_in_universe",
+      "cik": 1120193,
+      "in_universe": true,
+      "sec_name": "NASDAQ, INC.",
+      "primary_ticker": "NDAQ",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Disney",
+      "label": "company_in_universe",
+      "cik": 1744489,
+      "in_universe": true,
+      "sec_name": "Walt Disney Co",
+      "primary_ticker": "DIS",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Mattel",
+      "label": "company_in_universe",
+      "cik": 63276,
+      "in_universe": true,
+      "sec_name": "MATTEL INC /DE/",
+      "primary_ticker": "MAT",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Netflix",
+      "label": "company_in_universe",
+      "cik": 1065280,
+      "in_universe": true,
+      "sec_name": "NETFLIX INC",
+      "primary_ticker": "NFLX",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "New York Times",
+      "label": "company_in_universe",
+      "cik": 71691,
+      "in_universe": true,
+      "sec_name": "NEW YORK TIMES CO",
+      "primary_ticker": "NYT",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Linkedin",
+      "label": "company_in_universe",
+      "cik": 789019,
+      "in_universe": true,
+      "sec_name": "MICROSOFT CORP",
+      "primary_ticker": "MSFT",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Walmart",
+      "label": "company_in_universe",
+      "cik": 104169,
+      "in_universe": true,
+      "sec_name": "Walmart Inc.",
+      "primary_ticker": "WMT",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Microsoft",
+      "label": "company_in_universe",
+      "cik": 789019,
+      "in_universe": true,
+      "sec_name": "MICROSOFT CORP",
+      "primary_ticker": "MSFT",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Chevron",
+      "label": "company_in_universe",
+      "cik": 93410,
+      "in_universe": true,
+      "sec_name": "CHEVRON CORP",
+      "primary_ticker": "CVX",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Cessna",
+      "label": "company_in_universe",
+      "cik": 217346,
+      "in_universe": true,
+      "sec_name": "TEXTRON INC",
+      "primary_ticker": "TXT",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Twitter",
+      "label": "company_in_universe",
+      "cik": 1181412,
+      "in_universe": true,
+      "sec_name": "SPACE EXPLORATION TECHNOLOGIES CORP",
+      "primary_ticker": "SPCX",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Cnn",
+      "label": "company_in_universe",
+      "cik": 2041610,
+      "in_universe": true,
+      "sec_name": "Skydance Corp",
+      "primary_ticker": "SKYD",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Hasbro",
+      "label": "company_in_universe",
+      "cik": 46080,
+      "in_universe": true,
+      "sec_name": "HASBRO, INC.",
+      "primary_ticker": "HAS",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Eastern Daily",
+      "label": "company_in_universe",
+      "cik": 1579684,
+      "in_universe": true,
+      "sec_name": "USA TODAY Co., Inc.",
+      "primary_ticker": "TDAY",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "shell",
+      "label": "ambiguous",
+      "cik": 1306965,
+      "in_universe": true,
+      "sec_name": "Shell plc",
+      "primary_ticker": "SHEL",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Sony",
+      "label": "company_in_universe",
+      "cik": 313838,
+      "in_universe": true,
+      "sec_name": "Sony Group Corp",
+      "primary_ticker": "SONY",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Eurowings",
+      "label": "company_in_universe",
+      "cik": 1049724,
+      "in_universe": true,
+      "sec_name": "DEUTSCHE LUFTHANSA A G /FI",
+      "primary_ticker": "DLAKY",
+      "primary_exchange": "OTC"
+    },
+    {
+      "org_string": "Vistra Corp",
+      "label": "company_in_universe",
+      "cik": 1692819,
+      "in_universe": true,
+      "sec_name": "Vistra Corp.",
+      "primary_ticker": "VST",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Caris Life Sciences",
+      "label": "company_in_universe",
+      "cik": 2019410,
+      "in_universe": true,
+      "sec_name": "Caris Life Sciences, Inc.",
+      "primary_ticker": "CAI",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Casella Waste Systems",
+      "label": "company_in_universe",
+      "cik": 911177,
+      "in_universe": true,
+      "sec_name": "CASELLA WASTE SYSTEMS INC",
+      "primary_ticker": "CWST",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Gartner",
+      "label": "company_in_universe",
+      "cik": 749251,
+      "in_universe": true,
+      "sec_name": "GARTNER INC",
+      "primary_ticker": "IT",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Mastercard",
+      "label": "company_in_universe",
+      "cik": 1141391,
+      "in_universe": true,
+      "sec_name": "Mastercard Inc",
+      "primary_ticker": "MA",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Docusign Inc",
+      "label": "company_in_universe",
+      "cik": 1261333,
+      "in_universe": true,
+      "sec_name": "DOCUSIGN, INC.",
+      "primary_ticker": "DOCU",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Astrazeneca",
+      "label": "company_in_universe",
+      "cik": 901832,
+      "in_universe": true,
+      "sec_name": "ASTRAZENECA PLC",
+      "primary_ticker": "AZN",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Motorola",
+      "label": "ambiguous",
+      "cik": 68505,
+      "in_universe": true,
+      "sec_name": "Motorola Solutions, Inc.",
+      "primary_ticker": "MSI",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Compass Gold Corporation",
+      "label": "company_in_universe",
+      "cik": 1557440,
+      "in_universe": true,
+      "sec_name": "Compass Gold Corp",
+      "primary_ticker": "COGDF",
+      "primary_exchange": "OTC"
+    },
+    {
+      "org_string": "Triumph Gold Corp",
+      "label": "company_in_universe",
+      "cik": 1387473,
+      "in_universe": true,
+      "sec_name": "Triumph Gold Corp.",
+      "primary_ticker": "TIGCF",
+      "primary_exchange": "OTC"
+    },
+    {
+      "org_string": "Elanco Animal Health Incorporated",
+      "label": "company_in_universe",
+      "cik": 1739104,
+      "in_universe": true,
+      "sec_name": "Elanco Animal Health Inc",
+      "primary_ticker": "ELAN",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Solv Energy",
+      "label": "company_in_universe",
+      "cik": 2065636,
+      "in_universe": true,
+      "sec_name": "SOLV Energy, Inc.",
+      "primary_ticker": "MWH",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Wipro Ltd",
+      "label": "company_in_universe",
+      "cik": 1123799,
+      "in_universe": true,
+      "sec_name": "WIPRO LTD",
+      "primary_ticker": "WIT",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Prudential",
+      "label": "ambiguous",
+      "cik": 1116578,
+      "in_universe": true,
+      "sec_name": "PRUDENTIAL PLC",
+      "primary_ticker": "PUK",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Sea Limited",
+      "label": "company_in_universe",
+      "cik": 1703399,
+      "in_universe": true,
+      "sec_name": "Sea Ltd",
+      "primary_ticker": "SE",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Regency Centers Corporation",
+      "label": "company_in_universe",
+      "cik": 910606,
+      "in_universe": true,
+      "sec_name": "REGENCY CENTERS CORP",
+      "primary_ticker": "REG",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "angel studios inc",
+      "label": "company_in_universe",
+      "cik": 1865200,
+      "in_universe": true,
+      "sec_name": "Angel Studios, Inc.",
+      "primary_ticker": "ANGX",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Robin Energy",
+      "label": "company_in_universe",
+      "cik": 2039060,
+      "in_universe": true,
+      "sec_name": "Robin Energy Ltd.",
+      "primary_ticker": "RBNE",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Anterix Inc",
+      "label": "company_in_universe",
+      "cik": 1304492,
+      "in_universe": true,
+      "sec_name": "Anterix Inc.",
+      "primary_ticker": "ATEX",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Cxapp Inc",
+      "label": "company_in_universe",
+      "cik": 1820875,
+      "in_universe": true,
+      "sec_name": "CXApp Inc.",
+      "primary_ticker": "CXAI",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Posco",
+      "label": "company_in_universe",
+      "cik": 889132,
+      "in_universe": true,
+      "sec_name": "POSCO HOLDINGS INC.",
+      "primary_ticker": "PKX",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Dollar General",
+      "label": "company_in_universe",
+      "cik": 29534,
+      "in_universe": true,
+      "sec_name": "DOLLAR GENERAL CORP",
+      "primary_ticker": "DG",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Newmont Mining",
+      "label": "company_in_universe",
+      "cik": 1164727,
+      "in_universe": true,
+      "sec_name": "NEWMONT Corp /DE/",
+      "primary_ticker": "NEM",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "F M Bank Corp",
+      "label": "company_in_universe",
+      "cik": 740806,
+      "in_universe": true,
+      "sec_name": "F&M BANK CORP",
+      "primary_ticker": "FMBM",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Costco",
+      "label": "company_in_universe",
+      "cik": 909832,
+      "in_universe": true,
+      "sec_name": "COSTCO WHOLESALE CORP /NEW",
+      "primary_ticker": "COST",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Nano Dimension Ltd",
+      "label": "company_in_universe",
+      "cik": 1643303,
+      "in_universe": true,
+      "sec_name": "Nano Dimension Ltd.",
+      "primary_ticker": "NNDM",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Vision Marine Technologies Inc",
+      "label": "company_in_universe",
+      "cik": 1813783,
+      "in_universe": true,
+      "sec_name": "Vision Marine Technologies Inc.",
+      "primary_ticker": "VMAR",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "billiontoone inc",
+      "label": "company_in_universe",
+      "cik": 2070849,
+      "in_universe": true,
+      "sec_name": "BillionToOne, Inc.",
+      "primary_ticker": "BLLN",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Stelco",
+      "label": "company_in_universe",
+      "cik": 764065,
+      "in_universe": true,
+      "sec_name": "CLEVELAND-CLIFFS INC.",
+      "primary_ticker": "CLF",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Gildan Activewear Inc",
+      "label": "company_in_universe",
+      "cik": 1061894,
+      "in_universe": true,
+      "sec_name": "Gildan Activewear Inc.",
+      "primary_ticker": "GIL",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Pinnacle Food Group",
+      "label": "company_in_universe",
+      "cik": 2032755,
+      "in_universe": true,
+      "sec_name": "Pinnacle Food Group Ltd",
+      "primary_ticker": "PFAI",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Toyota",
+      "label": "company_in_universe",
+      "cik": 1094517,
+      "in_universe": true,
+      "sec_name": "TOYOTA MOTOR CORP/",
+      "primary_ticker": "TM",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Warner Bros",
+      "label": "company_in_universe",
+      "cik": 2041610,
+      "in_universe": true,
+      "sec_name": "Skydance Corp",
+      "primary_ticker": "SKYD",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Stock Yards Bancorp",
+      "label": "company_in_universe",
+      "cik": 835324,
+      "in_universe": true,
+      "sec_name": "Stock Yards Bancorp, Inc.",
+      "primary_ticker": "SYBT",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Rithm Property Trust",
+      "label": "company_in_universe",
+      "cik": 1614806,
+      "in_universe": true,
+      "sec_name": "Rithm Property Trust Inc.",
+      "primary_ticker": "RPT",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "brinker international inc",
+      "label": "company_in_universe",
+      "cik": 703351,
+      "in_universe": true,
+      "sec_name": "BRINKER INTERNATIONAL, INC",
+      "primary_ticker": "EAT",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Lasertec Corporation",
+      "label": "company_in_universe",
+      "cik": 1822989,
+      "in_universe": true,
+      "sec_name": "Lasertec Corporation/ADR",
+      "primary_ticker": "LSRCF",
+      "primary_exchange": "OTC"
+    },
+    {
+      "org_string": "Fedex",
+      "label": "company_in_universe",
+      "cik": 1048911,
+      "in_universe": true,
+      "sec_name": "FEDEX CORP",
+      "primary_ticker": "FDX",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Qfin Holdings",
+      "label": "company_in_universe",
+      "cik": 1741530,
+      "in_universe": true,
+      "sec_name": "Qfin Holdings, Inc.",
+      "primary_ticker": "QFIN",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Eaton Corp",
+      "label": "company_in_universe",
+      "cik": 1551182,
+      "in_universe": true,
+      "sec_name": "Eaton Corp plc",
+      "primary_ticker": "ETN",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Blackstone Group",
+      "label": "company_in_universe",
+      "cik": 1393818,
+      "in_universe": true,
+      "sec_name": "Blackstone Inc.",
+      "primary_ticker": "BX",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Booz Allen Hamilton Holding Corp",
+      "label": "company_in_universe",
+      "cik": 1443646,
+      "in_universe": true,
+      "sec_name": "Booz Allen Hamilton Holding Corp",
+      "primary_ticker": "BAH",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Micron Technology",
+      "label": "company_in_universe",
+      "cik": 723125,
+      "in_universe": true,
+      "sec_name": "MICRON TECHNOLOGY INC",
+      "primary_ticker": "MU",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Intuitive Machines Company",
+      "label": "company_in_universe",
+      "cik": 1844452,
+      "in_universe": true,
+      "sec_name": "Intuitive Machines, Inc.",
+      "primary_ticker": "LUNR",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Amgen",
+      "label": "company_in_universe",
+      "cik": 318154,
+      "in_universe": true,
+      "sec_name": "AMGEN INC",
+      "primary_ticker": "AMGN",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Cardinal Infrastructure Group Inc",
+      "label": "company_in_universe",
+      "cik": 2079999,
+      "in_universe": true,
+      "sec_name": "Cardinal Infrastructure Group Inc.",
+      "primary_ticker": "CDNL",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Fort Technology Inc",
+      "label": "company_in_universe",
+      "cik": 2092967,
+      "in_universe": true,
+      "sec_name": "Fort Technology Inc",
+      "primary_ticker": "FRTT",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Ford Motor Co",
+      "label": "company_in_universe",
+      "cik": 37996,
+      "in_universe": true,
+      "sec_name": "FORD MOTOR CO",
+      "primary_ticker": "F",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Forgent Power Solutions",
+      "label": "company_in_universe",
+      "cik": 2080126,
+      "in_universe": true,
+      "sec_name": "Forgent Power Solutions, Inc.",
+      "primary_ticker": "FPS",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Wipro",
+      "label": "company_in_universe",
+      "cik": 1123799,
+      "in_universe": true,
+      "sec_name": "WIPRO LTD",
+      "primary_ticker": "WIT",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Moody",
+      "label": "ambiguous",
+      "cik": 1059556,
+      "in_universe": true,
+      "sec_name": "MOODYS CORP /DE/",
+      "primary_ticker": "MCO",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Saba Capital Income Opportunities Fund",
+      "label": "company_in_universe",
+      "cik": 826020,
+      "in_universe": true,
+      "sec_name": "Saba Capital Income & Opportunities Fund",
+      "primary_ticker": "BRW",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Intel Corp",
+      "label": "company_in_universe",
+      "cik": 50863,
+      "in_universe": true,
+      "sec_name": "INTEL CORP",
+      "primary_ticker": "INTC",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Nvidia Corp",
+      "label": "company_in_universe",
+      "cik": 1045810,
+      "in_universe": true,
+      "sec_name": "NVIDIA CORP",
+      "primary_ticker": "NVDA",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Xcel Energy Inc",
+      "label": "company_in_universe",
+      "cik": 72903,
+      "in_universe": true,
+      "sec_name": "XCEL ENERGY INC",
+      "primary_ticker": "XEL",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Ziff Davis",
+      "label": "company_in_universe",
+      "cik": 1084048,
+      "in_universe": true,
+      "sec_name": "ZIFF DAVIS, INC.",
+      "primary_ticker": "ZD",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Richardson Electronics Ltd",
+      "label": "company_in_universe",
+      "cik": 355948,
+      "in_universe": true,
+      "sec_name": "RICHARDSON ELECTRONICS, LTD.",
+      "primary_ticker": "RELL",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Public Service Enterprise Group Inc",
+      "label": "company_in_universe",
+      "cik": 788784,
+      "in_universe": true,
+      "sec_name": "PUBLIC SERVICE ENTERPRISE GROUP INC",
+      "primary_ticker": "PEG",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Inmed Pharmaceuticals Inc",
+      "label": "company_in_universe",
+      "cik": 1728328,
+      "in_universe": true,
+      "sec_name": "Mentari Therapeutics, Inc.",
+      "primary_ticker": "MTRI",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Diageo",
+      "label": "company_in_universe",
+      "cik": 835403,
+      "in_universe": true,
+      "sec_name": "DIAGEO PLC",
+      "primary_ticker": "DEO",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Genco Shipping Trading Ltd",
+      "label": "company_in_universe",
+      "cik": 1326200,
+      "in_universe": true,
+      "sec_name": "GENCO SHIPPING & TRADING LTD",
+      "primary_ticker": "GNK",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Nouveau Monde Graphite Inc",
+      "label": "company_in_universe",
+      "cik": 1649752,
+      "in_universe": true,
+      "sec_name": "Nouveau Monde Graphite Inc.",
+      "primary_ticker": "NMG",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Swisscom",
+      "label": "company_in_universe",
+      "cik": 1069336,
+      "in_universe": true,
+      "sec_name": "SWISSCOM AG",
+      "primary_ticker": "SCMWY",
+      "primary_exchange": "OTC"
+    },
+    {
+      "org_string": "Goldman Sachs",
+      "label": "company_in_universe",
+      "cik": 886982,
+      "in_universe": true,
+      "sec_name": "GOLDMAN SACHS GROUP INC",
+      "primary_ticker": "GS",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Hagerty Driver Club",
+      "label": "company_in_universe",
+      "cik": 1840776,
+      "in_universe": true,
+      "sec_name": "Hagerty, Inc.",
+      "primary_ticker": "HGTY",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "First Canadian Graphite Inc",
+      "label": "company_in_universe",
+      "cik": 1715272,
+      "in_universe": true,
+      "sec_name": "First Canadian Graphite Inc.",
+      "primary_ticker": "GRAPF",
+      "primary_exchange": "OTC"
+    },
+    {
+      "org_string": "Warner Music Group",
+      "label": "company_in_universe",
+      "cik": 1319161,
+      "in_universe": true,
+      "sec_name": "Warner Music Group Corp.",
+      "primary_ticker": "WMG",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Honda",
+      "label": "company_in_universe",
+      "cik": 715153,
+      "in_universe": true,
+      "sec_name": "HONDA MOTOR CO LTD",
+      "primary_ticker": "HMC",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Largo Resources Ltd",
+      "label": "company_in_universe",
+      "cik": 1400438,
+      "in_universe": true,
+      "sec_name": "Largo Inc.",
+      "primary_ticker": "LGO",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Vanda Pharmaceuticals",
+      "label": "company_in_universe",
+      "cik": 1347178,
+      "in_universe": true,
+      "sec_name": "Vanda Pharmaceuticals Inc.",
+      "primary_ticker": "VNDA",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Colman",
+      "label": "ambiguous",
+      "cik": 217410,
+      "in_universe": true,
+      "sec_name": "UNILEVER PLC",
+      "primary_ticker": "UL",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Pixar",
+      "label": "company_in_universe",
+      "cik": 1744489,
+      "in_universe": true,
+      "sec_name": "Walt Disney Co",
+      "primary_ticker": "DIS",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Ibm",
+      "label": "company_in_universe",
+      "cik": 51143,
+      "in_universe": true,
+      "sec_name": "INTERNATIONAL BUSINESS MACHINES CORP",
+      "primary_ticker": "IBM",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Pfizer Inc",
+      "label": "company_in_universe",
+      "cik": 78003,
+      "in_universe": true,
+      "sec_name": "PFIZER INC",
+      "primary_ticker": "PFE",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Google Inc",
+      "label": "company_in_universe",
+      "cik": 1652044,
+      "in_universe": true,
+      "sec_name": "Alphabet Inc.",
+      "primary_ticker": "GOOGL",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Quantum Inc",
+      "label": "company_in_universe",
+      "cik": 1907982,
+      "in_universe": true,
+      "sec_name": "D-Wave Quantum Inc.",
+      "primary_ticker": "QBTS",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Newsmax Inc",
+      "label": "company_in_universe",
+      "cik": 2026478,
+      "in_universe": true,
+      "sec_name": "Newsmax Inc.",
+      "primary_ticker": "NMAX",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Ozop Energy Solutions",
+      "label": "company_in_universe",
+      "cik": 1679817,
+      "in_universe": true,
+      "sec_name": "OZOP ENERGY SOLUTIONS, INC.",
+      "primary_ticker": "OZSC",
+      "primary_exchange": "OTC"
+    },
+    {
+      "org_string": "Honeywell Aerospace",
+      "label": "company_in_universe",
+      "cik": 2089271,
+      "in_universe": true,
+      "sec_name": "Honeywell Aerospace Inc.",
+      "primary_ticker": "HONA",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Prologis",
+      "label": "company_in_universe",
+      "cik": 1045609,
+      "in_universe": true,
+      "sec_name": "Prologis, Inc.",
+      "primary_ticker": "PLD",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Motorola Solutions",
+      "label": "company_in_universe",
+      "cik": 68505,
+      "in_universe": true,
+      "sec_name": "Motorola Solutions, Inc.",
+      "primary_ticker": "MSI",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Bae Systems Inc",
+      "label": "company_in_universe",
+      "cik": 895564,
+      "in_universe": true,
+      "sec_name": "BAE SYSTEMS PLC /FI/",
+      "primary_ticker": "BAESY",
+      "primary_exchange": "OTC"
+    },
+    {
+      "org_string": "India Fund",
+      "label": "ambiguous",
+      "cik": 917100,
+      "in_universe": true,
+      "sec_name": "ABERDEEN INDIA FUND, INC.",
+      "primary_ticker": "IFN",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Ryder",
+      "label": "ambiguous",
+      "cik": 85961,
+      "in_universe": true,
+      "sec_name": "RYDER SYSTEM INC",
+      "primary_ticker": "R",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Constellation Energy",
+      "label": "company_in_universe",
+      "cik": 1868275,
+      "in_universe": true,
+      "sec_name": "Constellation Energy Corp",
+      "primary_ticker": "CEG",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Alset Ehome International Inc",
+      "label": "company_in_universe",
+      "cik": 1750106,
+      "in_universe": true,
+      "sec_name": "Alset Inc.",
+      "primary_ticker": "AEI",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Cheesecake Factory",
+      "label": "company_in_universe",
+      "cik": 887596,
+      "in_universe": true,
+      "sec_name": "CHEESECAKE FACTORY INC",
+      "primary_ticker": "CAKE",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Geico",
+      "label": "company_in_universe",
+      "cik": 1067983,
+      "in_universe": true,
+      "sec_name": "BERKSHIRE HATHAWAY INC",
+      "primary_ticker": "BRK-B",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Entergy",
+      "label": "company_in_universe",
+      "cik": 65984,
+      "in_universe": true,
+      "sec_name": "ENTERGY CORP /DE/",
+      "primary_ticker": "ETR",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Coreweave Inc",
+      "label": "company_in_universe",
+      "cik": 1769628,
+      "in_universe": true,
+      "sec_name": "CoreWeave, Inc.",
+      "primary_ticker": "CRWV",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Emmis Acquisition Corp",
+      "label": "company_in_universe",
+      "cik": 2075816,
+      "in_universe": true,
+      "sec_name": "Emmis Acquisition Corp.",
+      "primary_ticker": "EMIS",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Ibotta Inc",
+      "label": "company_in_universe",
+      "cik": 1538379,
+      "in_universe": true,
+      "sec_name": "Ibotta, Inc.",
+      "primary_ticker": "IBTA",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Dupont",
+      "label": "ambiguous",
+      "cik": 1666700,
+      "in_universe": true,
+      "sec_name": "DuPont de Nemours, Inc.",
+      "primary_ticker": "DD",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Ruanyun Edai Technology Inc",
+      "label": "company_in_universe",
+      "cik": 1873454,
+      "in_universe": true,
+      "sec_name": "Ruanyun Edai Technology Inc.",
+      "primary_ticker": "RYET",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Newegg",
+      "label": "company_in_universe",
+      "cik": 1474627,
+      "in_universe": true,
+      "sec_name": "Newegg Commerce, Inc.",
+      "primary_ticker": "NEGG",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Buick",
+      "label": "company_in_universe",
+      "cik": 1467858,
+      "in_universe": true,
+      "sec_name": "General Motors Co",
+      "primary_ticker": "GM",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Campbell Soup Company",
+      "label": "company_in_universe",
+      "cik": 16732,
+      "in_universe": true,
+      "sec_name": "CAMPBELL'S Co",
+      "primary_ticker": "CPB",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Xerox",
+      "label": "company_in_universe",
+      "cik": 1770450,
+      "in_universe": true,
+      "sec_name": "Xerox Holdings Corp",
+      "primary_ticker": "XRX",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "stem inc",
+      "label": "company_in_universe",
+      "cik": 1758766,
+      "in_universe": true,
+      "sec_name": "STEM, INC.",
+      "primary_ticker": "STEM",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "M T Bank",
+      "label": "company_in_universe",
+      "cik": 36270,
+      "in_universe": true,
+      "sec_name": "M&T BANK CORP",
+      "primary_ticker": "MTB",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Epicquest Education Group International Inc",
+      "label": "company_in_universe",
+      "cik": 1781397,
+      "in_universe": true,
+      "sec_name": "EpicQuest Education Group International Ltd",
+      "primary_ticker": "EEIQ",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Telus",
+      "label": "company_in_universe",
+      "cik": 868675,
+      "in_universe": true,
+      "sec_name": "TELUS CORP",
+      "primary_ticker": "TU",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Franklin Templeton",
+      "label": "company_in_universe",
+      "cik": 38777,
+      "in_universe": true,
+      "sec_name": "FRANKLIN TEMPLETON INC",
+      "primary_ticker": "BEN",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Progress Software Corporation",
+      "label": "company_in_universe",
+      "cik": 876167,
+      "in_universe": true,
+      "sec_name": "PROGRESS SOFTWARE CORP /MA",
+      "primary_ticker": "PRGS",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Versant Media Group",
+      "label": "company_in_universe",
+      "cik": 2067876,
+      "in_universe": true,
+      "sec_name": "Versant Media Group, Inc.",
+      "primary_ticker": "VSNT",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Stealthgas Inc",
+      "label": "company_in_universe",
+      "cik": 1328919,
+      "in_universe": true,
+      "sec_name": "StealthGas Inc.",
+      "primary_ticker": "GASS",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Pagaya Technologies Ltd",
+      "label": "company_in_universe",
+      "cik": 1883085,
+      "in_universe": true,
+      "sec_name": "Pagaya Technologies Ltd.",
+      "primary_ticker": "PGY",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Jefferies Financial Group",
+      "label": "company_in_universe",
+      "cik": 96223,
+      "in_universe": true,
+      "sec_name": "Jefferies Financial Group Inc.",
+      "primary_ticker": "JEF",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Synaptics",
+      "label": "company_in_universe",
+      "cik": 817720,
+      "in_universe": true,
+      "sec_name": "SYNAPTICS Inc",
+      "primary_ticker": "SYNA",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Peoples Financial Services Corp",
+      "label": "company_in_universe",
+      "cik": 1056943,
+      "in_universe": true,
+      "sec_name": "PEOPLES FINANCIAL SERVICES CORP.",
+      "primary_ticker": "PFIS",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Kestrel Group",
+      "label": "company_in_universe",
+      "cik": 2055116,
+      "in_universe": true,
+      "sec_name": "Kestrel Group Ltd",
+      "primary_ticker": "KG",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "United Airlines",
+      "label": "company_in_universe",
+      "cik": 100517,
+      "in_universe": true,
+      "sec_name": "United Airlines Holdings, Inc.",
+      "primary_ticker": "UAL",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Cisco Systems",
+      "label": "company_in_universe",
+      "cik": 858877,
+      "in_universe": true,
+      "sec_name": "CISCO SYSTEMS, INC.",
+      "primary_ticker": "CSCO",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Elbit Systems",
+      "label": "company_in_universe",
+      "cik": 1027664,
+      "in_universe": true,
+      "sec_name": "ELBIT SYSTEMS LTD",
+      "primary_ticker": "ESLT",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Visa",
+      "label": "ambiguous",
+      "cik": 1403161,
+      "in_universe": true,
+      "sec_name": "VISA INC.",
+      "primary_ticker": "V",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Spacex",
+      "label": "company_in_universe",
+      "cik": 1181412,
+      "in_universe": true,
+      "sec_name": "SPACE EXPLORATION TECHNOLOGIES CORP",
+      "primary_ticker": "SPCX",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Medtronic",
+      "label": "company_in_universe",
+      "cik": 1613103,
+      "in_universe": true,
+      "sec_name": "Medtronic plc",
+      "primary_ticker": "MDT",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Westpac Banking Corp",
+      "label": "company_in_universe",
+      "cik": 719245,
+      "in_universe": true,
+      "sec_name": "WESTPAC BANKING CORP",
+      "primary_ticker": "WEBNF",
+      "primary_exchange": "OTC"
+    },
+    {
+      "org_string": "Cigna",
+      "label": "company_in_universe",
+      "cik": 1739940,
+      "in_universe": true,
+      "sec_name": "Cigna Group",
+      "primary_ticker": "CI",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Jetblue Airways",
+      "label": "company_in_universe",
+      "cik": 1158463,
+      "in_universe": true,
+      "sec_name": "JETBLUE AIRWAYS CORP",
+      "primary_ticker": "JBLU",
+      "primary_exchange": "Nasdaq"
+    },
+    {
+      "org_string": "Invesco",
+      "label": "company_in_universe",
+      "cik": 914208,
+      "in_universe": true,
+      "sec_name": "Invesco Ltd.",
+      "primary_ticker": "IVZ",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Intercontinental Exchange Inc",
+      "label": "company_in_universe",
+      "cik": 1571949,
+      "in_universe": true,
+      "sec_name": "Intercontinental Exchange, Inc.",
+      "primary_ticker": "ICE",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Schlumberger",
+      "label": "ambiguous",
+      "cik": 87347,
+      "in_universe": true,
+      "sec_name": "SLB LIMITED/NV",
+      "primary_ticker": "SLB",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "American Parts Center California",
+      "label": "company_in_universe",
+      "cik": 1094517,
+      "in_universe": true,
+      "sec_name": "TOYOTA MOTOR CORP/",
+      "primary_ticker": "TM",
+      "primary_exchange": "NYSE"
+    },
+    {
+      "org_string": "Coca Cola",
+      "label": "company_in_universe",
+      "cik": 21344,
+      "in_universe": true,
+      "sec_name": "COCA COLA CO",
+      "primary_ticker": "KO",
+      "primary_exchange": "NYSE"
+    }
+  ]
+}

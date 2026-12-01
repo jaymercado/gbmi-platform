@@ -162,3 +162,59 @@ seeds:
         description: Name of the exported file of the review round.
       - name: note
         description: Free text of the review round.
+  - name: er_gold_label
+    description: >
+      The gold set v1 of entity resolution (blueprint 8.8; week 4 plan 3.3): 400 labelled
+      organisation strings in a tuning half (the first sheet) and a held-out half (the second
+      sheet). tools/build_gold_seed.py builds the file from the two sheets of
+      config/labelling; the README of that folder states the method and the limits of the
+      labels. gbmi er evaluate reads the same file.
+    columns:
+      - name: org_string_id
+        description: Identifier of the string, as in gdelt_gkg_org.
+        data_tests:
+          - not_null
+          - unique
+      - name: org_string_norm
+        description: The string in the normal form.
+        data_tests:
+          - not_null
+      - name: org_string
+        description: The string as the sheet shows the string.
+      - name: sheet
+        description: v0 for the first sheet, v1_draw2 for the second sheet.
+      - name: stratum
+        description: >
+          The stratum of the draw. First sheet: top or random. Second sheet: high_volume,
+          short_name, alias_equal or random.
+      - name: doc_count
+        description: Documents which name the string, on the basis of doc_count_basis.
+      - name: doc_count_basis
+        description: 8_slots for the first sheet, 30_days for the second sheet.
+      - name: label
+        description: company_in_universe, company_not_in_universe, not_a_company or ambiguous.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - company_in_universe
+                  - company_not_in_universe
+                  - not_a_company
+                  - ambiguous
+      - name: cik
+        description: >
+          Central Index Key of the company for the label company_in_universe (the parent
+          company for a brand or a subsidiary); the most likely candidate, or empty, for
+          the label ambiguous; empty otherwise.
+      - name: note_marker
+        description: The markers of the note of the sheet, joined by a plus sign, for example brand or subsidiary+otc.
+      - name: half
+        description: tuning for the first sheet, held_out for the second sheet.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - tuning
+                  - held_out
