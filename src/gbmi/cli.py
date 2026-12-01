@@ -840,6 +840,13 @@ def er_resolve(
         int | None,
         typer.Option(help="Units of gdelt_gkg_org of one run at most (default: 48)."),
     ] = None,
+    max_strings: Annotated[
+        int | None,
+        typer.Option(
+            help="The run takes no further unit when the new strings reach the number "
+            "(default: 250000)."
+        ),
+    ] = None,
     as_of: AsOf = None,
     run_id: RunId = None,
 ) -> None:
@@ -852,7 +859,7 @@ def er_resolve(
     """
     from gbmi.er.tasks import resolve_task
 
-    _er_run("er resolve", lambda: resolve_task(as_of, max_units, run_id))
+    _er_run("er resolve", lambda: resolve_task(as_of, max_units, run_id, max_strings))
 
 
 @er_app.command("evaluate")

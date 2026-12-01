@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import duckdb
 import pytest
 from rapidfuzz import fuzz
 from rapidfuzz.distance import JaroWinkler
@@ -97,6 +98,48 @@ def test_the_blocking_gives_the_same_pairs_for_any_chunk_and_any_order() -> None
 
     assert block(list(reversed(strings)), list(reversed(ALIASES)), chunk=2) == whole
     assert block([*strings, *strings], ALIASES, chunk=1) == whole
+
+
+def test_a_block_which_does_not_fit_the_memory_is_split_and_tried_again(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    strings = [f"goldman sach {number}" for number in range(40)]
+    whole = block(strings, ALIASES)
+    monkeypatch.setattr(fuzzy, "MIN_CHUNK", 5)
+    blocker = fuzzy.Blocker(ALIASES)
+    database = blocker._database
+    sizes: list[int] = []
+
+    class Tight:
+        """A database which runs out of memory for a block of more than 10 strings."""
+
+        def register(self, *arguments: object) -> object:
+            return database.register(*arguments)  # type: ignore[arg-type]
+
+        def unregister(self, name: str) -> object:
+            return database.unregister(name)
+
+        def execute(self, statement: str) -> object:
+            if statement == fuzzy._BLOCKING:
+                # fetchall finishes the result: DuckDB refuses other work on the connection
+                # while a result is open.
+                count = int(database.execute("SELECT count(*) FROM strings").fetchall()[0][0])
+                sizes.append(count)
+                if count > 10:
+                    raise duckdb.OutOfMemoryException("failed to pin block")
+            return database.execute(statement)
+
+        def close(self) -> None:
+            database.close()
+
+    monkeypatch.setattr(blocker, "_database", Tight())
+
+    found = blocker.pairs(strings)
+
+    assert found == whole
+    # 40 strings are halved twice: 40, 20, 10, 10, 20, 10, 10.
+    assert sizes == [40, 20, 10, 10, 20, 10, 10]
+    blocker.close()
 
 
 def entry(alias: str, cik: int, kind: str) -> AliasEntry:

@@ -66,7 +66,10 @@ def sample_gold_task(
 
 
 def resolve_task(
-    as_of: str | None = None, max_units: int | None = None, run_id: str | None = None
+    as_of: str | None = None,
+    max_units: int | None = None,
+    run_id: str | None = None,
+    max_strings: int | None = None,
 ) -> dict[str, Any]:
     """One run of entity resolution: decide the new strings, or a whole new match version."""
     settings = get_settings()
@@ -82,6 +85,7 @@ def resolve_task(
             Path(settings.er_seeds_dir),
             threshold=settings.er_review_threshold,
             max_units=max_units or settings.er_max_units,
+            max_strings=max_strings or settings.er_max_strings,
             as_of=moment,
         )
         record.row_count = summary.get("strings_added", 0)

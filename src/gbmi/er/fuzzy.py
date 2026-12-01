@@ -19,6 +19,7 @@ No fuzzy candidate is accepted without a review: the stage only fills the review
 
 from __future__ import annotations
 
+import tempfile
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
@@ -41,7 +42,12 @@ MAX_GRAM_ALIASES = 200
 MIN_CHARACTERS = 5
 MIN_LENGTH_SHARE = 0.8
 #: The strings of one blocking query.
-CHUNK = 50_000
+CHUNK = 20_000
+#: A block which DuckDB cannot hold in its memory is split; below this size the run fails.
+MIN_CHUNK = 500
+#: The memory of DuckDB for the blocking. A query of one block of strings needs far less; the
+#: limit keeps a run of many blocks inside the memory of a task (blueprint 9.1).
+BLOCKING_MEMORY = "512MB"
 
 _BLOCKING = f"""
 WITH string_gram AS (
@@ -106,10 +112,23 @@ class Blocker:
     """The aliases of one snapshot in DuckDB, ready for the blocking of many strings."""
 
     def __init__(
-        self, aliases: Sequence[str], *, connection: duckdb.DuckDBPyConnection | None = None
+        self,
+        aliases: Sequence[str],
+        *,
+        connection: duckdb.DuckDBPyConnection | None = None,
+        memory_limit: str = BLOCKING_MEMORY,
     ) -> None:
         self._own = connection is None
-        self._database = connection if connection is not None else connect()
+        # With a spill directory DuckDB writes to disk at the limit and does not fail.
+        self._spill = tempfile.TemporaryDirectory(prefix="gbmi-er-") if self._own else None
+        self._database = (
+            connection
+            if connection is not None
+            else connect(
+                memory_limit=memory_limit,
+                temp_directory=self._spill.name if self._spill is not None else None,
+            )
+        )
         _texts(self._database, "aliases", sorted(set(aliases)))
         self._database.execute(
             "CREATE OR REPLACE TEMP TABLE alias_gram AS "
@@ -126,14 +145,29 @@ class Blocker:
         found: dict[str, list[str]] = {}
         distinct = sorted(set(strings))
         for start in range(0, len(distinct), chunk):
-            _texts(self._database, "strings", distinct[start : start + chunk])
-            for string, alias in self._database.execute(_BLOCKING).fetchall():
-                found.setdefault(string, []).append(alias)
+            self._block(distinct[start : start + chunk], found)
         return found
+
+    def _block(self, strings: Sequence[str], found: dict[str, list[str]]) -> None:
+        """One blocking query; a block which does not fit the memory of DuckDB is split."""
+        _texts(self._database, "strings", strings)
+        try:
+            rows = self._database.execute(_BLOCKING).fetchall()
+        except duckdb.OutOfMemoryException:
+            if len(strings) <= MIN_CHUNK:
+                raise
+            half = len(strings) // 2
+            self._block(strings[:half], found)
+            self._block(strings[half:], found)
+            return
+        for string, alias in rows:
+            found.setdefault(string, []).append(alias)
 
     def close(self) -> None:
         if self._own:
             self._database.close()
+        if self._spill is not None:
+            self._spill.cleanup()
 
     def __enter__(self) -> Blocker:
         return self

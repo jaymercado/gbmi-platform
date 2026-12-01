@@ -107,6 +107,9 @@ class Settings(BaseSettings):
     #: One incremental run of entity resolution reads at most this many units of
     #: gdelt_gkg_org (blueprint 8.1: bounded batches).
     er_max_units: int = Field(default=48, ge=1)
+    #: One incremental run stops taking units when the new strings reach this number, so
+    #: the rows of one commit stay inside the memory of a task (blueprint 8.1 and 9.1).
+    er_max_strings: int = Field(default=250_000, ge=1)
     alert_webhook: SecretStr | None = None
     #: Written to the ``_pipeline_version`` provenance column (blueprint 7.12). The image sets
     #: it to the Git commit; outside an image it falls back to the package version.

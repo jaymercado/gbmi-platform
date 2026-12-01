@@ -15,10 +15,16 @@ of every input of the decisions (``gbmi.er.version``):
   the strings which the version does not hold.
 
 The unit of one commit of ``er_org_match`` is one match version and one value of
-``decided_unit``: the text ``full``, or the UTC date of the run. A run of a date reads the rows of
-the unit, adds the new decisions and replaces the unit. The order of a build is the order of
-every silver build: the rows, the checks of gate G3, one catalog commit, then one PostgreSQL
-transaction with the partition version, the check results and the publication.
+``decided_unit``: the text ``full``, or the UTC date of the run. The order of a build is the
+order of every silver build: the rows, the checks of gate G3, the catalog commit, then one
+PostgreSQL transaction with the partition version, the check results and the publication.
+
+The memory of a run is bounded (blueprint 8.1 and 9.1). A run on the published version takes
+units, the oldest first, until the new strings reach ``GBMI_ER_MAX_STRINGS``; the run reads the
+rows of the unit of its date, adds the new decisions and replaces the unit in one commit. A
+version which is not published has no reader: the run writes the unit block by block, the
+first block as a replacement of the unit and the others as additions, so a stopped run leaves
+nothing which a second run does not replace or skip.
 """
 
 from __future__ import annotations
@@ -28,7 +34,7 @@ import sys
 import time
 from collections import Counter
 from collections.abc import Iterable, Iterator, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
@@ -37,6 +43,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 from pyiceberg.table import Table
 
+from gbmi.core.checksum import ContentChecksum, combine_checksums, content_checksum
 from gbmi.core.text import org_string_id
 from gbmi.er import evaluate as evaluation
 from gbmi.er.aliases import SNAPSHOT_COLUMN
@@ -53,7 +60,14 @@ from gbmi.er.cascade import (
     has_left_out_override,
 )
 from gbmi.er.fuzzy import CHUNK, Blocker, FuzzyIndex, candidates, fuzzy_index
-from gbmi.er.lake import FEED_MATCH, ErRun, commit_unit, record_unit, unit_version
+from gbmi.er.lake import (
+    FEED_MATCH,
+    ErRun,
+    append_unit,
+    commit_unit,
+    record_unit,
+    unit_version,
+)
 from gbmi.er.seeds import (
     latest_overrides,
     read_ambiguity_list,
@@ -61,7 +75,7 @@ from gbmi.er.seeds import (
     read_overrides,
 )
 from gbmi.er.version import MatchInputs, match_inputs
-from gbmi.lake.commit import Scope, Unit
+from gbmi.lake.commit import CommitResult, Scope, Unit
 from gbmi.lake.tables import (
     ER_ORG_MATCH,
     ER_ORG_MATCH_SCHEMA,
@@ -81,6 +95,10 @@ UNIT_COLUMN = "decided_unit"
 #: The source of the partition versions of ``gdelt_gkg_org`` in the ledger.
 GDELT = "gdelt"
 _KEY = ER_TABLE_KEYS[ER_ORG_MATCH]
+#: The rows of one commit of a version which is not published.
+BLOCK_ROWS = 200_000
+#: A string of the news with one written form.
+STRINGS = pa.schema([("org_string_norm", pa.string()), ("org_string_raw", pa.string())])
 
 
 class ResolveError(RuntimeError):
@@ -146,15 +164,24 @@ def load_inputs(run: ErRun, alias_snapshot_id: str, seeds_dir: Path, threshold: 
     )
 
 
-def decide_all(strings: Iterable[str], inputs: Inputs, *, block: int = CHUNK) -> Iterator[Decision]:
+def decide_all(
+    strings: Iterable[str],
+    inputs: Inputs,
+    *,
+    block: int = CHUNK,
+    blocker: Blocker | None = None,
+) -> Iterator[Decision]:
     """One decision for each string, in the order of the strings.
 
     The strings go through in blocks, so a run holds the candidates of one block only. In a
     block the stages without the fuzzy stage run string by string, and the strings which are
-    left go through one blocking query together.
+    left go through one blocking query together. A caller with several calls passes one
+    ``blocker`` of the aliases.
     """
     ordered = list(strings)
-    with Blocker(inputs.index.bases) as blocker:
+    own = blocker is None
+    shared = blocker if blocker is not None else Blocker(inputs.index.bases)
+    try:
         for start in range(0, len(ordered), block):
             part = ordered[start : start + block]
             decided: dict[str, Decision] = {}
@@ -165,7 +192,7 @@ def decide_all(strings: Iterable[str], inputs: Inputs, *, block: int = CHUNK) ->
                     waiting.append(text)
                 else:
                     decided[text] = decision
-            found = candidates(waiting, inputs.index, blocker=blocker) if waiting else {}
+            found = candidates(waiting, inputs.index, blocker=shared) if waiting else {}
             for text in waiting:
                 decided[text] = decide_fuzzy(
                     text,
@@ -174,21 +201,27 @@ def decide_all(strings: Iterable[str], inputs: Inputs, *, block: int = CHUNK) ->
                     override_left_out=has_left_out_override(text, inputs.dictionary, inputs.lists),
                 )
             yield from (decided[text] for text in part)
+    finally:
+        if own:
+            shared.close()
 
 
 # --- the strings of a stack ----------------------------------------------------------------------
 
 
-def _merge(found: dict[str, str], rows: pa.Table) -> None:
-    """Keep the smallest written form of each string."""
-    grouped = rows.group_by("org_string_norm").aggregate([("org_string_raw", "min")])
-    for text, raw in zip(
-        grouped["org_string_norm"].to_pylist(),
-        grouped["org_string_raw_min"].to_pylist(),
-        strict=True,
-    ):
-        if text not in found or raw < found[text]:
-            found[text] = raw
+def distinct_strings(tables: Sequence[pa.Table]) -> pa.Table:
+    """The distinct strings of some tables, each with its smallest written form, in order."""
+    parts = [table.select(STRINGS.names).cast(STRINGS) for table in tables if table.num_rows]
+    if not parts:
+        return STRINGS.empty_table()
+    grouped = (
+        pa.concat_tables(parts).group_by("org_string_norm").aggregate([("org_string_raw", "min")])
+    )
+    return (
+        grouped.select(["org_string_norm", "org_string_raw_min"])
+        .rename_columns(STRINGS.names)
+        .sort_by("org_string_norm")
+    )
 
 
 def _news(run: ErRun) -> Table:
@@ -198,10 +231,10 @@ def _news(run: ErRun) -> Table:
     return table
 
 
-def strings_of_units(run: ErRun, units: Iterable[tuple[date, int | None]]) -> dict[str, str]:
+def strings_of_units(run: ErRun, units: Iterable[tuple[date, int | None]]) -> pa.Table:
     """The distinct strings of some units of ``gdelt_gkg_org``, each with one written form."""
     table = _news(run)
-    found: dict[str, str] = {}
+    found = STRINGS.empty_table()
     for day, hour in sorted(
         set(units), key=lambda unit: (unit[0], -1 if unit[1] is None else unit[1])
     ):
@@ -209,12 +242,16 @@ def strings_of_units(run: ErRun, units: Iterable[tuple[date, int | None]]) -> di
             row_filter=Unit(day, hour).row_filter,
             selected_fields=("org_string_norm", "org_string_raw"),
         )
-        for batch in scan.to_arrow_batch_reader():
-            _merge(found, pa.Table.from_batches([batch]))
+        # The strings of a unit are folded into the strings before: no day is held as rows.
+        batches = [
+            distinct_strings([pa.Table.from_batches([batch])])
+            for batch in scan.to_arrow_batch_reader()
+        ]
+        found = distinct_strings([found, *batches])
     return found
 
 
-def strings_of_every_day(run: ErRun) -> dict[str, str]:
+def strings_of_every_day(run: ErRun) -> pa.Table:
     """The distinct strings of every day of ``gdelt_gkg_org``."""
     days = [
         row["partition"]["slot_date"]
@@ -222,6 +259,20 @@ def strings_of_every_day(run: ErRun) -> dict[str, str]:
         if row["record_count"] > 0
     ]
     return strings_of_units(run, [(day, None) for day in days])
+
+
+def identifiers(strings: pa.Table) -> pa.Array:
+    """The identifier of each string of a table of strings."""
+    return pa.array(
+        [org_string_id(text) for text in strings["org_string_norm"].to_pylist()], pa.string()
+    )
+
+
+def without_decision(strings: pa.Table, decided: pa.Array) -> pa.Table:
+    """The strings whose identifier is not among the decided identifiers."""
+    if strings.num_rows == 0 or len(decided) == 0:
+        return strings
+    return strings.filter(pc.invert(pc.is_in(identifiers(strings), value_set=decided)))
 
 
 def _matches(run: ErRun) -> Table:
@@ -265,6 +316,21 @@ class Added:
         return int(self.table.num_rows)
 
 
+_DECISION_COLUMNS = (
+    "org_string_id",
+    "org_string_norm",
+    "org_string_raw",
+    "cik",
+    "decision",
+    "method",
+    "score",
+    "alias_norm",
+    "alias_type",
+    "alias_kind",
+    "evidence",
+)
+
+
 def decisions_table(
     run: ErRun,
     match_version: str,
@@ -273,24 +339,39 @@ def decisions_table(
     *,
     bridge_revision: int,
     decided_unit: str,
+    block: int = CHUNK,
 ) -> Added:
-    """The decisions of one run as rows of ``er_org_match``; the decisions are read once."""
-    names = (
-        "org_string_id",
-        "org_string_norm",
-        "org_string_raw",
-        "cik",
-        "decision",
-        "method",
-        "score",
-        "alias_norm",
-        "alias_type",
-        "alias_kind",
-        "evidence",
-    )
-    columns: dict[str, list[Any]] = {name: [] for name in names}
+    """The decisions of one run as rows of ``er_org_match``; the decisions are read once.
+
+    The rows are built block by block, so the run holds the decisions of one block as Python
+    objects and the rest as Arrow data.
+    """
+    schema = ER_ORG_MATCH_SCHEMA.as_arrow()
+    columns: dict[str, list[Any]] = {name: [] for name in _DECISION_COLUMNS}
+    parts: list[pa.Table] = []
     by_decision: Counter[str] = Counter()
     left_out = 0
+
+    def flush() -> None:
+        count = len(columns["org_string_id"])
+        if count == 0:
+            return
+        parts.append(
+            pa.Table.from_pydict(
+                {
+                    VERSION_COLUMN: [match_version] * count,
+                    **columns,
+                    "bridge_revision": [bridge_revision] * count,
+                    UNIT_COLUMN: [decided_unit] * count,
+                    "decided_at": [run.ingested_at] * count,
+                    **run.provenance(count),
+                },
+                schema=schema,
+            )
+        )
+        for values in columns.values():
+            values.clear()
+
     for item in decisions:
         columns["org_string_id"].append(org_string_id(item.org_string_norm))
         columns["org_string_norm"].append(item.org_string_norm)
@@ -305,26 +386,32 @@ def decisions_table(
         columns["evidence"].append(item.evidence)
         by_decision[item.decision] += 1
         left_out += item.override_left_out
-    count = len(columns["org_string_id"])
-    table = pa.Table.from_pydict(
-        {
-            VERSION_COLUMN: [match_version] * count,
-            **columns,
-            "bridge_revision": [bridge_revision] * count,
-            UNIT_COLUMN: [decided_unit] * count,
-            "decided_at": [run.ingested_at] * count,
-            **run.provenance(count),
-        },
-        schema=ER_ORG_MATCH_SCHEMA.as_arrow(),
-    )
+        if len(columns["org_string_id"]) >= block:
+            flush()
+    flush()
+    table = pa.concat_tables(parts) if parts else schema.empty_table()
     return Added(table, by_decision, left_out)
 
 
 # --- the checks before a commit ------------------------------------------------------------------
 
 
-def _check(name: str, problem: str | None, unit: Scope, *, observed: float, rule: str,
-           detail: Mapping[str, Any] | None = None) -> CheckResult:  # fmt: skip
+def _counts(values: pa.ChunkedArray) -> dict[str, int]:
+    """The rows of each value of a column, counted without a Python object for each row."""
+    return {
+        str(item["values"]): int(item["counts"]) for item in pc.value_counts(values).to_pylist()
+    }
+
+
+def _check(
+    name: str,
+    problem: str | None,
+    unit: Scope,
+    *,
+    observed: float,
+    rule: str,
+    detail: Mapping[str, Any] | None = None,
+) -> CheckResult:
     return CheckResult(
         gate=G3,
         check_name=name,
@@ -341,7 +428,11 @@ def _check(name: str, problem: str | None, unit: Scope, *, observed: float, rule
 def checks(
     data: pa.Table, unit: Scope, new: pa.Table, decided_before: pa.Array, ciks: frozenset[int]
 ) -> list[CheckResult]:
-    """One decision for each string; every accepted CIK is a company of the promoted snapshot."""
+    """One decision for each string; every accepted CIK is a company of the promoted snapshot.
+
+    ``data`` holds the rows of one commit, ``new`` the rows of the commit which the run decided,
+    and ``decided_before`` the identifiers which had a decision in the version before the run.
+    """
     second = pc.sum(pc.is_in(new["org_string_id"], value_set=decided_before)).as_py() or 0
     accepted = pc.is_in(data["decision"], value_set=pa.array(sorted(ACCEPTED)))
     companies = data.filter(accepted)["cik"]
@@ -351,7 +442,7 @@ def checks(
     )
     named = data.filter(pc.invert(accepted))["cik"]
     named_without_acceptance = len(named) - named.null_count
-    counts = Counter(data["decision"].to_pylist())
+    counts = _counts(data["decision"])
     unknown = sorted(set(counts) - set(DECISIONS))
     return [
         *check_keys(
@@ -359,7 +450,7 @@ def checks(
         ),
         _check(
             "one_decision_for_a_string",
-            f"{second} strings have a decision in another unit of the version" if second else None,
+            f"{second} strings have a decision in the version already" if second else None,
             unit,
             observed=second,
             rule="0 strings with a second decision",
@@ -397,20 +488,48 @@ def _peak_memory_mib() -> float:
     return round(peak / (1024 * 1024 if sys.platform == "darwin" else 1024), 1)
 
 
-def _take_units(
-    versions: Sequence[UnitVersion], limit: int | None
-) -> tuple[list[tuple[date, int | None]], int]:
-    """The units of the oldest versions, at most ``limit``, and the newest version which is read."""
-    units: list[tuple[date, int | None]] = []
-    read_through = 0
+@dataclass
+class Read:
+    """What a run read of the units of the news."""
+
+    #: The strings of the units which have no decision in the version.
+    strings: pa.Table
+    units: int
+    #: The newest partition version which the run has read.
+    read_through: int
+    #: The distinct strings of each unit, added up.
+    strings_read: int
+
+
+def read_new_units(
+    run: ErRun,
+    versions: Sequence[UnitVersion],
+    decided: pa.Array,
+    *,
+    max_units: int,
+    max_strings: int,
+    read_through: int,
+) -> Read:
+    """Read the units of the oldest versions until a limit is reached.
+
+    A unit is read whole. The run stops taking units when ``max_units`` units are read or when
+    the strings without a decision reach ``max_strings``; the newest version which was read
+    marks where the next run starts.
+    """
+    taken: list[tuple[date, int | None]] = []
+    found = STRINGS.empty_table()
+    strings_read = 0
     for version in versions:
         unit = (version.slot_date, version.slot_hour)
-        if unit not in units:
-            if limit is not None and len(units) >= limit:
+        if unit not in taken:
+            if len(taken) >= max_units or found.num_rows >= max_strings:
                 break
-            units.append(unit)
+            taken.append(unit)
+            of_unit = strings_of_units(run, [unit])
+            strings_read += of_unit.num_rows
+            found = distinct_strings([found, without_decision(of_unit, decided)])
         read_through = version.partition_version_id
-    return units, read_through
+    return Read(found, len(taken), read_through, strings_read)
 
 
 @dataclass(frozen=True)
@@ -427,11 +546,11 @@ class VersionState:
 
 def version_state(run: ErRun, match_version: str) -> VersionState:
     rows = version_rows(run, match_version, ("decision", "method", "bridge_revision", UNIT_COLUMN))
-    decisions = Counter(rows["decision"].to_pylist())
-    methods = Counter(rows["method"].to_pylist())
+    decisions = _counts(rows["decision"])
+    methods = _counts(rows["method"])
     newest = int(pc.max(rows["bridge_revision"]).as_py() or 0) if rows.num_rows else 0
     of_newest = rows.filter(pc.equal(rows["bridge_revision"], newest))
-    units = sorted(set(of_newest[UNIT_COLUMN].to_pylist()))
+    units = sorted(pc.unique(of_newest[UNIT_COLUMN]).to_pylist())
     return VersionState(
         by_decision={name: decisions.get(name, 0) for name in DECISIONS},
         by_method={name: methods.get(name, 0) for name in METHODS},
@@ -480,6 +599,23 @@ def _evaluate(
     return metrics
 
 
+def _ensure(run: ErRun, connection: Connection, inputs: Inputs) -> str:
+    return registry.ensure_match_version(
+        connection,
+        registry.MatchVersion(
+            match_version=inputs.match_version,
+            alias_snapshot_id=inputs.alias_snapshot_id,
+            inputs=inputs.match.document(),
+            review_threshold=inputs.threshold,
+            text_normalisation_version=inputs.match.text_normalisation_version,
+            er_normalisation_version=inputs.match.er_normalisation_version,
+            er_logic_version=inputs.match.er_logic_version,
+            pipeline_version=run.settings.pipeline_version,
+            run_id=run.run_id,
+        ),
+    )
+
+
 def evaluate_version(
     run: ErRun, connection: Connection, seeds_dir: Path, *, threshold: float
 ) -> dict[str, Any]:
@@ -498,21 +634,38 @@ def evaluate_version(
     }
 
 
-def _ensure(run: ErRun, connection: Connection, inputs: Inputs) -> str:
-    return registry.ensure_match_version(
-        connection,
-        registry.MatchVersion(
-            match_version=inputs.match_version,
-            alias_snapshot_id=inputs.alias_snapshot_id,
-            inputs=inputs.match.document(),
-            review_threshold=inputs.threshold,
-            text_normalisation_version=inputs.match.text_normalisation_version,
-            er_normalisation_version=inputs.match.er_normalisation_version,
-            er_logic_version=inputs.match.er_logic_version,
-            pipeline_version=run.settings.pipeline_version,
-            run_id=run.run_id,
-        ),
-    )
+@dataclass
+class Written:
+    """What a run committed to the unit."""
+
+    rows: int = 0
+    commits: int = 0
+    snapshot_id: int | None = None
+    by_decision: Counter[str] = field(default_factory=Counter)
+    overrides_left_out: int = 0
+    results: list[CheckResult] = field(default_factory=list)
+    last: CommitResult | None = None
+
+
+def _refuse(
+    connection: Connection, run: ErRun, results: Sequence[CheckResult], unit: Scope
+) -> None:
+    """Record the failed checks and stop the run before the commit."""
+    if any(item.status == FAILED for item in results):
+        with connection.transaction():
+            record_unit(connection, run, [], results)
+        raise_if_failed(results, unit)
+
+
+def _blocks(strings: pa.Table, size: int) -> Iterator[dict[str, str]]:
+    """The strings in blocks, each as a mapping from the normal form to the written form."""
+    for start in range(0, strings.num_rows, size):
+        part = strings.slice(start, size)
+        yield dict(
+            zip(
+                part["org_string_norm"].to_pylist(), part["org_string_raw"].to_pylist(), strict=True
+            )
+        )
 
 
 def resolve(
@@ -522,6 +675,7 @@ def resolve(
     *,
     threshold: float,
     max_units: int,
+    max_strings: int,
     as_of: datetime,
 ) -> dict[str, Any]:
     """One run of entity resolution on a stack; returns what the run did, in built-in types."""
@@ -534,48 +688,51 @@ def resolve(
     state = _ensure(run, connection, inputs)
     published = registry.published_match_version(connection)
     last = registry.latest_publication(connection)
+    full = state == registry.BUILDING
+    readable = version == published
     seconds: dict[str, float] = {"inputs": round(time.monotonic() - started, 3)}
 
     # 1. What the run reads, and which strings need a decision.
     clock = time.monotonic()
-    if last is None:
-        # The first version of a stack reads every day.
-        read_through = newest_version_id(connection, source=GDELT, table_name=GDELT_GKG_ORG)
-        written = strings_of_every_day(run)
-        units_read = len(
-            {(v.slot_date, v.slot_hour) for v in versions_above(
-                connection, source=GDELT, table_name=GDELT_GKG_ORG, above=0)}
-        )  # fmt: skip
-    else:
-        versions = versions_above(
-            connection, source=GDELT, table_name=GDELT_GKG_ORG, above=last.read_through_version_id
-        )
-        units, newest = _take_units(versions, max_units)
-        read_through = newest or last.read_through_version_id
-        units_read = len(units)
-        written = strings_of_units(run, units)
-        if version != published and published is not None:
-            # A version which is not published decides the strings of the published version too.
-            before = version_rows(run, published, ("org_string_norm", "org_string_raw"))
-            for text, raw in zip(
-                before["org_string_norm"].to_pylist(),
-                before["org_string_raw"].to_pylist(),
-                strict=True,
-            ):
-                written.setdefault(text, raw)
-    full = state == registry.BUILDING
     decided_before = (
         pa.array([], pa.string())
         if full
         else version_rows(run, version, ("org_string_id",))["org_string_id"].combine_chunks()
     )
-    known = set(decided_before.to_pylist())
-    todo = sorted(text for text in written if org_string_id(text) not in known)
+    if last is None:
+        # The first version of a stack reads every day.
+        every = versions_above(connection, source=GDELT, table_name=GDELT_GKG_ORG, above=0)
+        strings = strings_of_every_day(run)
+        read = Read(
+            strings,
+            len({(item.slot_date, item.slot_hour) for item in every}),
+            newest_version_id(connection, source=GDELT, table_name=GDELT_GKG_ORG),
+            strings.num_rows,
+        )
+    else:
+        read = read_new_units(
+            run,
+            versions_above(
+                connection,
+                source=GDELT,
+                table_name=GDELT_GKG_ORG,
+                above=last.read_through_version_id,
+            ),
+            decided_before,
+            max_units=max_units,
+            max_strings=max_strings,
+            read_through=last.read_through_version_id,
+        )
+    todo = read.strings
+    if not readable and published is not None:
+        # A version which is not published decides the strings of the published version too.
+        before = version_rows(run, published, STRINGS.names)
+        todo = distinct_strings([todo, without_decision(before, decided_before)])
     seconds["read"] = round(time.monotonic() - clock, 3)
 
-    # 2. The decisions, as rows.
+    # 2. The decisions, the checks and the commits.
     clock = time.monotonic()
-    changes = bool(todo) or version != published
+    changes = todo.num_rows > 0 or not readable
     revision = (
         registry.next_bridge_revision(connection)
         if changes
@@ -583,56 +740,74 @@ def resolve(
     )
     decided_unit = FULL if full else as_of.astimezone(UTC).date().isoformat()
     unit = Scope.for_values({VERSION_COLUMN: version, UNIT_COLUMN: decided_unit})
-    added = decisions_table(
-        run,
-        version,
-        decide_all(todo, inputs),
-        written,
-        bridge_revision=revision,
-        decided_unit=decided_unit,
-    )
-    seconds["decide"] = round(time.monotonic() - clock, 3)
-
-    # 3. The unit, the checks and the commit.
-    clock = time.monotonic()
-    result = None
+    written = Written()
+    parts: list[ContentChecksum] = []
+    with Blocker(inputs.index.bases) as blocker:
+        # The published version has readers: one commit. Another version is written in blocks.
+        size = max(todo.num_rows, 1) if readable else BLOCK_ROWS
+        for texts in _blocks(todo, size):
+            added = decisions_table(
+                run,
+                version,
+                decide_all(sorted(texts), inputs, blocker=blocker),
+                texts,
+                bridge_revision=revision,
+                decided_unit=decided_unit,
+            )
+            replace = readable or (full and written.commits == 0)
+            data = (
+                pa.concat_tables([unit_rows_of(run, unit), added.table])
+                if readable
+                else added.table
+            )
+            results = checks(data, unit, added.table, decided_before, inputs.dictionary.ciks)
+            _refuse(connection, run, [*written.results, *results], unit)
+            result = (
+                commit_unit(run, ER_ORG_MATCH, data, unit)
+                if replace
+                else append_unit(run, ER_ORG_MATCH, data, unit)
+            )
+            parts.append(content_checksum(data))
+            written.rows += added.rows
+            written.commits += 1
+            written.snapshot_id = result.snapshot_id
+            written.last = result
+            written.by_decision.update(added.by_decision)
+            written.overrides_left_out += added.overrides_left_out
+            written.results += results
     partition_versions = []
-    results: list[CheckResult] = []
-    if added.rows:
-        data = added.table if full else pa.concat_tables([unit_rows_of(run, unit), added.table])
-        results = checks(data, unit, added.table, decided_before, inputs.dictionary.ciks)
-        if any(item.status == FAILED for item in results):
-            with connection.transaction():
-                record_unit(connection, run, [], results)
-            raise_if_failed(results, unit)
-        result = commit_unit(run, ER_ORG_MATCH, data, unit)
+    if written.last is not None:
         partition_versions = [
             unit_version(
                 run,
                 name=ER_ORG_MATCH,
                 feed=FEED_MATCH,
                 unit=unit,
-                data=data,
-                result=result,
+                checksum=combine_checksums(parts),
+                result=written.last,
                 inputs={
                     "alias_snapshot": inputs.alias_snapshot_id,
                     "match_version": version,
-                    "read_through_version_id": str(read_through),
+                    "read_through_version_id": str(read.read_through),
                 },
                 started=clock,
-                detail={"strings_added": added.rows, "bridge_revision": revision},
+                detail={
+                    "strings_added": written.rows,
+                    "bridge_revision": revision,
+                    "commits": written.commits,
+                },
             )
         ]
-    seconds["commit"] = round(time.monotonic() - clock, 3)
+    seconds["decide_and_commit"] = round(time.monotonic() - clock, 3)
 
-    # 4. The evaluation of a version which is not published yet.
+    # 3. The evaluation of a version which is not published yet.
     clock = time.monotonic()
     metrics: list[evaluation.Metrics] = []
-    if version != published:
+    if not readable:
         metrics = _evaluate(run, connection, inputs, seeds_dir)
         if evaluation.publication_refused(metrics):
             with connection.transaction():
-                record_unit(connection, run, partition_versions, results)
+                record_unit(connection, run, partition_versions, written.results)
             tuning = evaluation.result_of(metrics, evaluation.AUTOMATIC, evaluation.TUNING)
             raise ResolveError(
                 f"the match version {version} is refused: the precision on the tuning half is "
@@ -641,30 +816,28 @@ def resolve(
             )
     seconds["evaluate"] = round(time.monotonic() - clock, 3)
 
-    # 5. The publication. A commit of an earlier run which stopped before its record shows as
+    # 4. The publication. A commit of an earlier run which stopped before its record shows as
     # a newer revision in the lake than in the registry: the row of this run records the commit.
     lake = version_state(run, version)
-    strings_added, unit_of_row = added.rows, decided_unit if added.rows else None
-    snapshot_id = result.snapshot_id if result else None
+    strings_added, unit_of_row = written.rows, decided_unit if written.rows else None
+    snapshot_id = written.snapshot_id
     recovered = False
-    if not added.rows and version == published and last is not None and lake.revision > revision:
+    if not written.rows and readable and last is not None and lake.revision > revision:
         current = _matches(run).current_snapshot()
         revision, strings_added, unit_of_row = lake.revision, lake.revision_rows, lake.revision_unit
         snapshot_id = current.snapshot_id if current else None
         recovered = True
     with connection.transaction():
-        record_unit(connection, run, partition_versions, results)
-        retired = (
-            registry.publish_match_version(connection, version) if version != published else None
-        )
+        record_unit(connection, run, partition_versions, written.results)
+        retired = registry.publish_match_version(connection, version) if not readable else None
         publication_id = registry.record_publication(
             connection,
             registry.Publication(
                 match_version=version,
                 bridge_revision=revision,
                 run_kind=registry.FULL if full else registry.INCREMENTAL,
-                read_through_version_id=read_through,
-                units_read=units_read,
+                read_through_version_id=read.read_through,
+                units_read=read.units,
                 strings_added=strings_added,
                 decisions=lake.by_decision,
                 pipeline_version=run.settings.pipeline_version,
@@ -672,14 +845,15 @@ def resolve(
                 lake_snapshot_id=snapshot_id,
                 detail={
                     "by_method": lake.by_method,
-                    "overrides_left_out": added.overrides_left_out,
+                    "overrides_left_out": written.overrides_left_out,
+                    "commits": written.commits,
                     **({"recovered_commit": True} if recovered else {}),
                 },
                 run_id=run.run_id,
             ),
         )
     return {
-        "status": "published" if version != published else "decided",
+        "status": "decided" if readable else "published",
         "match_version": version,
         "version_before": retired,
         "alias_snapshot_id": inputs.alias_snapshot_id,
@@ -687,14 +861,15 @@ def resolve(
         "decided_unit": unit_of_row,
         "bridge_revision": revision,
         "publication_id": publication_id,
-        "read_through_version_id": read_through,
-        "units_read": units_read,
-        "strings_read": len(written),
+        "read_through_version_id": read.read_through,
+        "units_read": read.units,
+        "strings_read": read.strings_read,
         "strings_added": strings_added,
-        "added_by_decision": {name: added.by_decision.get(name, 0) for name in DECISIONS},
+        "commits": written.commits,
+        "added_by_decision": {name: written.by_decision.get(name, 0) for name in DECISIONS},
         "decisions": lake.by_decision,
         "by_method": lake.by_method,
-        "overrides_left_out": added.overrides_left_out,
+        "overrides_left_out": written.overrides_left_out,
         "recovered_commit": recovered,
         "snapshot_id": snapshot_id,
         "evaluation": evaluation.summary(metrics),
@@ -713,16 +888,15 @@ def check_published(run: ErRun, connection: Connection) -> dict[str, Any]:
     if published is None:
         return {"match_version": None}
     last = registry.latest_publication(connection, published)
-    identifiers = version_rows(run, published, ("org_string_id",))["org_string_id"]
-    decided = set(identifiers.to_pylist())
+    decided = version_rows(run, published, ("org_string_id",))["org_string_id"].combine_chunks()
     news = strings_of_every_day(run)
     read_through = last.read_through_version_id if last else 0
     waiting = versions_above(connection, source=GDELT, table_name=GDELT_GKG_ORG, above=read_through)
     return {
         "match_version": published,
-        "strings_of_the_news": len(news),
-        "decisions": len(identifiers),
-        "strings_with_two_decisions": len(identifiers) - len(decided),
-        "strings_without_a_decision": sum(org_string_id(text) not in decided for text in news),
+        "strings_of_the_news": news.num_rows,
+        "decisions": len(decided),
+        "strings_with_two_decisions": len(decided) - pc.count_distinct(decided).as_py(),
+        "strings_without_a_decision": without_decision(news, decided).num_rows,
         "units_not_read_yet": len({(item.slot_date, item.slot_hour) for item in waiting}),
     }

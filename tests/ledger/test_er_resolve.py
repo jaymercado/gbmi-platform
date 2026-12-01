@@ -462,7 +462,7 @@ def test_a_change_of_a_seed_gives_a_new_version_which_decides_every_string(
         3,
     )
     # The 9 strings of the version before and the string of the new unit.
-    assert (second["strings_read"], second["strings_added"]) == (10, 10)
+    assert (second["strings_read"], second["strings_added"], second["commits"]) == (1, 10, 1)
     assert second["overrides_left_out"] == 1
     found = by_string(second["match_version"])
     assert (found["mattel"]["decision"], found["mattel"]["method"], found["mattel"]["cik"]) == (
@@ -609,6 +609,84 @@ def test_a_commit_which_a_stopped_run_left_without_a_record_is_recorded_by_the_n
         0,
         2,
     )
+
+
+def test_a_version_which_is_not_published_is_written_block_by_block(
+    world: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    connection = world["connection"]
+    build_aliases_task(promote=True)
+    monkeypatch.setattr(module, "BLOCK_ROWS", 3)
+
+    summary = resolve_task(MONDAY)
+
+    # 8 strings in blocks of 3: the first commit replaces the unit, two commits add to the unit.
+    assert (summary["strings_added"], summary["commits"], summary["decided_unit"]) == (8, 3, "full")
+    found = rows_of(summary["match_version"])
+    assert len(found) == 8 == len({row["org_string_id"] for row in found})
+    version = connection.execute(
+        "SELECT committed_rows, detail ->> 'commits', detail -> 'operations' "
+        "FROM ops.silver_partition WHERE source = 'er' AND table_name = 'er_org_match'"
+    ).fetchall()
+    assert version == [(8, "3", ["append"])]
+    # Each block has its checks: 6 results for each of the 3 commits.
+    count = connection.execute(
+        "SELECT count(*), count(*) FILTER (WHERE status = 'passed') FROM ops.dq_result "
+        "WHERE table_name = 'er_org_match'"
+    ).fetchone()
+    assert count == (18, 18)
+
+
+def test_a_stopped_block_wise_run_leaves_nothing_which_the_next_run_keeps_twice(
+    world: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    build_aliases_task(promote=True)
+    monkeypatch.setattr(module, "BLOCK_ROWS", 3)
+    real = module.append_unit
+    calls: list[int] = []
+
+    def stop_at_the_second_addition(*arguments: Any, **named: Any) -> Any:
+        calls.append(1)
+        if len(calls) == 2:
+            raise RuntimeError("the host stopped")
+        return real(*arguments, **named)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(module, "append_unit", stop_at_the_second_addition)
+        with pytest.raises(RuntimeError, match="the host stopped"):
+            resolve_task(MONDAY)
+    # Two blocks of the unit are in the lake, and no version is published.
+    assert len(rows_of()) == 6
+    assert registry.published_match_version(world["connection"]) is None
+
+    summary = resolve_task(MONDAY)
+
+    # The first block of the second run replaces the unit: no string has two rows.
+    assert (summary["status"], summary["strings_added"]) == ("published", 8)
+    found = rows_of(summary["match_version"])
+    assert len(found) == 8 == len({row["org_string_id"] for row in found})
+
+
+def test_a_run_takes_no_further_unit_when_the_new_strings_reach_the_cap(
+    world: dict[str, Any],
+) -> None:
+    connection = world["connection"]
+    build_aliases_task(promote=True)
+    resolve_task(MONDAY)
+    write_hour(connection, 9, ["Town Hall", "Village Board"])
+    write_hour(connection, 10, ["County Court"])
+    write_hour(connection, 11, ["Fire Brigade"])
+
+    first = resolve_task(MONDAY, max_strings=2)
+
+    # The first unit brings two new strings: the cap is reached, and the run stops there.
+    assert (first["units_read"], first["strings_added"]) == (1, 2)
+    second = resolve_task(MONDAY, max_strings=2)
+    # A unit is read whole: the next two units bring one string each.
+    assert (second["units_read"], second["strings_added"]) == (2, 2)
+    assert second["read_through_version_id"] > first["read_through_version_id"]
+    state = module.check_published(ErRun(settings=get_settings()), connection)
+    assert (state["strings_without_a_decision"], state["units_not_read_yet"]) == (0, 0)
 
 
 def test_the_blocks_of_a_run_give_the_decisions_of_one_block(world: dict[str, Any]) -> None:

@@ -24,10 +24,16 @@ from pyiceberg.exceptions import NoSuchTableError
 from pyiceberg.table import Table
 
 from gbmi.config import Settings
-from gbmi.core.checksum import content_checksum
+from gbmi.core.checksum import ContentChecksum
 from gbmi.core.clock import utc_now
 from gbmi.lake.catalog import ensure_silver_namespace, load_lake_catalog
-from gbmi.lake.commit import CommitResult, UnitOfWork, commit_with_retry, overwrite_scope
+from gbmi.lake.commit import (
+    CommitResult,
+    UnitOfWork,
+    append_scope,
+    commit_with_retry,
+    overwrite_scope,
+)
 from gbmi.lake.tables import create_er_table_if_missing
 from gbmi.ledger.db import Connection
 from gbmi.ledger.repository import fileset_hash
@@ -94,13 +100,25 @@ def commit_unit(run: ErRun, name: str, data: pa.Table, unit: UnitOfWork) -> Comm
     return commit_with_retry(lambda: run.catalog.load_table((run.namespace, name)), write)
 
 
+def append_unit(run: ErRun, name: str, data: pa.Table, unit: UnitOfWork) -> CommitResult:
+    """Add rows to one unit in one catalog commit, for a unit which no reader can see yet."""
+    run.table(name)
+
+    def write(fresh: Table) -> CommitResult:
+        return append_scope(
+            fresh, data, unit, run_id=run.run_id, pipeline_version=run.settings.pipeline_version
+        )
+
+    return commit_with_retry(lambda: run.catalog.load_table((run.namespace, name)), write)
+
+
 def unit_version(
     run: ErRun,
     *,
     name: str,
     feed: str,
     unit: UnitOfWork,
-    data: pa.Table,
+    checksum: ContentChecksum,
     result: CommitResult,
     inputs: Mapping[str, str],
     started: float,
@@ -108,18 +126,19 @@ def unit_version(
 ) -> PartitionVersion:
     """The partition version of one build of one unit.
 
-    ``inputs`` names what the build read, with a digest of the content of each input: equal
-    inputs give an equal ``fileset_hash``, as equal source files do for a GDELT unit.
+    ``checksum`` is the checksum of the rows which the build wrote. ``inputs`` names what the
+    build read, with a digest of the content of each input: equal inputs give an equal
+    ``fileset_hash``, as equal source files do for a GDELT unit.
     """
     return PartitionVersion(
         feed=feed,
         table_name=name,
         slot_date=None,
         slot_hour=None,
-        committed_rows=data.num_rows,
+        committed_rows=checksum.rows,
         file_count=len(inputs),
         fileset_hash=fileset_hash(inputs.items()),
-        content_digest=content_checksum(data).digest,
+        content_digest=checksum.digest,
         pipeline_version=run.settings.pipeline_version,
         commit_id=result.commit_id,
         snapshot_id=result.snapshot_id,

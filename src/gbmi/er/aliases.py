@@ -33,6 +33,7 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.compute as pc
 
+from gbmi.core.checksum import content_checksum
 from gbmi.core.text import normalise_text
 from gbmi.er.lake import FEED_ALIAS, ErRun, commit_unit, record_unit, unit_version
 from gbmi.er.normalise import base_form, strip_place_marker, word_count
@@ -493,7 +494,7 @@ def build_snapshot(
         name=REF_COMPANY_ALIAS,
         feed=FEED_ALIAS,
         unit=unit,
-        data=data,
+        checksum=content_checksum(data),
         result=result,
         inputs=inputs.digests(),
         started=started,

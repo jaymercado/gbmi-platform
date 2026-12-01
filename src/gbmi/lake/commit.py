@@ -358,6 +358,37 @@ def overwrite_scope(
     )
 
 
+def append_scope(
+    table: Table,
+    data: pa.Table,
+    unit: UnitOfWork,
+    *,
+    audit: Audit | None = None,
+    run_id: str | None = None,
+    pipeline_version: str | None = None,
+) -> CommitResult:
+    """Add ``data`` to one unit in one catalog commit; the rows which the unit holds stay.
+
+    For a unit which no reader can see yet. A writer which builds a large unit block by block
+    replaces the unit with the first block (``overwrite_scope``) and adds the other blocks, so
+    the writer never holds the whole unit in memory. The audit runs first, as for a
+    replacement.
+    """
+    unit.check(data)
+    if audit is not None:
+        audit(data)
+    commit_id, properties = _commit_properties(unit, run_id, pipeline_version)
+    previous = table.current_snapshot()
+    with table.transaction() as transaction:
+        transaction.append(
+            data.select([field.name for field in table.schema().fields]),
+            snapshot_properties=properties,
+        )
+    return _result(
+        table, unit, commit_id, previous.snapshot_id if previous else None, data.num_rows
+    )
+
+
 class DayFile:
     """One Parquet file with a whole day of a table, written batch by batch, then committed.
 
