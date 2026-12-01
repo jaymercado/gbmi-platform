@@ -34,7 +34,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import re
 import sys
 from collections import Counter
 from datetime import UTC, date, datetime
@@ -46,7 +45,7 @@ import pyarrow.compute as pc
 from pyiceberg.exceptions import NoSuchTableError
 
 from gbmi.config import get_settings
-from gbmi.core.text import normalise_text
+from gbmi.er.normalise import base_form, sec_name_norm
 from gbmi.lake.catalog import load_lake_catalog
 from gbmi.lake.commit import Unit
 from gbmi.lake.tables import GDELT_GKG_ORG, SEC_COMPANY_SNAPSHOT, SEC_FILING_INDEX
@@ -74,26 +73,6 @@ DEMO = {
 }
 ANNUAL_FORMS = frozenset({"10-K", "20-F", "40-F"})
 PERIODIC_FORMS = ANNUAL_FORMS | {"10-Q"}
-#: The words of a legal form at the end of a name of the SEC.
-LEGAL_FORMS = frozenset(
-    {
-        "inc",
-        "incorporated",
-        "corp",
-        "corporation",
-        "co",
-        "company",
-        "ltd",
-        "limited",
-        "plc",
-        "llc",
-        "lp",
-        "sa",
-        "ag",
-        "nv",
-        "se",
-    }
-)
 #: Names which are also common words: the news strings of such a name mean something else
 #: too often. Each entry was read in the result of a dry run; the value says why.
 COMMON_WORDS: dict[str, str] = {
@@ -102,17 +81,12 @@ COMMON_WORDS: dict[str, str] = {
     "oracle": "the name is a common word",
     "intel": "the name is a common short form of the word intelligence",
 }
-#: The SEC ends some names with a place between slashes: "MATTEL INC /DE/".
-_PLACE = re.compile(r"\s*[/\\][A-Za-z]{2,4}[/\\]?\s*$")
 _READABLE = (ObjectState.VERIFIED, ObjectState.LOADED)
 
 
 def alias(name: str) -> str:
     """The name of the SEC as a news string would write the name: no place, no legal form."""
-    words = normalise_text(_PLACE.sub("", name)).split()
-    while len(words) > 1 and words[-1] in LEGAL_FORMS:
-        words.pop()
-    return " ".join(words)
+    return base_form(sec_name_norm(name))
 
 
 def newest_snapshot(catalog: Any, namespace: str) -> tuple[date, dict[int, str]]:

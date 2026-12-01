@@ -7,6 +7,10 @@ partitioned by ``slot_date`` with the identity transform, and the partition spec
 The five SEC tables (week 3 plan 3.3) are source-shaped: one table for each kind of source
 file. Two are partitioned by a date, one by the company, two have no partition. Their rows
 carry the provenance columns without ``_slot_ts``, which belongs to GDELT.
+
+The tables of entity resolution (week 4 plan 3.3) are derived from silver tables and from
+seed files. ``ref_company_alias`` is partitioned by the alias snapshot; a row carries the
+provenance columns of the run, and no source file.
 """
 
 from __future__ import annotations
@@ -397,13 +401,45 @@ SEC_PARTITIONS: dict[str, str | None] = {
     SEC_XBRL_FACT: "cik",
 }
 
+# --- entity resolution (week 4 plan 3.3) ------------------------------------------------------
+
+REF_COMPANY_ALIAS = "ref_company_alias"
+
+#: One row for each alias of a company in one alias snapshot; key (``alias_snapshot_id``,
+#: ``alias_norm``, ``cik``, ``alias_type``); partitioned by ``alias_snapshot_id``; one snapshot
+#: is the unit.
+REF_COMPANY_ALIAS_SCHEMA = _schema(
+    [
+        ("alias_snapshot_id", StringType(), True),
+        ("alias_norm", StringType(), True),
+        ("cik", LongType(), True),
+        ("alias_type", StringType(), True),
+        ("alias_raw", StringType(), True),
+        ("alias_kind", StringType(), True),
+        ("source", StringType(), True),
+        ("is_ambiguous", BooleanType(), True),
+        ("ambiguity_reasons", StringType(), True),
+        ("valid_from", DateType(), False),
+        ("valid_to", DateType(), False),
+    ],
+    slot_ts=False,
+)
+
+#: The tables of entity resolution stand apart from the source-shaped tables.
+ER_SCHEMAS: dict[str, Schema] = {REF_COMPANY_ALIAS: REF_COMPANY_ALIAS_SCHEMA}
+ER_TABLE_KEYS: dict[str, tuple[str, ...]] = {
+    REF_COMPANY_ALIAS: ("alias_snapshot_id", "alias_norm", "cik", "alias_type"),
+}
+ER_PARTITIONS: dict[str, str | None] = {REF_COMPANY_ALIAS: "alias_snapshot_id"}
+
 # --- every silver table -----------------------------------------------------------------------
 
-ALL_SCHEMAS: dict[str, Schema] = {**SILVER_SCHEMAS, **SEC_SCHEMAS}
-ALL_TABLE_KEYS: dict[str, tuple[str, ...]] = {**TABLE_KEYS, **SEC_TABLE_KEYS}
+ALL_SCHEMAS: dict[str, Schema] = {**SILVER_SCHEMAS, **SEC_SCHEMAS, **ER_SCHEMAS}
+ALL_TABLE_KEYS: dict[str, tuple[str, ...]] = {**TABLE_KEYS, **SEC_TABLE_KEYS, **ER_TABLE_KEYS}
 PARTITIONS: dict[str, str | None] = {
     **dict.fromkeys(SILVER_SCHEMAS, PARTITION_COLUMN),
     **SEC_PARTITIONS,
+    **ER_PARTITIONS,
 }
 
 
@@ -411,6 +447,13 @@ def create_sec_table_if_missing(catalog: Catalog, namespace: str, name: str) -> 
     """Load one of the five SEC tables, creating it with its partition on first use."""
     return create_table_if_missing(
         catalog, namespace, name, SEC_SCHEMAS[name], partition_column=SEC_PARTITIONS[name]
+    )
+
+
+def create_er_table_if_missing(catalog: Catalog, namespace: str, name: str) -> Table:
+    """Load a table of entity resolution, creating it with its partition on first use."""
+    return create_table_if_missing(
+        catalog, namespace, name, ER_SCHEMAS[name], partition_column=ER_PARTITIONS[name]
     )
 
 

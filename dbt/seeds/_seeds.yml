@@ -64,3 +64,101 @@ seeds:
                 values:
                   - flow
                   - stock
+  - name: er_curated_alias
+    description: >
+      Curated aliases of the watchlist companies for entity resolution (week 4 plan 3.3): the
+      short name which the news uses, and brands and subsidiaries whose owner a public page
+      outside sec.gov confirms. gbmi er build-aliases reads the same file. A brand or a
+      subsidiary counts as a match of the parent company.
+    columns:
+      - name: alias
+        description: The alias as the news writes the name.
+        data_tests:
+          - not_null
+      - name: cik
+        description: Central Index Key of the company which the alias names.
+        data_tests:
+          - not_null
+      - name: alias_kind
+        description: short_name, brand or subsidiary.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - short_name
+                  - brand
+                  - subsidiary
+      - name: is_ambiguous
+        description: >
+          true when the news uses the alias mostly for another meaning: the exact stage of
+          the cascade then sends an equal string to the review queue.
+        data_tests:
+          - not_null
+      - name: valid_from
+        description: First day on which the alias belongs to the company; empty when no day is known.
+      - name: note
+        description: For a brand or a subsidiary, the page which confirms the owner and the day of the reading.
+      - name: added_on
+        description: Day on which the row joined the file.
+  - name: er_negative_list
+    description: >
+      Organisation strings which name no company (week 4 plan 3.3). The cascade rejects a
+      string of the list before any other stage. The list holds strings of the open side and
+      strings of the first gold sheet only.
+    columns:
+      - name: org_string_norm
+        description: The string in the normal form.
+        data_tests:
+          - not_null
+          - unique
+      - name: reason
+        description: place, public_body, generic_word or parsing_error.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - place
+                  - public_body
+                  - generic_word
+                  - parsing_error
+      - name: note
+        description: The full name of a cut string, or what the string is.
+      - name: added_on
+        description: Day on which the row joined the file.
+  - name: er_ambiguous_alias
+    description: >
+      Aliases which are also a common word or which name two organisations (week 4 plan 3.3).
+      The exact stage of the cascade never accepts a string which equals an alias of the list
+      without a review.
+    columns:
+      - name: alias_norm
+        description: The alias in the normal form.
+        data_tests:
+          - not_null
+          - unique
+      - name: reason
+        description: Why the alias is ambiguous.
+        data_tests:
+          - not_null
+      - name: added_on
+        description: Day on which the row joined the file.
+  - name: er_override
+    description: >
+      The decisions of the review rounds (blueprint 8.8; week 4 plan 3.3): one row for each
+      decision, in the order of the rounds. The latest row of a string is the decision in
+      force. The file holds no row before the first review round.
+    columns:
+      - name: org_string_norm
+        description: The string in the normal form.
+      - name: decision
+        description: accept or reject.
+      - name: cik
+        description: Central Index Key of the company for an accepted string; empty for a rejected string.
+      - name: reviewed_on
+        description: Day of the review round.
+      - name: queue_file
+        description: Name of the exported file of the review round.
+      - name: note
+        description: Free text of the review round.

@@ -17,6 +17,7 @@ import yaml
 from gbmi.lake.tables import (
     ALL_SCHEMAS,
     ALL_TABLE_KEYS,
+    ER_SCHEMAS,
     PARTITION_COLUMN,
     PARTITIONS,
     SEC_SCHEMAS,
@@ -39,6 +40,9 @@ def test_every_silver_table_has_a_contract_and_every_contract_a_table() -> None:
     assert set(ALL_SCHEMAS) == set(ALL_TABLE_KEYS) == set(PARTITIONS)
     assert len(SILVER_SCHEMAS) == 4 and len(SEC_SCHEMAS) == 5
     assert not set(SILVER_SCHEMAS) & set(SEC_SCHEMAS)
+    # The tables of entity resolution are a third group (week 4 plan 3.3).
+    assert set(ALL_SCHEMAS) == set(SILVER_SCHEMAS) | set(SEC_SCHEMAS) | set(ER_SCHEMAS)
+    assert not set(ER_SCHEMAS) & (set(SILVER_SCHEMAS) | set(SEC_SCHEMAS))
 
 
 @pytest.mark.parametrize("table", sorted(ALL_SCHEMAS))
@@ -84,6 +88,8 @@ def test_the_partition_of_each_table() -> None:
         "sec_filing_detail": None,
         "sec_xbrl_fact": "cik",  # week 3 plan, change C15
     }
+    # One partition for each alias snapshot: a commit replaces one snapshot as a whole.
+    assert PARTITIONS["ref_company_alias"] == "alias_snapshot_id"
 
 
 def test_every_table_carries_the_provenance_columns_and_a_list_is_never_null() -> None:

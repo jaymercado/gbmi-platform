@@ -1,0 +1,3015 @@
+{
+  "profiled_at": "2026-12-01T04:29:52+00:00",
+  "window": [
+    "2026-10-26",
+    "2026-11-24"
+  ],
+  "days": 30,
+  "days_with_rows": 30,
+  "rows": 6608297,
+  "rows_of_the_open_side": 3501091,
+  "strings_of_the_open_side": 408967,
+  "gold_sheet_strings_of_the_open_side": 88,
+  "strings": [
+    {
+      "rank": 1,
+      "org_string_norm": "united states",
+      "documents": 205183,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 2,
+      "org_string_norm": "instagram",
+      "documents": 79422,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 3,
+      "org_string_norm": "associated press",
+      "documents": 79055,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 4,
+      "org_string_norm": "google",
+      "documents": 66765,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 5,
+      "org_string_norm": "australian associated",
+      "documents": 53658,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 6,
+      "org_string_norm": "facebook",
+      "documents": 49884,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 7,
+      "org_string_norm": "nvidia",
+      "documents": 49300,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 8,
+      "org_string_norm": "supreme court",
+      "documents": 41519,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 9,
+      "org_string_norm": "nasdaq",
+      "documents": 34433,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 10,
+      "org_string_norm": "cnn",
+      "documents": 33074,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 11,
+      "org_string_norm": "microsoft",
+      "documents": 32206,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 12,
+      "org_string_norm": "netflix",
+      "documents": 25454,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 13,
+      "org_string_norm": "terms of service",
+      "documents": 21948,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 14,
+      "org_string_norm": "aviation administration",
+      "documents": 19705,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 15,
+      "org_string_norm": "young",
+      "documents": 16977,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 16,
+      "org_string_norm": "department of justice",
+      "documents": 14601,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 17,
+      "org_string_norm": "exchange commission",
+      "documents": 13340,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 18,
+      "org_string_norm": "bloomberg",
+      "documents": 12200,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 19,
+      "org_string_norm": "xinhua",
+      "documents": 10511,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 20,
+      "org_string_norm": "drug administration",
+      "documents": 10509,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 21,
+      "org_string_norm": "walmart",
+      "documents": 10232,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 22,
+      "org_string_norm": "new york post",
+      "documents": 8896,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 23,
+      "org_string_norm": "national weather service",
+      "documents": 8272,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 24,
+      "org_string_norm": "city council",
+      "documents": 8114,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 25,
+      "org_string_norm": "world bank",
+      "documents": 7263,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 26,
+      "org_string_norm": "mcdonald",
+      "documents": 6953,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 27,
+      "org_string_norm": "news network",
+      "documents": 6887,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 28,
+      "org_string_norm": "samsung",
+      "documents": 6527,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 29,
+      "org_string_norm": "national transportation safety board",
+      "documents": 6155,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 30,
+      "org_string_norm": "oval office",
+      "documents": 6104,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 31,
+      "org_string_norm": "al jazeera",
+      "documents": 6075,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 32,
+      "org_string_norm": "newsfile corp",
+      "documents": 5998,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 33,
+      "org_string_norm": "democratic senate",
+      "documents": 5809,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 34,
+      "org_string_norm": "centers for disease",
+      "documents": 5709,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 35,
+      "org_string_norm": "department of health",
+      "documents": 5687,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 36,
+      "org_string_norm": "champions league",
+      "documents": 5203,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 37,
+      "org_string_norm": "morgan stanley",
+      "documents": 5172,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 38,
+      "org_string_norm": "election commission",
+      "documents": 5145,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 39,
+      "org_string_norm": "national security",
+      "documents": 4985,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 40,
+      "org_string_norm": "boeing",
+      "documents": 4668,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 41,
+      "org_string_norm": "cox media group",
+      "documents": 4625,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 42,
+      "org_string_norm": "university of california",
+      "documents": 4597,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 43,
+      "org_string_norm": "intel",
+      "documents": 4412,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 44,
+      "org_string_norm": "detroit lions",
+      "documents": 4304,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 45,
+      "org_string_norm": "bharatiya janata party",
+      "documents": 4303,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 46,
+      "org_string_norm": "commerce department",
+      "documents": 4210,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 47,
+      "org_string_norm": "barclays",
+      "documents": 4155,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 48,
+      "org_string_norm": "foreign affairs",
+      "documents": 4089,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 49,
+      "org_string_norm": "senate democrats",
+      "documents": 4080,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 50,
+      "org_string_norm": "morgan",
+      "documents": 3948,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 51,
+      "org_string_norm": "home office",
+      "documents": 3797,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 52,
+      "org_string_norm": "senate republicans",
+      "documents": 3717,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 53,
+      "org_string_norm": "chevron",
+      "documents": 3706,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 54,
+      "org_string_norm": "environmental protection agency",
+      "documents": 3579,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 55,
+      "org_string_norm": "venture exchange",
+      "documents": 3508,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 56,
+      "org_string_norm": "senate minority leader chuck schumer",
+      "documents": 3506,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 57,
+      "org_string_norm": "securities exchange commission",
+      "documents": 3425,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 58,
+      "org_string_norm": "pew research center",
+      "documents": 3417,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 59,
+      "org_string_norm": "republican national committee",
+      "documents": 3373,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 60,
+      "org_string_norm": "wells fargo",
+      "documents": 3336,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 61,
+      "org_string_norm": "european parliament",
+      "documents": 3276,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 62,
+      "org_string_norm": "ryanair",
+      "documents": 3172,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 63,
+      "org_string_norm": "sheriff office",
+      "documents": 3115,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 64,
+      "org_string_norm": "international energy agency",
+      "documents": 3101,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 65,
+      "org_string_norm": "discovery company",
+      "documents": 3086,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 66,
+      "org_string_norm": "republican senate",
+      "documents": 3035,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 67,
+      "org_string_norm": "anthony",
+      "documents": 2955,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 68,
+      "org_string_norm": "union home",
+      "documents": 2954,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 69,
+      "org_string_norm": "texas senate",
+      "documents": 2880,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 70,
+      "org_string_norm": "ferrari",
+      "documents": 2857,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 71,
+      "org_string_norm": "central elections committee",
+      "documents": 2842,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 72,
+      "org_string_norm": "office for national statistics",
+      "documents": 2801,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 73,
+      "org_string_norm": "zacks research",
+      "documents": 2789,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 74,
+      "org_string_norm": "ministry of health",
+      "documents": 2752,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 75,
+      "org_string_norm": "ministry of foreign affairs",
+      "documents": 2717,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 76,
+      "org_string_norm": "regulation services provider",
+      "documents": 2650,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 77,
+      "org_string_norm": "harvard university",
+      "documents": 2629,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 78,
+      "org_string_norm": "district court",
+      "documents": 2597,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 79,
+      "org_string_norm": "environment agency",
+      "documents": 2597,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 80,
+      "org_string_norm": "u s senate",
+      "documents": 2580,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 81,
+      "org_string_norm": "new york stock exchange",
+      "documents": 2546,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 82,
+      "org_string_norm": "morris",
+      "documents": 2543,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 83,
+      "org_string_norm": "police department",
+      "documents": 2543,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 84,
+      "org_string_norm": "tommy",
+      "documents": 2534,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 85,
+      "org_string_norm": "un security council",
+      "documents": 2503,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 86,
+      "org_string_norm": "ministry of defence",
+      "documents": 2452,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 87,
+      "org_string_norm": "national oceanic",
+      "documents": 2450,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 88,
+      "org_string_norm": "ministry of external affairs",
+      "documents": 2403,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 89,
+      "org_string_norm": "supreme court on",
+      "documents": 2403,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 90,
+      "org_string_norm": "academy award",
+      "documents": 2396,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 91,
+      "org_string_norm": "eli lilly",
+      "documents": 2354,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 92,
+      "org_string_norm": "royal shakespeare company",
+      "documents": 2348,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 93,
+      "org_string_norm": "samsung electronics",
+      "documents": 2324,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 94,
+      "org_string_norm": "men referral service",
+      "documents": 2317,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 95,
+      "org_string_norm": "columbia university",
+      "documents": 2299,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 96,
+      "org_string_norm": "royal navy",
+      "documents": 2254,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 97,
+      "org_string_norm": "information technology",
+      "documents": 2243,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 98,
+      "org_string_norm": "salvation army",
+      "documents": 2230,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 99,
+      "org_string_norm": "us state department",
+      "documents": 2215,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 100,
+      "org_string_norm": "chinese communist party",
+      "documents": 2174,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 101,
+      "org_string_norm": "free articleexplore premium services",
+      "documents": 2165,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 102,
+      "org_string_norm": "exchange online",
+      "documents": 2163,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 103,
+      "org_string_norm": "pan american health organization",
+      "documents": 2112,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 104,
+      "org_string_norm": "australian bureau of statistics",
+      "documents": 2097,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 105,
+      "org_string_norm": "christie",
+      "documents": 2080,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 106,
+      "org_string_norm": "delta air lines",
+      "documents": 2066,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 107,
+      "org_string_norm": "ministry of education",
+      "documents": 2061,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 108,
+      "org_string_norm": "golden state warriors",
+      "documents": 2051,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 109,
+      "org_string_norm": "new york knicks",
+      "documents": 2048,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 110,
+      "org_string_norm": "ticketmaster",
+      "documents": 2039,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 111,
+      "org_string_norm": "department of defense",
+      "documents": 2038,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 112,
+      "org_string_norm": "internet service provider",
+      "documents": 2021,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 113,
+      "org_string_norm": "nations league",
+      "documents": 2015,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 114,
+      "org_string_norm": "amnesty international",
+      "documents": 1986,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 115,
+      "org_string_norm": "treasury department",
+      "documents": 1973,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 116,
+      "org_string_norm": "washington post",
+      "documents": 1968,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 117,
+      "org_string_norm": "jpmorgan chase co",
+      "documents": 1958,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 118,
+      "org_string_norm": "national insurance",
+      "documents": 1936,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 119,
+      "org_string_norm": "china international import expo",
+      "documents": 1929,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 120,
+      "org_string_norm": "york police department",
+      "documents": 1917,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 121,
+      "org_string_norm": "human rights watch",
+      "documents": 1909,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 122,
+      "org_string_norm": "recording academy",
+      "documents": 1898,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 123,
+      "org_string_norm": "yougov",
+      "documents": 1879,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 124,
+      "org_string_norm": "euronext",
+      "documents": 1857,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 125,
+      "org_string_norm": "democratic national committee",
+      "documents": 1850,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 126,
+      "org_string_norm": "african union",
+      "documents": 1836,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 127,
+      "org_string_norm": "harpercollins",
+      "documents": 1814,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 128,
+      "org_string_norm": "aaron",
+      "documents": 1810,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 129,
+      "org_string_norm": "board of trustees",
+      "documents": 1803,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 130,
+      "org_string_norm": "security administration",
+      "documents": 1800,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 131,
+      "org_string_norm": "red bull",
+      "documents": 1789,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 132,
+      "org_string_norm": "senate banking committee",
+      "documents": 1769,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 133,
+      "org_string_norm": "democrats in congress",
+      "documents": 1763,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 134,
+      "org_string_norm": "deloitte",
+      "documents": 1748,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 135,
+      "org_string_norm": "american league",
+      "documents": 1739,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 136,
+      "org_string_norm": "morrison",
+      "documents": 1725,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 137,
+      "org_string_norm": "canadian press on",
+      "documents": 1720,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 138,
+      "org_string_norm": "oklahoma city thunder",
+      "documents": 1715,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 139,
+      "org_string_norm": "british army",
+      "documents": 1704,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 140,
+      "org_string_norm": "westpac",
+      "documents": 1689,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 141,
+      "org_string_norm": "america corp",
+      "documents": 1682,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 142,
+      "org_string_norm": "oversight committee",
+      "documents": 1667,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 143,
+      "org_string_norm": "ymca",
+      "documents": 1666,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 144,
+      "org_string_norm": "democrat party",
+      "documents": 1656,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 145,
+      "org_string_norm": "michelin",
+      "documents": 1646,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 146,
+      "org_string_norm": "blackrock",
+      "documents": 1636,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 147,
+      "org_string_norm": "alaska supreme court",
+      "documents": 1600,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 148,
+      "org_string_norm": "canadian armed",
+      "documents": 1589,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 149,
+      "org_string_norm": "iowa army ammunition plant",
+      "documents": 1585,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 150,
+      "org_string_norm": "michigan democratic senate",
+      "documents": 1585,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 151,
+      "org_string_norm": "national intelligence jay clayton",
+      "documents": 1583,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 152,
+      "org_string_norm": "eric church",
+      "documents": 1570,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 153,
+      "org_string_norm": "pepsico",
+      "documents": 1566,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 154,
+      "org_string_norm": "republicans in congress",
+      "documents": 1561,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 155,
+      "org_string_norm": "nigeria democratic congress",
+      "documents": 1560,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 156,
+      "org_string_norm": "kennedy center",
+      "documents": 1537,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 157,
+      "org_string_norm": "chicago bears",
+      "documents": 1510,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 158,
+      "org_string_norm": "qualcomm",
+      "documents": 1504,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 159,
+      "org_string_norm": "entertainment weekly",
+      "documents": 1499,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 160,
+      "org_string_norm": "jetblue",
+      "documents": 1498,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 161,
+      "org_string_norm": "congress on",
+      "documents": 1492,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 162,
+      "org_string_norm": "market committee",
+      "documents": 1489,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 163,
+      "org_string_norm": "american express",
+      "documents": 1477,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 164,
+      "org_string_norm": "lilly endowment inc",
+      "documents": 1472,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 165,
+      "org_string_norm": "emirates",
+      "documents": 1462,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 166,
+      "org_string_norm": "british airways",
+      "documents": 1451,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 167,
+      "org_string_norm": "infosys",
+      "documents": 1446,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 168,
+      "org_string_norm": "national capital planning commission",
+      "documents": 1437,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 169,
+      "org_string_norm": "indian army",
+      "documents": 1419,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 170,
+      "org_string_norm": "university of texas at austin",
+      "documents": 1418,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 171,
+      "org_string_norm": "constitutional court",
+      "documents": 1413,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 172,
+      "org_string_norm": "news service",
+      "documents": 1408,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 173,
+      "org_string_norm": "airbus",
+      "documents": 1404,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 174,
+      "org_string_norm": "centers for medicare medicaid services",
+      "documents": 1397,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 175,
+      "org_string_norm": "university of florida",
+      "documents": 1396,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 176,
+      "org_string_norm": "american heart association",
+      "documents": 1391,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 177,
+      "org_string_norm": "us navy",
+      "documents": 1391,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 178,
+      "org_string_norm": "amtrak",
+      "documents": 1377,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 179,
+      "org_string_norm": "braun",
+      "documents": 1377,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 180,
+      "org_string_norm": "international crisis group",
+      "documents": 1374,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 181,
+      "org_string_norm": "pinterest",
+      "documents": 1357,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 182,
+      "org_string_norm": "senate majority leader",
+      "documents": 1351,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 183,
+      "org_string_norm": "indian navy",
+      "documents": 1349,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 184,
+      "org_string_norm": "traffic safety administration",
+      "documents": 1344,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 185,
+      "org_string_norm": "national police",
+      "documents": 1341,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 186,
+      "org_string_norm": "boston college",
+      "documents": 1336,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 187,
+      "org_string_norm": "yale university",
+      "documents": 1333,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 188,
+      "org_string_norm": "corporate communications",
+      "documents": 1320,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 189,
+      "org_string_norm": "congressional budget office",
+      "documents": 1312,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 190,
+      "org_string_norm": "verizon",
+      "documents": 1309,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 191,
+      "org_string_norm": "senate on",
+      "documents": 1303,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 192,
+      "org_string_norm": "brazil supreme court",
+      "documents": 1292,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 193,
+      "org_string_norm": "big news network",
+      "documents": 1289,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 194,
+      "org_string_norm": "dartmouth college",
+      "documents": 1289,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 195,
+      "org_string_norm": "iran supreme national security council",
+      "documents": 1287,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 196,
+      "org_string_norm": "wells fargo company",
+      "documents": 1282,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 197,
+      "org_string_norm": "memphis grizzlies",
+      "documents": 1271,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 198,
+      "org_string_norm": "district attorney office",
+      "documents": 1267,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 199,
+      "org_string_norm": "fox sports",
+      "documents": 1264,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 200,
+      "org_string_norm": "georgetown university",
+      "documents": 1250,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 201,
+      "org_string_norm": "australian federal police",
+      "documents": 1244,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 202,
+      "org_string_norm": "marks spencer",
+      "documents": 1240,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 203,
+      "org_string_norm": "revenue service",
+      "documents": 1233,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 204,
+      "org_string_norm": "apple app",
+      "documents": 1232,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 205,
+      "org_string_norm": "southwest airlines",
+      "documents": 1225,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 206,
+      "org_string_norm": "department of veterans affairs",
+      "documents": 1219,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 207,
+      "org_string_norm": "gibson",
+      "documents": 1217,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 208,
+      "org_string_norm": "monetary policy committee",
+      "documents": 1215,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 209,
+      "org_string_norm": "scotiabank",
+      "documents": 1214,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 210,
+      "org_string_norm": "union territories",
+      "documents": 1213,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 211,
+      "org_string_norm": "civil rights division",
+      "documents": 1212,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 212,
+      "org_string_norm": "investments commission",
+      "documents": 1212,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 213,
+      "org_string_norm": "us supreme court",
+      "documents": 1212,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 214,
+      "org_string_norm": "anadolu agency",
+      "documents": 1208,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 215,
+      "org_string_norm": "california supreme court",
+      "documents": 1199,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 216,
+      "org_string_norm": "university of maryland",
+      "documents": 1198,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 217,
+      "org_string_norm": "peoples democratic party",
+      "documents": 1194,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 218,
+      "org_string_norm": "michigan state university",
+      "documents": 1189,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 219,
+      "org_string_norm": "mental health",
+      "documents": 1184,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 220,
+      "org_string_norm": "central committee",
+      "documents": 1182,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 221,
+      "org_string_norm": "university of virginia",
+      "documents": 1181,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 222,
+      "org_string_norm": "nissan",
+      "documents": 1173,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 223,
+      "org_string_norm": "us department of justice",
+      "documents": 1171,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 224,
+      "org_string_norm": "national bank",
+      "documents": 1154,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 225,
+      "org_string_norm": "planning commission",
+      "documents": 1149,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 226,
+      "org_string_norm": "ukraine state emergency service",
+      "documents": 1149,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 227,
+      "org_string_norm": "high school",
+      "documents": 1145,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 228,
+      "org_string_norm": "university of washington",
+      "documents": 1123,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 229,
+      "org_string_norm": "team united states",
+      "documents": 1113,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 230,
+      "org_string_norm": "accenture",
+      "documents": 1112,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 231,
+      "org_string_norm": "adm",
+      "documents": 1102,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 232,
+      "org_string_norm": "goldman sachs group",
+      "documents": 1100,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 233,
+      "org_string_norm": "martin property group",
+      "documents": 1100,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 234,
+      "org_string_norm": "southwark crown court on",
+      "documents": 1100,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 235,
+      "org_string_norm": "ap fund for journalism",
+      "documents": 1087,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 236,
+      "org_string_norm": "whole foods",
+      "documents": 1085,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 237,
+      "org_string_norm": "pfizer",
+      "documents": 1079,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 238,
+      "org_string_norm": "volvo",
+      "documents": 1078,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 239,
+      "org_string_norm": "essex police",
+      "documents": 1074,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 240,
+      "org_string_norm": "health department",
+      "documents": 1070,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 241,
+      "org_string_norm": "rural development",
+      "documents": 1068,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 242,
+      "org_string_norm": "palestinian authority",
+      "documents": 1067,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 243,
+      "org_string_norm": "york mellon corp",
+      "documents": 1062,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 244,
+      "org_string_norm": "labor party",
+      "documents": 1059,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 245,
+      "org_string_norm": "berkshire hathaway",
+      "documents": 1058,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 246,
+      "org_string_norm": "dodge",
+      "documents": 1056,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 247,
+      "org_string_norm": "tata steel",
+      "documents": 1051,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 248,
+      "org_string_norm": "massachusetts institute of technology",
+      "documents": 1050,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 249,
+      "org_string_norm": "iowa environmental council",
+      "documents": 1049,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 250,
+      "org_string_norm": "gulf cooperation council",
+      "documents": 1048,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 251,
+      "org_string_norm": "gucci",
+      "documents": 1044,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 252,
+      "org_string_norm": "library of congress",
+      "documents": 1043,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 253,
+      "org_string_norm": "senate finance committee",
+      "documents": 1040,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 254,
+      "org_string_norm": "joy division",
+      "documents": 1033,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 255,
+      "org_string_norm": "senate democrat",
+      "documents": 1029,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 256,
+      "org_string_norm": "rutgers university",
+      "documents": 1026,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 257,
+      "org_string_norm": "ohio state university",
+      "documents": 1024,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 258,
+      "org_string_norm": "central bureau of investigation",
+      "documents": 1019,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 259,
+      "org_string_norm": "awami league",
+      "documents": 1018,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 260,
+      "org_string_norm": "saudi aramco",
+      "documents": 1016,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 261,
+      "org_string_norm": "ambulance service",
+      "documents": 1015,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 262,
+      "org_string_norm": "exchange board of india",
+      "documents": 1014,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 263,
+      "org_string_norm": "british heart foundation",
+      "documents": 1013,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 264,
+      "org_string_norm": "american israel public affairs committee",
+      "documents": 1007,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 265,
+      "org_string_norm": "prada",
+      "documents": 1006,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 266,
+      "org_string_norm": "atlanta braves",
+      "documents": 1002,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 267,
+      "org_string_norm": "texas a m university",
+      "documents": 993,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 268,
+      "org_string_norm": "reliance industries",
+      "documents": 988,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 269,
+      "org_string_norm": "us air",
+      "documents": 978,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 270,
+      "org_string_norm": "opportunity party",
+      "documents": 976,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 271,
+      "org_string_norm": "suzuki",
+      "documents": 974,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 272,
+      "org_string_norm": "university of toronto",
+      "documents": 974,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 273,
+      "org_string_norm": "university of cambridge",
+      "documents": 972,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 274,
+      "org_string_norm": "national mall",
+      "documents": 966,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 275,
+      "org_string_norm": "novo nordisk",
+      "documents": 965,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 276,
+      "org_string_norm": "boston university",
+      "documents": 958,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 277,
+      "org_string_norm": "finnair",
+      "documents": 948,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 278,
+      "org_string_norm": "adidas",
+      "documents": 943,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 279,
+      "org_string_norm": "american academy of pediatrics",
+      "documents": 943,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 280,
+      "org_string_norm": "centers for medicare",
+      "documents": 943,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 281,
+      "org_string_norm": "blackwell",
+      "documents": 935,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 282,
+      "org_string_norm": "softbank group",
+      "documents": 934,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 283,
+      "org_string_norm": "members of parliament",
+      "documents": 933,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 284,
+      "org_string_norm": "oregon state police",
+      "documents": 932,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 285,
+      "org_string_norm": "national hurricane center",
+      "documents": 931,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 286,
+      "org_string_norm": "iran foreign ministry",
+      "documents": 930,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 287,
+      "org_string_norm": "transportation department",
+      "documents": 930,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 288,
+      "org_string_norm": "chase center",
+      "documents": 927,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 289,
+      "org_string_norm": "softbank",
+      "documents": 925,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 290,
+      "org_string_norm": "russian foreign ministry",
+      "documents": 921,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 291,
+      "org_string_norm": "country duo group performance",
+      "documents": 920,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 292,
+      "org_string_norm": "fender",
+      "documents": 920,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 293,
+      "org_string_norm": "arizona state university",
+      "documents": 913,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 294,
+      "org_string_norm": "indian air",
+      "documents": 892,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 295,
+      "org_string_norm": "ministry of culture",
+      "documents": 890,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 296,
+      "org_string_norm": "university of melbourne",
+      "documents": 890,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 297,
+      "org_string_norm": "biden administration",
+      "documents": 887,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 298,
+      "org_string_norm": "national party",
+      "documents": 885,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 299,
+      "org_string_norm": "national conference of state legislatures",
+      "documents": 883,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 300,
+      "org_string_norm": "russia defence ministry",
+      "documents": 879,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 301,
+      "org_string_norm": "american petroleum institute",
+      "documents": 874,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 302,
+      "org_string_norm": "senate appropriations committee",
+      "documents": 874,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 303,
+      "org_string_norm": "caterpillar",
+      "documents": 871,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 304,
+      "org_string_norm": "us district court",
+      "documents": 869,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 305,
+      "org_string_norm": "council of ministers",
+      "documents": 864,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 306,
+      "org_string_norm": "university of sydney",
+      "documents": 864,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 307,
+      "org_string_norm": "national republican senatorial committee",
+      "documents": 862,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 308,
+      "org_string_norm": "university of southern california",
+      "documents": 862,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 309,
+      "org_string_norm": "friendly",
+      "documents": 858,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 310,
+      "org_string_norm": "national stock exchange",
+      "documents": 855,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 311,
+      "org_string_norm": "a home office",
+      "documents": 851,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 312,
+      "org_string_norm": "glock",
+      "documents": 851,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 313,
+      "org_string_norm": "nigeria police",
+      "documents": 851,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 314,
+      "org_string_norm": "bureau of prisons",
+      "documents": 848,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 315,
+      "org_string_norm": "national post",
+      "documents": 847,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 316,
+      "org_string_norm": "eaton",
+      "documents": 845,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 317,
+      "org_string_norm": "co fermanagh",
+      "documents": 843,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 318,
+      "org_string_norm": "marvel comics",
+      "documents": 843,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 319,
+      "org_string_norm": "department of labor",
+      "documents": 842,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 320,
+      "org_string_norm": "house of assembly",
+      "documents": 838,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 321,
+      "org_string_norm": "crown court",
+      "documents": 834,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 322,
+      "org_string_norm": "kentucky state police",
+      "documents": 829,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 323,
+      "org_string_norm": "united express",
+      "documents": 827,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 324,
+      "org_string_norm": "end fuel poverty coalition",
+      "documents": 826,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 325,
+      "org_string_norm": "harvard center",
+      "documents": 824,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 326,
+      "org_string_norm": "national economic council",
+      "documents": 819,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 327,
+      "org_string_norm": "needham company",
+      "documents": 818,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 328,
+      "org_string_norm": "johns hopkins university",
+      "documents": 817,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 329,
+      "org_string_norm": "facts data team",
+      "documents": 810,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 330,
+      "org_string_norm": "chili",
+      "documents": 809,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 331,
+      "org_string_norm": "vodafone",
+      "documents": 803,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 332,
+      "org_string_norm": "national democratic congress",
+      "documents": 802,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 333,
+      "org_string_norm": "alliance party",
+      "documents": 796,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 334,
+      "org_string_norm": "appropriations committee",
+      "documents": 796,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 335,
+      "org_string_norm": "cabinet office",
+      "documents": 793,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 336,
+      "org_string_norm": "consumer financial protection bureau",
+      "documents": 790,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 337,
+      "org_string_norm": "house ethics committee",
+      "documents": 789,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 338,
+      "org_string_norm": "experian",
+      "documents": 788,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 339,
+      "org_string_norm": "tennessee department of correction",
+      "documents": 785,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 340,
+      "org_string_norm": "house intelligence committee",
+      "documents": 784,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 341,
+      "org_string_norm": "rural affairs",
+      "documents": 780,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 342,
+      "org_string_norm": "army sustainment",
+      "documents": 778,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 343,
+      "org_string_norm": "fairfax county police department",
+      "documents": 778,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 344,
+      "org_string_norm": "department of correction",
+      "documents": 775,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 345,
+      "org_string_norm": "parliament hill",
+      "documents": 774,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 346,
+      "org_string_norm": "carolina state university",
+      "documents": 772,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 347,
+      "org_string_norm": "african national congress",
+      "documents": 771,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 348,
+      "org_string_norm": "national australia bank",
+      "documents": 771,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 349,
+      "org_string_norm": "patriotic party",
+      "documents": 770,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 350,
+      "org_string_norm": "blackrock inc",
+      "documents": 765,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 351,
+      "org_string_norm": "wolfe research",
+      "documents": 765,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 352,
+      "org_string_norm": "national congress",
+      "documents": 764,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 353,
+      "org_string_norm": "securities class action services",
+      "documents": 764,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 354,
+      "org_string_norm": "world trade center",
+      "documents": 763,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 355,
+      "org_string_norm": "university of british columbia",
+      "documents": 762,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 356,
+      "org_string_norm": "council of the european union",
+      "documents": 757,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 357,
+      "org_string_norm": "forest service",
+      "documents": 757,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 358,
+      "org_string_norm": "university of delaware",
+      "documents": 757,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 359,
+      "org_string_norm": "kodak",
+      "documents": 754,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 360,
+      "org_string_norm": "gamers",
+      "documents": 752,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 361,
+      "org_string_norm": "ohio senate",
+      "documents": 750,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 362,
+      "org_string_norm": "king college london",
+      "documents": 747,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 363,
+      "org_string_norm": "national republican congressional committee",
+      "documents": 747,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 364,
+      "org_string_norm": "then energy",
+      "documents": 743,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 365,
+      "org_string_norm": "greenpeace",
+      "documents": 741,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 366,
+      "org_string_norm": "foley",
+      "documents": 739,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 367,
+      "org_string_norm": "department of public safety",
+      "documents": 737,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 368,
+      "org_string_norm": "national geographic",
+      "documents": 736,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 369,
+      "org_string_norm": "russia ministry of defense",
+      "documents": 730,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 370,
+      "org_string_norm": "energy networks association",
+      "documents": 729,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 371,
+      "org_string_norm": "union budget",
+      "documents": 728,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 372,
+      "org_string_norm": "international committee of the red cross",
+      "documents": 727,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 373,
+      "org_string_norm": "united nations convention",
+      "documents": 723,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 374,
+      "org_string_norm": "farm bureau",
+      "documents": 722,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 375,
+      "org_string_norm": "pima county sheriff department",
+      "documents": 721,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 376,
+      "org_string_norm": "los angeles county fire department",
+      "documents": 720,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 377,
+      "org_string_norm": "international financial reporting standards",
+      "documents": 719,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 378,
+      "org_string_norm": "confederation of british industry",
+      "documents": 716,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 379,
+      "org_string_norm": "companies house",
+      "documents": 711,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 380,
+      "org_string_norm": "american enterprise institute",
+      "documents": 708,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 381,
+      "org_string_norm": "dimensional fund advisors",
+      "documents": 708,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 382,
+      "org_string_norm": "party of china",
+      "documents": 706,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 383,
+      "org_string_norm": "israel institute for national security",
+      "documents": 704,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 384,
+      "org_string_norm": "international maritime organization",
+      "documents": 703,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 385,
+      "org_string_norm": "exxon",
+      "documents": 702,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 386,
+      "org_string_norm": "people party",
+      "documents": 701,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 387,
+      "org_string_norm": "mitsubishi",
+      "documents": 698,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 388,
+      "org_string_norm": "rolex",
+      "documents": 695,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 389,
+      "org_string_norm": "whole foods market",
+      "documents": 695,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 390,
+      "org_string_norm": "ontario provincial police",
+      "documents": 694,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 391,
+      "org_string_norm": "tata group",
+      "documents": 694,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 392,
+      "org_string_norm": "republican congress",
+      "documents": 693,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 393,
+      "org_string_norm": "ronald reagan washington national airport",
+      "documents": 692,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 394,
+      "org_string_norm": "national intelligence",
+      "documents": 691,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 395,
+      "org_string_norm": "harvard medical school",
+      "documents": 690,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 396,
+      "org_string_norm": "common table group",
+      "documents": 688,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 397,
+      "org_string_norm": "palo alto networks",
+      "documents": 685,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 398,
+      "org_string_norm": "public works department",
+      "documents": 685,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 399,
+      "org_string_norm": "congressional research service",
+      "documents": 681,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 400,
+      "org_string_norm": "national death index",
+      "documents": 681,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 401,
+      "org_string_norm": "tammany parish sheriff office",
+      "documents": 681,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 402,
+      "org_string_norm": "national crime information center",
+      "documents": 679,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 403,
+      "org_string_norm": "united nations development programme",
+      "documents": 678,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 404,
+      "org_string_norm": "telemundo",
+      "documents": 677,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 405,
+      "org_string_norm": "sports illustrated",
+      "documents": 675,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 406,
+      "org_string_norm": "walt disney",
+      "documents": 674,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 407,
+      "org_string_norm": "coastguard agency",
+      "documents": 673,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 408,
+      "org_string_norm": "propulsion laboratory",
+      "documents": 673,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 409,
+      "org_string_norm": "co louth",
+      "documents": 672,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 410,
+      "org_string_norm": "alphabet inc",
+      "documents": 671,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 411,
+      "org_string_norm": "first baptist church",
+      "documents": 669,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 412,
+      "org_string_norm": "douglas county sheriff office",
+      "documents": 668,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 413,
+      "org_string_norm": "indiana university",
+      "documents": 668,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 414,
+      "org_string_norm": "national pharmacy association",
+      "documents": 668,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 415,
+      "org_string_norm": "purdue university",
+      "documents": 667,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 416,
+      "org_string_norm": "texas department of public safety",
+      "documents": 666,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 417,
+      "org_string_norm": "players association",
+      "documents": 663,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 418,
+      "org_string_norm": "pennsylvania state police",
+      "documents": 662,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 419,
+      "org_string_norm": "faculty senate",
+      "documents": 660,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 420,
+      "org_string_norm": "nickelodeon",
+      "documents": 658,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 421,
+      "org_string_norm": "novartis",
+      "documents": 658,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 422,
+      "org_string_norm": "northrop grumman",
+      "documents": 657,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 423,
+      "org_string_norm": "pensions committee",
+      "documents": 656,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 424,
+      "org_string_norm": "wealth club",
+      "documents": 656,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 425,
+      "org_string_norm": "logitech",
+      "documents": 654,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 426,
+      "org_string_norm": "financial crimes commission",
+      "documents": 652,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 427,
+      "org_string_norm": "lawyer committee for civil rights under law",
+      "documents": 652,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 428,
+      "org_string_norm": "port of galveston police department",
+      "documents": 652,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 429,
+      "org_string_norm": "division bench",
+      "documents": 651,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 430,
+      "org_string_norm": "trinamool congress",
+      "documents": 650,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 431,
+      "org_string_norm": "victoria secret",
+      "documents": 650,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 432,
+      "org_string_norm": "aetna",
+      "documents": 648,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 433,
+      "org_string_norm": "atlantic division",
+      "documents": 644,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 434,
+      "org_string_norm": "national conference",
+      "documents": 643,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 435,
+      "org_string_norm": "rosen law firm",
+      "documents": 643,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 436,
+      "org_string_norm": "habitat for humanity",
+      "documents": 641,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 437,
+      "org_string_norm": "university of manchester",
+      "documents": 638,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 438,
+      "org_string_norm": "biourja renewables",
+      "documents": 636,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 439,
+      "org_string_norm": "police in cebu",
+      "documents": 636,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 440,
+      "org_string_norm": "us centers for disease",
+      "documents": 635,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 441,
+      "org_string_norm": "asia group",
+      "documents": 633,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 442,
+      "org_string_norm": "royal commission",
+      "documents": 632,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 443,
+      "org_string_norm": "college gameday",
+      "documents": 631,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 444,
+      "org_string_norm": "smithsonian",
+      "documents": 630,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 445,
+      "org_string_norm": "office of the comptroller",
+      "documents": 629,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 446,
+      "org_string_norm": "plantation police department",
+      "documents": 629,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 447,
+      "org_string_norm": "bloom energy",
+      "documents": 628,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 448,
+      "org_string_norm": "joy division new order",
+      "documents": 627,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 449,
+      "org_string_norm": "newcastle crown court",
+      "documents": 626,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 450,
+      "org_string_norm": "royal variety charity",
+      "documents": 626,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 451,
+      "org_string_norm": "air new zealand",
+      "documents": 625,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 452,
+      "org_string_norm": "museum of modern art",
+      "documents": 625,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 453,
+      "org_string_norm": "health services",
+      "documents": 624,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 454,
+      "org_string_norm": "trial court",
+      "documents": 624,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 455,
+      "org_string_norm": "lenovo",
+      "documents": 623,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 456,
+      "org_string_norm": "talker research",
+      "documents": 622,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 457,
+      "org_string_norm": "american christmas tree association",
+      "documents": 621,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 458,
+      "org_string_norm": "umatilla national forest",
+      "documents": 621,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 459,
+      "org_string_norm": "national disaster response force",
+      "documents": 620,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 460,
+      "org_string_norm": "world food programme",
+      "documents": 619,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 461,
+      "org_string_norm": "major league",
+      "documents": 615,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 462,
+      "org_string_norm": "tribune news service",
+      "documents": 613,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 463,
+      "org_string_norm": "united nations framework convention on climate change",
+      "documents": 613,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 464,
+      "org_string_norm": "beasley media group",
+      "documents": 611,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 465,
+      "org_string_norm": "division of elections",
+      "documents": 608,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 466,
+      "org_string_norm": "university of arkansas",
+      "documents": 608,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 467,
+      "org_string_norm": "deutsche bank aktiengesellschaft",
+      "documents": 607,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 468,
+      "org_string_norm": "bucks county district attorney office",
+      "documents": 605,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 469,
+      "org_string_norm": "international institute for strategic",
+      "documents": 605,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 470,
+      "org_string_norm": "rich county sheriff office",
+      "documents": 605,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 471,
+      "org_string_norm": "food bank",
+      "documents": 604,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 472,
+      "org_string_norm": "horry county police department",
+      "documents": 604,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 473,
+      "org_string_norm": "ministry of industry",
+      "documents": 604,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 474,
+      "org_string_norm": "world gold council",
+      "documents": 602,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 475,
+      "org_string_norm": "royal marsden cancer charity",
+      "documents": 601,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 476,
+      "org_string_norm": "stormont assembly",
+      "documents": 601,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 477,
+      "org_string_norm": "baseball writer association of america",
+      "documents": 600,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 478,
+      "org_string_norm": "arches national park",
+      "documents": 599,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 479,
+      "org_string_norm": "cato institute",
+      "documents": 599,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 480,
+      "org_string_norm": "newport police department",
+      "documents": 598,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 481,
+      "org_string_norm": "california stanislaus national forest",
+      "documents": 597,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 482,
+      "org_string_norm": "university of delhi",
+      "documents": 597,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 483,
+      "org_string_norm": "arizona department of corrections",
+      "documents": 595,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 484,
+      "org_string_norm": "utah department of public safety",
+      "documents": 595,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 485,
+      "org_string_norm": "bryce canyon national park",
+      "documents": 594,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 486,
+      "org_string_norm": "national register of historic",
+      "documents": 594,
+      "in_gold_sheet_v0": true
+    },
+    {
+      "rank": 487,
+      "org_string_norm": "township middle school",
+      "documents": 593,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 488,
+      "org_string_norm": "police public relations",
+      "documents": 591,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 489,
+      "org_string_norm": "national anthem",
+      "documents": 590,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 490,
+      "org_string_norm": "airlines for america",
+      "documents": 589,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 491,
+      "org_string_norm": "lufthansa",
+      "documents": 588,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 492,
+      "org_string_norm": "office for police conduct",
+      "documents": 588,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 493,
+      "org_string_norm": "arm holdings",
+      "documents": 587,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 494,
+      "org_string_norm": "world bank group",
+      "documents": 587,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 495,
+      "org_string_norm": "barclays center",
+      "documents": 586,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 496,
+      "org_string_norm": "alzheimer association",
+      "documents": 584,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 497,
+      "org_string_norm": "chinese company",
+      "documents": 584,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 498,
+      "org_string_norm": "how to rob a bank",
+      "documents": 584,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 499,
+      "org_string_norm": "department for",
+      "documents": 582,
+      "in_gold_sheet_v0": false
+    },
+    {
+      "rank": 500,
+      "org_string_norm": "european medicines agency",
+      "documents": 582,
+      "in_gold_sheet_v0": false
+    }
+  ]
+}

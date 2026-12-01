@@ -96,7 +96,8 @@ LABEL org.opencontainers.image.title="gbmi-airflow" \
       org.opencontainers.image.revision="${GIT_SHA}"
 ENV GBMI_PIPELINE_VERSION=${GIT_SHA} \
     GBMI_MIGRATIONS_DIR=/opt/gbmi/db/postgres/migrations \
-    GBMI_WATCHLIST_FILE=/opt/gbmi/dbt/seeds/watchlist.csv
+    GBMI_WATCHLIST_FILE=/opt/gbmi/dbt/seeds/watchlist.csv \
+    GBMI_ER_SEEDS_DIR=/opt/gbmi/dbt/seeds
 
 # The task logs of the host go to S3 through the Amazon provider, which the Airflow image
 # brings (week 3 plan, finding F17). A base image without the provider stops the build here.

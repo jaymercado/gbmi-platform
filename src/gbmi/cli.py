@@ -25,6 +25,9 @@ app = typer.Typer(
 )
 config_app = typer.Typer(help="Inspect the active configuration.", no_args_is_help=True)
 db_app = typer.Typer(help="The operational database: schema migrations.", no_args_is_help=True)
+er_app = typer.Typer(
+    help="Entity resolution: the alias dictionary and its state.", no_args_is_help=True
+)
 gdelt_app = typer.Typer(help="GDELT: expect, list and land the files.", no_args_is_help=True)
 ledger_app = typer.Typer(help="The ledger of expected source files.", no_args_is_help=True)
 lake_app = typer.Typer(help="The lake as the warehouse sees it.", no_args_is_help=True)
@@ -41,6 +44,7 @@ sec_app.add_typer(sec_objects_app, name="objects")
 sec_app.add_typer(sec_requests_app, name="requests")
 app.add_typer(config_app, name="config")
 app.add_typer(db_app, name="db")
+app.add_typer(er_app, name="er")
 app.add_typer(gdelt_app, name="gdelt")
 app.add_typer(lake_app, name="lake")
 app.add_typer(ledger_app, name="ledger")
@@ -749,3 +753,60 @@ def sec_requests_max_burst(first: FromDayOrNone = None, last: ToDayOrNone = None
     except (LedgerConfigurationError, ValueError) as error:
         raise _fail("sec requests max-burst", error) from error
     _print(report)
+
+
+# --- entity resolution (week 4 plan 3.3) -------------------------------------------------------
+
+
+@er_app.command("build-aliases")
+def er_build_aliases(
+    promote: Annotated[
+        bool,
+        typer.Option(
+            "--promote",
+            help="Make the snapshot the promoted snapshot: matching reads the promoted one only.",
+        ),
+    ] = False,
+    snapshot_date: Annotated[
+        str | None,
+        typer.Option(
+            "--snapshot-date",
+            help="The date of the SEC snapshot to read, YYYY-MM-DD (default: the newest).",
+        ),
+    ] = None,
+    run_id: RunId = None,
+) -> None:
+    """Build one snapshot of the alias dictionary from the SEC snapshot and the curated seed.
+
+    Equal inputs give an equal identifier: a second build changes no decision. Without the
+    option --promote the snapshot is built and recorded, and matching keeps the snapshot
+    which is promoted now.
+    """
+    from gbmi.er.aliases import AliasError
+    from gbmi.er.tasks import build_aliases_task
+    from gbmi.ledger.db import LedgerConfigurationError
+    from gbmi.ops.er import RegistryError
+    from gbmi.quality.audit import AuditError
+
+    try:
+        _print(build_aliases_task(promote, snapshot_date, run_id))
+    except (
+        ValueError,
+        AliasError,
+        AuditError,
+        RegistryError,
+        LedgerConfigurationError,
+    ) as error:
+        raise _fail("er build-aliases", error) from error
+
+
+@er_app.command("status")
+def er_status() -> None:
+    """Show the promoted alias snapshot, the published match version and the newest publication."""
+    from gbmi.er.tasks import status_task
+    from gbmi.ledger.db import LedgerConfigurationError
+
+    try:
+        _print(status_task())
+    except LedgerConfigurationError as error:
+        raise _fail("er status", error) from error

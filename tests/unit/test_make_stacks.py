@@ -183,3 +183,4 @@ def test_each_stack_reads_its_number_of_watchlist_companies() -> None:
     compose = (REPO / "compose" / "compose.yaml").read_text(encoding="utf-8")
     assert "GBMI_WATCHLIST_SIZE: ${GBMI_WATCHLIST_SIZE:-50}" in compose
     assert "GBMI_WATCHLIST_FILE: /opt/gbmi/dbt/seeds/watchlist.csv" in compose
+    assert "GBMI_ER_SEEDS_DIR: /opt/gbmi/dbt/seeds" in compose

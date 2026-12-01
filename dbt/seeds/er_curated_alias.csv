@@ -1,0 +1,71 @@
+alias,cik,alias_kind,is_ambiguous,valid_from,note,added_on
+Meta,1326801,short_name,false,,,2026-12-01
+Nvidia,1045810,short_name,false,,,2026-12-01
+Microsoft,789019,short_name,false,,,2026-12-01
+Mattel,63276,short_name,false,,,2026-12-01
+Thomson Reuters,1075124,short_name,false,,,2026-12-01
+Alphabet,1652044,short_name,false,,,2026-12-01
+Disney,1744489,short_name,false,,,2026-12-01
+Walt Disney,1744489,short_name,false,,,2026-12-01
+Amazon,1018724,short_name,false,,,2026-12-01
+Nasdaq,1120193,short_name,false,,,2026-12-01
+Netflix,1065280,short_name,false,,,2026-12-01
+New York Times,71691,short_name,false,,,2026-12-01
+Walmart,104169,short_name,false,,,2026-12-01
+Chevron,93410,short_name,false,,,2026-12-01
+Textron,217346,short_name,false,,,2026-12-01
+Skydance,2041610,short_name,false,,,2026-12-01
+Hasbro,46080,short_name,false,,,2026-12-01
+USA Today,1579684,short_name,false,,,2026-12-01
+Sony,313838,short_name,false,,,2026-12-01
+Morgan Stanley,895421,short_name,false,,,2026-12-01
+Boeing,12927,short_name,false,,,2026-12-01
+Barclays,312069,short_name,false,,,2026-12-01
+Broadcom,1730168,short_name,false,,,2026-12-01
+Citigroup,831001,short_name,false,,,2026-12-01
+Citi,831001,short_name,false,,,2026-12-01
+Wells Fargo,72971,short_name,false,,,2026-12-01
+Starbucks,829224,short_name,false,,,2026-12-01
+AMD,2488,short_name,false,,,2026-12-01
+Advanced Micro Devices,2488,short_name,false,,,2026-12-01
+Eli Lilly,59478,short_name,false,,,2026-12-01
+Micron,723125,short_name,false,,,2026-12-01
+Mastercard,1141391,short_name,false,,,2026-12-01
+Delta Air Lines,27904,short_name,false,,,2026-12-01
+FedEx,1048911,short_name,false,,,2026-12-01
+Best Buy,764478,short_name,false,,,2026-12-01
+Lockheed Martin,936468,short_name,false,,,2026-12-01
+BlackRock,2012383,short_name,false,,,2026-12-01
+PepsiCo,77476,short_name,false,,,2026-12-01
+Qualcomm,804328,short_name,false,,,2026-12-01
+American Express,4962,short_name,false,,,2026-12-01
+Amex,4962,short_name,false,,,2026-12-01
+Infosys,1067491,short_name,false,,,2026-12-01
+Gartner,749251,short_name,false,,,2026-12-01
+Pinterest,1506293,short_name,false,,,2026-12-01
+Cheesecake Factory,887596,short_name,false,,,2026-12-01
+The Cheesecake Factory,887596,short_name,false,,,2026-12-01
+Southwest Airlines,92380,short_name,false,,,2026-12-01
+Jefferies,96223,short_name,false,,,2026-12-01
+Unilever,217410,short_name,false,,,2026-12-01
+Accenture,1467373,short_name,false,,,2026-12-01
+Goldman Sachs,886982,short_name,false,,,2026-12-01
+Kroger,56873,short_name,false,,,2026-12-01
+Pfizer,78003,short_name,false,,,2026-12-01
+Berkshire Hathaway,1067983,short_name,false,,,2026-12-01
+Pearson,938323,short_name,true,,the name is also a family name and the name of an airport,2026-12-01
+Delta,27904,short_name,true,,the name is also a common word and the name of other organisations,2026-12-01
+Reuters,1075124,brand,true,,the news agency of Thomson Reuters; in most documents the name stands as the source of the text; owner: https://en.wikipedia.org/wiki/Reuters read on 2026-12-01,2026-12-01
+Instagram,1326801,brand,false,,a service of Meta Platforms; https://en.wikipedia.org/wiki/Instagram read on 2026-12-01,2026-12-01
+Facebook,1326801,brand,false,,a service of Meta Platforms and the former name of the company; https://en.wikipedia.org/wiki/Facebook read on 2026-12-01,2026-12-01
+Google,1652044,subsidiary,false,,a subsidiary of Alphabet since 2015; https://en.wikipedia.org/wiki/Google read on 2026-12-01,2026-12-01
+YouTube,1652044,brand,false,,"a service of Google, which belongs to Alphabet; https://en.wikipedia.org/wiki/YouTube read on 2026-12-01",2026-12-01
+LinkedIn,789019,subsidiary,false,,Microsoft owns LinkedIn since December 2016; https://about.linkedin.com/ read on 2026-12-01,2026-12-01
+ESPN,1744489,subsidiary,false,,80 percent belong to a subsidiary of The Walt Disney Company; https://thewaltdisneycompany.com/espn-nfl-agreement/ read on 2026-12-01,2026-12-01
+Marvel Comics,1744489,brand,false,,a property of The Walt Disney Company since 2009; https://en.wikipedia.org/wiki/Marvel_Comics read on 2026-12-01,2026-12-01
+Amazon Autos,1018724,brand,false,,the car service of Amazon; https://www.aboutamazon.com/news/retail/how-to-buy-a-car-with-amazon-autos read on 2026-12-01,2026-12-01
+Whole Foods Market,1018724,subsidiary,false,,a subsidiary of Amazon since 2017; https://en.wikipedia.org/wiki/Whole_Foods_Market read on 2026-12-01,2026-12-01
+Whole Foods,1018724,subsidiary,false,,a subsidiary of Amazon since 2017; https://en.wikipedia.org/wiki/Whole_Foods_Market read on 2026-12-01,2026-12-01
+Cessna,217346,brand,false,,"an aircraft brand of Textron Aviation, a business of Textron; https://www.textron.com/About/Our-Businesses/Textron-Aviation read on 2026-12-01",2026-12-01
+CNN,2041610,subsidiary,false,2026-10-06,"Paramount Skydance and Warner Bros. Discovery merged on 2026-10-06 to form Skydance, and CNN came with Warner Bros. Discovery; https://www.aljazeera.com/economy/2026/10/6/cnn-cbs-news-now-under-one-roof-as-paramount-warner-bros-merger-closes read on 2026-12-01",2026-12-01
+Eastern Daily Press,1579684,brand,false,,a newspaper of Newsquest; the page names USA Today Co. as the owner; https://en.wikipedia.org/wiki/Eastern_Daily_Press read on 2026-12-01,2026-12-01
