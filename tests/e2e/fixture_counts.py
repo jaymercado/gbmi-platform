@@ -157,6 +157,30 @@ def _organisations(fields: list[str]) -> set[str]:
     return {form for form in (normal_form(name.strip()) for name in names if name.strip()) if form}
 
 
+def documents() -> list[list[str]]:
+    """The fields of each document of the recorded hour: the first occurrence of an identifier."""
+    seen: set[str] = set()
+    kept = []
+    for stamp in HOUR_STAMPS:
+        for line in lines_of("gkg", stamp):
+            fields = line.split("\t")
+            if _document_is_valid(fields) and fields[0] not in seen:
+                seen.add(fields[0])
+                kept.append(fields)
+    return kept
+
+
+def theme_documents(codes: tuple[str, ...]) -> dict[str, int]:
+    """For each theme code, the documents which carry the whole code in V1THEMES."""
+    carried = [set(fields[7].split(";")) for fields in documents()]
+    return {code: sum(1 for themes in carried if code in themes) for code in codes}
+
+
+def documents_naming(name: str) -> int:
+    """The documents which name an organisation with the given normal form."""
+    return sum(1 for fields in documents() if name in _organisations(fields))
+
+
 def silver_rows() -> dict[str, int]:
     """The rows which the fixture hour gives to each of the four silver tables."""
     mentions = documents = organisations = 0

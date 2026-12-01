@@ -310,7 +310,8 @@ def test_the_metric_mart_keeps_the_first_and_the_latest_value(
 def test_the_dbt_unit_tests_pass(tmp_path: Path, build: DagRun) -> None:
     # Exit-gate row 3 of week 3: the unit tests for validity intervals and for as-of logic.
     # The models of the stack give the unit tests the types of their input columns, so the
-    # tests run after the build; they build no model.
+    # tests run after the build; they build no model. The unit tests of the models with the
+    # tag news run in test_sec_news_facts, which builds the input views of the tests.
     result = subprocess.run(
         [
             "/opt/venvs/dbt/bin/dbt",
@@ -323,6 +324,8 @@ def test_the_dbt_unit_tests_pass(tmp_path: Path, build: DagRun) -> None:
             str(tmp_path / "target"),
             "--select",
             "test_type:unit",
+            "--exclude",
+            "tag:news",
         ],
         capture_output=True,
         text=True,
