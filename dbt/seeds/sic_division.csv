@@ -1,0 +1,11 @@
+division,division_title,first_major_group,last_major_group
+A,"Agriculture, Forestry, and Fishing",1,9
+B,Mining,10,14
+C,Construction,15,17
+D,Manufacturing,20,39
+E,"Transportation, Communications, Electric, Gas, and Sanitary Services",40,49
+F,Wholesale Trade,50,51
+G,Retail Trade,52,59
+H,"Finance, Insurance, and Real Estate",60,67
+I,Services,70,89
+J,Public Administration,91,99
