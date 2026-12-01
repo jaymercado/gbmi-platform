@@ -101,6 +101,12 @@ class Settings(BaseSettings):
     #: list, the ambiguity list and the overrides). dbt reads the same files. The default fits
     #: a checkout; the stacks and the image set an absolute path.
     er_seeds_dir: str = "dbt/seeds"
+    #: A fuzzy candidate with this score or more sends a string to the review queue
+    #: (blueprint 8.8). The threshold is an input of the match version.
+    er_review_threshold: float = Field(default=92.0, ge=0, le=100)
+    #: One incremental run of entity resolution reads at most this many units of
+    #: gdelt_gkg_org (blueprint 8.1: bounded batches).
+    er_max_units: int = Field(default=48, ge=1)
     alert_webhook: SecretStr | None = None
     #: Written to the ``_pipeline_version`` provenance column (blueprint 7.12). The image sets
     #: it to the Git commit; outside an image it falls back to the package version.

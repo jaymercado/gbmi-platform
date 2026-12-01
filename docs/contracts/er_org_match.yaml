@@ -1,0 +1,92 @@
+# Contract of the silver table er_org_match (blueprint 7.4 and 8.8; week 4 plan 3.3).
+# tests/contract compares the file with the schema in gbmi.lake.tables: a change of the table
+# without a change of the contract fails the test, and the other way round.
+table: er_org_match
+layer: silver
+format: Apache Iceberg, format version 2, Parquet with ZSTD compression
+source: "Derived by gbmi er resolve from the organisation strings of gdelt_gkg_org (The GDELT Project, https://www.gdeltproject.org/), the promoted snapshot of ref_company_alias and the seed files of entity resolution in dbt/seeds."
+grain: "One row for each organisation string in one match version: the decision of the cascade for the string."
+logical_key: [match_version, org_string_id]
+partition: match_version
+duplicates: "A run replaces one unit: one match version and one value of decided_unit. A full run decides every string of a new version in the unit full. An incremental run adds the decisions of new strings to the unit of its UTC date and never decides a string a second time."
+columns:
+  - name: match_version
+    type: string
+    required: true
+    meaning: "Identifier of the match version, 13 characters: the letter m and twelve hexadecimal characters of a hash over the inputs of the decisions."
+  - name: org_string_id
+    type: string
+    required: true
+    meaning: "Identifier of the organisation string: 16 hexadecimal characters of a hash of the normal form, as in gdelt_gkg_org."
+  - name: org_string_norm
+    type: string
+    required: true
+    meaning: "The organisation string in the frozen normal form."
+  - name: org_string_raw
+    type: string
+    required: true
+    meaning: "One written form of the string: the smallest of the forms which the run read."
+  - name: cik
+    type: long
+    required: false
+    meaning: "Central Index Key of the company of an accepted string: a company of the promoted alias snapshot. NULL for every decision which is no acceptance."
+  - name: decision
+    type: string
+    required: true
+    meaning: "One of auto_accept, accepted_override, rejected_negative, rejected_override, needs_review and unmatched. The bridge holds the strings with the first two decisions."
+  - name: method
+    type: string
+    required: true
+    meaning: "The stage which decided: negative_list, override, exact, fuzzy, or none for a string which no stage matched."
+  - name: score
+    type: double
+    required: false
+    meaning: "100 for an alias which equals the string; the fuzzy score of the best candidate, 0 to 100, for a string which waits for a review after the fuzzy stage. NULL otherwise."
+  - name: alias_norm
+    type: string
+    required: false
+    meaning: "The alias which carried the decision, or the best candidate of a string which waits for a review. NULL when no alias took part."
+  - name: alias_type
+    type: string
+    required: false
+    meaning: "The alias type of alias_norm, as in ref_company_alias. NULL when no alias took part."
+  - name: alias_kind
+    type: string
+    required: false
+    meaning: "The alias kind of alias_norm: legal_name, short_name, brand or subsidiary. A reader can leave out the brands and the subsidiaries. NULL when no alias took part."
+  - name: evidence
+    type: string
+    required: false
+    meaning: "At most three candidates as one JSON text: alias, alias type, CIK and score of each. NULL for a string without a candidate."
+  - name: bridge_revision
+    type: long
+    required: true
+    meaning: "The revision of the bridge with which the decision became readable: a whole number which grows with each run which adds a decision."
+  - name: decided_unit
+    type: string
+    required: true
+    meaning: "The unit of the commit which holds the row: the text full, or the UTC date of an incremental run."
+  - name: decided_at
+    type: timestamptz
+    required: true
+    meaning: "Time of the run which made the decision, in UTC."
+  - name: _source_file
+    type: string
+    required: false
+    meaning: "Always NULL: a row is derived from silver tables and from seeds, not from one bronze object."
+  - name: _source_md5
+    type: string
+    required: false
+    meaning: "Always NULL: a row is derived from silver tables and from seeds, not from one bronze object."
+  - name: _ingested_at
+    type: timestamptz
+    required: false
+    meaning: "Time of the run which wrote the row, in UTC. An incremental run writes the rows of its unit again, so the value can be newer than decided_at."
+  - name: _run_id
+    type: string
+    required: false
+    meaning: "Identifier of the orchestrator run which wrote the row."
+  - name: _pipeline_version
+    type: string
+    required: false
+    meaning: "Version of the code which wrote the row: the Git commit in an image, the package version elsewhere."

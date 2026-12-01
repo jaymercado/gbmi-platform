@@ -10,10 +10,11 @@ from pathlib import Path
 from typing import Any
 
 from gbmi.config import get_settings
-from gbmi.core.clock import parse_day
+from gbmi.core.clock import parse_day, resolve_as_of
 from gbmi.er.aliases import build_snapshot
 from gbmi.er.gold import GoldError, sample_gold
 from gbmi.er.lake import SOURCE, ErRun
+from gbmi.er.resolve import check_published, evaluate_version, resolve
 from gbmi.ledger.db import connect
 from gbmi.ops import er as registry
 from gbmi.ops.runs import recorded_run
@@ -64,13 +65,59 @@ def sample_gold_task(
     )
 
 
-def status_task() -> dict[str, Any]:
-    """The promoted alias snapshot, the published match version and the newest publication."""
+def resolve_task(
+    as_of: str | None = None, max_units: int | None = None, run_id: str | None = None
+) -> dict[str, Any]:
+    """One run of entity resolution: decide the new strings, or a whole new match version."""
+    settings = get_settings()
+    moment = resolve_as_of(as_of)
+    run = ErRun(settings=settings, run_id=run_id)
+    with (
+        connect(autocommit=True) as connection,
+        recorded_run(connection, f"{SOURCE}.resolve", as_of=moment, run_id=run_id) as record,
+    ):
+        summary = resolve(
+            run,
+            connection,
+            Path(settings.er_seeds_dir),
+            threshold=settings.er_review_threshold,
+            max_units=max_units or settings.er_max_units,
+            as_of=moment,
+        )
+        record.row_count = summary.get("strings_added", 0)
+        record.detail = summary
+        return summary
+
+
+def evaluate_task(run_id: str | None = None) -> dict[str, Any]:
+    """Evaluate the match version of the inputs of the stack on the gold set."""
+    settings = get_settings()
+    run = ErRun(settings=settings, run_id=run_id)
+    with (
+        connect(autocommit=True) as connection,
+        recorded_run(connection, f"{SOURCE}.evaluate", run_id=run_id) as record,
+    ):
+        summary = evaluate_version(
+            run, connection, Path(settings.er_seeds_dir), threshold=settings.er_review_threshold
+        )
+        record.row_count = len(summary["evaluation"])
+        record.detail = summary
+        return summary
+
+
+def status_task(check: bool = False) -> dict[str, Any]:
+    """The promoted alias snapshot, the published match version and the newest publication.
+
+    ``check`` also reads the lake: the strings of the news without a decision and with two.
+    """
+    settings = get_settings()
     with connect(autocommit=True) as connection:
         promoted = registry.promoted_alias_snapshot(connection)
         version = registry.published_match_version(connection)
         publication = registry.latest_publication(connection)
+        checked = check_published(ErRun(settings=settings), connection) if check else None
     return {
+        **({"check": checked} if checked is not None else {}),
         "alias_snapshot": None
         if promoted is None
         else {

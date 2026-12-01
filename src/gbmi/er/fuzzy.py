@@ -102,6 +102,46 @@ def _texts(connection: duckdb.DuckDBPyConnection, name: str, texts: Sequence[str
     connection.unregister("incoming")
 
 
+class Blocker:
+    """The aliases of one snapshot in DuckDB, ready for the blocking of many strings."""
+
+    def __init__(
+        self, aliases: Sequence[str], *, connection: duckdb.DuckDBPyConnection | None = None
+    ) -> None:
+        self._own = connection is None
+        self._database = connection if connection is not None else connect()
+        _texts(self._database, "aliases", sorted(set(aliases)))
+        self._database.execute(
+            "CREATE OR REPLACE TEMP TABLE alias_gram AS "
+            "SELECT DISTINCT a.text, substr(a.text, i, 3) AS gram "
+            "FROM aliases AS a, generate_series(1, a.characters - 2) AS positions(i)"
+        )
+        self._database.execute(
+            "CREATE OR REPLACE TEMP TABLE gram_count AS "
+            "SELECT gram, count(*) AS aliases FROM alias_gram GROUP BY gram"
+        )
+
+    def pairs(self, strings: Sequence[str], *, chunk: int = CHUNK) -> dict[str, list[str]]:
+        """Each string with at most 10 aliases to score; a string without one has no entry."""
+        found: dict[str, list[str]] = {}
+        distinct = sorted(set(strings))
+        for start in range(0, len(distinct), chunk):
+            _texts(self._database, "strings", distinct[start : start + chunk])
+            for string, alias in self._database.execute(_BLOCKING).fetchall():
+                found.setdefault(string, []).append(alias)
+        return found
+
+    def close(self) -> None:
+        if self._own:
+            self._database.close()
+
+    def __enter__(self) -> Blocker:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        self.close()
+
+
 def block(
     strings: Sequence[str],
     aliases: Sequence[str],
@@ -115,29 +155,8 @@ def block(
     fixed: the shared rare 3-grams, the same first word, the difference of the lengths, the
     alias.
     """
-    own = connection is None
-    database = connection if connection is not None else connect()
-    try:
-        _texts(database, "aliases", sorted(set(aliases)))
-        database.execute(
-            "CREATE OR REPLACE TEMP TABLE alias_gram AS "
-            "SELECT DISTINCT a.text, substr(a.text, i, 3) AS gram "
-            "FROM aliases AS a, generate_series(1, a.characters - 2) AS positions(i)"
-        )
-        database.execute(
-            "CREATE OR REPLACE TEMP TABLE gram_count AS "
-            "SELECT gram, count(*) AS aliases FROM alias_gram GROUP BY gram"
-        )
-        found: dict[str, list[str]] = {}
-        distinct = sorted(set(strings))
-        for start in range(0, len(distinct), chunk):
-            _texts(database, "strings", distinct[start : start + chunk])
-            for string, alias in database.execute(_BLOCKING).fetchall():
-                found.setdefault(string, []).append(alias)
-        return found
-    finally:
-        if own:
-            database.close()
+    with Blocker(aliases, connection=connection) as blocker:
+        return blocker.pairs(strings, chunk=chunk)
 
 
 @dataclass(frozen=True)
@@ -175,18 +194,21 @@ def candidates(
     strings: Iterable[str],
     index: FuzzyIndex,
     *,
-    connection: duckdb.DuckDBPyConnection | None = None,
+    blocker: Blocker | None = None,
     chunk: int = CHUNK,
 ) -> dict[str, tuple[Candidate, ...]]:
     """The scored candidates of each string, the best first, at most three.
 
     ``strings`` are normal forms. A string without a candidate which the guards let through
-    has no entry.
+    has no entry. A caller with many blocks of strings passes one ``blocker`` of the index.
     """
     by_base: dict[str, list[str]] = {}
     for text in strings:
         by_base.setdefault(base_form(text), []).append(text)
-    blocked = block(sorted(by_base), index.bases, connection=connection, chunk=chunk)
+    if blocker is not None:
+        blocked = blocker.pairs(sorted(by_base), chunk=chunk)
+    else:
+        blocked = block(sorted(by_base), index.bases, chunk=chunk)
     found: dict[str, tuple[Candidate, ...]] = {}
     for string_base, alias_bases in blocked.items():
         scored: list[Candidate] = []
