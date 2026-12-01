@@ -17,10 +17,12 @@ pytestmark = pytest.mark.integration
 VIEWS = {
     "v_pipeline_run": {"detail"},
     "v_dq_result": {"detail"},
+    "v_er_alias_snapshot": {"counts"},
     "v_er_match_version": {"inputs"},
-    "v_er_publication": set(),
+    "v_er_publication": {"detail"},
     "v_er_eval_run": {"detail"},
-    "v_mart_watermark": {"silver_snapshot_ids"},
+    "v_mart_build": {"other_inputs", "silver_snapshot_ids"},
+    "v_mart_watermark": {"other_inputs", "silver_snapshot_ids"},
 }
 #: What the function postgresql() makes of the plain column types of a view. Every column of
 #: a view arrives as Nullable: PostgreSQL knows no NOT NULL for a column of a view.
@@ -79,6 +81,18 @@ def test_the_key_columns_of_the_views_keep_their_types(clickhouse_dbt: Client) -
     watermarks = columns(clickhouse_dbt, "v_mart_watermark")
     assert (watermarks["model"], watermarks["partition_id"], watermarks["built_at"]) == (
         "Nullable(String)",
+        "Nullable(String)",
+        "Nullable(DateTime64(6))",
+    )
+    snapshots = columns(clickhouse_dbt, "v_er_alias_snapshot")
+    # A date of PostgreSQL arrives as Date32.
+    assert (snapshots["sec_snapshot_date"], snapshots["alias_rows"]) == (
+        "Nullable(Date32)",
+        "Nullable(Int64)",
+    )
+    builds = columns(clickhouse_dbt, "v_mart_build")
+    assert (builds["mart_build_id"], builds["status"], builds["planned_at"]) == (
+        "Nullable(Int64)",
         "Nullable(String)",
         "Nullable(DateTime64(6))",
     )

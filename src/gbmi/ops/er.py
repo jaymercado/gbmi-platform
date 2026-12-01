@@ -4,15 +4,19 @@
   ``ref_company_alias``. At most one snapshot is promoted; matching reads that one only.
 * ``ops.er_match_version``: one row for each match version, with the hashed inputs and a state.
   At most one version is published; the bridge reads that one.
-* ``ops.er_publication``: one row for each run which made decisions readable. Append-only.
+* ``ops.er_publication``: one row for each run of ``er_resolve`` on the published version, also
+  for a run which added no decision. Append-only.
 * ``ops.er_eval_run``: one row for each evaluation of a version on one half of the gold set.
 
 The functions here read and write the rows. The rules (when a version is new, what the gate
-decides, when a run publishes) belong to the package ``gbmi.er`` (week 4 plan 3.3).
+decides, when a run publishes) belong to the package ``gbmi.er`` (week 4 plan 3.3). Every time
+of the four tables is the clock of the database.
 """
 
 from __future__ import annotations
 
+import json
+import uuid
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
@@ -43,7 +47,7 @@ DECISIONS = (
 
 
 class RegistryError(RuntimeError):
-    """A row which a step of entity resolution needs is missing."""
+    """A row which a step needs is missing, or a recorded row differs from the row of the step."""
 
 
 @dataclass(frozen=True)
@@ -83,7 +87,7 @@ class MatchVersion:
 
 @dataclass(frozen=True)
 class Publication:
-    """What one run of entity resolution made readable."""
+    """What one run of entity resolution on the published version read and added."""
 
     match_version: str
     bridge_revision: int
@@ -96,6 +100,8 @@ class Publication:
     pipeline_version: str
     decided_unit: str | None = None
     lake_snapshot_id: int | None = None
+    #: More counts of the run, for example decisions by method.
+    detail: Mapping[str, Any] = field(default_factory=dict)
     run_id: str | None = None
     publication_id: int | None = None
     published_at: datetime | None = None
@@ -129,6 +135,11 @@ def _utc(value: object) -> datetime | None:
     return value.astimezone(UTC) if isinstance(value, datetime) else None
 
 
+def _document(value: Mapping[str, Any]) -> Any:
+    """A mapping as PostgreSQL returns the stored document: a tuple becomes a list."""
+    return json.loads(json.dumps(dict(value)))
+
+
 # --- alias snapshots ------------------------------------------------------------------------
 
 
@@ -136,17 +147,23 @@ def record_alias_snapshot(connection: Connection, snapshot: AliasSnapshot) -> No
     """Store the build of a snapshot. A second build of the same rows keeps the row and its state.
 
     Equal inputs give an equal identifier (week 4 plan 3.3), so a second build can only bring a
-    new commit: the Iceberg snapshot, the run and the build time follow the newest build.
+    new commit: the Iceberg snapshot, the run and the build time follow the newest build. A
+    build with another content under a recorded identifier is refused.
     """
-    connection.execute(
-        "INSERT INTO ops.er_alias_snapshot (alias_snapshot_id, sec_snapshot_date, alias_rows, "
-        "company_count, ambiguous_rows, curated_left_out, counts, content_digest, "
+    row = connection.execute(
+        "INSERT INTO ops.er_alias_snapshot AS s (alias_snapshot_id, sec_snapshot_date, "
+        "alias_rows, company_count, ambiguous_rows, curated_left_out, counts, content_digest, "
         "lake_snapshot_id, run_id, pipeline_version) "
         "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) "
         "ON CONFLICT (alias_snapshot_id) DO UPDATE "
         "SET lake_snapshot_id = EXCLUDED.lake_snapshot_id, "
         "run_id = EXCLUDED.run_id, pipeline_version = EXCLUDED.pipeline_version, "
-        "built_at = clock_timestamp()",
+        "built_at = clock_timestamp() "
+        "WHERE (s.sec_snapshot_date, s.alias_rows, s.company_count, s.ambiguous_rows, "
+        "s.curated_left_out, s.counts, s.content_digest) = (EXCLUDED.sec_snapshot_date, "
+        "EXCLUDED.alias_rows, EXCLUDED.company_count, EXCLUDED.ambiguous_rows, "
+        "EXCLUDED.curated_left_out, EXCLUDED.counts, EXCLUDED.content_digest) "
+        "RETURNING s.alias_snapshot_id",
         (
             snapshot.alias_snapshot_id,
             snapshot.sec_snapshot_date,
@@ -160,27 +177,32 @@ def record_alias_snapshot(connection: Connection, snapshot: AliasSnapshot) -> No
             snapshot.run_id,
             snapshot.pipeline_version,
         ),
-    )
+    ).fetchone()
+    if row is None:
+        raise RegistryError(
+            f"the alias snapshot {snapshot.alias_snapshot_id!r} is recorded with another content"
+        )
 
 
-def promote_alias_snapshot(
-    connection: Connection, alias_snapshot_id: str, *, now: datetime
-) -> str | None:
+def promote_alias_snapshot(connection: Connection, alias_snapshot_id: str) -> str | None:
     """Make one snapshot the promoted snapshot; returns the snapshot which was promoted before.
 
     The snapshot before is retired in the same transaction, so a reader never finds two
-    promoted snapshots and never finds none after the first promotion.
+    promoted snapshots and never finds none after the first promotion. Promoting the promoted
+    snapshot again changes nothing and returns None.
     """
     with connection.transaction():
         row = connection.execute(
-            "UPDATE ops.er_alias_snapshot SET state = 'retired', retired_at = %s "
+            "UPDATE ops.er_alias_snapshot SET state = 'retired', retired_at = clock_timestamp() "
             "WHERE state = 'promoted' AND alias_snapshot_id <> %s RETURNING alias_snapshot_id",
-            (now, alias_snapshot_id),
+            (alias_snapshot_id,),
         ).fetchone()
         promoted = connection.execute(
-            "UPDATE ops.er_alias_snapshot SET state = 'promoted', promoted_at = %s, "
-            "retired_at = NULL WHERE alias_snapshot_id = %s RETURNING alias_snapshot_id",
-            (now, alias_snapshot_id),
+            "UPDATE ops.er_alias_snapshot SET state = 'promoted', retired_at = NULL, "
+            "promoted_at = CASE WHEN state = 'promoted' THEN promoted_at "
+            "ELSE clock_timestamp() END "
+            "WHERE alias_snapshot_id = %s RETURNING alias_snapshot_id",
+            (alias_snapshot_id,),
         ).fetchone()
         if promoted is None:
             raise RegistryError(f"no alias snapshot {alias_snapshot_id!r} is recorded")
@@ -236,7 +258,8 @@ def ensure_match_version(connection: Connection, version: MatchVersion) -> str:
     """Store a version which is not recorded yet; returns the state of the version.
 
     A version which is recorded keeps its row: the hash of the inputs is the identifier, so
-    equal inputs find the row of an earlier run, whatever the state of the row is.
+    equal inputs find the row of an earlier run, whatever the state of the row is. A recorded
+    row with other inputs under the identifier is an error of the hash and is refused.
     """
     connection.execute(
         "INSERT INTO ops.er_match_version (match_version, alias_snapshot_id, inputs, "
@@ -255,10 +278,28 @@ def ensure_match_version(connection: Connection, version: MatchVersion) -> str:
             version.pipeline_version,
         ),
     )
-    state = match_version_state(connection, version.match_version)
-    if state is None:
+    row = connection.execute(
+        "SELECT state, alias_snapshot_id, inputs, review_threshold, text_normalisation_version, "
+        "er_normalisation_version, er_logic_version FROM ops.er_match_version "
+        "WHERE match_version = %s",
+        (version.match_version,),
+    ).fetchone()
+    if row is None:
         raise RegistryError(f"the match version {version.match_version!r} was not stored")
-    return state
+    stored = (str(row[1]), row[2], float(row[3]), int(row[4]), int(row[5]), int(row[6]))
+    given = (
+        version.alias_snapshot_id,
+        _document(version.inputs),
+        float(version.review_threshold),
+        version.text_normalisation_version,
+        version.er_normalisation_version,
+        version.er_logic_version,
+    )
+    if stored != given:
+        raise RegistryError(
+            f"the match version {version.match_version!r} is recorded with other inputs"
+        )
+    return str(row[0])
 
 
 def match_version_state(connection: Connection, match_version: str) -> str | None:
@@ -277,9 +318,7 @@ def published_match_version(connection: Connection) -> str | None:
     return None if row is None else str(row[0])
 
 
-def publish_match_version(
-    connection: Connection, match_version: str, *, now: datetime
-) -> str | None:
+def publish_match_version(connection: Connection, match_version: str) -> str | None:
     """Make one version the published version; returns the version which was published before.
 
     The version before is retired in the same transaction. Publishing the published version
@@ -287,15 +326,16 @@ def publish_match_version(
     """
     with connection.transaction():
         row = connection.execute(
-            "UPDATE ops.er_match_version SET state = 'retired', retired_at = %s "
+            "UPDATE ops.er_match_version SET state = 'retired', retired_at = clock_timestamp() "
             "WHERE state = 'published' AND match_version <> %s RETURNING match_version",
-            (now, match_version),
+            (match_version,),
         ).fetchone()
         published = connection.execute(
             "UPDATE ops.er_match_version SET state = 'published', retired_at = NULL, "
-            "published_at = CASE WHEN state = 'published' THEN published_at ELSE %s END "
+            "published_at = CASE WHEN state = 'published' THEN published_at "
+            "ELSE clock_timestamp() END "
             "WHERE match_version = %s RETURNING match_version",
-            (now, match_version),
+            (match_version,),
         ).fetchone()
         if published is None:
             raise RegistryError(f"no match version {match_version!r} is recorded")
@@ -314,7 +354,12 @@ def next_bridge_revision(connection: Connection) -> int:
 
 
 def record_publication(connection: Connection, publication: Publication) -> int:
-    """Store one publication; returns the identifier of the row."""
+    """Store one publication; returns the identifier of the row.
+
+    The database refuses a publication of a version which is not the published version, a
+    revision below the newest revision, and new decisions or another version without a new
+    revision.
+    """
     unknown = set(publication.decisions) - set(DECISIONS)
     if unknown:
         raise ValueError(f"unknown decisions: {sorted(unknown)}")
@@ -322,8 +367,8 @@ def record_publication(connection: Connection, publication: Publication) -> int:
         "INSERT INTO ops.er_publication (match_version, bridge_revision, run_kind, decided_unit, "
         "lake_snapshot_id, read_through_version_id, units_read, strings_added, auto_accept, "
         "accepted_override, rejected_negative, rejected_override, needs_review, unmatched, "
-        "run_id, pipeline_version) "
-        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) "
+        "detail, run_id, pipeline_version) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) "
         "RETURNING publication_id",
         (
             publication.match_version,
@@ -335,6 +380,7 @@ def record_publication(connection: Connection, publication: Publication) -> int:
             publication.units_read,
             publication.strings_added,
             *(int(publication.decisions.get(decision, 0)) for decision in DECISIONS),
+            Jsonb(dict(publication.detail)),
             publication.run_id,
             publication.pipeline_version,
         ),
@@ -352,7 +398,7 @@ def latest_publication(
         "SELECT publication_id, match_version, bridge_revision, run_kind, decided_unit, "
         "lake_snapshot_id, read_through_version_id, units_read, strings_added, auto_accept, "
         "accepted_override, rejected_negative, rejected_override, needs_review, unmatched, "
-        "run_id, pipeline_version, published_at FROM ops.er_publication "
+        "run_id, pipeline_version, published_at, detail FROM ops.er_publication "
         "WHERE %s::text IS NULL OR match_version = %s ORDER BY publication_id DESC LIMIT 1",
         (match_version, match_version),
     ).fetchone()
@@ -372,23 +418,32 @@ def latest_publication(
         run_id=None if row[15] is None else str(row[15]),
         pipeline_version=str(row[16]),
         published_at=_utc(row[17]),
+        detail=dict(row[18]),
     )
 
 
 # --- evaluations ----------------------------------------------------------------------------
 
 
-def record_eval_runs(connection: Connection, runs: Sequence[EvalRun]) -> None:
-    """Store the rows of one evaluation: one row for each variant and half."""
-    with connection.cursor() as cursor:
+def record_eval_runs(connection: Connection, runs: Sequence[EvalRun]) -> str:
+    """Store the rows of one evaluation: one row for each variant and half.
+
+    The rows are stored in one transaction and share one identifier of the evaluation, which
+    the function returns: a reader takes the rows of one evaluation together.
+    """
+    if not runs:
+        raise ValueError("an evaluation has one row or more")
+    evaluation_id = uuid.uuid4().hex
+    with connection.transaction(), connection.cursor() as cursor:
         cursor.executemany(
-            "INSERT INTO ops.er_eval_run (match_version, variant, half, gold_strings, "
-            "in_universe, accepted, correct, needs_review, precision_observed, precision_low, "
-            "precision_high, recall, review_queue_rate, verdict, detail, gold_digest, run_id, "
-            "pipeline_version) "
-            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+            "INSERT INTO ops.er_eval_run (evaluation_id, match_version, variant, half, "
+            "gold_strings, in_universe, accepted, correct, needs_review, precision_observed, "
+            "precision_low, precision_high, recall, review_queue_rate, verdict, detail, "
+            "gold_digest, run_id, pipeline_version) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
             [
                 (
+                    evaluation_id,
                     run.match_version,
                     run.variant,
                     run.half,
@@ -411,3 +466,4 @@ def record_eval_runs(connection: Connection, runs: Sequence[EvalRun]) -> None:
                 for run in runs
             ],
         )
+    return evaluation_id

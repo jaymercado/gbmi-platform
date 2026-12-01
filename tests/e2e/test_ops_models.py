@@ -7,8 +7,9 @@ PostgreSQL role ``gbmi_ro``.
 
 from __future__ import annotations
 
+import json
 import os
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import psycopg
@@ -25,6 +26,7 @@ DAY = date(2026, 11, 25)
 DBT = Path(__file__).resolve().parents[2] / "dbt"
 COMPILED = DBT / "target" / "compiled" / "gbmi" / "models" / "staging" / "ops"
 DENIED = r"ACCESS_DENIED|Not enough privileges"
+EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
 
 
 @pytest.fixture(scope="module")
@@ -34,6 +36,11 @@ def clickhouse() -> Client:
 
 def reader_dsn(database: str = "gbmi") -> str:
     return f"postgresql://gbmi_ro:{os.environ['GBMI_RO_DB_PASSWORD']}@postgres:5432/{database}"
+
+
+def clickhouse_as(user: str, password_variable: str) -> Client:
+    host, port = os.environ.get("DBT_CH_HOST", "clickhouse"), os.environ.get("DBT_CH_PORT", "8123")
+    return connect(f"http://{user}:{os.environ[password_variable]}@{host}:{port}")
 
 
 def test_the_slot_status_model_shows_the_fixture_day(clickhouse: Client) -> None:
@@ -95,8 +102,33 @@ def test_no_dbt_artefact_holds_the_password_of_the_reader() -> None:
     assert holders == []
 
 
+def test_clickhouse_reads_the_values_of_a_run_through_the_reader_view() -> None:
+    # The column types alone do not show that a value arrives whole: one run of the ledger is
+    # read on both sides, with the time as a count of microseconds and the detail as text.
+    # Only the user of dbt may use the named collection.
+    dbt = clickhouse_as("dbt", "DBT_CH_PASSWORD")
+    with connect_postgres(reader_dsn(), autocommit=True) as reader:
+        row = reader.execute(
+            "SELECT pipeline_run_id, started_at, detail FROM ops.v_pipeline_run "
+            "WHERE detail <> '{}' ORDER BY pipeline_run_id DESC LIMIT 1"
+        ).fetchone()
+    assert row is not None, "the ledger holds no run with a detail"
+    run, started_at, detail = int(row[0]), row[1], str(row[2])
+
+    found = dbt.query(
+        "SELECT toUnixTimestamp64Micro(assumeNotNull(started_at)), detail "
+        "FROM postgresql(pg_ops, schema = 'ops', table = 'v_pipeline_run') "
+        f"WHERE pipeline_run_id = {run}"
+    ).result_rows
+
+    assert found == [((started_at - EPOCH) // timedelta(microseconds=1), detail)]
+    assert json.loads(detail), "the detail of the run is an empty document"
+
+
 def test_the_reader_role_reads_the_schema_ops_and_nothing_else() -> None:
     with connect_postgres(reader_dsn(), autocommit=True) as reader:
+        # The role reads every time in UTC, whatever the default of the server is.
+        assert reader.execute("SHOW timezone").fetchone() == ("UTC",)
         assert reader.execute("SELECT count(*) FROM ops.source_slot").fetchone() >= (12,)
         assert reader.execute("SELECT count(*) FROM ops.silver_partition").fetchone() >= (4,)
         for statement in (
@@ -117,9 +149,7 @@ def test_the_reader_role_reads_the_schema_ops_and_nothing_else() -> None:
 
 
 def test_the_bi_user_reads_the_operational_mart_and_not_the_ledger(clickhouse: Client) -> None:
-    password = os.environ["CH_BI_PASSWORD"]
-    host, port = os.environ.get("DBT_CH_HOST", "clickhouse"), os.environ.get("DBT_CH_PORT", "8123")
-    bi = connect(f"http://bi:{password}@{host}:{port}")
+    bi = clickhouse_as("bi", "CH_BI_PASSWORD")
 
     assert bi.query("SELECT count() FROM ops.ops_slot_status_daily").result_rows[0][0] >= 4
     for forbidden in (

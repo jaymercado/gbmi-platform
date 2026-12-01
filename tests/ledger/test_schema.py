@@ -97,9 +97,11 @@ def test_the_migrations_create_the_tables_and_the_views(ops: Connection, ops_db:
         "mart_watermark",
         "v_pipeline_run",
         "v_dq_result",
+        "v_er_alias_snapshot",
         "v_er_match_version",
         "v_er_publication",
         "v_er_eval_run",
+        "v_mart_build",
         "v_mart_watermark",
     }
     report = status(ops_db, MIGRATIONS)
