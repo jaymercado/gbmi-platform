@@ -59,8 +59,9 @@ x-airflow-common: &airflow-common
     GBMI_WATCHLIST_FILE: /opt/gbmi/dbt/seeds/watchlist.csv
     GBMI_WATCHLIST_SIZE: ${GBMI_WATCHLIST_SIZE:-50}
     # The seed files of entity resolution (week 4 plan 3.3): the Python code and dbt read the
-    # same files.
-    GBMI_ER_SEEDS_DIR: /opt/gbmi/dbt/seeds
+    # same files. The Makefile gives the demo stack a copy inside the lake folder of the demo,
+    # so the review round trip of the demo writes to no file of the repository.
+    GBMI_ER_SEEDS_DIR: ${GBMI_ER_SEEDS_DIR:-/opt/gbmi/dbt/seeds}
     # dbt profile (dbt/profiles/profiles.yml).
     DBT_TARGET: ${DBT_TARGET:-local}
     DBT_CH_HOST: clickhouse
