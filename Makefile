@@ -136,6 +136,8 @@ lint: ## ruff, mypy, sqlfluff and lock-file checks
 # container of the workflow ci, which sets GBMI_TEST_PG_ADMIN_DSN itself. The coverage gate
 # covers the parsers, the ledger and the SEC source (week 2 plan 3.3; week 3 plan 3.3).
 COVERAGE_GATE := src/gbmi/ledger/*,src/gbmi/core/*,src/gbmi/transforms/duckdb/*,src/gbmi/sources/sec/*
+# The package of entity resolution has a gate of its own (week 4 plan 3.3).
+ER_COVERAGE_GATE := src/gbmi/er/*
 
 test: ## Unit, ledger, transformation and contract tests with the coverage gate; needs a reachable PostgreSQL
 	@export GBMI_TEST_PG_ADMIN_DSN="$${GBMI_TEST_PG_ADMIN_DSN:-postgresql://postgres:$$(sed -n 's/^POSTGRES_PASSWORD=//p' .env 2>/dev/null)@127.0.0.1:5432/postgres}"; \
@@ -143,6 +145,8 @@ test: ## Unit, ledger, transformation and contract tests with the coverage gate;
 	uv run pytest tests/unit tests/ledger tests/transforms tests/contract --cov --cov-report=term-missing
 	@echo "== coverage gate: gbmi.ledger, gbmi.core, gbmi.transforms.duckdb and gbmi.sources.sec together, at least 80%"
 	uv run coverage report --include='$(COVERAGE_GATE)' --fail-under=80
+	@echo "== coverage gate: gbmi.er alone, at least 80% (blueprint 3.4: the matching modules)"
+	uv run coverage report --include='$(ER_COVERAGE_GATE)' --fail-under=80
 
 redact-check: ## Search the repository for the AWS account number and the addresses of the local files
 	@python3 tools/redact_check.py

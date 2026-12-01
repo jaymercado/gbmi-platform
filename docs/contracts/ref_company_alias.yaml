@@ -13,11 +13,11 @@ columns:
   - name: alias_snapshot_id
     type: string
     required: true
-    meaning: "Identifier of the snapshot, 15 characters: the letter a, the date of the SEC snapshot as eight digits, and six hexadecimal characters of a hash over the rows."
+    meaning: "Identifier of the snapshot, 15 characters: the letter a, the date of the SEC snapshot as eight digits, and six hexadecimal characters of a hash over the rows and over what the build left out. Equal inputs give an equal identifier."
   - name: alias_norm
     type: string
     required: true
-    meaning: "The alias in the normal form of matching: the frozen normal form of an organisation string; for a base type, without the words of a legal form at the end."
+    meaning: "The alias in the normal form of matching: the frozen normal form of an organisation string; for a base type, without the words of a legal form at the end. A base type has a row only when the base form differs from the normal form of the name."
   - name: cik
     type: long
     required: true
@@ -45,11 +45,11 @@ columns:
   - name: ambiguity_reasons
     type: string
     required: true
-    meaning: "The reasons which follow from the alias alone, joined by a comma, or an empty text: shared_by_companies, one_word, former_name, marked_in_seed."
+    meaning: "The reasons which follow from the alias alone, joined by a comma, or an empty text: shared_by_companies (more than one company of the snapshot holds the alias, in any alias type), one_word (a base form of one word), former_name, marked_in_seed."
   - name: valid_from
     type: date
     required: false
-    meaning: "First day of the alias: for a former name the first day which the SEC gives; for a curated alias the day from which the alias belongs to the company. NULL when no day is known."
+    meaning: "First day of the alias: for a former name the first day which the SEC gives; for a curated alias the day from which the alias belongs to the company. NULL when no day is known. A curated alias whose first day lies after the date of the SEC snapshot has no row."
   - name: valid_to
     type: date
     required: false
