@@ -7,7 +7,7 @@
 # the stack of the AWS host after a deployment (compose/host/deploy.sh; week 3 plan, WP-10
 # step 5): both Compose files, the environment file of the host, and in place of the check of
 # the lake folder the checks of S3, Glue and the lake role, with one live hour of the tracer DAG
-# at the end.
+# at the end. The DAG marts_build stands still while the tracer runs (week 4 plan 3.3).
 set -uo pipefail
 
 MODE="${GBMI_SMOKE_MODE:-laptop}"
@@ -314,6 +314,114 @@ tracer_builds_one_live_hour() {
   return 1
 }
 
+# --- marts_build stands still while the tracer runs (week 4 plan 3.3, change C45) --------------
+#
+# The tracer pins lake.gdelt_event and builds fct_gdelt_event_daily, as a run of marts_build
+# does. Airflow does not go on with a run of a paused DAG, so the order is: wait until no run
+# of marts_build runs or waits, pause the DAG, look again, run the tracer, and give the DAG
+# back the pause state which the smoke test found.
+MARTS_DAG="marts_build"
+# The longest wait for a moment without a run, in seconds, and the pause between two looks.
+MARTS_WAIT="${GBMI_SMOKE_MARTS_WAIT:-600}"
+MARTS_POLL="${GBMI_SMOKE_MARTS_POLL:-10}"
+# The pause state which the smoke test found: True or False.
+MARTS_FOUND=""
+TRACER_CHECK="the tracer DAG lands and builds one live hour on S3 and Glue"
+
+airflow_cli() {
+  "${COMPOSE[@]}" exec -T airflow-scheduler airflow "$@" 2> /dev/null
+}
+
+marts_build_is_paused() {
+  # Prints True or False.
+  local details state
+  details="$(airflow_cli dags details "$MARTS_DAG" --output json)" || return 1
+  state="$(printf '%s' "$details" | tr -d ' \n' | sed -n 's/.*"is_paused":"\([A-Za-z]*\)".*/\1/p')"
+  case "$state" in
+    True | False) printf '%s' "$state" ;;
+    *) return 1 ;;
+  esac
+}
+
+marts_build_runs() {
+  # Prints the number of the runs of marts_build which run or wait.
+  local state output count=0
+  for state in running queued; do
+    output="$(airflow_cli dags list-runs "$MARTS_DAG" --state "$state" --output json)" || return 1
+    output="$(printf '%s' "$output" | tr -d '[:space:]')"
+    case "$output" in
+      "[]") ;;
+      "["*'"run_id"'*) count=$((count + $(printf '%s' "$output" | grep -o '"run_id"' | wc -l))) ;;
+      *) return 1 ;;
+    esac
+  done
+  echo "$count"
+}
+
+give_back_marts_build() {
+  case "$MARTS_FOUND" in
+    False) airflow_cli dags unpause "$MARTS_DAG" > /dev/null || { echo "$MARTS_DAG could not be switched on again"; return 1; } ;;
+    True) airflow_cli dags pause "$MARTS_DAG" > /dev/null || { echo "$MARTS_DAG could not be paused again"; return 1; } ;;
+    *) echo "the pause state of $MARTS_DAG was not read"; return 1 ;;
+  esac
+}
+
+hold_marts_build() {
+  # Ends with marts_build paused and without a run which runs or waits, or fails with the DAG
+  # in the pause state which was found.
+  local started="$SECONDS" runs
+  while true; do
+    runs="$(marts_build_runs)" || { echo "Airflow did not list the runs of $MARTS_DAG"; return 1; }
+    if [ "$runs" = "0" ]; then
+      airflow_cli dags pause "$MARTS_DAG" > /dev/null || { echo "$MARTS_DAG could not be paused"; return 1; }
+      runs="$(marts_build_runs)" || { echo "Airflow did not list the runs of $MARTS_DAG"; return 1; }
+      if [ "$runs" = "0" ]; then
+        echo "$MARTS_DAG is paused, and no run runs or waits"
+        return 0
+      fi
+      # A run started between the look and the pause: the run ends only with the DAG switched on.
+      give_back_marts_build || return 1
+    fi
+    if [ "$MARTS_FOUND" = "True" ]; then
+      echo "$MARTS_DAG is paused and has $runs run(s) which run or wait: Airflow does not go on with a run of a paused DAG. Switch $MARTS_DAG on or end the run, then run the smoke test again."
+      return 1
+    fi
+    if [ "$((SECONDS - started))" -ge "$MARTS_WAIT" ]; then
+      echo "a run of $MARTS_DAG ran or waited for the whole wait of $MARTS_WAIT seconds, so the tracer did not start. Run the smoke test again when no run of $MARTS_DAG is active."
+      return 1
+    fi
+    sleep "$MARTS_POLL"
+  done
+}
+
+tracer_while_marts_build_stands_still() {
+  # The three checks of the tracer. Whatever happens after the first look, marts_build gets
+  # the pause state back which was found: also when the script is stopped from outside.
+  local before
+  if ! MARTS_FOUND="$(marts_build_is_paused)"; then
+    MARTS_FOUND=""
+    check "the pause state of $MARTS_DAG is readable" false
+    check "$TRACER_CHECK" echo_and_fail "not started: the pause state of $MARTS_DAG is not known"
+    return
+  fi
+  trap 'give_back_marts_build > /dev/null 2>&1' EXIT
+  trap 'exit 143' HUP INT TERM
+  before="$failures"
+  check "no run of $MARTS_DAG runs or waits, and $MARTS_DAG is paused for the tracer" hold_marts_build
+  if [ "$failures" = "$before" ]; then
+    check "$TRACER_CHECK" tracer_builds_one_live_hour
+  else
+    check "$TRACER_CHECK" echo_and_fail "not started: $MARTS_DAG was not held"
+  fi
+  check "$MARTS_DAG has the pause state again which the smoke test found (paused: $MARTS_FOUND)" give_back_marts_build
+  trap - EXIT HUP INT TERM
+}
+
+echo_and_fail() {
+  echo "$1"
+  return 1
+}
+
 check "long-running services are healthy" services_healthy
 check "the one-shot services finished with exit code 0 (init, migrations, roles, manifest)" one_shots_succeeded
 check "no container has restarted" no_restarts
@@ -334,7 +442,7 @@ if [ "$MODE" = "host" ]; then
   check "Glue, S3 and the pinned read through the lake role answer (gbmi lake check)" lake_backend_answers
   check "ClickHouse cannot write to the lake without credentials" clickhouse_cannot_write_without_credentials
   check "ClickHouse cannot write to the lake with the lake role" clickhouse_cannot_write_with_the_lake_role
-  check "the tracer DAG lands and builds one live hour on S3 and Glue" tracer_builds_one_live_hour
+  tracer_while_marts_build_stands_still
 else
   check "Airflow writes /lake, ClickHouse reads it read-only" lake_is_shared
 fi
