@@ -12,6 +12,7 @@ from typing import Any
 from gbmi.config import get_settings
 from gbmi.core.clock import parse_day
 from gbmi.er.aliases import build_snapshot
+from gbmi.er.gold import GoldError, sample_gold
 from gbmi.er.lake import SOURCE, ErRun
 from gbmi.ledger.db import connect
 from gbmi.ops import er as registry
@@ -35,6 +36,32 @@ def build_aliases_task(
         record.row_count = summary["rows"]
         record.detail = summary
         return summary
+
+
+def sample_gold_task(
+    first: str,
+    last: str,
+    sheet: str,
+    key: str,
+    first_sheet: str,
+    lookup: str | None = None,
+) -> dict[str, Any]:
+    """Draw the second sheet of the gold set from the strings of the held-out side."""
+    settings = get_settings()
+    with connect(autocommit=True) as connection:
+        promoted = registry.promoted_alias_snapshot(connection)
+    if promoted is None:
+        raise GoldError("no alias snapshot is promoted: run gbmi er build-aliases --promote")
+    return sample_gold(
+        ErRun(settings=settings),
+        promoted.alias_snapshot_id,
+        first=parse_day(first),
+        last=parse_day(last),
+        first_sheet=Path(first_sheet),
+        sheet=Path(sheet),
+        key=Path(key),
+        lookup=Path(lookup) if lookup else None,
+    )
 
 
 def status_task() -> dict[str, Any]:
