@@ -37,7 +37,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 01 | Start: checks, pins, plan in the repository | 2026-12-01 | 2026-12-01 | #2 | Done |
 | 02 | Operational tables, the unit of fixed values, stable dbt selections | 2026-12-01 | 2026-12-01 | #3 | Done |
 | 03 | Normal form, alias dictionary and seeds | 2026-12-01 | 2026-12-01 | #4 | Done |
-| 04 | Gold set v1: second sheet and labels | — | — | — | Open |
+| 04 | Gold set v1: second sheet and labels | 2026-12-01 | 2026-12-01 | #5 | Done |
 | 05 | Cascade, fuzzy stage, match version, run and evaluation | — | — | — | Open |
 | 06 | dbt: news facts and the bridge | — | — | — | Open |
 | 07 | dbt: dimensions, aggregates, events and operational marts | — | — | — | Open |
@@ -180,3 +180,31 @@ A brand or a subsidiary is in the seed when the first gold sheet or the profile 
 **The demo stack.** The recorded SEC files hold ten companies, so a build keeps 18 of the 70 curated rows and leaves out 52. One ledger test and one end-to-end test fix the number. A second end-to-end test reads the promoted snapshot from ClickHouse through the view `ops.v_er_alias_snapshot`.
 
 **Checks.** `make lint` passes. `make test`: 1,168 tests, with a coverage of 98% for the first gate and of 99% for the new gate of the package `gbmi.er` (at least 80%, blueprint §3.4). `make test-dags`: 35 tests. `make demo` passes on the demo stack with 34 end-to-end tests.
+
+## Gold set v1: the second sheet and the labels (WP-04)
+
+**The draw.** `gbmi er sample-gold` drew the second sheet on the working stack with the seed 20261201, from the 30 days 2026-10-26 to 2026-11-24. The command prints counts and no string.
+
+| | Value |
+|---|---|
+| Distinct strings of the held-out side | 408,480 |
+| Strings of the first sheet on that side, left out | 76 |
+| Strings whose normal form or base form equals an alias of the snapshot `a20261128c782b1` | 3,436 |
+| Rows of the sheet | 200: `high_volume` 30, `short_name` 40, `alias_equal` 100 (34, 33 and 33 in the three bands of the document count), `random` 30. No stratum fell short |
+| Rows with five titles; rows without a title | 139; 0 |
+| Duration | 16 seconds |
+
+**The labels (change C29).** Two passes labelled the 200 rows with one method, each with the sheet, the labelling rules and a lookup file of the 7,988 companies of the universe, and without the labels of the other pass, the key file, a seed list or an output of the matching. The passes agree on 199 of the 200 rows. A third pass decided the one row on which the two passes differ. The agreement shows how stable the method is; the agreement does not show how many labels are right. No decision of the matching existed when the labels were made: the cascade of WP-05 had decided no string of a stack. The sheet with the labels is commit `4811930`; the key file with the stratum of each row and the labels of each pass followed in commit `86c5fc1`.
+
+| Label | `high_volume` | `short_name` | `alias_equal` | `random` | All |
+|---|---|---|---|---|---|
+| `company_in_universe` | 5 | 15 | 94 | 2 | 116 |
+| `company_not_in_universe` | 4 | 11 | 1 | 3 | 19 |
+| `not_a_company` | 20 | 10 | 1 | 25 | 56 |
+| `ambiguous` | 1 | 4 | 4 | 0 | 9 |
+
+**The seed.** `tools/build_gold_seed.py` builds `dbt/seeds/er_gold_label.csv` from the two sheets: 400 rows, 200 in the tuning half (the first sheet) and 200 in the held-out half, and no string twice. Every CIK of the seed is a CIK of the universe: 151 of 151, compared with the SEC snapshot of 2026-11-28 (`benchmarks/source_profile/results/gold-seed-v1-vs-sec.json`).
+
+**Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.** The held-out half holds 116 strings with the label `company_in_universe`, and the gate of blueprint §3.4 asks for 150 accepted strings: the gold set v1 cannot make the gate binding. The labelling README lists the other limits.
+
+**Checks.** `make lint` passes. `make test`: 1,210 tests. The tests hold the format of both sheets, the rule of the passes for every row, the held-out side for every row of the second sheet, and the equality of the seed with the two sheets.

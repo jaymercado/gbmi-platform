@@ -78,6 +78,64 @@ Rules:
 | A few syndicated articles fill the `top` stratum | 30 of the 100 `top` strings show one title only. Seven articles with many copies produce the 30 strings, and one list of college campuses produces 19 of the 30 | Story collapsing before document counts are trusted (P3) |
 | GDELT cuts names and joins names | 23 strings are cut names, 16 are joined names or page text, and 16 are generic words | Normalisation and the negative list (P3) |
 
+## `gold_sheet_v1_draw2.csv`
+
+The second sheet is the held-out half of the gold set v1 (week 4 plan §3.3); the first sheet is the tuning half.
+
+| | |
+|---|---|
+| Drawn by | `gbmi er sample-gold` on 2026-12-01, with the seed 20261201. The command prints counts and no string, and does not overwrite a sheet with labels |
+| Source | The table `gdelt_gkg_org` of the working stack for the 30 days 2026-10-26 to 2026-11-24, with the titles of `gdelt_gkg_doc` |
+| Population | 408,480 distinct strings of the held-out side: the identifier of such a string ends with 8 to f. The 76 strings of the first sheet on that side are left out. No profile and no seed list of entity resolution has shown a string of the held-out side |
+| Sample | 200 strings in four strata. A stratum is drawn from what a string is, never from a decision of the matching |
+| Shown for a label | One written form of the string, the number of documents of the 30 days which name the string, and up to five titles of documents. 139 rows show five titles, and every row shows one title or more. The rows stand in the order of the identifiers, and the sheet shows no stratum |
+| Key file | `gold_sheet_v1_draw2.key.csv`: the identifier, the normal form, the stratum and the band of each row, and the labels of each pass. The key file was committed after the sheet with the labels |
+
+| Stratum | Rule | Strings |
+|---|---|---|
+| `high_volume` | The 30 strings with the most documents | 30 |
+| `short_name` | One word of at most 6 characters, among the 2,000 strings with the most documents | 40 |
+| `alias_equal` | The normal form or the base form of the string equals an alias of the alias snapshot `a20261128c782b1`; 3,436 strings of the population do. Three bands of the document count: 100 or more (34 strings), 10 to 99 (33) and 1 to 9 (33) | 100 |
+| `random` | Drawn from the rest | 30 |
+
+## The labels of the second sheet
+
+| | |
+|---|---|
+| Labelling | Two passes labelled the 200 rows with one method, on 2026-12-01. No pass had the labels of the other pass. A third pass labelled the row on which the two passes differ, without the two labels. The labels are not reviewed |
+| What a pass had | The sheet, the rules of [How to label](#how-to-label) and a lookup file of the universe: the 7,988 companies of the SEC snapshot of 2026-11-28 with name, tickers, exchanges and former names, exported from the working stack with `gbmi er sample-gold --lookup`. For the second sheet rule 2 reads: the CIK is read from the lookup file. No pass had the key file, a seed list of entity resolution or an output of the matching |
+| Blind | Yes: no decision of the matching existed when the labels were made |
+| The two passes | The passes agree on 199 of the 200 rows, in the label and in the CIK. The third pass decided 1 row. The agreement shows how stable the method is. The agreement does not show how many labels are right |
+| Web searches | For the owner of a brand or of a subsidiary, and for what an organisation is: 36 names in the first pass, 25 in the second pass and 2 in the third pass. No pass opened a page of the SEC. One search result of the second pass listed two pages of the SEC, and the summary of the search service drew on the two pages |
+| CIKs | Every CIK of the gold set v1 is a CIK of the universe: 151 of 151, compared with the SEC snapshot of 2026-11-28 (`benchmarks/source_profile/results/gold-seed-v1-vs-sec.json`) |
+
+| Label | `high_volume` | `short_name` | `alias_equal` | `random` | All |
+|---|---|---|---|---|---|
+| `company_in_universe` | 5 | 15 | 94 | 2 | 116 |
+| `company_not_in_universe` | 4 | 11 | 1 | 3 | 19 |
+| `not_a_company` | 20 | 10 | 1 | 25 | 56 |
+| `ambiguous` | 1 | 4 | 4 | 0 | 9 |
+| All | 30 | 40 | 100 | 30 | 200 |
+
+The notes of the sheet mark 7 subsidiaries, 2 brands, 8 companies with only an over-the-counter ticker, 13 cut names, 7 parsing errors and 6 generic words.
+
+**Limits**
+
+- **Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.**
+- **The strata have different sampling rates.** 100 of the 200 strings equal an alias, and 3,436 of the 408,480 strings of the population do. A number over the four strata describes the sample, not every string of the news.
+- **The held-out half holds 116 strings with the label `company_in_universe`.** The gate of blueprint §3.4 asks for 150 accepted strings, so the gold set v1 cannot make the gate binding.
+- **No stratum of brands and subsidiaries.** Such a stratum cannot be drawn without a list of brands. 9 rows of the sheet carry the marker `brand:` or `subsidiary:`; the first sheet holds 13.
+- **A label states the facts of the labelling day,** 2026-12-01.
+
+## The gold set v1
+
+`dbt/seeds/er_gold_label.csv` holds both halves, 400 rows: `tools/build_gold_seed.py` builds the file from the two sheets, and `--check` compares the file with the sheets. A row has the identifier and the normal form of the string, the string as the sheet shows the string, the sheet, the stratum, the document count with its basis (eight slots for the first sheet, 30 days for the second), the label, the CIK, the markers of the note and the half. `gbmi er evaluate` reads the file; dbt loads the same file. `tools/merge_label_passes.py` holds the rule of the passes: the agreed label, or the label of the third pass.
+
+| Half | Sheet | `company_in_universe` | `company_not_in_universe` | `not_a_company` | `ambiguous` | All |
+|---|---|---|---|---|---|---|
+| Tuning | `gold_sheet_v0.csv` | 25 | 25 | 149 | 1 | 200 |
+| Held-out | `gold_sheet_v1_draw2.csv` | 116 | 19 | 56 | 9 | 200 |
+
 ## Attribution
 
-Organisation strings and article titles come from [The GDELT Project](https://www.gdeltproject.org/). Titles are metadata; no article text is stored. Company names, tickers and CIKs come from the [U.S. Securities and Exchange Commission](https://www.sec.gov/) (EDGAR), through the copy named above.
+Organisation strings and article titles come from [The GDELT Project](https://www.gdeltproject.org/). Titles are metadata; no article text is stored. Company names, tickers and CIKs come from the [U.S. Securities and Exchange Commission](https://www.sec.gov/) (EDGAR): through the copy named above for the first sheet, and through the SEC reference data of the platform for the second sheet.
