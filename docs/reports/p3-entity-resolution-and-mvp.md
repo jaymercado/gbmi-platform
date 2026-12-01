@@ -38,7 +38,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 02 | Operational tables, the unit of fixed values, stable dbt selections | 2026-12-01 | 2026-12-01 | #3 | Done |
 | 03 | Normal form, alias dictionary and seeds | 2026-12-01 | 2026-12-01 | #4 | Done |
 | 04 | Gold set v1: second sheet and labels | 2026-12-01 | 2026-12-01 | #5 | Done |
-| 05 | Cascade, fuzzy stage, match version, run and evaluation | — | — | — | Open |
+| 05 | Cascade, fuzzy stage, match version, run and evaluation | 2026-12-01 | 2026-12-01 | #6 | Done |
 | 06 | dbt: news facts and the bridge | — | — | — | Open |
 | 07 | dbt: dimensions, aggregates, events and operational marts | — | — | — | Open |
 | 08 | Review round trip | — | — | — | Open |
@@ -208,3 +208,66 @@ A brand or a subsidiary is in the seed when the first gold sheet or the profile 
 **Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.** The held-out half holds 116 strings with the label `company_in_universe`, and the gate of blueprint §3.4 asks for 150 accepted strings: the gold set v1 cannot make the gate binding. The labelling README lists the other limits.
 
 **Checks.** `make lint` passes. `make test`: 1,210 tests. The tests hold the format of both sheets, the rule of the passes for every row, the held-out side for every row of the second sheet, and the equality of the seed with the two sheets.
+
+## Cascade, match version, run and first evaluation (WP-05)
+
+**The parts.** `gbmi.er.cascade` decides one string in four stages and reads no database: the negative list, the overrides, an alias which equals the string, and the fuzzy stage, which never accepts. The alias stage reads the aliases which equal the whole string first; only a string which equals no alias as a whole is compared in its base form (change C56). `gbmi.er.fuzzy` blocks in DuckDB and scores with RapidFuzz 3.14.6 under the length guard. `gbmi.er.version` hashes the inputs of the decisions into the match version. `gbmi.er.resolve` is the run, `gbmi.er.evaluate` the evaluation. The decision table `er_org_match` has the contract `docs/contracts/er_org_match.yaml`.
+
+**The fuzzy stage (step 3)** (`benchmarks/p3_er/decide_strings.py`, in the toolbox of the working stack, with the alias snapshot `a20261128c782b1` and the threshold 92; the script decides and builds the rows in blocks and commits nothing).
+
+| | One day (2026-11-24) | 30 days (2026-10-26 to 2026-11-24) |
+|---|---|---|
+| Distinct strings | 63,307 | 817,447 |
+| Seconds for the decisions | 4.1 | 49.6 (16,498 strings a second) |
+| Peak memory of the process | 758 MiB | 1,291 MiB |
+| `auto_accept`; `needs_review`; `rejected_negative`; `unmatched` | 820; 1,176; 260; 61,051 | 5,568; 14,599; 287; 796,993 |
+
+The plan calls the stage too slow above 15 minutes for the 30 days or above 2 minutes for one hour. The stage is far inside both limits, so the blocking keeps both rules: the same first word, and the rarest 3-grams.
+
+**The first full run on the working stack** (`gbmi er resolve` on 2026-12-01, every day of `gdelt_gkg_org` which the stack holds).
+
+| | Value |
+|---|---|
+| Match version; alias snapshot; threshold | `m9214e8aafdff`; `a20261128c782b1`; 92 |
+| Distinct strings, each with one decision | 872,215 |
+| Decisions by kind | `auto_accept` 5,631; `needs_review` 15,039; `rejected_negative` 303; `unmatched` 851,242; no override exists yet |
+| Decisions by method | `exact` 6,985 (5,631 accepted, 1,354 wait for a review); `fuzzy` 13,685 (each waits for a review); `negative_list` 303; `none` 851,242 |
+| Seconds | 69.7: 4.8 for the read, 61.4 for the decisions, 3.0 for the commit, 0.1 for the evaluation |
+| Peak memory of the process | 2,425 MiB |
+| `gbmi er status --check` | 872,215 strings of the news, 872,215 decisions, 0 strings without a decision, 0 strings with two |
+
+**Bounded memory (change C55).** 2,425 MiB is too much for a task on the host, and the number grows with every day of news. The run therefore holds no whole version in memory:
+
+- A version which is not published has no reader. The run writes the unit in blocks of 200,000 rows: the first block replaces the unit, and each other block is added. A run which stops between two blocks leaves rows which the next run replaces.
+- A run on the published version takes units, the oldest first, until the new strings reach `GBMI_ER_MAX_STRINGS` (250,000), and commits once. A backlog of many days is decided over several runs.
+- The strings of a run are Arrow data, and the blocking reads 20,000 strings for a query with a spill directory; a block which DuckDB cannot hold in 512 MB is split and tried again.
+
+| Measurement on the working stack | Strings | Seconds | Peak memory |
+|---|---|---|---|
+| The first full run, before the change | 872,215 | 69.7 | 2,425 MiB |
+| A second full run in 5 commits (threshold 92.5, version `m4688c0e05d24`; blocks of 50,000 strings for the blocking) | 872,215 | 59.6 | 1,522 MiB |
+| The blocks of a full run without the commits, with blocks of 20,000 strings for the blocking (the benchmark above) | 817,447 | 58.4 with the read | 1,291 MiB |
+| The run which returned to the threshold 92 | 0 new strings | 1.2 | 649 MiB |
+
+The run with the threshold 92 found the first version in the registry, published the version again as the plan says (§3.3, "Match version") and decided no string a second time: the version `m9214e8aafdff` is published with the bridge revision 3, and the version `m4688c0e05d24` is retired. Three times the seconds of the full run are 210 seconds on the laptop; WP-09 sets the time limit of the task from the number and from the first run on the host.
+
+**The first evaluation** (version `m9214e8aafdff`, gold set v1; precision on the gold sample, with the 95% Wilson interval).
+
+| Variant | Half | Accepted | Correct | Errors | Precision | Recall | Wait for a review |
+|---|---|---|---|---|---|---|---|
+| `automatic` | tuning | 19 | 19 | 0 | 1.000 (0.832 to 1.000) | 0.760 (19 of 25) | 6 of 200 |
+| `automatic` | held-out | 79 | 79 | 0 | 1.000 (0.954 to 1.000) | 0.681 (79 of 116) | 31 of 200 |
+| `without_lists` | tuning | 19 | 19 | 0 | 1.000 (0.832 to 1.000) | 0.760 | 7 of 200 |
+| `without_lists` | held-out | 79 | 79 | 0 | 1.000 (0.954 to 1.000) | 0.681 | 31 of 200 |
+| `effective` | both | as `automatic`: the override seed is empty | | | | | |
+
+**Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.**
+
+- **The gate of blueprint §3.4 is advisory:** the held-out half has 79 accepted strings, and the gate asks for 150. The rule which refuses a publication (a precision below 0.80 on 20 or more accepted strings of the tuning half) did not apply: 19 accepted strings, all correct.
+- **The errors of the tuning half were read: none. The errors of the held-out half were counted: 0.**
+- **The two lists carry no accepted string of the gold sample.** Without the negative list and the ambiguity list, the accepted strings and the errors stay the same; one more string of the tuning half waits for a review.
+- **The cost in recall of the stricter rule (difference D56).** On the held-out half the cascade accepts 77 of the 94 universe strings of the stratum `alias_equal`, 1 of 15 of the stratum `short_name`, 1 of 5 of `high_volume` and 0 of 2 of `random`. A one-word name and a former name wait for a review unless a curated alias names the string. By alias type, the 79 accepted strings of the held-out half come from `sec_name` (39), `sec_name_base` (34) and `curated` (6); the 19 of the tuning half are all `curated`.
+
+**The demo stack (step 7).** One run on the recorded hour publishes a match version. The strings of finding F21 are decided as expected: `instagram`, `facebook`, `nvidia`, `linkedin`, `microsoft` and `mattel` are accepted through curated aliases, and `reuters` waits for a review. Five end-to-end tests hold the result; one reads the published version from ClickHouse through the reader views.
+
+**Checks.** `make lint` passes. `make test`: 1,293 tests, with a coverage of 97% for the package `gbmi.er`. `make demo` passes on the demo stack with 39 end-to-end tests; the runtime image builds with RapidFuzz, and `gbmi version` runs in the image.
