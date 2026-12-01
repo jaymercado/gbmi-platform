@@ -1,0 +1,36 @@
+{
+  "measured_at": "2026-12-01T03:06:08+00:00",
+  "machine": "Linux aarch64",
+  "full_rows": 1000000,
+  "day_rows": 30000,
+  "load": {
+    "units": 30,
+    "rows": 1870000,
+    "data_files": 30,
+    "bytes": 31132778,
+    "seconds_of_the_full_unit": 1.73,
+    "seconds_of_the_day_units": 2.13,
+    "peak_mib": 596.6
+  },
+  "replace_one_day_unit": {
+    "replaced_unit": "decided_unit=2026-11-15,match_version=m0123456789ab",
+    "new_rows": 30500,
+    "rows_before": 1870000,
+    "rows_after": 1870500,
+    "seconds": 0.14,
+    "peak_mib_before_the_commit": 132.7,
+    "peak_mib": 147.4,
+    "operations": [
+      "delete",
+      "append"
+    ],
+    "data_files_before": 30,
+    "data_files_of_the_unit_before": 1,
+    "data_files_after": 30,
+    "data_files_kept": 29,
+    "data_files_removed": 1,
+    "data_files_written": 1,
+    "bytes_written": 561458,
+    "files_of_other_units_changed": 0
+  }
+}

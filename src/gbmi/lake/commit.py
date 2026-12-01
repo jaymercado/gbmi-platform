@@ -6,7 +6,9 @@ overwrite that is filtered on the unit. The unit comes from the task, never from
 empty result empties the unit instead of leaving stale rows behind (week 1 plan 3.3).
 
 The SEC tables are replaced by other units (week 3 plan 3.3): one date of a column, a set of
-key values, or the whole table. ``Scope`` describes such a unit. ``Unit`` and ``Scope`` both
+key values, or the whole table. The tables of entity resolution are replaced by a unit of
+fixed values (week 4 plan 3.3): one value in each of one or two columns, for example one match
+version and one decided unit. ``Scope`` describes such a unit. ``Unit`` and ``Scope`` both
 are a ``UnitOfWork``: a label, a row filter and a check that every row belongs to the unit.
 ``overwrite_scope`` commits any unit of work; ``overwrite_unit`` is the same call for a GDELT
 unit.
@@ -26,7 +28,7 @@ import hashlib
 import time
 import uuid
 import warnings
-from collections.abc import Callable, Collection, Iterable, Iterator, Sequence
+from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
 from typing import Protocol
@@ -59,6 +61,15 @@ KIND_TABLE = "table"
 #: The largest set of key values of one unit. Above 200 values PyIceberg 0.12 no longer uses
 #: the values to choose the data files, and reads every file (week 3 plan, change C15).
 MAX_SCOPE_KEYS = 200
+#: The largest number of columns of a unit of fixed values.
+MAX_VALUE_COLUMNS = 2
+#: The longest text value of a unit of fixed values. PyIceberg 0.12 keeps the first 16
+#: characters of a text value as the lowest and the highest value of a data file; with a longer
+#: value a commit can no longer prove which file belongs to the unit, and reads the file.
+MAX_TEXT_VALUE = 16
+
+#: A fixed value of a unit: a text, a whole number or a date.
+Value = str | int | date
 
 Audit = Callable[[pa.Table], None]
 
@@ -137,32 +148,38 @@ class Unit:
 
 @dataclass(frozen=True)
 class Scope:
-    """A unit of work of a table which has no slots: a date, a set of keys, or the whole table.
+    """A unit of work of a table which has no slots.
 
-    Build a scope with ``Scope.for_date``, ``Scope.for_keys`` or ``Scope.for_table``.
+    A date, a set of keys, fixed values of one or two columns, or the whole table. Build a
+    scope with ``Scope.for_date``, ``Scope.for_keys``, ``Scope.for_values`` or
+    ``Scope.for_table``.
     """
 
     kind: str
-    #: The column which decides whether a row belongs to the unit; None for the whole table.
+    #: The column which decides whether a row belongs to the unit; None for the whole table
+    #: and for a unit of fixed values.
     column: str | None = None
     day: date | None = None
     keys: frozenset[int] = frozenset()
+    #: The fixed values of a unit of values: pairs of a column and a value, by column name.
+    values: tuple[tuple[str, Value], ...] = ()
 
     def __post_init__(self) -> None:
         # A scope with missing parts would give the filter "every row": an overwrite with
         # such a scope would replace the whole table (review 2 of week 3, finding R2-14).
-        parts = (self.column is not None, self.day is not None, bool(self.keys))
+        parts = (self.column is not None, self.day is not None, bool(self.keys), bool(self.values))
         expected = {
-            KIND_DAY: (True, True, False),
-            KIND_KEYS: (True, False, True),
-            KIND_TABLE: (False, False, False),
+            KIND_DAY: {(True, True, False, False)},
+            # A set of keys of one column, or one fixed value in each of one or two columns.
+            KIND_KEYS: {(True, False, True, False), (False, False, False, True)},
+            KIND_TABLE: {(False, False, False, False)},
         }
         if self.kind not in expected:
             raise ValueError(f"the kind of a scope is day, keys or table, got {self.kind!r}")
-        if parts != expected[self.kind]:
+        if parts not in expected[self.kind]:
             raise ValueError(
                 f"a scope of the kind {self.kind} is built with Scope.for_date, "
-                "Scope.for_keys or Scope.for_table"
+                "Scope.for_keys, Scope.for_values or Scope.for_table"
             )
 
     @classmethod
@@ -185,6 +202,33 @@ class Scope:
         return cls(KIND_KEYS, column, keys=values)
 
     @classmethod
+    def for_values(cls, values: Mapping[str, Value]) -> Scope:
+        """The rows which hold one fixed value in each of one or two columns.
+
+        For example the decisions of one match version and one decided unit. The unit has the
+        kind ``keys``. A value is a text of 1 to 16 characters, a whole number or a date. A
+        column of the unit must never hold NULL in the table: PyIceberg drops a data file
+        without a read only when every row of the file is known to match the filter.
+        """
+        pairs = tuple(sorted(values.items()))
+        if not 1 <= len(pairs) <= MAX_VALUE_COLUMNS:
+            raise ValueError(
+                f"a unit of values names 1 to {MAX_VALUE_COLUMNS} columns, got {len(pairs)}"
+            )
+        for column, value in pairs:
+            if isinstance(value, bool) or not isinstance(value, (str, int, date)):
+                raise ValueError(
+                    f"the value of {column} is a text, a whole number or a date, "
+                    f"got {type(value).__name__}"
+                )
+            if isinstance(value, str) and not 1 <= len(value) <= MAX_TEXT_VALUE:
+                raise ValueError(
+                    f"a text value of a unit has 1 to {MAX_TEXT_VALUE} characters, "
+                    f"got {len(value)} for {column}"
+                )
+        return cls(KIND_KEYS, values=pairs)
+
+    @classmethod
     def for_table(cls) -> Scope:
         """Every row of the table."""
         return cls(KIND_TABLE)
@@ -193,6 +237,9 @@ class Scope:
     def label(self) -> str:
         if self.kind == KIND_DAY and self.day is not None:
             return self.day.isoformat()
+        if self.values:
+            # The label names the values, so equal values give an equal label.
+            return ",".join(f"{column}={_text(value)}" for column, value in self.values)
         if self.kind == KIND_KEYS:
             # The same set of keys gives the same label; the values stand in the detail of
             # the partition version.
@@ -205,6 +252,13 @@ class Scope:
     def row_filter(self) -> BooleanExpression:
         if self.kind == KIND_DAY and self.column is not None and self.day is not None:
             return _equals(self.column, self.day.isoformat())
+        if self.values:
+            # One equality for each column: PyIceberg can drop the data file of the unit whole.
+            terms = [
+                _equals(column, value if isinstance(value, int) else _text(value))
+                for column, value in self.values
+            ]
+            return terms[0] if len(terms) == 1 else And(terms[0], terms[1])
         if self.kind == KIND_KEYS and self.column is not None:
             # In() returns EqualTo for one value, which lets PyIceberg drop whole files.
             values = {literal(key) for key in self.keys}
@@ -213,7 +267,19 @@ class Scope:
 
     def check(self, data: pa.Table) -> None:
         """Raise unless every row of ``data`` belongs to this unit."""
-        if data.num_rows == 0 or self.column is None:
+        if data.num_rows == 0:
+            return
+        for column, value in self.values:
+            other = [found for found in pc.unique(data[column]).to_pylist() if found != value]
+            if other:
+                shown = ", ".join(
+                    sorted("NULL" if found is None else _text(found) for found in other)[:5]
+                )
+                more = " ..." if len(other) > 5 else ""
+                raise UnitMismatchError(
+                    f"unit {self.label} was given rows of {column} {shown}{more}"
+                )
+        if self.column is None:
             return
         found = set(pc.unique(data[self.column]).to_pylist())
         allowed: Collection[object] = {self.day} if self.kind == KIND_DAY else self.keys
@@ -453,6 +519,11 @@ def _expected_empty_delete() -> Iterator[None]:
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", message="Delete operation did not match any records")
         yield
+
+
+def _text(value: object) -> str:
+    """A value of a unit as text: a date in the ISO form."""
+    return value.isoformat() if isinstance(value, date) else str(value)
 
 
 def _equals(column: str, value: str | int) -> BooleanExpression:
