@@ -360,7 +360,7 @@ tf-check: ## Terraform checks that need no AWS access: fmt, validate, tflint, ch
 		echo "== tflint $$dir"; \
 		tflint --config "$(CURDIR)/$(TF)/.tflint.hcl" --chdir $$dir || exit 1; \
 	done
-	uvx checkov==3.4.11 --config-file .checkov.yaml
+	uvx checkov==3.4.12 --config-file .checkov.yaml
 
 plan: ## terraform plan for bootstrap and envs/prod (needs AWS credentials; see infra/terraform/README.md)
 	@test -f $(TF)/local.env || { echo "create $(TF)/local.env from $(TF)/local.env.example first"; exit 1; }
