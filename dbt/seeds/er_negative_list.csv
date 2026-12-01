@@ -1,0 +1,304 @@
+org_string_norm,reason,note,added_on
+a home office,parsing_error,the article a before the name of a public body,2026-12-01
+a national police air service,parsing_error,the article a before the name of a police unit,2026-12-01
+aaron,parsing_error,the name of a person,2026-12-01
+academy award,generic_word,,2026-12-01
+administration of customs of china,public_body,truncated: General Administration of Customs of China,2026-12-01
+african union,public_body,,2026-12-01
+alaska supreme court,public_body,,2026-12-01
+albany times union hearst newspapers getty,parsing_error,a picture credit which joins three names,2026-12-01
+ambulance service,generic_word,,2026-12-01
+amit institute,parsing_error,a part of the name of a research centre,2026-12-01
+andy burnham nuclear,parsing_error,the name of a person joined with the next word,2026-12-01
+anthony,parsing_error,the name of a person,2026-12-01
+appropriations committee,public_body,,2026-12-01
+arches national park,place,,2026-12-01
+argentine township police department,public_body,,2026-12-01
+arizona department of corrections,public_body,,2026-12-01
+army sustainment,public_body,truncated: Army Sustainment Command,2026-12-01
+assembly elections,generic_word,,2026-12-01
+atlantic division,generic_word,,2026-12-01
+australian bureau of statistics,public_body,,2026-12-01
+australian federal police,public_body,,2026-12-01
+aviation administration,public_body,truncated: Federal Aviation Administration,2026-12-01
+baltic energy market interconnection plan,generic_word,a plan of the European Union,2026-12-01
+barclays center,place,an arena,2026-12-01
+benghazi naval,parsing_error,truncated: Benghazi naval base,2026-12-01
+biden administration,public_body,,2026-12-01
+board of trustees,generic_word,,2026-12-01
+brazil supreme court,public_body,,2026-12-01
+british army,public_body,,2026-12-01
+brook corwin flickr college stacker stacker,parsing_error,a picture credit,2026-12-01
+bryce canyon national park,place,,2026-12-01
+bucks county district attorney office,public_body,,2026-12-01
+bureau of prisons,public_body,,2026-12-01
+cabinet office,public_body,,2026-12-01
+california stanislaus national forest,place,,2026-12-01
+california supreme court,public_body,,2026-12-01
+canadian armed,public_body,truncated: Canadian Armed Forces,2026-12-01
+canadian press on,parsing_error,a name followed by the word on,2026-12-01
+centers for disease,public_body,truncated: Centers for Disease Control and Prevention,2026-12-01
+centers for medicare,public_body,truncated: Centers for Medicare and Medicaid Services,2026-12-01
+centers for medicare medicaid services,public_body,,2026-12-01
+central bank,public_body,,2026-12-01
+central board of trustees,public_body,,2026-12-01
+central bureau of investigation,public_body,,2026-12-01
+central committee,generic_word,,2026-12-01
+central elections committee,public_body,,2026-12-01
+chase center,place,an arena,2026-12-01
+chinese company,generic_word,,2026-12-01
+city council,public_body,,2026-12-01
+civil rights division,public_body,,2026-12-01
+co fermanagh,place,a county of Northern Ireland,2026-12-01
+co louth,place,a county of Ireland,2026-12-01
+coastguard agency,public_body,truncated: Maritime and Coastguard Agency,2026-12-01
+commerce department,public_body,,2026-12-01
+companies house,public_body,the registrar of companies of the United Kingdom,2026-12-01
+congress on,parsing_error,a name followed by the word on,2026-12-01
+congressional budget office,public_body,,2026-12-01
+congressional research service,public_body,,2026-12-01
+constitutional court,public_body,,2026-12-01
+consumer financial protection bureau,public_body,,2026-12-01
+corporate communications,generic_word,,2026-12-01
+cotswold district council,public_body,,2026-12-01
+council of ministers,public_body,,2026-12-01
+council of the european union,public_body,,2026-12-01
+country duo group performance,parsing_error,an award category,2026-12-01
+crown court,public_body,,2026-12-01
+customs union,generic_word,,2026-12-01
+democratic senate,generic_word,,2026-12-01
+democrats in congress,generic_word,,2026-12-01
+department for,parsing_error,truncated,2026-12-01
+department of correction,public_body,,2026-12-01
+department of defense,public_body,,2026-12-01
+department of health,public_body,,2026-12-01
+department of justice,public_body,,2026-12-01
+department of labor,public_body,,2026-12-01
+department of public safety,public_body,,2026-12-01
+department of veterans affairs,public_body,,2026-12-01
+department of water,public_body,truncated: the name of a government department in Australia,2026-12-01
+district attorney office,public_body,,2026-12-01
+district court,public_body,,2026-12-01
+division bench,generic_word,,2026-12-01
+division of elections,public_body,,2026-12-01
+douglas county sheriff office,public_body,,2026-12-01
+drug administration,public_body,truncated: Food and Drug Administration,2026-12-01
+economic affairs,generic_word,,2026-12-01
+egypt foreign ministry,public_body,,2026-12-01
+election commission,public_body,,2026-12-01
+environment agency,public_body,,2026-12-01
+environmental protection agency,public_body,,2026-12-01
+eric church,parsing_error,the name of a person,2026-12-01
+essex police,public_body,,2026-12-01
+european commission,public_body,,2026-12-01
+european medicines agency,public_body,,2026-12-01
+european parliament,public_body,,2026-12-01
+european union,public_body,,2026-12-01
+exchange board of india,public_body,truncated: Securities and Exchange Board of India,2026-12-01
+exchange commission,public_body,truncated: Securities and Exchange Commission,2026-12-01
+faculty senate,generic_word,,2026-12-01
+fairfax county police department,public_body,,2026-12-01
+financial crimes commission,public_body,truncated: Economic and Financial Crimes Commission,2026-12-01
+food bank,generic_word,,2026-12-01
+foreign affairs,generic_word,,2026-12-01
+forest lodge,place,a house,2026-12-01
+forest service,public_body,,2026-12-01
+free articleexplore premium services,parsing_error,website text,2026-12-01
+friendly,generic_word,,2026-12-01
+gamers,generic_word,,2026-12-01
+gold coast city council,public_body,,2026-12-01
+gross development value,generic_word,a real-estate term,2026-12-01
+group effort category,parsing_error,a contest category,2026-12-01
+gulf cooperation council,public_body,,2026-12-01
+health department,public_body,,2026-12-01
+health services,generic_word,,2026-12-01
+high court,public_body,,2026-12-01
+high school,generic_word,,2026-12-01
+home office,public_body,,2026-12-01
+horry county police department,public_body,,2026-12-01
+house ethics committee,public_body,,2026-12-01
+house intelligence committee,public_body,,2026-12-01
+house of assembly,public_body,,2026-12-01
+how to rob a bank,parsing_error,a title,2026-12-01
+indian air,parsing_error,truncated: Indian Air Force,2026-12-01
+indian army,public_body,,2026-12-01
+indian navy,public_body,,2026-12-01
+information technology,generic_word,,2026-12-01
+international arena,generic_word,,2026-12-01
+international energy agency,public_body,,2026-12-01
+international financial reporting standards,generic_word,a set of standards,2026-12-01
+international maritime organization,public_body,,2026-12-01
+international standards on auditing,generic_word,a set of standards,2026-12-01
+internet service provider,generic_word,,2026-12-01
+investments commission,public_body,truncated: Australian Securities and Investments Commission,2026-12-01
+iowa army ammunition plant,public_body,a plant of the United States Army,2026-12-01
+iran foreign ministry,public_body,,2026-12-01
+iran supreme national security council,public_body,,2026-12-01
+its drafting committee,parsing_error,,2026-12-01
+justice department,public_body,,2026-12-01
+kempegowda international airport,place,an airport,2026-12-01
+kentucky state police,public_body,,2026-12-01
+kindergarten school,generic_word,,2026-12-01
+korea institute for international economic,public_body,truncated: a public research institute,2026-12-01
+laurel court,place,,2026-12-01
+library of congress,public_body,,2026-12-01
+los angeles county fire department,public_body,,2026-12-01
+major league,generic_word,,2026-12-01
+market committee,generic_word,,2026-12-01
+melbourne museum,public_body,a public museum,2026-12-01
+melbourne museum on,parsing_error,a name followed by the word on,2026-12-01
+members of parliament,generic_word,,2026-12-01
+mental health,generic_word,,2026-12-01
+michigan democratic senate,parsing_error,,2026-12-01
+ministry of culture,public_body,,2026-12-01
+ministry of defence,public_body,,2026-12-01
+ministry of education,public_body,,2026-12-01
+ministry of external affairs,public_body,,2026-12-01
+ministry of foreign affairs,public_body,,2026-12-01
+ministry of health,public_body,,2026-12-01
+ministry of industry,public_body,,2026-12-01
+monetary policy committee,public_body,,2026-12-01
+national anthem,generic_word,,2026-12-01
+national assembly,public_body,,2026-12-01
+national bank,generic_word,,2026-12-01
+national cancer institute cancer information service,public_body,,2026-12-01
+national capital planning commission,public_body,,2026-12-01
+national center,generic_word,,2026-12-01
+national crime information center,public_body,,2026-12-01
+national death index,generic_word,,2026-12-01
+national disaster response force,public_body,,2026-12-01
+national economic council,public_body,,2026-12-01
+national hurricane center,public_body,,2026-12-01
+national insurance,generic_word,,2026-12-01
+national intelligence,generic_word,,2026-12-01
+national intelligence jay clayton,parsing_error,a title joined with the name of a person,2026-12-01
+national kayayei management framework,generic_word,a policy plan in Ghana,2026-12-01
+national mall,place,,2026-12-01
+national news,generic_word,,2026-12-01
+national oceanic,public_body,truncated: National Oceanic and Atmospheric Administration,2026-12-01
+national park service,public_body,,2026-12-01
+national police,public_body,,2026-12-01
+national register of historic,parsing_error,truncated: National Register of Historic Places,2026-12-01
+national security,generic_word,,2026-12-01
+national transportation safety board,public_body,,2026-12-01
+national weather service,public_body,,2026-12-01
+newcastle crown court,public_body,,2026-12-01
+newport police department,public_body,,2026-12-01
+news network,generic_word,,2026-12-01
+news service,generic_word,,2026-12-01
+nigeria national housing fund,public_body,,2026-12-01
+nigeria police,public_body,,2026-12-01
+nigerian police,public_body,,2026-12-01
+office for national statistics,public_body,,2026-12-01
+office for police conduct,public_body,truncated: Independent Office for Police Conduct,2026-12-01
+office of the comptroller,public_body,truncated,2026-12-01
+ohio governors office,public_body,,2026-12-01
+ohio senate,public_body,,2026-12-01
+ontario provincial police,public_body,,2026-12-01
+oregon state police,public_body,,2026-12-01
+organisation k c venugopal,parsing_error,a title joined with the name of a person,2026-12-01
+oval office,place,a room of the White House,2026-12-01
+oversight committee,public_body,,2026-12-01
+oxford crown court on,parsing_error,a name followed by the word on,2026-12-01
+pakistan first manned space mission,generic_word,an event,2026-12-01
+palestinian authority,public_body,,2026-12-01
+pan american health organization,public_body,,2026-12-01
+parliament hill,place,,2026-12-01
+patrick leahy burlington international airport leahy,parsing_error,an airport with a repeated word,2026-12-01
+pennsylvania state police,public_body,,2026-12-01
+pensions committee,generic_word,,2026-12-01
+people coalition on food sovereignty on infopages,parsing_error,two names joined,2026-12-01
+peter maccallum cancer centre,public_body,a public hospital in Australia,2026-12-01
+pima county sheriff department,public_body,,2026-12-01
+planning commission,public_body,,2026-12-01
+plantation police department,public_body,,2026-12-01
+players association,generic_word,,2026-12-01
+police department,public_body,,2026-12-01
+police in cebu,parsing_error,,2026-12-01
+police public relations,generic_word,,2026-12-01
+port of galveston police department,public_body,,2026-12-01
+portfolio committee on budget,public_body,truncated: a committee of the parliament of Zimbabwe,2026-12-01
+propulsion laboratory,public_body,truncated: Jet Propulsion Laboratory,2026-12-01
+public health,generic_word,,2026-12-01
+public service pensions,generic_word,,2026-12-01
+public works department,public_body,,2026-12-01
+quantum institute,generic_word,,2026-12-01
+regulation services provider,generic_word,a phrase of the closing text of press releases,2026-12-01
+republican congress,generic_word,,2026-12-01
+republican senate,generic_word,,2026-12-01
+republicans in congress,generic_word,,2026-12-01
+revenue service,public_body,truncated: Internal Revenue Service,2026-12-01
+rich county sheriff office,public_body,,2026-12-01
+ronald reagan washington national airport,place,,2026-12-01
+royal commission,public_body,,2026-12-01
+royal navy,public_body,,2026-12-01
+rural affairs,generic_word,,2026-12-01
+rural development,generic_word,,2026-12-01
+russia defence ministry,public_body,,2026-12-01
+russia ministry of defense,public_body,,2026-12-01
+russian foreign ministry,public_body,,2026-12-01
+securities exchange commission,public_body,,2026-12-01
+security administration,public_body,truncated: the end of the name of a public agency,2026-12-01
+senate appropriations committee,public_body,,2026-12-01
+senate banking committee,public_body,,2026-12-01
+senate democrat,generic_word,,2026-12-01
+senate democrats,public_body,,2026-12-01
+senate finance committee,public_body,,2026-12-01
+senate majority leader,generic_word,a title,2026-12-01
+senate minority leader chuck schumer,parsing_error,a title joined with the name of a person,2026-12-01
+senate on,parsing_error,a name followed by the word on,2026-12-01
+senate republicans,public_body,,2026-12-01
+senior center,generic_word,,2026-12-01
+sheriff office,public_body,,2026-12-01
+smithsonian,public_body,a public museum and research body of the United States,2026-12-01
+southeast asia finance companies outlook,generic_word,the title of a report,2026-12-01
+southwark crown court on,parsing_error,a name followed by the word on,2026-12-01
+stormont assembly,public_body,,2026-12-01
+supreme court,public_body,,2026-12-01
+supreme court on,parsing_error,a name followed by the word on,2026-12-01
+switzerland department,public_body,truncated: the name of a Swiss federal department,2026-12-01
+tammany parish sheriff office,public_body,truncated: St. Tammany Parish Sheriff's Office,2026-12-01
+team united states,parsing_error,,2026-12-01
+tennessee department of correction,public_body,,2026-12-01
+terms of service,parsing_error,website text,2026-12-01
+texas department of public safety,public_body,,2026-12-01
+texas senate,public_body,,2026-12-01
+then energy,parsing_error,,2026-12-01
+tommy,parsing_error,the name of a person,2026-12-01
+township middle school,parsing_error,truncated,2026-12-01
+traffic safety administration,public_body,truncated: National Highway Traffic Safety Administration,2026-12-01
+transportation department,public_body,,2026-12-01
+treasury department,public_body,,2026-12-01
+trial court,public_body,,2026-12-01
+trinamool congress tmc mp kirti azad on,parsing_error,a party joined with the name of a person,2026-12-01
+u s senate,public_body,,2026-12-01
+ukraine state emergency service,public_body,,2026-12-01
+umatilla national forest,place,,2026-12-01
+un security council,public_body,,2026-12-01
+union budget,generic_word,,2026-12-01
+union home,parsing_error,truncated,2026-12-01
+union territories,generic_word,,2026-12-01
+united nations,public_body,,2026-12-01
+united nations convention,generic_word,,2026-12-01
+united nations development programme,public_body,,2026-12-01
+united states,place,,2026-12-01
+us air,parsing_error,truncated: United States Air Force,2026-12-01
+us centers for disease,public_body,truncated: Centers for Disease Control and Prevention,2026-12-01
+us department of justice,public_body,,2026-12-01
+us district court,public_body,,2026-12-01
+us navy,public_body,,2026-12-01
+us state department,public_body,,2026-12-01
+us supreme court,public_body,,2026-12-01
+us trade representative office,public_body,,2026-12-01
+utah department of public safety,public_body,,2026-12-01
+victorian county court on,parsing_error,a name followed by the word on,2026-12-01
+wheaton police department,public_body,,2026-12-01
+white house,public_body,,2026-12-01
+world bank,public_body,,2026-12-01
+world bank group,public_body,,2026-12-01
+world food programme,public_body,,2026-12-01
+world trade center,place,,2026-12-01
+xinhua news agency,public_body,the state news agency of China,2026-12-01
+york police department,public_body,truncated: New York Police Department,2026-12-01
+young,generic_word,a common word,2026-12-01
+zonal enforcement team in asaba,public_body,,2026-12-01

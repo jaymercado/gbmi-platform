@@ -1,0 +1,6478 @@
+{
+  "profiled_at": "2026-12-01T04:36:36+00:00",
+  "window": [
+    "2026-10-26",
+    "2026-11-24"
+  ],
+  "sec_snapshot_date": "2026-11-28",
+  "days": 30,
+  "days_with_rows": 30,
+  "rows": 6608297,
+  "rows_of_the_open_side": 3501091,
+  "aliases": 25108,
+  "strings_of_the_open_side": 408967,
+  "strings_which_equal_an_alias": 2722,
+  "documents_of_these_strings": 483514,
+  "strings": [
+    {
+      "rank": 1,
+      "org_string_norm": "instagram",
+      "documents": 79422,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1326801,
+          "alias_type": "curated",
+          "alias_raw": "Instagram",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "org_string_norm": "google",
+      "documents": 66765,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1652044,
+          "alias_type": "curated",
+          "alias_raw": "Google",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "org_string_norm": "facebook",
+      "documents": 49884,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1326801,
+          "alias_type": "curated",
+          "alias_raw": "Facebook",
+          "reasons": []
+        },
+        {
+          "cik": 1326801,
+          "alias_type": "former_name_base",
+          "alias_raw": "Facebook Inc",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "org_string_norm": "nvidia",
+      "documents": 49300,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1045810,
+          "alias_type": "curated",
+          "alias_raw": "Nvidia",
+          "reasons": []
+        },
+        {
+          "cik": 1045810,
+          "alias_type": "sec_name_base",
+          "alias_raw": "NVIDIA CORP",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 1045810,
+          "alias_type": "former_name_base",
+          "alias_raw": "NVIDIA CORP",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "org_string_norm": "nasdaq",
+      "documents": 34433,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1120193,
+          "alias_type": "curated",
+          "alias_raw": "Nasdaq",
+          "reasons": []
+        },
+        {
+          "cik": 1120193,
+          "alias_type": "sec_name_base",
+          "alias_raw": "NASDAQ, INC.",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "org_string_norm": "cnn",
+      "documents": 33074,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2041610,
+          "alias_type": "curated",
+          "alias_raw": "CNN",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "org_string_norm": "microsoft",
+      "documents": 32206,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 789019,
+          "alias_type": "curated",
+          "alias_raw": "Microsoft",
+          "reasons": []
+        },
+        {
+          "cik": 789019,
+          "alias_type": "sec_name_base",
+          "alias_raw": "MICROSOFT CORP",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "org_string_norm": "netflix",
+      "documents": 25454,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1065280,
+          "alias_type": "curated",
+          "alias_raw": "Netflix",
+          "reasons": []
+        },
+        {
+          "cik": 1065280,
+          "alias_type": "sec_name_base",
+          "alias_raw": "NETFLIX INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "org_string_norm": "walmart",
+      "documents": 10232,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 104169,
+          "alias_type": "curated",
+          "alias_raw": "Walmart",
+          "reasons": []
+        },
+        {
+          "cik": 104169,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Walmart Inc.",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 104169,
+          "alias_type": "former_name_base",
+          "alias_raw": "Walmart Inc.",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "org_string_norm": "morgan stanley",
+      "documents": 5172,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 895421,
+          "alias_type": "curated",
+          "alias_raw": "Morgan Stanley",
+          "reasons": []
+        },
+        {
+          "cik": 895421,
+          "alias_type": "sec_name",
+          "alias_raw": "MORGAN STANLEY",
+          "reasons": []
+        },
+        {
+          "cik": 895421,
+          "alias_type": "former_name",
+          "alias_raw": "MORGAN STANLEY",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "org_string_norm": "boeing",
+      "documents": 4668,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 12927,
+          "alias_type": "curated",
+          "alias_raw": "Boeing",
+          "reasons": []
+        },
+        {
+          "cik": 12927,
+          "alias_type": "sec_name_base",
+          "alias_raw": "BOEING CO",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "org_string_norm": "intel",
+      "documents": 4412,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 50863,
+          "alias_type": "sec_name_base",
+          "alias_raw": "INTEL CORP",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "org_string_norm": "barclays",
+      "documents": 4155,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 312069,
+          "alias_type": "curated",
+          "alias_raw": "Barclays",
+          "reasons": []
+        },
+        {
+          "cik": 312069,
+          "alias_type": "sec_name_base",
+          "alias_raw": "BARCLAYS PLC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "org_string_norm": "chevron",
+      "documents": 3706,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 93410,
+          "alias_type": "curated",
+          "alias_raw": "Chevron",
+          "reasons": []
+        },
+        {
+          "cik": 93410,
+          "alias_type": "sec_name_base",
+          "alias_raw": "CHEVRON CORP",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "org_string_norm": "wells fargo",
+      "documents": 3336,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 72971,
+          "alias_type": "curated",
+          "alias_raw": "Wells Fargo",
+          "reasons": []
+        },
+        {
+          "cik": 72971,
+          "alias_type": "sec_name_base",
+          "alias_raw": "WELLS FARGO & COMPANY",
+          "reasons": []
+        },
+        {
+          "cik": 72971,
+          "alias_type": "former_name_base",
+          "alias_raw": "WELLS FARGO & CO",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "org_string_norm": "eli lilly",
+      "documents": 2354,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 59478,
+          "alias_type": "curated",
+          "alias_raw": "Eli Lilly",
+          "reasons": []
+        },
+        {
+          "cik": 59478,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ELI LILLY & Co",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "org_string_norm": "delta air lines",
+      "documents": 2066,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 27904,
+          "alias_type": "curated",
+          "alias_raw": "Delta Air Lines",
+          "reasons": []
+        },
+        {
+          "cik": 27904,
+          "alias_type": "sec_name_base",
+          "alias_raw": "DELTA AIR LINES, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 27904,
+          "alias_type": "former_name_base",
+          "alias_raw": "DELTA AIR LINES INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "org_string_norm": "washington post",
+      "documents": 1968,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 104889,
+          "alias_type": "former_name_base",
+          "alias_raw": "WASHINGTON POST CO",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "org_string_norm": "jpmorgan chase co",
+      "documents": 1958,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 19617,
+          "alias_type": "sec_name",
+          "alias_raw": "JPMORGAN CHASE & CO",
+          "reasons": []
+        },
+        {
+          "cik": 19617,
+          "alias_type": "former_name",
+          "alias_raw": "JPMORGAN CHASE & CO",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "org_string_norm": "blackrock",
+      "documents": 1636,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2012383,
+          "alias_type": "curated",
+          "alias_raw": "BlackRock",
+          "reasons": []
+        },
+        {
+          "cik": 2012383,
+          "alias_type": "sec_name_base",
+          "alias_raw": "BlackRock, Inc.",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 2012383,
+          "alias_type": "former_name_base",
+          "alias_raw": "BlackRock, Inc.",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "org_string_norm": "pepsico",
+      "documents": 1566,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 77476,
+          "alias_type": "curated",
+          "alias_raw": "PepsiCo",
+          "reasons": []
+        },
+        {
+          "cik": 77476,
+          "alias_type": "sec_name_base",
+          "alias_raw": "PEPSICO INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "org_string_norm": "qualcomm",
+      "documents": 1504,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 804328,
+          "alias_type": "curated",
+          "alias_raw": "Qualcomm",
+          "reasons": []
+        },
+        {
+          "cik": 804328,
+          "alias_type": "sec_name_base",
+          "alias_raw": "QUALCOMM INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "org_string_norm": "american express",
+      "documents": 1477,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 4962,
+          "alias_type": "curated",
+          "alias_raw": "American Express",
+          "reasons": []
+        },
+        {
+          "cik": 4962,
+          "alias_type": "sec_name_base",
+          "alias_raw": "AMERICAN EXPRESS CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "org_string_norm": "infosys",
+      "documents": 1446,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1067491,
+          "alias_type": "curated",
+          "alias_raw": "Infosys",
+          "reasons": []
+        },
+        {
+          "cik": 1067491,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Infosys Ltd",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "org_string_norm": "pinterest",
+      "documents": 1357,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1506293,
+          "alias_type": "curated",
+          "alias_raw": "Pinterest",
+          "reasons": []
+        },
+        {
+          "cik": 1506293,
+          "alias_type": "sec_name_base",
+          "alias_raw": "PINTEREST, INC.",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "org_string_norm": "wells fargo company",
+      "documents": 1282,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 72971,
+          "alias_type": "sec_name",
+          "alias_raw": "WELLS FARGO & COMPANY",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "org_string_norm": "southwest airlines",
+      "documents": 1225,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 92380,
+          "alias_type": "curated",
+          "alias_raw": "Southwest Airlines",
+          "reasons": []
+        },
+        {
+          "cik": 92380,
+          "alias_type": "sec_name_base",
+          "alias_raw": "SOUTHWEST AIRLINES CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "org_string_norm": "accenture",
+      "documents": 1112,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1467373,
+          "alias_type": "curated",
+          "alias_raw": "Accenture",
+          "reasons": []
+        },
+        {
+          "cik": 1467373,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Accenture plc",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 1467373,
+          "alias_type": "former_name_base",
+          "alias_raw": "Accenture plc",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "org_string_norm": "goldman sachs group",
+      "documents": 1100,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 886982,
+          "alias_type": "sec_name_base",
+          "alias_raw": "GOLDMAN SACHS GROUP INC",
+          "reasons": []
+        },
+        {
+          "cik": 886982,
+          "alias_type": "former_name_base",
+          "alias_raw": "GOLDMAN SACHS GROUP INC/",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "org_string_norm": "whole foods",
+      "documents": 1085,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1018724,
+          "alias_type": "curated",
+          "alias_raw": "Whole Foods",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 31,
+      "org_string_norm": "pfizer",
+      "documents": 1079,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 78003,
+          "alias_type": "curated",
+          "alias_raw": "Pfizer",
+          "reasons": []
+        },
+        {
+          "cik": 78003,
+          "alias_type": "sec_name_base",
+          "alias_raw": "PFIZER INC",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 78003,
+          "alias_type": "former_name_base",
+          "alias_raw": "PFIZER INC",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 32,
+      "org_string_norm": "berkshire hathaway",
+      "documents": 1058,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1067983,
+          "alias_type": "curated",
+          "alias_raw": "Berkshire Hathaway",
+          "reasons": []
+        },
+        {
+          "cik": 1067983,
+          "alias_type": "sec_name_base",
+          "alias_raw": "BERKSHIRE HATHAWAY INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 33,
+      "org_string_norm": "softbank group",
+      "documents": 934,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1065521,
+          "alias_type": "sec_name_base",
+          "alias_raw": "SOFTBANK GROUP CORP.",
+          "reasons": []
+        },
+        {
+          "cik": 1065521,
+          "alias_type": "former_name_base",
+          "alias_raw": "SOFTBANK GROUP CORP.",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 34,
+      "org_string_norm": "softbank",
+      "documents": 925,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1065521,
+          "alias_type": "former_name_base",
+          "alias_raw": "SOFTBANK CORP",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 35,
+      "org_string_norm": "caterpillar",
+      "documents": 871,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 18230,
+          "alias_type": "sec_name_base",
+          "alias_raw": "CATERPILLAR INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 36,
+      "org_string_norm": "eaton",
+      "documents": 845,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1551182,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Eaton Corp plc",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 1551182,
+          "alias_type": "former_name_base",
+          "alias_raw": "Eaton Corp Ltd",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 37,
+      "org_string_norm": "marvel comics",
+      "documents": 843,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1744489,
+          "alias_type": "curated",
+          "alias_raw": "Marvel Comics",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 38,
+      "org_string_norm": "united express",
+      "documents": 827,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1751707,
+          "alias_type": "former_name_base",
+          "alias_raw": "United Express Inc.",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 39,
+      "org_string_norm": "blackrock inc",
+      "documents": 765,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2012383,
+          "alias_type": "sec_name",
+          "alias_raw": "BlackRock, Inc.",
+          "reasons": []
+        },
+        {
+          "cik": 2012383,
+          "alias_type": "former_name",
+          "alias_raw": "BlackRock, Inc.",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 40,
+      "org_string_norm": "whole foods market",
+      "documents": 695,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1018724,
+          "alias_type": "curated",
+          "alias_raw": "Whole Foods Market",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 41,
+      "org_string_norm": "palo alto networks",
+      "documents": 685,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1327567,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Palo Alto Networks Inc",
+          "reasons": []
+        },
+        {
+          "cik": 1327567,
+          "alias_type": "former_name_base",
+          "alias_raw": "Palo Alto Networks Inc",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 42,
+      "org_string_norm": "walt disney",
+      "documents": 674,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1744489,
+          "alias_type": "curated",
+          "alias_raw": "Walt Disney",
+          "reasons": []
+        },
+        {
+          "cik": 1744489,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Walt Disney Co",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 43,
+      "org_string_norm": "alphabet inc",
+      "documents": 671,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1652044,
+          "alias_type": "sec_name",
+          "alias_raw": "Alphabet Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 44,
+      "org_string_norm": "novartis",
+      "documents": 658,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1114448,
+          "alias_type": "sec_name_base",
+          "alias_raw": "NOVARTIS AG",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 45,
+      "org_string_norm": "northrop grumman",
+      "documents": 657,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1133421,
+          "alias_type": "sec_name_base",
+          "alias_raw": "NORTHROP GRUMMAN CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 46,
+      "org_string_norm": "bloom energy",
+      "documents": 628,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1664703,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Bloom Energy Corp",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 47,
+      "org_string_norm": "deutsche bank aktiengesellschaft",
+      "documents": 607,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1159508,
+          "alias_type": "sec_name",
+          "alias_raw": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 48,
+      "org_string_norm": "arm holdings",
+      "documents": 587,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1973239,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ARM HOLDINGS PLC",
+          "reasons": []
+        },
+        {
+          "cik": 1973239,
+          "alias_type": "former_name_base",
+          "alias_raw": "Arm Holdings Ltd",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 49,
+      "org_string_norm": "marriott international",
+      "documents": 579,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1048286,
+          "alias_type": "sec_name_base",
+          "alias_raw": "MARRIOTT INTERNATIONAL INC",
+          "reasons": []
+        },
+        {
+          "cik": 1048286,
+          "alias_type": "former_name_base",
+          "alias_raw": "MARRIOTT INTERNATIONAL INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 50,
+      "org_string_norm": "yelp",
+      "documents": 561,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1345016,
+          "alias_type": "sec_name_base",
+          "alias_raw": "YELP INC",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 1345016,
+          "alias_type": "former_name_base",
+          "alias_raw": "YELP! INC",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 51,
+      "org_string_norm": "microsoft corp",
+      "documents": 538,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 789019,
+          "alias_type": "sec_name",
+          "alias_raw": "MICROSOFT CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 52,
+      "org_string_norm": "easyjet",
+      "documents": 519,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1470419,
+          "alias_type": "sec_name_base",
+          "alias_raw": "easyJet plc",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 53,
+      "org_string_norm": "playboy",
+      "documents": 494,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1803914,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Playboy, Inc.",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 54,
+      "org_string_norm": "texas instruments",
+      "documents": 489,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 97476,
+          "alias_type": "sec_name_base",
+          "alias_raw": "TEXAS INSTRUMENTS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 55,
+      "org_string_norm": "dollar tree",
+      "documents": 487,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 935703,
+          "alias_type": "sec_name_base",
+          "alias_raw": "DOLLAR TREE, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 935703,
+          "alias_type": "former_name_base",
+          "alias_raw": "DOLLAR TREE INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 56,
+      "org_string_norm": "news corp",
+      "documents": 480,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1564708,
+          "alias_type": "sec_name",
+          "alias_raw": "NEWS CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 57,
+      "org_string_norm": "keycorp",
+      "documents": 479,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 91576,
+          "alias_type": "sec_name",
+          "alias_raw": "KEYCORP",
+          "reasons": []
+        },
+        {
+          "cik": 91576,
+          "alias_type": "former_name",
+          "alias_raw": "KEYCORP",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 58,
+      "org_string_norm": "union pacific",
+      "documents": 454,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 100885,
+          "alias_type": "sec_name_base",
+          "alias_raw": "UNION PACIFIC CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 59,
+      "org_string_norm": "apple inc",
+      "documents": 416,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 320193,
+          "alias_type": "sec_name",
+          "alias_raw": "Apple Inc.",
+          "reasons": []
+        },
+        {
+          "cik": 320193,
+          "alias_type": "former_name",
+          "alias_raw": "APPLE INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 60,
+      "org_string_norm": "synopsys",
+      "documents": 402,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 883241,
+          "alias_type": "sec_name_base",
+          "alias_raw": "SYNOPSYS INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 61,
+      "org_string_norm": "cessna",
+      "documents": 398,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 217346,
+          "alias_type": "curated",
+          "alias_raw": "Cessna",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 62,
+      "org_string_norm": "duke energy",
+      "documents": 363,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1326160,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Duke Energy CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 63,
+      "org_string_norm": "gamestop",
+      "documents": 346,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1326380,
+          "alias_type": "sec_name_base",
+          "alias_raw": "GameStop Corp.",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 64,
+      "org_string_norm": "gilead sciences",
+      "documents": 337,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 882095,
+          "alias_type": "sec_name_base",
+          "alias_raw": "GILEAD SCIENCES, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 882095,
+          "alias_type": "former_name_base",
+          "alias_raw": "GILEAD SCIENCES INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 65,
+      "org_string_norm": "kioxia holdings",
+      "documents": 305,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2053383,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Kioxia Holdings Corporation",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 66,
+      "org_string_norm": "lloyds banking group",
+      "documents": 301,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1160106,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Lloyds Banking Group plc",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 67,
+      "org_string_norm": "glencore",
+      "documents": 291,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1524684,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Glencore plc",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 68,
+      "org_string_norm": "bristol myers squibb",
+      "documents": 286,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 14272,
+          "alias_type": "sec_name_base",
+          "alias_raw": "BRISTOL MYERS SQUIBB CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 69,
+      "org_string_norm": "natwest group",
+      "documents": 286,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 844150,
+          "alias_type": "sec_name_base",
+          "alias_raw": "NatWest Group plc",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 70,
+      "org_string_norm": "tyson foods",
+      "documents": 273,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 100493,
+          "alias_type": "sec_name_base",
+          "alias_raw": "TYSON FOODS, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 100493,
+          "alias_type": "former_name_base",
+          "alias_raw": "TYSON FOODS INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 71,
+      "org_string_norm": "tc energy",
+      "documents": 258,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1232384,
+          "alias_type": "sec_name_base",
+          "alias_raw": "TC ENERGY CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 72,
+      "org_string_norm": "fox corp",
+      "documents": 255,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1754301,
+          "alias_type": "sec_name",
+          "alias_raw": "Fox Corp",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 73,
+      "org_string_norm": "enphase energy",
+      "documents": 254,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1463101,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Enphase Energy, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 74,
+      "org_string_norm": "enbridge",
+      "documents": 250,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 895728,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ENBRIDGE INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 75,
+      "org_string_norm": "meta platforms inc",
+      "documents": 242,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1326801,
+          "alias_type": "sec_name",
+          "alias_raw": "Meta Platforms, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 76,
+      "org_string_norm": "urban outfitters",
+      "documents": 236,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 912615,
+          "alias_type": "sec_name_base",
+          "alias_raw": "URBAN OUTFITTERS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 77,
+      "org_string_norm": "consumers energy",
+      "documents": 210,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 201533,
+          "alias_type": "sec_name_base",
+          "alias_raw": "CONSUMERS ENERGY CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 78,
+      "org_string_norm": "levi strauss co",
+      "documents": 210,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 94845,
+          "alias_type": "sec_name",
+          "alias_raw": "LEVI STRAUSS & CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 79,
+      "org_string_norm": "workhorse group",
+      "documents": 208,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1425287,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Workhorse Group Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 80,
+      "org_string_norm": "sanrio",
+      "documents": 205,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1584273,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Sanrio Company, Ltd.",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 81,
+      "org_string_norm": "xcel energy",
+      "documents": 199,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 72903,
+          "alias_type": "sec_name_base",
+          "alias_raw": "XCEL ENERGY INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 82,
+      "org_string_norm": "realty income",
+      "documents": 183,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 726728,
+          "alias_type": "sec_name_base",
+          "alias_raw": "REALTY INCOME CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 83,
+      "org_string_norm": "marathon petroleum",
+      "documents": 178,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1510295,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Marathon Petroleum Corp",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 84,
+      "org_string_norm": "verizon communications",
+      "documents": 174,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 732712,
+          "alias_type": "sec_name_base",
+          "alias_raw": "VERIZON COMMUNICATIONS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 85,
+      "org_string_norm": "anglogold ashanti",
+      "documents": 173,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1973832,
+          "alias_type": "sec_name_base",
+          "alias_raw": "AngloGold Ashanti PLC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 86,
+      "org_string_norm": "philip morris international",
+      "documents": 173,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1413329,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Philip Morris International Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 87,
+      "org_string_norm": "american eagle outfitters",
+      "documents": 172,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 919012,
+          "alias_type": "sec_name_base",
+          "alias_raw": "AMERICAN EAGLE OUTFITTERS INC",
+          "reasons": []
+        },
+        {
+          "cik": 919012,
+          "alias_type": "former_name_base",
+          "alias_raw": "AMERICAN EAGLE OUTFITTERS INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 88,
+      "org_string_norm": "cheniere energy",
+      "documents": 170,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 3570,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Cheniere Energy, Inc.",
+          "reasons": []
+        },
+        {
+          "cik": 3570,
+          "alias_type": "former_name_base",
+          "alias_raw": "CHENIERE ENERGY INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 89,
+      "org_string_norm": "deutsche telekom",
+      "documents": 168,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 946770,
+          "alias_type": "sec_name_base",
+          "alias_raw": "DEUTSCHE TELEKOM AG",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 90,
+      "org_string_norm": "nasdaq stock market",
+      "documents": 164,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1120193,
+          "alias_type": "former_name_base",
+          "alias_raw": "NASDAQ STOCK MARKET INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 91,
+      "org_string_norm": "occidental petroleum",
+      "documents": 164,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 797468,
+          "alias_type": "sec_name_base",
+          "alias_raw": "OCCIDENTAL PETROLEUM CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 92,
+      "org_string_norm": "unitedhealth group",
+      "documents": 164,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 731766,
+          "alias_type": "sec_name_base",
+          "alias_raw": "UNITEDHEALTH GROUP INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 93,
+      "org_string_norm": "bath body works",
+      "documents": 163,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 701985,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Bath & Body Works, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 94,
+      "org_string_norm": "metlife",
+      "documents": 155,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1099219,
+          "alias_type": "sec_name_base",
+          "alias_raw": "METLIFE INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 95,
+      "org_string_norm": "amdocs",
+      "documents": 150,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1062579,
+          "alias_type": "sec_name_base",
+          "alias_raw": "AMDOCS LTD",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 96,
+      "org_string_norm": "principal financial group inc",
+      "documents": 149,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1126328,
+          "alias_type": "sec_name",
+          "alias_raw": "PRINCIPAL FINANCIAL GROUP INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 97,
+      "org_string_norm": "chipotle mexican grill",
+      "documents": 147,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1058090,
+          "alias_type": "sec_name_base",
+          "alias_raw": "CHIPOTLE MEXICAN GRILL INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 98,
+      "org_string_norm": "arista networks",
+      "documents": 146,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1596532,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Arista Networks, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 99,
+      "org_string_norm": "cumberland farms",
+      "documents": 146,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2123232,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Cumberland Farms Ltd",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 100,
+      "org_string_norm": "credit suisse",
+      "documents": 144,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1053092,
+          "alias_type": "sec_name_base",
+          "alias_raw": "CREDIT SUISSE AG",
+          "reasons": []
+        },
+        {
+          "cik": 1053092,
+          "alias_type": "former_name",
+          "alias_raw": "CREDIT SUISSE /",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 101,
+      "org_string_norm": "republic services",
+      "documents": 144,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1060391,
+          "alias_type": "sec_name_base",
+          "alias_raw": "REPUBLIC SERVICES, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 1060391,
+          "alias_type": "former_name_base",
+          "alias_raw": "REPUBLIC SERVICES INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 102,
+      "org_string_norm": "western union",
+      "documents": 144,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1365135,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Western Union CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 103,
+      "org_string_norm": "fiserv",
+      "documents": 141,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 798354,
+          "alias_type": "sec_name_base",
+          "alias_raw": "FISERV INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 104,
+      "org_string_norm": "lazard",
+      "documents": 140,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1311370,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Lazard, Inc.",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 1311370,
+          "alias_type": "former_name_base",
+          "alias_raw": "Lazard Ltd",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 105,
+      "org_string_norm": "clorox",
+      "documents": 139,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 21076,
+          "alias_type": "sec_name_base",
+          "alias_raw": "CLOROX CO",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 21076,
+          "alias_type": "former_name_base",
+          "alias_raw": "CLOROX CO",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 106,
+      "org_string_norm": "ionis pharmaceuticals",
+      "documents": 133,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 874015,
+          "alias_type": "sec_name_base",
+          "alias_raw": "IONIS PHARMACEUTICALS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 107,
+      "org_string_norm": "expedia group",
+      "documents": 131,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1324424,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Expedia Group, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 108,
+      "org_string_norm": "goldman sachs group inc",
+      "documents": 131,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 886982,
+          "alias_type": "sec_name",
+          "alias_raw": "GOLDMAN SACHS GROUP INC",
+          "reasons": []
+        },
+        {
+          "cik": 886982,
+          "alias_type": "former_name",
+          "alias_raw": "GOLDMAN SACHS GROUP INC/",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 109,
+      "org_string_norm": "halliburton",
+      "documents": 130,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 45012,
+          "alias_type": "sec_name_base",
+          "alias_raw": "HALLIBURTON CO",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 110,
+      "org_string_norm": "wynn resorts",
+      "documents": 125,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1174922,
+          "alias_type": "sec_name_base",
+          "alias_raw": "WYNN RESORTS LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 111,
+      "org_string_norm": "alliant energy",
+      "documents": 123,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 352541,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ALLIANT ENERGY CORP",
+          "reasons": []
+        },
+        {
+          "cik": 352541,
+          "alias_type": "former_name_base",
+          "alias_raw": "ALLIANT ENERGY CORP",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 112,
+      "org_string_norm": "makemytrip",
+      "documents": 123,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1495153,
+          "alias_type": "sec_name_base",
+          "alias_raw": "MakeMyTrip Ltd",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 113,
+      "org_string_norm": "rockwell automation",
+      "documents": 119,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1024478,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ROCKWELL AUTOMATION, INC",
+          "reasons": []
+        },
+        {
+          "cik": 1024478,
+          "alias_type": "former_name_base",
+          "alias_raw": "ROCKWELL AUTOMATION INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 114,
+      "org_string_norm": "softbank group corp",
+      "documents": 119,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1065521,
+          "alias_type": "sec_name",
+          "alias_raw": "SOFTBANK GROUP CORP.",
+          "reasons": []
+        },
+        {
+          "cik": 1065521,
+          "alias_type": "former_name",
+          "alias_raw": "SOFTBANK GROUP CORP.",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 115,
+      "org_string_norm": "harley davidson",
+      "documents": 118,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 793952,
+          "alias_type": "sec_name_base",
+          "alias_raw": "HARLEY-DAVIDSON, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 793952,
+          "alias_type": "former_name_base",
+          "alias_raw": "HARLEY DAVIDSON INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 116,
+      "org_string_norm": "intercontinental hotels group",
+      "documents": 117,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 858446,
+          "alias_type": "sec_name_base",
+          "alias_raw": "INTERCONTINENTAL HOTELS GROUP PLC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 117,
+      "org_string_norm": "h r block",
+      "documents": 116,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 12659,
+          "alias_type": "sec_name_base",
+          "alias_raw": "H&R BLOCK INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 118,
+      "org_string_norm": "strategy inc",
+      "documents": 116,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1050446,
+          "alias_type": "sec_name",
+          "alias_raw": "Strategy Inc",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 119,
+      "org_string_norm": "williams sonoma",
+      "documents": 114,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 719955,
+          "alias_type": "sec_name_base",
+          "alias_raw": "WILLIAMS SONOMA INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 120,
+      "org_string_norm": "alaska air group",
+      "documents": 111,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 766421,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ALASKA AIR GROUP, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 766421,
+          "alias_type": "former_name_base",
+          "alias_raw": "ALASKA AIR GROUP INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 121,
+      "org_string_norm": "caterpillar inc",
+      "documents": 110,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 18230,
+          "alias_type": "sec_name",
+          "alias_raw": "CATERPILLAR INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 122,
+      "org_string_norm": "vail resorts",
+      "documents": 110,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 812011,
+          "alias_type": "sec_name_base",
+          "alias_raw": "VAIL RESORTS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 123,
+      "org_string_norm": "american electric power",
+      "documents": 109,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 4904,
+          "alias_type": "sec_name_base",
+          "alias_raw": "AMERICAN ELECTRIC POWER CO INC",
+          "reasons": []
+        },
+        {
+          "cik": 4904,
+          "alias_type": "former_name_base",
+          "alias_raw": "AMERICAN ELECTRIC POWER COMPANY INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 124,
+      "org_string_norm": "nu holdings",
+      "documents": 109,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1691493,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Nu Holdings Ltd.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 125,
+      "org_string_norm": "lumentum holdings",
+      "documents": 108,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1633978,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Lumentum Holdings Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 126,
+      "org_string_norm": "circle internet group",
+      "documents": 107,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1876042,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Circle Internet Group, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 127,
+      "org_string_norm": "tenet healthcare",
+      "documents": 106,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 70318,
+          "alias_type": "sec_name_base",
+          "alias_raw": "TENET HEALTHCARE CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 128,
+      "org_string_norm": "suncor energy",
+      "documents": 102,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 311337,
+          "alias_type": "sec_name_base",
+          "alias_raw": "SUNCOR ENERGY INC",
+          "reasons": []
+        },
+        {
+          "cik": 311337,
+          "alias_type": "former_name_base",
+          "alias_raw": "SUNCOR ENERGY INC.",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 129,
+      "org_string_norm": "telus corp",
+      "documents": 101,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 868675,
+          "alias_type": "sec_name",
+          "alias_raw": "TELUS CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 130,
+      "org_string_norm": "mckesson",
+      "documents": 100,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 927653,
+          "alias_type": "sec_name_base",
+          "alias_raw": "MCKESSON CORP",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 131,
+      "org_string_norm": "mercadolibre",
+      "documents": 99,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1099590,
+          "alias_type": "sec_name_base",
+          "alias_raw": "MERCADOLIBRE INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 132,
+      "org_string_norm": "fluence energy",
+      "documents": 97,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1868941,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Fluence Energy, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 133,
+      "org_string_norm": "procter gamble co",
+      "documents": 96,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 80424,
+          "alias_type": "sec_name",
+          "alias_raw": "PROCTER & GAMBLE Co",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 134,
+      "org_string_norm": "autozone",
+      "documents": 95,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 866787,
+          "alias_type": "sec_name_base",
+          "alias_raw": "AUTOZONE INC",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 866787,
+          "alias_type": "former_name_base",
+          "alias_raw": "AUTOZONE INC",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 135,
+      "org_string_norm": "norwegian cruise line holdings",
+      "documents": 95,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1513761,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Norwegian Cruise Line Holdings Ltd.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 136,
+      "org_string_norm": "screen holdings",
+      "documents": 94,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1544379,
+          "alias_type": "sec_name_base",
+          "alias_raw": "SCREEN Holdings Co., Ltd.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 137,
+      "org_string_norm": "agnico eagle mines",
+      "documents": 92,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2809,
+          "alias_type": "sec_name_base",
+          "alias_raw": "AGNICO EAGLE MINES LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 138,
+      "org_string_norm": "rogers communications",
+      "documents": 92,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 733099,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ROGERS COMMUNICATIONS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 139,
+      "org_string_norm": "chevron corp",
+      "documents": 90,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 93410,
+          "alias_type": "sec_name",
+          "alias_raw": "CHEVRON CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 140,
+      "org_string_norm": "digital solutions",
+      "documents": 89,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 785557,
+          "alias_type": "former_name_base",
+          "alias_raw": "DIGITAL SOLUTIONS INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 141,
+      "org_string_norm": "aflac",
+      "documents": 86,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 4977,
+          "alias_type": "sec_name_base",
+          "alias_raw": "AFLAC INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 142,
+      "org_string_norm": "restaurant brands international",
+      "documents": 86,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1618756,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Restaurant Brands International Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 143,
+      "org_string_norm": "national research",
+      "documents": 85,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 70487,
+          "alias_type": "former_name_base",
+          "alias_raw": "NATIONAL RESEARCH CORP",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 144,
+      "org_string_norm": "celestica",
+      "documents": 84,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1030894,
+          "alias_type": "sec_name_base",
+          "alias_raw": "CELESTICA INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 145,
+      "org_string_norm": "globalstar",
+      "documents": 82,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1366868,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Globalstar, Inc.",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 146,
+      "org_string_norm": "ul solutions",
+      "documents": 82,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1901440,
+          "alias_type": "sec_name_base",
+          "alias_raw": "UL Solutions Inc.",
+          "reasons": []
+        },
+        {
+          "cik": 1901440,
+          "alias_type": "former_name_base",
+          "alias_raw": "UL Solutions Inc.",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 147,
+      "org_string_norm": "polo ralph lauren",
+      "documents": 80,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1037038,
+          "alias_type": "former_name_base",
+          "alias_raw": "POLO RALPH LAUREN CORP",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 148,
+      "org_string_norm": "textron",
+      "documents": 80,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 217346,
+          "alias_type": "curated",
+          "alias_raw": "Textron",
+          "reasons": []
+        },
+        {
+          "cik": 217346,
+          "alias_type": "sec_name_base",
+          "alias_raw": "TEXTRON INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 149,
+      "org_string_norm": "fidelity wise origin bitcoin fund",
+      "documents": 78,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1852317,
+          "alias_type": "sec_name",
+          "alias_raw": "Fidelity Wise Origin Bitcoin Fund",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 150,
+      "org_string_norm": "aramark",
+      "documents": 77,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1584509,
+          "alias_type": "sec_name",
+          "alias_raw": "Aramark",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 151,
+      "org_string_norm": "broadridge financial solutions",
+      "documents": 77,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1383312,
+          "alias_type": "sec_name_base",
+          "alias_raw": "BROADRIDGE FINANCIAL SOLUTIONS, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 1383312,
+          "alias_type": "former_name_base",
+          "alias_raw": "BROADRIDGE FINANCIAL SOLUTIONS, INC.",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 152,
+      "org_string_norm": "micron technology inc",
+      "documents": 77,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 723125,
+          "alias_type": "sec_name",
+          "alias_raw": "MICRON TECHNOLOGY INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 153,
+      "org_string_norm": "sun life financial inc",
+      "documents": 77,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1097362,
+          "alias_type": "sec_name",
+          "alias_raw": "SUN LIFE FINANCIAL INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 154,
+      "org_string_norm": "sunoco",
+      "documents": 77,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1552275,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Sunoco LP",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 155,
+      "org_string_norm": "visa inc",
+      "documents": 77,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1403161,
+          "alias_type": "sec_name",
+          "alias_raw": "VISA INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 156,
+      "org_string_norm": "blackstone inc",
+      "documents": 76,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1393818,
+          "alias_type": "sec_name",
+          "alias_raw": "Blackstone Inc.",
+          "reasons": []
+        },
+        {
+          "cik": 1393818,
+          "alias_type": "former_name",
+          "alias_raw": "Blackstone Inc",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 157,
+      "org_string_norm": "paychex",
+      "documents": 76,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 723531,
+          "alias_type": "sec_name_base",
+          "alias_raw": "PAYCHEX INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 158,
+      "org_string_norm": "cenovus energy inc",
+      "documents": 75,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1475260,
+          "alias_type": "sec_name",
+          "alias_raw": "CENOVUS ENERGY INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 159,
+      "org_string_norm": "energy research",
+      "documents": 74,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 886128,
+          "alias_type": "former_name_base",
+          "alias_raw": "ENERGY RESEARCH CORP",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 160,
+      "org_string_norm": "infineon technologies",
+      "documents": 74,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1107457,
+          "alias_type": "sec_name_base",
+          "alias_raw": "INFINEON TECHNOLOGIES AG",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 161,
+      "org_string_norm": "simon property group",
+      "documents": 74,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1063761,
+          "alias_type": "sec_name_base",
+          "alias_raw": "SIMON PROPERTY GROUP INC.",
+          "reasons": []
+        },
+        {
+          "cik": 1063761,
+          "alias_type": "former_name_base",
+          "alias_raw": "SIMON PROPERTY GROUP INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 162,
+      "org_string_norm": "hilton worldwide holdings",
+      "documents": 73,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1585689,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Hilton Worldwide Holdings Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 163,
+      "org_string_norm": "itochu",
+      "documents": 73,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 355363,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ITOCHU CORP",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 164,
+      "org_string_norm": "builders firstsource",
+      "documents": 71,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1316835,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Builders FirstSource, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 165,
+      "org_string_norm": "liberty media",
+      "documents": 70,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1560385,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Liberty Media Corp",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 166,
+      "org_string_norm": "quest diagnostics",
+      "documents": 70,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1022079,
+          "alias_type": "sec_name_base",
+          "alias_raw": "QUEST DIAGNOSTICS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 167,
+      "org_string_norm": "enbridge inc",
+      "documents": 69,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 895728,
+          "alias_type": "sec_name",
+          "alias_raw": "ENBRIDGE INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 168,
+      "org_string_norm": "energy transfer",
+      "documents": 69,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1276187,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Energy Transfer LP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 169,
+      "org_string_norm": "costar group",
+      "documents": 68,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1057352,
+          "alias_type": "sec_name_base",
+          "alias_raw": "COSTAR GROUP, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 1057352,
+          "alias_type": "former_name_base",
+          "alias_raw": "COSTAR GROUP, INC.",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 170,
+      "org_string_norm": "levi strauss",
+      "documents": 68,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 94845,
+          "alias_type": "sec_name_base",
+          "alias_raw": "LEVI STRAUSS & CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 171,
+      "org_string_norm": "lululemon athletica inc",
+      "documents": 67,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1397187,
+          "alias_type": "sec_name",
+          "alias_raw": "lululemon athletica inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 172,
+      "org_string_norm": "ryde group ltd",
+      "documents": 67,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1971115,
+          "alias_type": "sec_name",
+          "alias_raw": "Ryde Group Ltd",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 173,
+      "org_string_norm": "toyota motor corp",
+      "documents": 67,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1094517,
+          "alias_type": "sec_name",
+          "alias_raw": "TOYOTA MOTOR CORP/",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 174,
+      "org_string_norm": "tower semiconductor",
+      "documents": 66,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 928876,
+          "alias_type": "sec_name_base",
+          "alias_raw": "TOWER SEMICONDUCTOR LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 175,
+      "org_string_norm": "bp plc",
+      "documents": 64,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 313807,
+          "alias_type": "sec_name",
+          "alias_raw": "BP PLC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 176,
+      "org_string_norm": "hims hers health",
+      "documents": 64,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1773751,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Hims & Hers Health, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 177,
+      "org_string_norm": "teradyne",
+      "documents": 64,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 97210,
+          "alias_type": "sec_name_base",
+          "alias_raw": "TERADYNE, INC",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 97210,
+          "alias_type": "former_name_base",
+          "alias_raw": "TERADYNE INC",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 178,
+      "org_string_norm": "owens corning",
+      "documents": 63,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1370946,
+          "alias_type": "sec_name",
+          "alias_raw": "Owens Corning",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 179,
+      "org_string_norm": "yyforce inc",
+      "documents": 63,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1985337,
+          "alias_type": "sec_name",
+          "alias_raw": "YYForce Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 180,
+      "org_string_norm": "imperial oil",
+      "documents": 62,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 49938,
+          "alias_type": "sec_name_base",
+          "alias_raw": "IMPERIAL OIL LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 181,
+      "org_string_norm": "lee enterprises",
+      "documents": 62,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 58361,
+          "alias_type": "sec_name_base",
+          "alias_raw": "LEE ENTERPRISES, Inc",
+          "reasons": []
+        },
+        {
+          "cik": 58361,
+          "alias_type": "former_name_base",
+          "alias_raw": "LEE ENTERPRISES INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 182,
+      "org_string_norm": "alibaba group holding",
+      "documents": 61,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1577552,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Alibaba Group Holding Ltd",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 183,
+      "org_string_norm": "diamondback energy",
+      "documents": 61,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1539838,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Diamondback Energy, Inc.",
+          "reasons": []
+        },
+        {
+          "cik": 1539838,
+          "alias_type": "former_name_base",
+          "alias_raw": "Diamondback Energy, Inc.",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 184,
+      "org_string_norm": "fervo energy",
+      "documents": 61,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1853868,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Fervo Energy Co",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 185,
+      "org_string_norm": "netcapital inc",
+      "documents": 61,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1414767,
+          "alias_type": "sec_name",
+          "alias_raw": "Netcapital Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 186,
+      "org_string_norm": "vertiv holdings co",
+      "documents": 60,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1674101,
+          "alias_type": "sec_name",
+          "alias_raw": "Vertiv Holdings Co",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 187,
+      "org_string_norm": "altria group",
+      "documents": 59,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 764180,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ALTRIA GROUP, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 764180,
+          "alias_type": "former_name_base",
+          "alias_raw": "ALTRIA GROUP INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 188,
+      "org_string_norm": "centrus energy",
+      "documents": 59,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1065059,
+          "alias_type": "sec_name_base",
+          "alias_raw": "CENTRUS ENERGY CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 189,
+      "org_string_norm": "valero energy",
+      "documents": 59,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1035002,
+          "alias_type": "sec_name_base",
+          "alias_raw": "VALERO ENERGY CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 190,
+      "org_string_norm": "equinox gold corp",
+      "documents": 58,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1756607,
+          "alias_type": "sec_name",
+          "alias_raw": "Equinox Gold Corp.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 191,
+      "org_string_norm": "valero energy corp",
+      "documents": 58,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1035002,
+          "alias_type": "sec_name",
+          "alias_raw": "VALERO ENERGY CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 192,
+      "org_string_norm": "advance auto parts",
+      "documents": 56,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1158449,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ADVANCE AUTO PARTS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 193,
+      "org_string_norm": "canadian natural resources ltd",
+      "documents": 56,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1017413,
+          "alias_type": "sec_name",
+          "alias_raw": "CANADIAN NATURAL RESOURCES Ltd",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 194,
+      "org_string_norm": "edison international",
+      "documents": 56,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 827052,
+          "alias_type": "sec_name",
+          "alias_raw": "EDISON INTERNATIONAL",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 195,
+      "org_string_norm": "people inc",
+      "documents": 56,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1800227,
+          "alias_type": "sec_name",
+          "alias_raw": "People Inc",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 196,
+      "org_string_norm": "alamos gold inc",
+      "documents": 55,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1178819,
+          "alias_type": "sec_name",
+          "alias_raw": "ALAMOS GOLD INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 197,
+      "org_string_norm": "alibaba group holding ltd",
+      "documents": 55,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1577552,
+          "alias_type": "sec_name",
+          "alias_raw": "Alibaba Group Holding Ltd",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 198,
+      "org_string_norm": "corteva inc",
+      "documents": 55,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1755672,
+          "alias_type": "sec_name",
+          "alias_raw": "Corteva, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 199,
+      "org_string_norm": "daimler",
+      "documents": 55,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1067318,
+          "alias_type": "sec_name_base",
+          "alias_raw": "DAIMLER AG",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 200,
+      "org_string_norm": "chemours co",
+      "documents": 54,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1627223,
+          "alias_type": "sec_name",
+          "alias_raw": "Chemours Co",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 201,
+      "org_string_norm": "restaurant brands international inc",
+      "documents": 54,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1618756,
+          "alias_type": "sec_name",
+          "alias_raw": "Restaurant Brands International Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 202,
+      "org_string_norm": "canadian pacific railway",
+      "documents": 53,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 16875,
+          "alias_type": "former_name_base",
+          "alias_raw": "CANADIAN PACIFIC RAILWAY LTD",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 203,
+      "org_string_norm": "dupont de nemours inc",
+      "documents": 53,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1666700,
+          "alias_type": "sec_name",
+          "alias_raw": "DuPont de Nemours, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 204,
+      "org_string_norm": "yum brands",
+      "documents": 53,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1041061,
+          "alias_type": "sec_name_base",
+          "alias_raw": "YUM BRANDS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 205,
+      "org_string_norm": "biogen inc",
+      "documents": 52,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 875045,
+          "alias_type": "sec_name",
+          "alias_raw": "BIOGEN INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 206,
+      "org_string_norm": "eli lilly co",
+      "documents": 52,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 59478,
+          "alias_type": "sec_name",
+          "alias_raw": "ELI LILLY & Co",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 207,
+      "org_string_norm": "howmet aerospace",
+      "documents": 52,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 4281,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Howmet Aerospace Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 208,
+      "org_string_norm": "netgear",
+      "documents": 52,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1122904,
+          "alias_type": "sec_name_base",
+          "alias_raw": "NETGEAR, INC.",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 1122904,
+          "alias_type": "former_name_base",
+          "alias_raw": "NETGEAR, INC",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 209,
+      "org_string_norm": "silver elephant mining corp",
+      "documents": 52,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1545224,
+          "alias_type": "sec_name",
+          "alias_raw": "Silver Elephant Mining Corp.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 210,
+      "org_string_norm": "aurora cannabis inc",
+      "documents": 51,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1683541,
+          "alias_type": "sec_name",
+          "alias_raw": "AURORA CANNABIS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 211,
+      "org_string_norm": "energy fuels",
+      "documents": 51,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1385849,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ENERGY FUELS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 212,
+      "org_string_norm": "skydance corp",
+      "documents": 51,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2041610,
+          "alias_type": "sec_name",
+          "alias_raw": "Skydance Corp",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 213,
+      "org_string_norm": "wheaton precious metals corp",
+      "documents": 51,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1323404,
+          "alias_type": "sec_name",
+          "alias_raw": "Wheaton Precious Metals Corp.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 214,
+      "org_string_norm": "anavex life sciences corp",
+      "documents": 50,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1314052,
+          "alias_type": "sec_name",
+          "alias_raw": "ANAVEX LIFE SCIENCES CORP.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 215,
+      "org_string_norm": "berkshire hathaway inc",
+      "documents": 49,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1067983,
+          "alias_type": "sec_name",
+          "alias_raw": "BERKSHIRE HATHAWAY INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 216,
+      "org_string_norm": "ivanhoe electric inc",
+      "documents": 49,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1879016,
+          "alias_type": "sec_name",
+          "alias_raw": "Ivanhoe Electric Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 217,
+      "org_string_norm": "phathom pharmaceuticals",
+      "documents": 49,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1783183,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Phathom Pharmaceuticals, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 218,
+      "org_string_norm": "stride inc",
+      "documents": 49,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1157408,
+          "alias_type": "sec_name",
+          "alias_raw": "Stride, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 219,
+      "org_string_norm": "tencent music entertainment group",
+      "documents": 49,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1744676,
+          "alias_type": "sec_name",
+          "alias_raw": "Tencent Music Entertainment Group",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 220,
+      "org_string_norm": "algonquin power utilities corp",
+      "documents": 48,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1174169,
+          "alias_type": "sec_name",
+          "alias_raw": "ALGONQUIN POWER & UTILITIES CORP.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 221,
+      "org_string_norm": "draganfly inc",
+      "documents": 48,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1786286,
+          "alias_type": "sec_name",
+          "alias_raw": "Draganfly Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 222,
+      "org_string_norm": "jazz pharmaceuticals",
+      "documents": 48,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1232524,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Jazz Pharmaceuticals plc",
+          "reasons": []
+        },
+        {
+          "cik": 1232524,
+          "alias_type": "former_name_base",
+          "alias_raw": "JAZZ PHARMACEUTICALS INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 223,
+      "org_string_norm": "seabridge gold inc",
+      "documents": 48,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1231346,
+          "alias_type": "sec_name",
+          "alias_raw": "SEABRIDGE GOLD INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 224,
+      "org_string_norm": "brixmor property group inc",
+      "documents": 47,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1581068,
+          "alias_type": "sec_name",
+          "alias_raw": "Brixmor Property Group Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 225,
+      "org_string_norm": "ge vernova inc",
+      "documents": 47,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1996810,
+          "alias_type": "sec_name",
+          "alias_raw": "GE Vernova Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 226,
+      "org_string_norm": "softbank corp",
+      "documents": 47,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1065521,
+          "alias_type": "former_name",
+          "alias_raw": "SOFTBANK CORP",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 227,
+      "org_string_norm": "williams companies",
+      "documents": 46,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 107263,
+          "alias_type": "sec_name_base",
+          "alias_raw": "WILLIAMS COMPANIES, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 107263,
+          "alias_type": "former_name_base",
+          "alias_raw": "WILLIAMS COMPANIES INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 228,
+      "org_string_norm": "borgwarner",
+      "documents": 45,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 908255,
+          "alias_type": "sec_name_base",
+          "alias_raw": "BORGWARNER INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 229,
+      "org_string_norm": "cadence design systems",
+      "documents": 44,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 813672,
+          "alias_type": "sec_name_base",
+          "alias_raw": "CADENCE DESIGN SYSTEMS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 230,
+      "org_string_norm": "organigram global inc",
+      "documents": 44,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1620737,
+          "alias_type": "sec_name",
+          "alias_raw": "ORGANIGRAM GLOBAL INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 231,
+      "org_string_norm": "gildan activewear",
+      "documents": 43,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1061894,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Gildan Activewear Inc.",
+          "reasons": []
+        },
+        {
+          "cik": 1061894,
+          "alias_type": "former_name_base",
+          "alias_raw": "GILDAN ACTIVEWEAR INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 232,
+      "org_string_norm": "gunnison copper corp",
+      "documents": 43,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1514860,
+          "alias_type": "sec_name",
+          "alias_raw": "Gunnison Copper Corp.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 233,
+      "org_string_norm": "hewlett packard",
+      "documents": 43,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 47217,
+          "alias_type": "former_name_base",
+          "alias_raw": "HEWLETT PACKARD CO",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 234,
+      "org_string_norm": "lumentum holdings inc",
+      "documents": 43,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1633978,
+          "alias_type": "sec_name",
+          "alias_raw": "Lumentum Holdings Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 235,
+      "org_string_norm": "oreilly automotive",
+      "documents": 42,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 898173,
+          "alias_type": "former_name_base",
+          "alias_raw": "OREILLY AUTOMOTIVE INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 236,
+      "org_string_norm": "prologis inc",
+      "documents": 42,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1045609,
+          "alias_type": "sec_name",
+          "alias_raw": "Prologis, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 237,
+      "org_string_norm": "somnigroup international inc",
+      "documents": 42,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1206264,
+          "alias_type": "sec_name",
+          "alias_raw": "SOMNIGROUP INTERNATIONAL INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 238,
+      "org_string_norm": "gannett",
+      "documents": 41,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1579684,
+          "alias_type": "former_name_base",
+          "alias_raw": "Gannett Co., Inc.",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 239,
+      "org_string_norm": "hudbay minerals inc",
+      "documents": 41,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1322422,
+          "alias_type": "sec_name",
+          "alias_raw": "Hudbay Minerals Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 240,
+      "org_string_norm": "kroger co",
+      "documents": 41,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 56873,
+          "alias_type": "sec_name",
+          "alias_raw": "KROGER CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 241,
+      "org_string_norm": "snowflake inc",
+      "documents": 41,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1640147,
+          "alias_type": "sec_name",
+          "alias_raw": "Snowflake Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 242,
+      "org_string_norm": "bunker hill mining corp",
+      "documents": 40,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1407583,
+          "alias_type": "former_name",
+          "alias_raw": "Bunker Hill Mining Corp.",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 243,
+      "org_string_norm": "amaroq ltd",
+      "documents": 39,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2076631,
+          "alias_type": "sec_name",
+          "alias_raw": "AMAROQ LTD.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 244,
+      "org_string_norm": "ballard power systems",
+      "documents": 39,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1453015,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Ballard Power Systems Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 245,
+      "org_string_norm": "cosmos health inc",
+      "documents": 39,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1474167,
+          "alias_type": "sec_name",
+          "alias_raw": "Cosmos Health Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 246,
+      "org_string_norm": "dycom industries inc",
+      "documents": 39,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 67215,
+          "alias_type": "sec_name",
+          "alias_raw": "DYCOM INDUSTRIES INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 247,
+      "org_string_norm": "ingersoll rand",
+      "documents": 39,
+      "companies": 2,
+      "aliases": [
+        {
+          "cik": 1699150,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Ingersoll Rand Inc.",
+          "reasons": [
+            "shared_by_companies"
+          ]
+        },
+        {
+          "cik": 1466258,
+          "alias_type": "former_name_base",
+          "alias_raw": "Ingersoll-Rand plc",
+          "reasons": [
+            "shared_by_companies",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 248,
+      "org_string_norm": "iris energy",
+      "documents": 39,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1878848,
+          "alias_type": "former_name_base",
+          "alias_raw": "Iris Energy Ltd",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 249,
+      "org_string_norm": "arrow electronics",
+      "documents": 38,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 7536,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ARROW ELECTRONICS, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 7536,
+          "alias_type": "former_name_base",
+          "alias_raw": "ARROW ELECTRONICS, INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 250,
+      "org_string_norm": "aura minerals inc",
+      "documents": 38,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1468642,
+          "alias_type": "sec_name",
+          "alias_raw": "Aura Minerals Inc.",
+          "reasons": []
+        },
+        {
+          "cik": 1468642,
+          "alias_type": "former_name",
+          "alias_raw": "AURA MINERALS INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 251,
+      "org_string_norm": "nexstar media group",
+      "documents": 38,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1142417,
+          "alias_type": "sec_name_base",
+          "alias_raw": "NEXSTAR MEDIA GROUP, INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 252,
+      "org_string_norm": "zillow group",
+      "documents": 38,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1617640,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ZILLOW GROUP, INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 253,
+      "org_string_norm": "atmos energy",
+      "documents": 37,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 731802,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ATMOS ENERGY CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 254,
+      "org_string_norm": "daktronics",
+      "documents": 37,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 915779,
+          "alias_type": "sec_name_base",
+          "alias_raw": "DAKTRONICS INC",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 255,
+      "org_string_norm": "first breach inc",
+      "documents": 37,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1892704,
+          "alias_type": "sec_name",
+          "alias_raw": "First Breach, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 256,
+      "org_string_norm": "hyatt hotels",
+      "documents": 37,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1468174,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Hyatt Hotels Corp",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 257,
+      "org_string_norm": "alnylam pharmaceuticals",
+      "documents": 36,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1178670,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ALNYLAM PHARMACEUTICALS, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 1178670,
+          "alias_type": "former_name_base",
+          "alias_raw": "ALNYLAM PHARMACEUTICALS INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 258,
+      "org_string_norm": "excelerate energy",
+      "documents": 36,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1888447,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Excelerate Energy, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 259,
+      "org_string_norm": "honda motor",
+      "documents": 36,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 715153,
+          "alias_type": "sec_name_base",
+          "alias_raw": "HONDA MOTOR CO LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 260,
+      "org_string_norm": "humana inc",
+      "documents": 36,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 49071,
+          "alias_type": "sec_name",
+          "alias_raw": "HUMANA INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 261,
+      "org_string_norm": "markel group inc",
+      "documents": 36,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1096343,
+          "alias_type": "sec_name",
+          "alias_raw": "MARKEL GROUP INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 262,
+      "org_string_norm": "bragg gaming group",
+      "documents": 35,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1867834,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Bragg Gaming Group Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 263,
+      "org_string_norm": "deere co",
+      "documents": 35,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 315189,
+          "alias_type": "sec_name",
+          "alias_raw": "DEERE & CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 264,
+      "org_string_norm": "elanco animal health",
+      "documents": 35,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1739104,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Elanco Animal Health Inc",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 265,
+      "org_string_norm": "fidelity national information services",
+      "documents": 35,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1136893,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Fidelity National Information Services, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 266,
+      "org_string_norm": "first bancorp inc",
+      "documents": 35,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 765207,
+          "alias_type": "sec_name",
+          "alias_raw": "First Bancorp, Inc",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 267,
+      "org_string_norm": "laser photonics corp",
+      "documents": 35,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1807887,
+          "alias_type": "former_name",
+          "alias_raw": "Laser Photonics Corp",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 268,
+      "org_string_norm": "trulieve cannabis corp",
+      "documents": 35,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1754195,
+          "alias_type": "sec_name",
+          "alias_raw": "Trulieve Cannabis Corp.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 269,
+      "org_string_norm": "vertiv holdings",
+      "documents": 35,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1674101,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Vertiv Holdings Co",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 270,
+      "org_string_norm": "infosys ltd",
+      "documents": 34,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1067491,
+          "alias_type": "sec_name",
+          "alias_raw": "Infosys Ltd",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 271,
+      "org_string_norm": "millrose properties",
+      "documents": 34,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2017206,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Millrose Properties, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 272,
+      "org_string_norm": "roxmore resources inc",
+      "documents": 34,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1725569,
+          "alias_type": "sec_name",
+          "alias_raw": "Roxmore Resources Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 273,
+      "org_string_norm": "american airlines group",
+      "documents": 33,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 6201,
+          "alias_type": "sec_name_base",
+          "alias_raw": "American Airlines Group Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 274,
+      "org_string_norm": "thermo fisher scientific inc",
+      "documents": 33,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 97745,
+          "alias_type": "sec_name",
+          "alias_raw": "THERMO FISHER SCIENTIFIC INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 275,
+      "org_string_norm": "denison mines corp",
+      "documents": 32,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1063259,
+          "alias_type": "sec_name",
+          "alias_raw": "DENISON MINES CORP.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 276,
+      "org_string_norm": "meridian energy",
+      "documents": 32,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2063417,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Meridian Energy Ltd",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 277,
+      "org_string_norm": "nova minerals corp",
+      "documents": 32,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1852551,
+          "alias_type": "sec_name",
+          "alias_raw": "Nova Minerals Corp",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 278,
+      "org_string_norm": "quantum computing inc",
+      "documents": 32,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1758009,
+          "alias_type": "sec_name",
+          "alias_raw": "Quantum Computing Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 279,
+      "org_string_norm": "rhythm pharmaceuticals",
+      "documents": 32,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1649904,
+          "alias_type": "sec_name_base",
+          "alias_raw": "RHYTHM PHARMACEUTICALS, INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 280,
+      "org_string_norm": "sony corp",
+      "documents": 32,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 313838,
+          "alias_type": "former_name",
+          "alias_raw": "SONY CORP",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 281,
+      "org_string_norm": "cerebras systems inc",
+      "documents": 31,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2021728,
+          "alias_type": "sec_name",
+          "alias_raw": "Cerebras Systems Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 282,
+      "org_string_norm": "cummins inc",
+      "documents": 31,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 26172,
+          "alias_type": "sec_name",
+          "alias_raw": "CUMMINS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 283,
+      "org_string_norm": "lattice semiconductor",
+      "documents": 31,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 855658,
+          "alias_type": "sec_name_base",
+          "alias_raw": "LATTICE SEMICONDUCTOR CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 284,
+      "org_string_norm": "mayfair gold corp",
+      "documents": 31,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1823255,
+          "alias_type": "sec_name",
+          "alias_raw": "MAYFAIR GOLD CORP.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 285,
+      "org_string_norm": "nutrien ltd",
+      "documents": 31,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1725964,
+          "alias_type": "sec_name",
+          "alias_raw": "Nutrien Ltd.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 286,
+      "org_string_norm": "talen energy",
+      "documents": 31,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1622536,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Talen Energy Corp",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 287,
+      "org_string_norm": "ardent health",
+      "documents": 30,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1756655,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Ardent Health, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 288,
+      "org_string_norm": "delta air lines inc",
+      "documents": 30,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 27904,
+          "alias_type": "sec_name",
+          "alias_raw": "DELTA AIR LINES, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 27904,
+          "alias_type": "former_name",
+          "alias_raw": "DELTA AIR LINES INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 289,
+      "org_string_norm": "fresenius",
+      "documents": 30,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 904868,
+          "alias_type": "former_name_base",
+          "alias_raw": "FRESENIUS SE",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 290,
+      "org_string_norm": "guardant health",
+      "documents": 30,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1576280,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Guardant Health, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 291,
+      "org_string_norm": "hdfc bank",
+      "documents": 30,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1144967,
+          "alias_type": "sec_name_base",
+          "alias_raw": "HDFC BANK LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 292,
+      "org_string_norm": "kosmos energy",
+      "documents": 30,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1509991,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Kosmos Energy Ltd.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 293,
+      "org_string_norm": "kyocera",
+      "documents": 30,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 57083,
+          "alias_type": "sec_name_base",
+          "alias_raw": "KYOCERA CORP",
+          "reasons": [
+            "one_word"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 294,
+      "org_string_norm": "check point software technologies ltd",
+      "documents": 29,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1015922,
+          "alias_type": "sec_name",
+          "alias_raw": "CHECK POINT SOFTWARE TECHNOLOGIES LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 295,
+      "org_string_norm": "dune oil corp",
+      "documents": 29,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1648636,
+          "alias_type": "sec_name",
+          "alias_raw": "Dune Oil Corp.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 296,
+      "org_string_norm": "freeport mcmoran inc",
+      "documents": 29,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 831259,
+          "alias_type": "sec_name",
+          "alias_raw": "FREEPORT-MCMORAN INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 297,
+      "org_string_norm": "herman miller",
+      "documents": 29,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 66382,
+          "alias_type": "former_name_base",
+          "alias_raw": "HERMAN MILLER INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 298,
+      "org_string_norm": "netflix inc",
+      "documents": 29,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1065280,
+          "alias_type": "sec_name",
+          "alias_raw": "NETFLIX INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 299,
+      "org_string_norm": "rockhaven resources ltd",
+      "documents": 29,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1422532,
+          "alias_type": "sec_name",
+          "alias_raw": "ROCKHAVEN RESOURCES LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 300,
+      "org_string_norm": "enersys",
+      "documents": 28,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1289308,
+          "alias_type": "sec_name",
+          "alias_raw": "EnerSys",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 301,
+      "org_string_norm": "honeywell international",
+      "documents": 28,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 773840,
+          "alias_type": "sec_name_base",
+          "alias_raw": "HONEYWELL INTERNATIONAL INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 302,
+      "org_string_norm": "johnson controls international",
+      "documents": 28,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 833444,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Johnson Controls International plc",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 303,
+      "org_string_norm": "keurig dr pepper inc",
+      "documents": 28,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1418135,
+          "alias_type": "sec_name",
+          "alias_raw": "Keurig Dr Pepper Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 304,
+      "org_string_norm": "metro inc",
+      "documents": 28,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2073643,
+          "alias_type": "sec_name",
+          "alias_raw": "METRO INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 305,
+      "org_string_norm": "mindwalk holdings corp",
+      "documents": 28,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1715925,
+          "alias_type": "sec_name",
+          "alias_raw": "MindWalk Holdings Corp.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 306,
+      "org_string_norm": "pinnacle financial partners",
+      "documents": 28,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2082866,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Pinnacle Financial Partners, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 307,
+      "org_string_norm": "service corporation international",
+      "documents": 28,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 89089,
+          "alias_type": "former_name",
+          "alias_raw": "SERVICE CORPORATION INTERNATIONAL",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 308,
+      "org_string_norm": "trifecta gold ltd",
+      "documents": 28,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1713979,
+          "alias_type": "sec_name",
+          "alias_raw": "TRIFECTA GOLD LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 309,
+      "org_string_norm": "wise group",
+      "documents": 28,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2099039,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Wise Group plc",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 310,
+      "org_string_norm": "american resources corp",
+      "documents": 27,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1590715,
+          "alias_type": "sec_name",
+          "alias_raw": "American Resources Corp",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 311,
+      "org_string_norm": "canadian national railway co",
+      "documents": 27,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 16868,
+          "alias_type": "sec_name",
+          "alias_raw": "CANADIAN NATIONAL RAILWAY CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 312,
+      "org_string_norm": "docebo inc",
+      "documents": 27,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1829959,
+          "alias_type": "sec_name",
+          "alias_raw": "Docebo Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 313,
+      "org_string_norm": "ecolab inc",
+      "documents": 27,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 31462,
+          "alias_type": "sec_name",
+          "alias_raw": "ECOLAB INC.",
+          "reasons": []
+        },
+        {
+          "cik": 31462,
+          "alias_type": "former_name",
+          "alias_raw": "ECOLAB INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 314,
+      "org_string_norm": "first national",
+      "documents": 27,
+      "companies": 2,
+      "aliases": [
+        {
+          "cik": 719402,
+          "alias_type": "sec_name_base",
+          "alias_raw": "FIRST NATIONAL CORP",
+          "reasons": [
+            "shared_by_companies"
+          ]
+        },
+        {
+          "cik": 764038,
+          "alias_type": "former_name_base",
+          "alias_raw": "FIRST NATIONAL CORP",
+          "reasons": [
+            "shared_by_companies",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 315,
+      "org_string_norm": "perpetua resources corp",
+      "documents": 27,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1526243,
+          "alias_type": "sec_name",
+          "alias_raw": "PERPETUA RESOURCES CORP.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 316,
+      "org_string_norm": "ubs ag",
+      "documents": 27,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1114446,
+          "alias_type": "sec_name",
+          "alias_raw": "UBS AG",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 317,
+      "org_string_norm": "vanguard energy",
+      "documents": 27,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1497649,
+          "alias_type": "former_name_base",
+          "alias_raw": "Vanguard Energy Corp",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 318,
+      "org_string_norm": "annaly capital management",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1043219,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ANNALY CAPITAL MANAGEMENT INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 319,
+      "org_string_norm": "aya gold silver inc",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1826836,
+          "alias_type": "sec_name",
+          "alias_raw": "Aya Gold & Silver Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 320,
+      "org_string_norm": "canadian pacific kansas city ltd",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 16875,
+          "alias_type": "sec_name",
+          "alias_raw": "CANADIAN PACIFIC KANSAS CITY LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 321,
+      "org_string_norm": "communications systems",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 22701,
+          "alias_type": "former_name_base",
+          "alias_raw": "COMMUNICATIONS SYSTEMS INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 322,
+      "org_string_norm": "fermi inc",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2071778,
+          "alias_type": "sec_name",
+          "alias_raw": "Fermi Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 323,
+      "org_string_norm": "insight enterprises",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 932696,
+          "alias_type": "sec_name_base",
+          "alias_raw": "INSIGHT ENTERPRISES INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 324,
+      "org_string_norm": "integra resources corp",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1722387,
+          "alias_type": "sec_name",
+          "alias_raw": "Integra Resources Corp.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 325,
+      "org_string_norm": "international flavors fragrances inc",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 51253,
+          "alias_type": "sec_name",
+          "alias_raw": "INTERNATIONAL FLAVORS & FRAGRANCES INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 326,
+      "org_string_norm": "kennametal inc",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 55242,
+          "alias_type": "sec_name",
+          "alias_raw": "KENNAMETAL INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 327,
+      "org_string_norm": "marvell technology inc",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1835632,
+          "alias_type": "sec_name",
+          "alias_raw": "Marvell Technology, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 328,
+      "org_string_norm": "minimax group",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2109556,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Minimax Group Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 329,
+      "org_string_norm": "public service enterprise group",
+      "documents": 26,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 788784,
+          "alias_type": "sec_name_base",
+          "alias_raw": "PUBLIC SERVICE ENTERPRISE GROUP INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 330,
+      "org_string_norm": "barrick mining corp",
+      "documents": 25,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 756894,
+          "alias_type": "sec_name",
+          "alias_raw": "BARRICK MINING CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 331,
+      "org_string_norm": "interactive brokers group",
+      "documents": 25,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1381197,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Interactive Brokers Group, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 332,
+      "org_string_norm": "lincoln educational services",
+      "documents": 25,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1286613,
+          "alias_type": "sec_name_base",
+          "alias_raw": "LINCOLN EDUCATIONAL SERVICES CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 333,
+      "org_string_norm": "nuran wireless inc",
+      "documents": 25,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1680637,
+          "alias_type": "sec_name",
+          "alias_raw": "Nuran Wireless Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 334,
+      "org_string_norm": "vici properties",
+      "documents": 25,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1705696,
+          "alias_type": "sec_name_base",
+          "alias_raw": "VICI PROPERTIES INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 335,
+      "org_string_norm": "workday inc",
+      "documents": 25,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1327811,
+          "alias_type": "sec_name",
+          "alias_raw": "Workday, Inc.",
+          "reasons": []
+        },
+        {
+          "cik": 1327811,
+          "alias_type": "former_name",
+          "alias_raw": "Workday Inc",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 336,
+      "org_string_norm": "yamaha motor",
+      "documents": 25,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1447100,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Yamaha Motor Co., Ltd.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 337,
+      "org_string_norm": "agilent technologies",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1090872,
+          "alias_type": "sec_name_base",
+          "alias_raw": "AGILENT TECHNOLOGIES, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 1090872,
+          "alias_type": "former_name_base",
+          "alias_raw": "AGILENT TECHNOLOGIES INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 338,
+      "org_string_norm": "becton dickinson",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 10795,
+          "alias_type": "sec_name_base",
+          "alias_raw": "BECTON DICKINSON & CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 339,
+      "org_string_norm": "biovie inc",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1580149,
+          "alias_type": "sec_name",
+          "alias_raw": "BIOVIE INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 340,
+      "org_string_norm": "circle internet group inc",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1876042,
+          "alias_type": "sec_name",
+          "alias_raw": "Circle Internet Group, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 341,
+      "org_string_norm": "doordash inc",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1792789,
+          "alias_type": "sec_name",
+          "alias_raw": "DoorDash, Inc.",
+          "reasons": []
+        },
+        {
+          "cik": 1792789,
+          "alias_type": "former_name",
+          "alias_raw": "DoorDash, Inc.",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 342,
+      "org_string_norm": "dow inc",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1751788,
+          "alias_type": "sec_name",
+          "alias_raw": "DOW INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 343,
+      "org_string_norm": "emera inc",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1127248,
+          "alias_type": "sec_name",
+          "alias_raw": "EMERA INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 344,
+      "org_string_norm": "first majestic silver corp",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1308648,
+          "alias_type": "sec_name",
+          "alias_raw": "FIRST MAJESTIC SILVER CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 345,
+      "org_string_norm": "hackett group",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1057379,
+          "alias_type": "sec_name_base",
+          "alias_raw": "HACKETT GROUP, INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 346,
+      "org_string_norm": "inditex group",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1438656,
+          "alias_type": "former_name",
+          "alias_raw": "Inditex Group",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 347,
+      "org_string_norm": "korea electric power corp",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 887225,
+          "alias_type": "sec_name",
+          "alias_raw": "KOREA ELECTRIC POWER CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 348,
+      "org_string_norm": "qualcomm inc",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 804328,
+          "alias_type": "sec_name",
+          "alias_raw": "QUALCOMM INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 349,
+      "org_string_norm": "skyworks solutions",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 4127,
+          "alias_type": "sec_name_base",
+          "alias_raw": "SKYWORKS SOLUTIONS, INC.",
+          "reasons": []
+        },
+        {
+          "cik": 4127,
+          "alias_type": "former_name_base",
+          "alias_raw": "SKYWORKS SOLUTIONS INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 350,
+      "org_string_norm": "tigo energy",
+      "documents": 24,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1855447,
+          "alias_type": "sec_name_base",
+          "alias_raw": "TIGO ENERGY, INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 351,
+      "org_string_norm": "abits group",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1864055,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Abits Group Inc",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 352,
+      "org_string_norm": "almonty industries inc",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1670061,
+          "alias_type": "sec_name",
+          "alias_raw": "Almonty Industries Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 353,
+      "org_string_norm": "curaleaf holdings",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1756770,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Curaleaf Holdings, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 354,
+      "org_string_norm": "digi international",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 854775,
+          "alias_type": "sec_name_base",
+          "alias_raw": "DIGI INTERNATIONAL INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 355,
+      "org_string_norm": "fedex corp",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1048911,
+          "alias_type": "sec_name",
+          "alias_raw": "FEDEX CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 356,
+      "org_string_norm": "fortitude gold corp",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1828377,
+          "alias_type": "sec_name",
+          "alias_raw": "Fortitude Gold Corp",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 357,
+      "org_string_norm": "goodyear tire rubber co",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 42582,
+          "alias_type": "sec_name",
+          "alias_raw": "GOODYEAR TIRE & RUBBER CO",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 358,
+      "org_string_norm": "greene concepts inc",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1585380,
+          "alias_type": "sec_name",
+          "alias_raw": "Greene Concepts, Inc",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 359,
+      "org_string_norm": "honeywell international inc",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 773840,
+          "alias_type": "sec_name",
+          "alias_raw": "HONEYWELL INTERNATIONAL INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 360,
+      "org_string_norm": "illinois tool works",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 49826,
+          "alias_type": "sec_name_base",
+          "alias_raw": "ILLINOIS TOOL WORKS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 361,
+      "org_string_norm": "kidoz inc",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1318482,
+          "alias_type": "sec_name",
+          "alias_raw": "KIDOZ INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 362,
+      "org_string_norm": "midea group",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2039784,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Midea Group Co., Ltd.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 363,
+      "org_string_norm": "stantec inc",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1131383,
+          "alias_type": "sec_name",
+          "alias_raw": "STANTEC INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 364,
+      "org_string_norm": "werner enterprises",
+      "documents": 23,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 793074,
+          "alias_type": "sec_name_base",
+          "alias_raw": "WERNER ENTERPRISES INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 365,
+      "org_string_norm": "aetherion technologies inc",
+      "documents": 22,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1370416,
+          "alias_type": "sec_name",
+          "alias_raw": "AETHERION TECHNOLOGIES INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 366,
+      "org_string_norm": "amarc resources ltd",
+      "documents": 22,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1175596,
+          "alias_type": "sec_name",
+          "alias_raw": "AMARC RESOURCES LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 367,
+      "org_string_norm": "braskem",
+      "documents": 22,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1071438,
+          "alias_type": "sec_name_base",
+          "alias_raw": "BRASKEM SA",
+          "reasons": [
+            "one_word"
+          ]
+        },
+        {
+          "cik": 1071438,
+          "alias_type": "former_name_base",
+          "alias_raw": "BRASKEM SA",
+          "reasons": [
+            "one_word",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 368,
+      "org_string_norm": "british petroleum",
+      "documents": 22,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 313807,
+          "alias_type": "former_name_base",
+          "alias_raw": "BRITISH PETROLEUM CO PLC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 369,
+      "org_string_norm": "element fleet management corp",
+      "documents": 22,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2073615,
+          "alias_type": "sec_name",
+          "alias_raw": "Element Fleet Management Corp.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 370,
+      "org_string_norm": "energy fuels inc",
+      "documents": 22,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1385849,
+          "alias_type": "sec_name",
+          "alias_raw": "ENERGY FUELS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 371,
+      "org_string_norm": "guardian metal resources",
+      "documents": 22,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2039972,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Guardian Metal Resources PLC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 372,
+      "org_string_norm": "isoenergy ltd",
+      "documents": 22,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1997377,
+          "alias_type": "sec_name",
+          "alias_raw": "IsoEnergy Ltd.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 373,
+      "org_string_norm": "magna mining inc",
+      "documents": 22,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1965615,
+          "alias_type": "sec_name",
+          "alias_raw": "MAGNA MINING INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 374,
+      "org_string_norm": "mcgraw hill",
+      "documents": 22,
+      "companies": 2,
+      "aliases": [
+        {
+          "cik": 1951070,
+          "alias_type": "sec_name_base",
+          "alias_raw": "McGraw Hill, Inc.",
+          "reasons": [
+            "shared_by_companies"
+          ]
+        },
+        {
+          "cik": 64040,
+          "alias_type": "former_name_base",
+          "alias_raw": "MCGRAW HILL INC",
+          "reasons": [
+            "shared_by_companies",
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 375,
+      "org_string_norm": "red cat holdings",
+      "documents": 22,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 748268,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Red Cat Holdings, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 376,
+      "org_string_norm": "samsara inc",
+      "documents": 22,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1642896,
+          "alias_type": "sec_name",
+          "alias_raw": "Samsara Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 377,
+      "org_string_norm": "bitfarms ltd",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1812477,
+          "alias_type": "former_name",
+          "alias_raw": "Bitfarms Ltd",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 378,
+      "org_string_norm": "blacksky technology inc",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1753539,
+          "alias_type": "sec_name",
+          "alias_raw": "BlackSky Technology Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 379,
+      "org_string_norm": "dominari holdings",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 12239,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Dominari Holdings Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 380,
+      "org_string_norm": "epsilon energy ltd",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1726126,
+          "alias_type": "sec_name",
+          "alias_raw": "Epsilon Energy Ltd.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 381,
+      "org_string_norm": "firstenergy corp",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1031296,
+          "alias_type": "sec_name",
+          "alias_raw": "FIRSTENERGY CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 382,
+      "org_string_norm": "fresenius medical care",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1333141,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Fresenius Medical Care AG",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 383,
+      "org_string_norm": "imperial oil ltd",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 49938,
+          "alias_type": "sec_name",
+          "alias_raw": "IMPERIAL OIL LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 384,
+      "org_string_norm": "ironwood pharmaceuticals",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1446847,
+          "alias_type": "sec_name_base",
+          "alias_raw": "IRONWOOD PHARMACEUTICALS INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 385,
+      "org_string_norm": "jaguar health",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1585608,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Jaguar Health, Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 386,
+      "org_string_norm": "jfrog ltd",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1800667,
+          "alias_type": "sec_name",
+          "alias_raw": "JFrog Ltd",
+          "reasons": []
+        },
+        {
+          "cik": 1800667,
+          "alias_type": "former_name",
+          "alias_raw": "JFrog Ltd",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 387,
+      "org_string_norm": "kimco realty",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 879101,
+          "alias_type": "sec_name_base",
+          "alias_raw": "KIMCO REALTY CORP",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 388,
+      "org_string_norm": "metlen energy metals",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2090231,
+          "alias_type": "sec_name_base",
+          "alias_raw": "Metlen Energy & Metals PLC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 389,
+      "org_string_norm": "nissan motor",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 800937,
+          "alias_type": "sec_name_base",
+          "alias_raw": "NISSAN MOTOR CO LTD",
+          "reasons": []
+        },
+        {
+          "cik": 800937,
+          "alias_type": "former_name_base",
+          "alias_raw": "NISSAN MOTOR CO LTD",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 390,
+      "org_string_norm": "osisko gold group inc",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1431852,
+          "alias_type": "sec_name",
+          "alias_raw": "Osisko Gold Group Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 391,
+      "org_string_norm": "royal caribbean cruises ltd",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 884887,
+          "alias_type": "sec_name",
+          "alias_raw": "ROYAL CARIBBEAN CRUISES LTD",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 392,
+      "org_string_norm": "sekur private data ltd",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1771755,
+          "alias_type": "sec_name",
+          "alias_raw": "Sekur Private Data Ltd.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 393,
+      "org_string_norm": "sm prime holdings inc",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 2063413,
+          "alias_type": "sec_name",
+          "alias_raw": "SM Prime Holdings Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 394,
+      "org_string_norm": "tectonic metals inc",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1783432,
+          "alias_type": "sec_name",
+          "alias_raw": "Tectonic Metals Inc.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 395,
+      "org_string_norm": "viatris inc",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1792044,
+          "alias_type": "sec_name",
+          "alias_raw": "Viatris Inc",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 396,
+      "org_string_norm": "viavi solutions",
+      "documents": 21,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 912093,
+          "alias_type": "sec_name_base",
+          "alias_raw": "VIAVI SOLUTIONS INC.",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 397,
+      "org_string_norm": "accenture plc",
+      "documents": 20,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 1467373,
+          "alias_type": "sec_name",
+          "alias_raw": "Accenture plc",
+          "reasons": []
+        },
+        {
+          "cik": 1467373,
+          "alias_type": "former_name",
+          "alias_raw": "Accenture plc",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 398,
+      "org_string_norm": "adobe systems inc",
+      "documents": 20,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 796343,
+          "alias_type": "former_name",
+          "alias_raw": "ADOBE SYSTEMS INC",
+          "reasons": [
+            "former_name"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 399,
+      "org_string_norm": "aemetis inc",
+      "documents": 20,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 738214,
+          "alias_type": "sec_name",
+          "alias_raw": "AEMETIS, INC",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 400,
+      "org_string_norm": "american fusion inc",
+      "documents": 20,
+      "companies": 1,
+      "aliases": [
+        {
+          "cik": 96664,
+          "alias_type": "sec_name",
+          "alias_raw": "American Fusion, Inc.",
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}
