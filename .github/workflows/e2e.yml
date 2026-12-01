@@ -23,7 +23,8 @@ jobs:
   demo:
     name: integration tests and make demo
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 30
+    # A daily run and two hourly runs of marts_build are part of the demo (week 4 plan, WP-09).
+    timeout-minutes: 45
     env:
       UV_PYTHON_PREFERENCE: only-managed
       # CI has the demo stack only: its own Compose project, volumes and lake (week 2 plan 3.3).

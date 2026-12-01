@@ -1,9 +1,8 @@
 """One build of the news marts on the demo stack, for the modules which need one.
 
 A module pins the lake tables of the news models and builds every model with the tag news as a
-run of the mart build will: one list of partitions for each partition-replaced model, the
-pinned snapshots, the version of the code and the published match version. No DAG builds the
-news models before the DAG marts_build gains the group of the news models (WP-09).
+run of the mart build does: one list of partitions for each partition-replaced model, the
+pinned snapshots, the version of the code and the published match version.
 """
 
 from __future__ import annotations
