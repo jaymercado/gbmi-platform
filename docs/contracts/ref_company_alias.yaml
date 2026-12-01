@@ -1,0 +1,76 @@
+# Contract of the silver table ref_company_alias (blueprint 7.4 and 8.8; week 4 plan 3.3).
+# tests/contract compares the file with the schema in gbmi.lake.tables: a change of the table
+# without a change of the contract fails the test, and the other way round.
+table: ref_company_alias
+layer: silver
+format: Apache Iceberg, format version 2, Parquet with ZSTD compression
+source: "Derived by gbmi er build-aliases from the silver tables sec_company_snapshot and sec_company_former_name (U.S. Securities and Exchange Commission, EDGAR, https://www.sec.gov/) and from the curated seed dbt/seeds/er_curated_alias.csv."
+grain: "One row for each alias of a company of the universe in one alias snapshot, for each alias type."
+logical_key: [alias_snapshot_id, alias_norm, cik, alias_type]
+partition: alias_snapshot_id
+duplicates: "A build replaces the whole snapshot. Equal inputs give an equal snapshot identifier, so a second build of the same inputs replaces the rows with equal rows."
+columns:
+  - name: alias_snapshot_id
+    type: string
+    required: true
+    meaning: "Identifier of the snapshot, 15 characters: the letter a, the date of the SEC snapshot as eight digits, and six hexadecimal characters of a hash over the rows."
+  - name: alias_norm
+    type: string
+    required: true
+    meaning: "The alias in the normal form of matching: the frozen normal form of an organisation string; for a base type, without the words of a legal form at the end."
+  - name: cik
+    type: long
+    required: true
+    meaning: "Central Index Key of the company which the alias names: a company of the SEC snapshot."
+  - name: alias_type
+    type: string
+    required: true
+    meaning: "One of sec_name, sec_name_base, former_name, former_name_base and curated. The exact stage of the cascade takes the types in the order curated, sec_name, sec_name_base, former_name, former_name_base."
+  - name: alias_raw
+    type: string
+    required: true
+    meaning: "The alias as the source writes it: the name of the SEC without the marker at its end, or the alias of the curated seed."
+  - name: alias_kind
+    type: string
+    required: true
+    meaning: "legal_name for a name of the SEC; short_name, brand or subsidiary for a curated alias. A reader can leave out the brands and the subsidiaries."
+  - name: source
+    type: string
+    required: true
+    meaning: "Where the alias comes from: sec_company_snapshot, sec_company_former_name or er_curated_alias."
+  - name: is_ambiguous
+    type: boolean
+    required: true
+    meaning: "True when one reason or more of ambiguity_reasons holds: the exact stage of the cascade then sends an equal string to the review queue."
+  - name: ambiguity_reasons
+    type: string
+    required: true
+    meaning: "The reasons which follow from the alias alone, joined by a comma, or an empty text: shared_by_companies, one_word, former_name, marked_in_seed."
+  - name: valid_from
+    type: date
+    required: false
+    meaning: "First day of the alias: for a former name the first day which the SEC gives; for a curated alias the day from which the alias belongs to the company. NULL when no day is known."
+  - name: valid_to
+    type: date
+    required: false
+    meaning: "Last day of a former name, as the SEC gives the day. NULL for every other alias and when the SEC gives none."
+  - name: _source_file
+    type: string
+    required: false
+    meaning: "Always NULL: a row is derived from silver tables and from a seed, not from one bronze object."
+  - name: _source_md5
+    type: string
+    required: false
+    meaning: "Always NULL: a row is derived from silver tables and from a seed, not from one bronze object."
+  - name: _ingested_at
+    type: timestamptz
+    required: false
+    meaning: "Time of the run which wrote the row, in UTC. Differs between two builds of the same unit."
+  - name: _run_id
+    type: string
+    required: false
+    meaning: "Identifier of the orchestrator run which wrote the row. Differs between two builds of the same unit."
+  - name: _pipeline_version
+    type: string
+    required: false
+    meaning: "Version of the code which wrote the row: the Git commit in an image, the package version elsewhere."
