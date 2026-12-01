@@ -22,7 +22,7 @@ The exit gate of the week 4 plan (§2). A row changes from "Open" to "Holds" wit
 | 8 | The gold set v1 holds at least 400 labelled strings (BP §11.2 asks for at least 200) in a tuning half and a held-out half, and the first precision measurement is recorded | Open | — |
 | 9 | The review round trip works: export of the queue, decisions in the file, import, pull request, new match version, changed bridge | Open | — |
 | 10 | The incremental contract of BP §7.7 is complete: `ops.mart_watermark` exists; an hourly run builds the stale days of the two facts, at most 10 days in one run, and no other day; a run without a stale day replaces no partition of a fact; ADR-006 is accepted | Open | — |
-| 11 | One mart build reads `gdelt_gkg_doc` and `gdelt_gkg_org` in the same state | Open | — |
+| 11 | One mart build reads `gdelt_gkg_doc` and `gdelt_gkg_org` in the same state | Holds | `tests/dags/test_dags.py`: the task `plan` of `marts_build` holds the pool `silver_writer`. `tests/integration/warehouse/test_pin_consistency.py`: a build of the recorded hour stops between the two commits; the plan leaves the day out, and `ops.dq_result` holds the failed check `pin_consistency`; after a complete build the next plan takes the day. Pull request #10 (section WP-09) |
 | 12 | The mart halves of the drills DR2 and DR8 pass | Open | — |
 | 13 | Metabase is measured on the host; the memory limits of the services which run at the same time add up to at most 7,200 MiB after the last deployment; the full load of the SEC facts works in groups of companies | Open | — |
 | 14 | The pipeline health dashboard v1 shows the completeness, the runs, the quality results of the gates G1 to G3, the numbers of entity resolution and the age of each mart | Open | — |
@@ -42,7 +42,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 06 | dbt: news facts and the bridge | 2026-12-01 | 2026-12-01 | #7 | Done |
 | 07 | dbt: dimensions, aggregates, events and operational marts | 2026-12-01 | 2026-12-01 | #8 | Done |
 | 08 | Review round trip | 2026-12-01 | 2026-12-01 | #9 | Done |
-| 09 | DAGs: `marts_build` each hour and each day, `er_resolve` | — | — | — | Open |
+| 09 | DAGs: `marts_build` each hour and each day, `er_resolve` | 2026-12-01 | 2026-12-01 | #10 | Done |
 | 10 | Demo, end-to-end tests and drills | — | — | — | Open |
 | 11 | Dashboards | — | — | — | Open |
 | 12 | The 30 days on the laptop | — | — | — | Open |
@@ -381,3 +381,59 @@ The demo stack keeps its override seed between two runs of the demo. On a stack 
 **Not measured yet.** The export ran on the recorded hour only. The export on the 30 days of the working stack, with the first review round on real strings, is WP-12; the export to the ops bucket follows on the host.
 
 **Checks.** `make lint` passes. `make test`: 1,364 tests, with a coverage of 95% for the package `gbmi.er`. `make test-dags`: 38 tests. `make integration`: 128 tests. `make demo` passes from an empty demo stack with 54 end-to-end tests, and a second run of the end-to-end tests on the same stack passes. `make dbt-build` (324 results) and `make docs` pass on the demo stack without a variable of a run.
+
+## DAGs: the mart build each hour and each day, and the runs of entity resolution (WP-09)
+
+**The parts.** `gbmi.warehouse.build` with the tasks `plan` and `record`; the registry of the 17 marts in `gbmi.warehouse.marts`; the DAG `marts_build` with two schedules and two paths; the new DAG `er_resolve`; the command `gbmi marts status`; the setting `GBMI_MARTS_MAX_PARTITIONS`; the smoke test of the host; unit tests, tests on a database, one integration test and three end-to-end tests.
+
+**Plan (step 1; changes C33 and C60).** The task `plan` holds the pool `silver_writer`. The task pins the lake tables of the run, reads the published match version with its newest bridge revision, decides the partitions of the run and writes one row to `ops.mart_build` for each planned partition.
+
+- A day of a fact is stale when silver holds a newer partition version of the day than the watermark of the partition names, or when the partition has no watermark. `fct_news_document` follows `gdelt_gkg_doc`, and `fct_news_org_mention` follows both GKG tables. One run takes at most `GBMI_MARTS_MAX_PARTITIONS` days (10), the oldest first, and the same days for both facts.
+- `fct_gdelt_event_daily` is built for the months with a stale day of `gdelt_event`.
+- The three aggregates are built for every month with data in a daily run. In an hourly run the aggregates are built for the months which hold a day of the run or one of the trailing three days of the clock of the run.
+- A mart which is rebuilt in full is planned with the one partition `all`: the SEC marts and the dimensions in a daily run, the bridge and `dim_news_source` in every run. Every mart then has a watermark, and `ops_mart_freshness` shows the age of each of the 17 marts.
+- The result holds one entry in `model_partitions` for every partition-replaced model, an empty list included: dbt replaces exactly the planned partitions.
+
+**A partition which is set aside (difference D78; change C61).** A partition which three runs planned without a recorded build is left out of the next plans, and each plan which leaves the partition out writes the failed check `mart_partition_stuck` of gate G4 to `ops.dq_result`. The count is a count of runs: a second try of the plan task does not count. A run which names a day in the parameter `partitions` builds each partition which holds the day: the day of the two facts, and the month of the events mart and of the three aggregates. With a recorded build the count of the partition starts again.
+
+One limit of the rule: a run records nothing when one of its tasks fails, so the count rises for every partition of the run, also for a partition whose own build did not fail. After three failed runs in a row, each partition of the three runs waits for a run which names a day of the partition. `gbmi marts status` lists the partitions which are set aside for each mart.
+
+**Record (step 2).** The task `record` runs after every dbt task of the run. For each planned partition the task reads the rows and the content digest from ClickHouse and writes the result and the watermark. The check of phase P2 reads the built partitions of a partition-replaced mart and the whole table of a mart which is rebuilt in full: each mart carries the pinned snapshot of its silver table and the version of the code of the run. A difference fails the task, and no watermark moves. A second try of the task leaves a recorded build as the build is.
+
+**The DAG `marts_build` (step 3; change C41).** One timetable with two schedules, both UTC: minute 40 of the hours 16 to 4, and 07:00. The parameters are `mode` (`auto`, `hourly`, `daily`), `partitions` and `as_of`. The tasks: `plan`, `choose_path`, the group `dbt_core`, `join`, the group `dbt_news`, `record`.
+
+- `dbt_core` builds the 11 seeds and the 19 models with the tag `core`: the SEC models and the dimensions. `dbt_news` builds the 28 models with the tag `news`.
+- `choose_path` is a branch task in the interpreter of the package. The task returns the group `dbt_core` in a daily run and the task `join` in an hourly run; `join` runs when no task before failed and one task before succeeded.
+- In the mode `auto` a run takes the daily path at 07:00, and also while no daily build is recorded: the first run of a stack builds the dimensions which an hourly run reads.
+- `stg_ops__source_slot` and `ops_slot_status_daily` carry the tag `news` now: the completeness which the aggregates read is rebuilt in every run.
+- A dbt task has 30 minutes and at most two retries; `plan` and `record` keep the 10 minutes of every other task.
+
+**The DAG `er_resolve` (step 4).** One timetable with two schedules, both UTC: minute 30 of the hours 16 to 4, and 05:00. The tasks: `resolve` (pool `silver_writer`, 30 minutes), `evaluate`, `export_queue` and `summary`. The evaluation on the gold set and the export of the review queue work in the run of 05:00 and in a run which sets the parameter `evaluate`; in every other run the two tasks report that they did nothing. The parameter `promote_aliases` builds and promotes a new alias snapshot before the run. On the demo stack two runs through Airflow ended with success on 2026-12-01, each in 6 seconds: one without a parameter, and one with the parameter `evaluate`, which wrote the two queue files to the artifacts folder.
+
+**DAG tests (step 5).** 43 tests, 5 more than before: the nine DAG ids; the two timetables with the cron expressions; the pool `silver_writer` on `plan` and on `resolve`; the order of the tasks; the model names of both groups with the prefixes `dbt_core.` and `dbt_news.`; the two wiring tasks by name; a time limit for every task; no unit-test task; no start date; no test of the group `dbt_core` reads a model with the tag `news`.
+
+**The two paths and a run with nothing stale (steps 6 and 8; exit-gate row 10 on the recorded files).** `tests/e2e/test_sec_marts_paths.py` reads three runs of `marts_build` on the demo stack, each with the clock 2026-11-26 12:00 UTC. The numbers of the demo from an empty stack on 2026-12-01:
+
+| Run | Tasks | Recorded builds | Seconds |
+|---|---|---|---|
+| The daily run | 119 with success | 17, one for each mart: the day 2026-11-25 of the two facts, the month 202611 of the events mart and of the three aggregates, and the partition `all` of the other marts | 188 |
+| An hourly run at once after the daily run | 55 with success; the 64 tasks of `dbt_core` are skipped | 5: the bridge, `dim_news_source` and the month 202611 of the three aggregates. The plan lists no day of a fact | 89 |
+| An hourly run after `gbmi silver build-hour` for the GKG feed of the recorded hour | 55 with success; the 64 tasks of `dbt_core` are skipped | 7: the day 2026-11-25 of the two facts, and the 5 builds of the run before | 87 |
+
+The second run replaces no partition of a fact: each fact holds the rows of one dbt invocation, the same before and after the run. The third run lists exactly the day of the hour. After the third run the watermark of each fact names the new partition version, and the rows and the content digest of each fact equal the values before: the rebuilt hour holds the same files. `tests/e2e/test_sec_marts.py` starts the daily run with the mode `daily` and a fixed clock and reads the new task ids (change C36).
+
+**Consistent pins (step 7; exit-gate row 11).** `plan` pins every lake table of the run under the pool `silver_writer`: no silver build and no run of entity resolution commits while the task holds the pool. For each day of the run the task then compares two numbers of the pinned tables: the sum of `org_count` of `gdelt_gkg_doc`, and the rows of `gdelt_gkg_org`. A day with two different numbers is left out of the run, and `ops.dq_result` holds the failed check `pin_consistency` of gate G4 with both numbers. A day which is left out has no row in `ops.mart_build`, so the day does not count as a failed build.
+
+The integration test `tests/integration/warehouse/test_pin_consistency.py` builds the state on a lake and pins under table names of its own. Three files of the recorded hour are landed and built. The fourth file arrives, and the next build of the hour stops between the two commits: the lake holds the documents of four files and the organisation rows of three. The plan leaves the day out and records the failed check. After a complete build of the hour the next plan takes the day, and the check passes with 541 and 541.
+
+On the working lake the two numbers agree for each of the 33 days from 2026-10-26 to 2026-11-27: the 3,165,932 documents count 7,195,836 organisations, and the organisation table holds 7,195,836 rows (read on 2026-12-01).
+
+**Smoke test of the host (step 9; change C45).** In the mode of the host, `compose/smoke.sh` reads the pause state of `marts_build` and waits until no run of `marts_build` runs or waits, for 10 minutes at most. Then the script pauses the DAG and looks again. A run which started between the look and the pause ends first: the DAG is switched on again, and the wait goes on. Then the tracer runs, and `marts_build` gets the pause state back which the smoke test found: after a passed tracer, after a failed tracer, and when the script is stopped from outside. Without a free moment the smoke test fails with one message, and the tracer does not start. `tests/unit/test_smoke_host.py` runs the script in the mode of the host against a stand-in `docker`, which answers as a sound host and keeps the pause state and the runs of the DAG: 8 tests read the order of the calls.
+
+**`gbmi marts status` (step 10).** The command reads the operational database and changes nothing: the days of the next run, the stale partitions and the partitions which are set aside for each mart, the newest watermark of each mart, the published match version, and whether a daily build is recorded.
+
+**Tests.** `tests/unit/test_marts_plan.py`: 25 tests of the rules without a database: the mode of a run, the stale rule, the limit of days, a partition which is set aside, the months of the aggregates, and the variable of dbt. `tests/unit/test_marts.py`: 12 tests, of which two compare the registry with the dbt models: each mart names the silver table and the partition expression of its model. `tests/ledger/test_marts_build.py`: 12 tests of plan and record on a database, with a stand-in for ClickHouse: a day is built once, and a new silver version makes exactly the day stale; the limit over two runs; the builds of the facts which an aggregate names; the match version and the revision in the builds which read the bridge; a partition which is set aside, and the runs which build the partition again; the pin check; a mart from another snapshot; a second record; an empty partition; the two task entry points with their run records; the command `gbmi marts status`.
+
+**Not measured yet.** The run times of a daily run and of an hourly run on the 30 days of the working stack, and whether 10 days fit into one run (WP-12). The two DAGs by schedule, the smoke test and the time limit of `resolve` on the host (WP-14).
+
+**Checks.** `make lint` passes. `make test`: 1,414 tests, with a coverage of 95% for the package `gbmi.er`. `make test-dags`: 43 tests. `make integration`: 129 tests. `make demo` passes from an empty demo stack with 57 end-to-end tests, and a second run of the end-to-end tests on the same stack passes. `make dbt-build` (324 results) and `make docs` pass on the demo stack without a variable of a run.
