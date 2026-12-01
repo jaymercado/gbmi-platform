@@ -6,6 +6,8 @@ writes the two SEC tables which the build reads, and a folder with the curated s
 
 from __future__ import annotations
 
+import csv
+import functools
 import json
 from collections.abc import Iterator
 from datetime import date
@@ -33,6 +35,12 @@ from gbmi.lake.tables import (
 )
 from gbmi.ledger.db import Connection, connect
 from gbmi.ops import er as registry
+from gbmi.sources.sec import tasks as sec_tasks
+from gbmi.sources.sec.client import SecClient
+
+from .sec_server import FakeTime
+
+REPO = Path(__file__).resolve().parents[2]
 
 FRIDAY, SATURDAY = date(2026, 11, 27), date(2026, 11, 28)
 MATTEL, NVIDIA, REUTERS = 63276, 1045810, 1075124
@@ -331,3 +339,43 @@ def test_the_commands_print_the_build_and_the_state(database: Connection) -> Non
     assert status["alias_snapshot"]["sec_snapshot_date"] == "2026-11-28"
     assert status["alias_snapshot"]["promoted_at"] is not None
     assert (status["match_version"], status["publication"]) == (None, None)
+
+
+def test_the_recorded_sec_files_give_ten_companies_and_leave_out_the_other_curated_rows(
+    stack: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The demo stack and CI hold the ten companies of the recorded SEC files, and the curated
+    # seed names the 50 watchlist companies (week 4 plan, WP-03 step 9).
+    clock = FakeTime()
+    monkeypatch.setenv("GBMI_SEC_SOURCE", "fixture")
+    monkeypatch.setenv("GBMI_SEC_FIXTURES_DIR", str(REPO / "tests" / "fixtures" / "sec"))
+    monkeypatch.setenv("GBMI_WATCHLIST_FILE", str(REPO / "dbt" / "seeds" / "watchlist.csv"))
+    monkeypatch.setenv("GBMI_WATCHLIST_SIZE", "5")
+    monkeypatch.setenv("GBMI_ER_SEEDS_DIR", str(REPO / "dbt" / "seeds"))
+    get_settings.cache_clear()
+    monkeypatch.setattr(
+        sec_tasks,
+        "SecClient",
+        functools.partial(SecClient, clock=clock.clock, sleep=clock.sleep, now=clock.now),
+    )
+    reference = sec_tasks.reference_task("2026-11-26T12:00:00+00:00")
+    assert reference["snapshot"]["rows"] == 10
+
+    summary = build_aliases_task(promote=True)
+
+    with (REPO / "dbt" / "seeds" / seeds.CURATED_FILE).open(encoding="utf-8", newline="") as file:
+        curated = [int(row["cik"]) for row in csv.DictReader(file)]
+    companies = {row["cik"] for row in alias_rows()}
+    assert (summary["sec_snapshot_date"], summary["companies"], len(companies)) == (
+        "2026-11-26",
+        10,
+        10,
+    )
+    assert summary["curated_rows"] == len(curated)
+    assert summary["curated_left_out"] == sum(cik not in companies for cik in curated)
+    # The number is fixed on purpose: a new row of the seed changes the number here.
+    assert (summary["curated_left_out"], summary["by_type"]["curated"]) == (52, 18)
+    assert summary["state"] == registry.PROMOTED
+    # Each company of the recorded files has its name of the SEC as an alias.
+    names = {row["cik"] for row in alias_rows() if row["alias_type"] == "sec_name"}
+    assert names == companies
