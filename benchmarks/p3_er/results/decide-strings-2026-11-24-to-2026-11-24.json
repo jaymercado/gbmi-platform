@@ -1,0 +1,33 @@
+{
+  "window": [
+    "2026-11-24",
+    "2026-11-24"
+  ],
+  "days": 1,
+  "alias_snapshot_id": "a20261128c782b1",
+  "aliases": 25108,
+  "match_version": "m9214e8aafdff",
+  "review_threshold": 92.0,
+  "distinct_strings": 63307,
+  "rows_built": 63307,
+  "rows_of_a_block": 200000,
+  "megabytes_of_the_largest_block": 33.9,
+  "memory_of_the_blocking": "512MB",
+  "seconds_inputs": 0.18,
+  "seconds_read": 0.19,
+  "seconds_decide": 4.08,
+  "strings_a_second": 15514,
+  "peak_memory_mib": 757.8,
+  "decisions": {
+    "auto_accept": 820,
+    "needs_review": 1176,
+    "rejected_negative": 260,
+    "unmatched": 61051
+  },
+  "methods": {
+    "exact": 1038,
+    "fuzzy": 958,
+    "negative_list": 260,
+    "none": 61051
+  }
+}
