@@ -34,8 +34,8 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 
 | WP | Subject | Start | End | Pull request | State |
 |---|---|---|---|---|---|
-| 01 | Start: checks, pins, plan in the repository | 2026-12-01 | — | — | In progress |
-| 02 | Operational tables, the unit of fixed values, stable dbt selections | — | — | — | Open |
+| 01 | Start: checks, pins, plan in the repository | 2026-12-01 | 2026-12-01 | #2 | Done |
+| 02 | Operational tables, the unit of fixed values, stable dbt selections | 2026-12-01 | 2026-12-01 | #3 | Done |
 | 03 | Normal form, alias dictionary and seeds | — | — | — | Open |
 | 04 | Gold set v1: second sheet and labels | — | — | — | Open |
 | 05 | Cascade, fuzzy stage, match version, run and evaluation | — | — | — | Open |
@@ -83,3 +83,52 @@ Checked on 2026-12-01, the start date, against PyPI, Docker Hub, the GitHub cont
 - The plan of the week is in the repository. Section 3.5 of the plan holds the changes C29 to C51 of 2026-12-01.
 - The pins of the table above are in force. `make lint`, `make test` (951 tests, coverage 98%), `make tf-check` (322 policy checks pass with checkov 3.4.12) and `make redact-check` pass on the branch of WP-01.
 - `make demo` passes on the demo stack with ClickHouse 26.8.51.4: 313 seconds on the laptop, 31 end-to-end tests.
+
+## Stable selections, operational tables and the unit of fixed values (WP-02)
+
+**Selections (changes C31 and C32).** Each of the 17 models and the 2 seeds of the mart build carries the tag `core`, set by name in `dbt/dbt_project.yml`. `marts_build` selects `tag:core` and builds the same 17 models and 2 seeds as before. The tracer selects `stg_gdelt__event` and `fct_gdelt_event_daily` by name and leaves out the dbt unit tests. Cosmos 1.16.0 in the image renders both selections: `make test-dags` passes with 35 tests, three of them new (the models of the tracer; no unit test in a task of the tracer; the mart build holds what carries the tag `core`, and no model and no seed carries both tags).
+
+**Three migration files.**
+
+| File | Content | What the database refuses |
+|---|---|---|
+| `0006_entity_resolution.sql` | `ops.er_alias_snapshot` (one row for each alias snapshot, with the counts and a state), `ops.er_match_version` (the hashed inputs and a state), `ops.er_publication` (one row for each run of `er_resolve` on the published version: the bridge revision, the Iceberg snapshot, the decisions by kind, a document with more counts, and the newest partition version of `gdelt_gkg_org` which the run has read), `ops.er_eval_run` (one row for each variant and half of one evaluation, with one identifier for the rows of the evaluation) | A second promoted snapshot and a second published version (two partial unique indexes); a state without the matching times; a change of the content of a snapshot or of the inputs of a version; a move between two states outside the three allowed moves; a deletion of a snapshot or of a version; a publication of a version which is not the published version; a bridge revision which moves back; new decisions or another version without a new revision; a run which added a decision and names no unit or no Iceberg snapshot; a change or a deletion of a publication or of an evaluation; a second row for one variant and half of one evaluation; a verdict which does not belong to the half; a precision outside 0 to 1, a precision without an accepted string, an interval which does not hold the observed value; more correct strings than accepted strings; an unknown variant or half |
+| `0007_mart_watermark.sql` | `ops.mart_build` (one row for each planned build of a partition: the mode of the run, the reason, the inputs, and the result) and `ops.mart_watermark` (the copy of the newest recorded build of each partition of a model). The inputs of a build are four values and one document for the inputs which are no silver data: for an aggregate, the newest build of each fact which the month reads | A change of the inputs of a build; a second result for a build; a result which is not whole; a deletion of a row of the log; a match version which is not recorded; a watermark which is not the copy of a recorded build; a watermark of a build which is older than the newest recorded build of the partition |
+| `0008_reader_views.sql` | Eight views with plain column types: `ops.v_pipeline_run`, `ops.v_dq_result`, `ops.v_er_alias_snapshot`, `ops.v_er_match_version`, `ops.v_er_publication`, `ops.v_er_eval_run`, `ops.v_mart_build`, `ops.v_mart_watermark`. Each view shows every column of the table | — |
+
+The files apply to a database in the state of phase P2 with rows, and a second run applies nothing (`tests/ledger/test_p3_schema.py`, 101 tests: each constraint and each trigger with one refused row or more). On the demo stack `gbmi db status` lists eight applied files. `gbmi.ops.er` and `gbmi.ops.watermarks` read and write the rows (25 tests): a promotion retires the snapshot before in the same transaction, a publication of a version retires the version before, the rows of one evaluation are stored in one transaction, and a result moves the watermark of the partition in the same transaction. Every time of the six tables is the clock of the database.
+
+**The review of the three migration files (changes C30 and C52).** A review of the three migration files before the merge found 7 defects; each defect is repaired in the pull request. The review read the files at the first commit of the files, before the pull request was opened.
+
+| Defect | Repair |
+|---|---|
+| The four input values of a build do not name what an aggregate reads: four builds of one month from a growing set of fact days would count as comparable, and the four builds would differ | The document `other_inputs` in both tables; the guard of the log holds the document fixed |
+| The rows of one evaluation share no column | `evaluation_id`, and at most one row for a variant and a half of one evaluation |
+| A watermark could contradict the log: a row for a planned build, for another partition or for an older build | A trigger: a watermark is the copy of the newest recorded build of the partition |
+| A verdict was not tied to the half which the verdict judges | The check constraint names the verdicts of each half |
+| A publication could name a full run with the unit of a day, new decisions without a unit, and a version which is not published | One check constraint and one trigger; the trigger also holds the rule of the bridge revision |
+| The two registry tables had no guard: the inputs of a published version could change, and a version could return to the state `building` | One trigger for each table: fixed columns, three allowed moves, no deletion |
+| No view showed the log of the builds and the alias snapshots | Two views |
+
+The review made 11 remarks more. Taken up in the pull request: a foreign key from the two mart tables to the match version; the time zone UTC for the role `gbmi_ro`; one test which reads a value through a view; the database clock for every time of the six tables; a comment on the meaning of `partition_id`; one transaction for the rows of an evaluation; a comparison with the stored row when an identifier is recorded already; the open plans of a partition counted by run. Left for later work packages: the ends of the Wilson interval, which rounding moves past 0, 1 or the observed value (WP-05); one transaction for a publication, and a stop between the commit to the lake and the publication row (WP-05 and the second review); a record task which skips a build with a recorded result (WP-09); the reader functions of the status commands (WP-05 and WP-09).
+
+**The read of a view from ClickHouse (finding F10).** ClickHouse 26.8.51.4 reads each of the eight views through the function `postgresql()` and the named collection `pg_ops`, as the role `gbmi_ro` (`tests/integration/warehouse/test_reader_views.py`, 9 tests). A `jsonb` column which the view casts to text arrives as `Nullable(String)` with the text of the document. `bigint` arrives as `Int64`, `integer` as `Int32`, `double precision` as `Float64`, `timestamptz` as `DateTime64(6)` and `date` as `Date32`. Every column of a view arrives as `Nullable`: the staging models of WP-07 cast the key columns. The fallback of the plan (plain tables in place of the views) is not needed.
+
+One end-to-end test reads one run of the ledger on both sides after the demo: the start time is equal to the microsecond, and the text of the detail is equal. The time is right only for a session in UTC. A measurement on the demo stack: through a PostgreSQL role with the time zone UTC+8, ClickHouse read the start time of a run as 12:00:28.008951, and PostgreSQL holds 04:00:28.008951 UTC. ClickHouse takes the text of the time and ignores the offset. The role `gbmi_ro` therefore has the time zone UTC as a setting of the role (`docker/postgres/roles/01_readonly.sql`), and the default time zone of the server no longer matters.
+
+**The unit of fixed values.** `Scope.for_values` describes a unit as one fixed value in each of one or two columns: a text of 1 to 16 characters, a whole number or a date. The unit has the kind `keys` and a label which names the values, for example `decided_unit=full,match_version=m0123456789ab`. A commit test on the local catalog shows: two units of one partition do not touch each other, each unit is one data file, and a row of another unit stops the commit.
+
+**The measurement of WP-02 step 6** (`benchmarks/p3_lake/unit_of_values.py`, in the toolbox of the demo stack; raw result in `benchmarks/p3_lake/results/unit_of_values.json`). A made-up decision table with one partition for one match version holds 30 units: one unit with 1,000,000 rows and 29 day units with 30,000 rows each.
+
+| | Value |
+|---|---|
+| Rows and data files of the partition | 1,870,000 rows in 30 data files, 31.1 MB |
+| The commit of the unit with 1,000,000 rows | 1.73 seconds; peak memory of the process 597 MiB, with the made-up rows |
+| The replacement of one day unit (30,500 rows) | 0.14 seconds; peak memory of the process 147 MiB |
+| Operations of the commit | `delete`, `append`: no data file was read and written again |
+| Data files kept; removed; written | 29; 1; 1 |
+| Data files of other units which the commit changed | 0 |
+
+The unit of `er_org_match` stays one match version and one decided unit, as the plan says (§3.3, "Decision table"). The fallback of WP-02 (one whole match version as the unit) is not needed.
+
+**Checks.** `make lint` passes. `make test`: 1,095 tests (951 at the start of the week), with a coverage of 98% for the gate. `make test-dags`: 35 tests. `make demo` passes on the demo stack with the tag selections and the eight migration files, with 32 end-to-end tests: 267 seconds for the first run after `make reset`, 230 seconds for a second run on the same stack.

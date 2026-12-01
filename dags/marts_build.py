@@ -36,17 +36,10 @@ from common import (
 
 # Values that dbt receives from the pin task, read from XCom when a dbt task runs.
 PINNED = "{{ ti.xcom_pull(task_ids='pin_lake')['%s'] }}"
-#: The SEC models, the two operational models and the two seeds (week 3 plan 3.3).
-SELECTION = [
-    "path:seeds",
-    "path:models/staging/sec",
-    "path:models/staging/ops",
-    "path:models/intermediate",
-    "path:models/marts/core",
-    "path:models/marts/filings",
-    "path:models/marts/financials",
-    "path:models/ops",
-]
+#: The models and the seeds with the tag core: the SEC models, the two operational models and
+#: the two seeds (week 3 plan 3.3). The selection is a tag, so a new dbt file joins the run
+#: only when dbt_project.yml gives the file the tag (week 4 plan 3.3, change C31).
+SELECTION = ["tag:core"]
 #: dbt selectors which no task of the DAG runs.
 EXCLUSION = ["resource_type:unit_test"]
 

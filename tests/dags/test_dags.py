@@ -414,6 +414,22 @@ class MartsBuildTest(unittest.TestCase):
         # No model of the news marts: their partitions belong to the tracer until phase P3.
         self.assertEqual({name for name in built if "gdelt" in name}, set())
 
+    def test_the_run_builds_what_carries_the_tag_core_and_nothing_else(self) -> None:
+        # The selection is a tag (week 4 plan 3.3, change C31): a model or a seed without the
+        # tag joins no run, so a new dbt file cannot change the run by its folder.
+        manifest = json.loads(DBT_MANIFEST.read_text(encoding="utf-8"))
+        tags = {
+            node["name"]: set(node["tags"]) & {"core", "news"}
+            for node in manifest["nodes"].values()
+            if node["resource_type"] in ("model", "seed") and node["package_name"] == "gbmi"
+        }
+
+        # No model and no seed carries both tags.
+        self.assertEqual({name for name, found in tags.items() if len(found) > 1}, set())
+        self.assertEqual(
+            {name for name, found in tags.items() if found == {"core"}}, self.MODELS | self.SEEDS
+        )
+
     def test_each_model_and_each_seed_is_followed_by_its_tests(self) -> None:
         tests = {task.task_id for task in self.kind("DbtTestLocalOperator")}
 
@@ -504,6 +520,39 @@ class MartsBuildTest(unittest.TestCase):
             if type(task).__name__ == "DbtRunLocalOperator"
         }
         self.assertEqual(tracer, {"prod"})
+
+
+class TracerTest(unittest.TestCase):
+    """The dbt part of the tracer (week 4 plan 3.3, changes C31 and C32)."""
+
+    dag: Any
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        bag, _ = load()
+        cls.dag = bag.dags[TRACER]
+
+    def kind(self, name: str) -> list[Any]:
+        return [task for task in self.dag.tasks if type(task).__name__ == name]
+
+    def test_the_tracer_builds_its_two_models_by_name(self) -> None:
+        # The selection names the two models: a new model of a folder joins no tracer run.
+        built = {task.task_id.split(".")[1] for task in self.kind("DbtRunLocalOperator")}
+
+        self.assertEqual(built, {"stg_gdelt__event", "fct_gdelt_event_daily"})
+        self.assertEqual(self.kind("DbtSeedLocalOperator"), [])
+
+    def test_no_task_of_the_tracer_runs_a_dbt_unit_test(self) -> None:
+        # The tracer is the first step of the demo, before the other models exist.
+        tests = self.kind("DbtTestLocalOperator")
+
+        self.assertEqual(
+            {task.task_id for task in tests},
+            {"dbt.stg_gdelt__event.test", "dbt.fct_gdelt_event_daily.test"},
+        )
+        for task in tests:
+            with self.subTest(task=task.task_id):
+                self.assertIn("resource_type:unit_test", (task.exclude or "").split())
 
 
 class SchedulesOffTest(unittest.TestCase):

@@ -19,21 +19,69 @@ flags:
 
 # Each layer lands in the ClickHouse database of the same name (blueprint 7.1); the macro
 # generate_schema_name uses these names as they are.
+#
+# A tag says which group of marts_build builds a model or a seed (week 4 plan 3.3): "core" for
+# the seeds, the SEC models and the dimensions which change once a day; "news" for every model
+# which a new GDELT file or a new match decision changes. A tag is set for each model and each
+# seed by name, never for a folder: dbt adds the tags of a folder to the tags of a model, so a
+# tag of a folder could not be taken away further down (week 4 plan, change C31). A model
+# without a tag joins no run of marts_build.
 models:
   gbmi:
     staging:
       +schema: staging
       +materialized: view
+      sec:
+        stg_sec__company_snapshot:
+          +tags: [core]
+        stg_sec__company_former_name:
+          +tags: [core]
+        stg_sec__filing_index:
+          +tags: [core]
+        stg_sec__filing_detail:
+          +tags: [core]
+        stg_sec__xbrl_fact:
+          +tags: [core]
+      ops:
+        stg_ops__source_slot:
+          +tags: [core]
     # Without the block an intermediate model would land in the default database, marts.
     intermediate:
       +schema: intermediate
       +materialized: view
+      company:
+        int_company__watchlist:
+          +tags: [core]
+        int_company__snapshot_versions:
+          +tags: [core]
+        int_company__former_name_versions:
+          +tags: [core]
+      financials:
+        int_financials__metric_facts:
+          +tags: [core]
+        int_financials__quarters:
+          +tags: [core]
     marts:
       +schema: marts
+      core:
+        dim_company:
+          +tags: [core]
+      filings:
+        fct_filing:
+          +tags: [core]
+        fct_filing_item:
+          +tags: [core]
+      financials:
+        fct_financial_fact:
+          +tags: [core]
+        fct_financial_metric:
+          +tags: [core]
     # Operational marts are rebuilt in full on every run (blueprint 7.6).
     ops:
       +schema: ops
       +materialized: table
+      ops_slot_status_daily:
+        +tags: [core]
 
 # Seeds land in the database seeds with fixed column types (week 3 plan, WP-08 step 2). The
 # metric seed is written in WP-04: the recorded facts documents are shortened to its concepts
@@ -42,6 +90,7 @@ seeds:
   gbmi:
     +schema: seeds
     metric_concept_map:
+      +tags: [core]
       +column_types:
         metric: String
         taxonomy: String
@@ -50,6 +99,7 @@ seeds:
         flow_or_stock: String
     # The watchlist: the SEC pipelines read the first rows of the same file (WP-06).
     watchlist:
+      +tags: [core]
       +column_types:
         rank: UInt16
         cik: Int64

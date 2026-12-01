@@ -121,7 +121,12 @@ def tracer_gdelt_events() -> None:
         ),
         render_config=RenderConfig(
             load_method=LoadMode.DBT_MANIFEST,
-            select=["path:models/staging/gdelt", "path:models/marts/news"],
+            # The two models of the tracer by name: a new model of a folder joins no run of
+            # the tracer (week 4 plan 3.3).
+            select=["stg_gdelt__event", "fct_gdelt_event_daily"],
+            # A unit test checks the code on made-up rows; the tracer runs before the other
+            # models of the project exist (week 4 plan, change C32).
+            exclude=["resource_type:unit_test"],
             # Each model is followed by its tests; a failed test stops the models after it.
             test_behavior=TestBehavior.AFTER_EACH,
         ),
