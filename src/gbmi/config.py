@@ -97,6 +97,10 @@ class Settings(BaseSettings):
     #: The seed of the watchlist. dbt reads the same file. The default fits a checkout; the
     #: stacks and the image set an absolute path.
     watchlist_file: str = "dbt/seeds/watchlist.csv"
+    #: The folder of the seed files of entity resolution (the curated aliases, the negative
+    #: list, the ambiguity list and the overrides). dbt reads the same files. The default fits
+    #: a checkout; the stacks and the image set an absolute path.
+    er_seeds_dir: str = "dbt/seeds"
     alert_webhook: SecretStr | None = None
     #: Written to the ``_pipeline_version`` provenance column (blueprint 7.12). The image sets
     #: it to the Git commit; outside an image it falls back to the package version.
