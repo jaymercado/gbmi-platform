@@ -3,48 +3,66 @@ version: 2
 models:
   - name: fct_gdelt_event_daily
     description: >
-      GDELT events per UTC day, country of the action, CAMEO root code and type of the first
-      actor: the macro view of news events for trend charts (use case UC-2).
-      Source: The GDELT Project, https://www.gdeltproject.org/.
+      GDELT events per UTC day, country of the action, CAMEO root code and type of the first actor:
+      the macro view of news events for trend charts (use case UC-2). dim_cameo_event gives the
+      description of a root code and dim_country the name of a country code. Source: The GDELT
+      Project, https://www.gdeltproject.org/.
+    config:
+      contract:
+        enforced: true
     meta:
       owner: data-engineering
       layer: marts
-      grain: one row per UTC day, action country, CAMEO root code and first-actor type
+      grain: "one row per UTC day, action country, CAMEO root code and first-actor type"
       sensitivity: public
       build: partition replace by month
     columns:
       - name: date
-        description: UTC day of the slot in which GDELT published the events.
-        data_tests:
-          - not_null
+        data_type: Date
+        description: >
+          UTC day of the slot in which GDELT published the events.
       - name: action_geo_country_code
-        description: FIPS 10-4 country code of the place of the action; empty when GDELT resolved none.
-        data_tests:
-          - not_null
+        data_type: String
+        description: >
+          FIPS 10-4 country code of the place of the action; empty when GDELT resolved none. The
+          code is not the ISO code: dim_country gives the name.
       - name: event_root_code
-        description: CAMEO root code of the action (01 to 20).
-        data_tests:
-          - not_null
+        data_type: String
+        description: >
+          CAMEO root code of the action (01 to 20); empty when GDELT coded none.
       - name: actor1_type1_code
-        description: CAMEO role code of the first actor; empty when GDELT coded none.
-        data_tests:
-          - not_null
+        data_type: String
+        description: >
+          CAMEO role code of the first actor; empty when GDELT coded none.
       - name: events
-        description: Number of events.
-        data_tests:
-          - not_null
+        data_type: UInt64
+        description: >
+          Number of events.
       - name: mentions
-        description: Mentions of those events in the first 15 minutes each was seen.
+        data_type: Int64
+        description: >
+          Mentions of the events in the first 15 minutes after each event was seen.
       - name: mean_tone
-        description: Mean of the events' average tone, from -100 (negative) to +100 (positive).
+        data_type: "Nullable(Float64)"
+        description: >
+          Mean of the average tone of the events, from -100 (negative) to +100 (positive).
       - name: _silver_snapshot_id
-        description: Iceberg snapshot of gdelt_event that the partition was built from.
+        data_type: Int64
+        description: >
+          Iceberg snapshot of the silver table gdelt_event from which the partition was built; 0 for
+          a build without a pinned snapshot.
       - name: _pipeline_version
-        description: Version of the pipeline code that built the partition.
+        data_type: String
+        description: >
+          Version of the pipeline code which built the partition: the Git commit on the host.
       - name: _built_at
-        description: When the partition was built (UTC).
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the partition was built (UTC).
       - name: _dbt_invocation_id
-        description: The dbt run that built the partition.
+        data_type: String
+        description: >
+          The dbt run which built the partition.
 
   - name: fct_news_document
     description: >
@@ -350,3 +368,384 @@ models:
         data_type: String
         description: >
           The dbt run which built the model.
+
+  - name: fct_company_news_daily
+    description: >
+      News of a company for each UTC day: the stories, the articles and the sources which name the
+      company through bridge_org_company, the mean tone of the articles and the completeness of the
+      GKG feed of the day. A company has a row for a day only when an article names the company on
+      the day. The watchlist dashboard reads the model (use case UC-1). Source of the news: The
+      GDELT Project, https://www.gdeltproject.org/.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: marts
+      grain: "one row per company and UTC day (cik, date)"
+      sensitivity: public
+      build: partition replace by month
+    columns:
+      - name: cik
+        data_type: Int64
+        description: >
+          Central Index Key of the company: the join key to dim_company.
+      - name: date
+        data_type: Date
+        description: >
+          UTC day in which GDELT published the articles.
+      - name: stories
+        data_type: UInt32
+        description: >
+          Stories which name the company on the day: the exact number of distinct story identifiers.
+          A story which runs on two days counts on each day.
+      - name: documents
+        data_type: UInt32
+        description: >
+          Articles which name the company on the day. An article counts once, however many strings
+          of the company the article names.
+      - name: sources
+        data_type: UInt32
+        description: >
+          Distinct source names of the articles.
+      - name: mean_tone
+        data_type: "Nullable(Float64)"
+        description: >
+          Mean tone of the articles, from -100 (negative) to +100 (positive): each article counts
+          once.
+      - name: completeness_pct
+        data_type: "Nullable(Float64)"
+        description: >
+          Completeness of the GKG feed of the day in percent, from ops_slot_status_daily: loaded
+          slots of 96, without the slots which are confirmed missing. NULL when the ledger holds no
+          slot of the day.
+      - name: bridge_revision
+        data_type: Int64
+        description: >
+          The newest revision of the bridge at the build of the partition: the state of the links
+          from strings to companies which the rows came from.
+      - name: _match_version
+        data_type: String
+        description: >
+          The match version of the bridge at the build of the partition.
+      - name: _silver_snapshot_id
+        data_type: Int64
+        description: >
+          Iceberg snapshot of the silver table gdelt_gkg_org from which the partition was built; 0
+          for a build without a pinned snapshot.
+      - name: _pipeline_version
+        data_type: String
+        description: >
+          Version of the pipeline code which built the partition: the Git commit on the host.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the partition was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the partition.
+
+  - name: fct_company_news_story_daily
+    description: >
+      The stories of a company for each UTC day: one row for each story which names the company on
+      the day, with the title, the link and the source of the earliest article of the story, and the
+      number of articles and sources of the story. The watchlist dashboard lists the recent stories
+      of a company with their links from here (use case UC-1). Source of the news: The GDELT
+      Project, https://www.gdeltproject.org/.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: marts
+      grain: "one row per company, UTC day and story (cik, date, story_id)"
+      sensitivity: public
+      build: partition replace by month
+    columns:
+      - name: cik
+        data_type: Int64
+        description: >
+          Central Index Key of the company: the join key to dim_company.
+      - name: date
+        data_type: Date
+        description: >
+          UTC day in which GDELT published the articles.
+      - name: story_id
+        data_type: String
+        description: >
+          Identifier of the story: articles with the same normalised title are one story.
+      - name: title
+        data_type: "Nullable(String)"
+        description: >
+          Title of the earliest article of the story on the day; NULL when the record of GDELT has
+          no title.
+      - name: url
+        data_type: String
+        description: >
+          Link to the earliest article of the story on the day.
+      - name: source
+        data_type: String
+        description: >
+          Source name of the earliest article; an empty text when GDELT gives none.
+      - name: first_slot_ts
+        data_type: "DateTime('UTC')"
+        description: >
+          Start of the 15-minute slot of the earliest article (UTC).
+      - name: documents
+        data_type: UInt32
+        description: >
+          Articles of the story which name the company on the day.
+      - name: sources
+        data_type: UInt32
+        description: >
+          Distinct source names of the articles.
+      - name: mean_tone
+        data_type: "Nullable(Float64)"
+        description: >
+          Mean tone of the articles, from -100 (negative) to +100 (positive).
+      - name: bridge_revision
+        data_type: Int64
+        description: >
+          The newest revision of the bridge at the build of the partition: the state of the links
+          from strings to companies which the rows came from.
+      - name: _match_version
+        data_type: String
+        description: >
+          The match version of the bridge at the build of the partition.
+      - name: _silver_snapshot_id
+        data_type: Int64
+        description: >
+          Iceberg snapshot of the silver table gdelt_gkg_org from which the partition was built; 0
+          for a build without a pinned snapshot.
+      - name: _pipeline_version
+        data_type: String
+        description: >
+          Version of the pipeline code which built the partition: the Git commit on the host.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the partition was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the partition.
+
+  - name: fct_industry_news_daily
+    description: >
+      News of an industry for each UTC day: the stories, the articles and the companies mentioned,
+      and the mean tone of the articles, by the SIC code of the current row of each company which an
+      article names. The industry dashboard reads the model (use case UC-2). Source of the news: The
+      GDELT Project, https://www.gdeltproject.org/.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: marts
+      grain: "one row per SIC code and UTC day (sic, date)"
+      sensitivity: public
+      build: partition replace by month
+    columns:
+      - name: sic
+        data_type: String
+        description: >
+          SIC code of the companies, as text: the join key to dim_industry. Empty for the companies
+          without a code.
+      - name: date
+        data_type: Date
+        description: >
+          UTC day in which GDELT published the articles.
+      - name: stories
+        data_type: UInt32
+        description: >
+          Stories which name a company of the industry on the day: the exact number of distinct
+          story identifiers.
+      - name: documents
+        data_type: UInt32
+        description: >
+          Articles which name a company of the industry on the day. An article which names two
+          companies of the industry counts once.
+      - name: companies_mentioned
+        data_type: UInt32
+        description: >
+          Companies of the industry which an article names on the day.
+      - name: mean_tone
+        data_type: "Nullable(Float64)"
+        description: >
+          Mean tone of the articles, from -100 (negative) to +100 (positive): each article counts
+          once.
+      - name: bridge_revision
+        data_type: Int64
+        description: >
+          The newest revision of the bridge at the build of the partition: the state of the links
+          from strings to companies which the rows came from.
+      - name: _match_version
+        data_type: String
+        description: >
+          The match version of the bridge at the build of the partition.
+      - name: _silver_snapshot_id
+        data_type: Int64
+        description: >
+          Iceberg snapshot of the silver table gdelt_gkg_org from which the partition was built; 0
+          for a build without a pinned snapshot.
+      - name: _pipeline_version
+        data_type: String
+        description: >
+          Version of the pipeline code which built the partition: the Git commit on the host.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the partition was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the partition.
+
+  - name: dim_news_source
+    description: >
+      The sources of the news: one row for each source name of the articles of fct_news_document,
+      with the first day, the last day and the number of articles. For a web source the name is the
+      domain of the page; the row with the empty name holds the articles without a source name.
+      Source: The GDELT Project, https://www.gdeltproject.org/.
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: data-engineering
+      layer: marts
+      grain: "one row per source name (source)"
+      sensitivity: public
+      build: full rebuild
+    columns:
+      - name: source
+        data_type: String
+        description: >
+          Name of the source: for a web source the domain of the page. The join key to the column
+          source of the news facts.
+        data_tests:
+          - not_null
+          - unique
+      - name: first_seen_date
+        data_type: Date
+        description: >
+          The first UTC day with an article of the source in the facts.
+      - name: last_seen_date
+        data_type: Date
+        description: >
+          The last UTC day with an article of the source in the facts.
+      - name: documents
+        data_type: UInt64
+        description: >
+          Articles of the source in the facts.
+      - name: _silver_snapshot_id
+        data_type: Int64
+        description: >
+          Iceberg snapshot of the silver table gdelt_gkg_doc from which the model was built; 0 for a
+          build without a pinned snapshot.
+      - name: _pipeline_version
+        data_type: String
+        description: >
+          Version of the pipeline code which built the model: the Git commit on the host.
+      - name: _built_at
+        data_type: "DateTime64(3, 'UTC')"
+        description: >
+          When the model was built (UTC).
+      - name: _dbt_invocation_id
+        data_type: String
+        description: >
+          The dbt run which built the model.
+
+unit_tests:
+  - name: company_news_daily_counts_a_story_once_and_an_article_once
+    description: >
+      Company 1 has three articles on 25 November: two share a title and are one story, and one
+      has no tone. Two stories, three articles, two sources, and the mean tone over the two
+      articles with a tone. The story runs on 26 November too and counts on each day. The
+      completeness of the day is the row of the GKG feed, not the row of all feeds; a day
+      without a row in the ledger has no completeness. Each row carries the newest revision
+      and the match version of the bridge.
+    model: fct_company_news_daily
+    config:
+      tags: [news]
+    given:
+      - input: ref('int_news__company_mentions')
+        rows:
+          - {cik: 1, slot_date: "2026-11-25", gkg_record_id: "d1", story_id: "t1", source: "a.example", tone: 2.0}
+          - {cik: 1, slot_date: "2026-11-25", gkg_record_id: "d2", story_id: "t1", source: "b.example", tone: 4.0}
+          - {cik: 1, slot_date: "2026-11-25", gkg_record_id: "d3", story_id: "t2", source: "a.example", tone: null}
+          - {cik: 1, slot_date: "2026-11-26", gkg_record_id: "d4", story_id: "t1", source: "a.example", tone: -3.0}
+          - {cik: 2, slot_date: "2026-11-25", gkg_record_id: "d1", story_id: "t1", source: "a.example", tone: 2.0}
+      - input: ref('ops_slot_status_daily')
+        rows:
+          - {source: "gdelt", feed: "gkg", slot_date: "2026-11-25", completeness: 0.989583, calendar_slots: 96}
+          - {source: "gdelt", feed: "all", slot_date: "2026-11-25", completeness: 0.5, calendar_slots: 288}
+      - input: ref('bridge_org_company')
+        rows:
+          - {org_string_id: "s1", cik: 1, match_version: "m000000000001", bridge_revision: 4}
+          - {org_string_id: "s2", cik: 2, match_version: "m000000000001", bridge_revision: 7}
+    expect:
+      rows:
+        - {cik: 1, date: "2026-11-25", stories: 2, documents: 3, sources: 2, mean_tone: 3.0, completeness_pct: 98.96, bridge_revision: 7, _match_version: "m000000000001"}
+        - {cik: 1, date: "2026-11-26", stories: 1, documents: 1, sources: 1, mean_tone: -3.0, completeness_pct: null, bridge_revision: 7, _match_version: "m000000000001"}
+        - {cik: 2, date: "2026-11-25", stories: 1, documents: 1, sources: 1, mean_tone: 2.0, completeness_pct: 98.96, bridge_revision: 7, _match_version: "m000000000001"}
+
+  - name: company_news_story_daily_takes_the_title_of_the_earliest_article
+    description: >
+      Story t1 of company 1 has two articles: the article of the earlier slot gives the title,
+      the link, the source and the slot of the story. Story t2 has one article without a
+      title. An article which names no company gives no row.
+    model: fct_company_news_story_daily
+    config:
+      tags: [news]
+    given:
+      - input: ref('int_news__company_mentions')
+        rows:
+          - {cik: 1, slot_date: "2026-11-25", gkg_record_id: "d1", story_id: "t1", source: "b.example", tone: 1.0}
+          - {cik: 1, slot_date: "2026-11-25", gkg_record_id: "d2", story_id: "t1", source: "a.example", tone: 3.0}
+          - {cik: 1, slot_date: "2026-11-25", gkg_record_id: "d3", story_id: "t2", source: "c.example", tone: null}
+      - input: ref('fct_news_document')
+        rows:
+          - {slot_date: "2026-11-25", gkg_record_id: "d1", slot_ts: "2026-11-25 08:15:00", title: "A later copy", url: "https://b.example/1"}
+          - {slot_date: "2026-11-25", gkg_record_id: "d2", slot_ts: "2026-11-25 08:00:00", title: "The first article", url: "https://a.example/2"}
+          - {slot_date: "2026-11-25", gkg_record_id: "d3", slot_ts: "2026-11-25 08:00:00", title: null, url: "https://c.example/3"}
+          - {slot_date: "2026-11-25", gkg_record_id: "d9", slot_ts: "2026-11-25 08:00:00", title: "No company", url: "https://d.example/9"}
+      - input: ref('bridge_org_company')
+        rows:
+          - {org_string_id: "s1", cik: 1, match_version: "m000000000001", bridge_revision: 4}
+          - {org_string_id: "s2", cik: 2, match_version: "m000000000001", bridge_revision: 7}
+    expect:
+      rows:
+        - {cik: 1, date: "2026-11-25", story_id: "t1", title: "The first article", url: "https://a.example/2", source: "a.example", first_slot_ts: "2026-11-25 08:00:00", documents: 2, sources: 2, mean_tone: 2.0}
+        - {cik: 1, date: "2026-11-25", story_id: "t2", title: null, url: "https://c.example/3", source: "c.example", first_slot_ts: "2026-11-25 08:00:00", documents: 1, sources: 1, mean_tone: null}
+
+  - name: industry_news_daily_counts_an_article_once_for_an_industry
+    description: >
+      Article d1 names two companies of the industry 7372: one article and one story for the
+      industry, two companies mentioned. The mean tone is the mean over the two articles of the
+      industry. The industry of a company is the code of the current row, not of an older row.
+      A company without a code counts under the empty code.
+    model: fct_industry_news_daily
+    config:
+      tags: [news]
+    given:
+      - input: ref('int_news__company_mentions')
+        rows:
+          - {cik: 1, slot_date: "2026-11-25", gkg_record_id: "d1", story_id: "t1", tone: 2.0}
+          - {cik: 2, slot_date: "2026-11-25", gkg_record_id: "d1", story_id: "t1", tone: 2.0}
+          - {cik: 2, slot_date: "2026-11-25", gkg_record_id: "d2", story_id: "t2", tone: 6.0}
+          - {cik: 3, slot_date: "2026-11-25", gkg_record_id: "d2", story_id: "t2", tone: 6.0}
+      - input: ref('dim_company')
+        rows:
+          - {cik: 1, sic: "7372", is_current: true}
+          - {cik: 1, sic: "9999", is_current: false}
+          - {cik: 2, sic: "7372", is_current: true}
+          - {cik: 3, sic: null, is_current: true}
+      - input: ref('bridge_org_company')
+        rows:
+          - {org_string_id: "s1", cik: 1, match_version: "m000000000001", bridge_revision: 4}
+          - {org_string_id: "s2", cik: 2, match_version: "m000000000001", bridge_revision: 7}
+    expect:
+      rows:
+        - {sic: "7372", date: "2026-11-25", stories: 2, documents: 2, companies_mentioned: 2, mean_tone: 4.0}
+        - {sic: "", date: "2026-11-25", stories: 1, documents: 1, companies_mentioned: 1, mean_tone: 6.0}

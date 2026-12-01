@@ -130,6 +130,42 @@ models:
           True when the article carries the theme code UNEMPLOYMENT of the GKG theme list:
           unemployment.
 
+  - name: int_news__company_mentions
+    description: >
+      The articles which name a company through an accepted organisation string: the mentions of
+      fct_news_org_mention joined to bridge_org_company. An article which names two strings of one
+      company is one row. Source of the news: The GDELT Project, https://www.gdeltproject.org/.
+    meta:
+      owner: data-engineering
+      layer: intermediate
+      grain: "one row per company and article (cik, gkg_record_id)"
+      sensitivity: public
+    columns:
+      - name: cik
+        description: >
+          Central Index Key of the company which the article names.
+      - name: slot_date
+        description: >
+          UTC date of the 15-minute slot in which GDELT published the article.
+      - name: gkg_record_id
+        description: >
+          Identifier of the article in the Global Knowledge Graph.
+      - name: story_id
+        description: >
+          Identifier of the story of the article.
+      - name: source
+        description: >
+          Name of the source of the article; an empty text when GDELT gives none.
+      - name: tone
+        description: >
+          Tone of the article, from -100 (negative) to +100 (positive).
+      - name: strings
+        description: >
+          Accepted organisation strings of the company which the article names.
+      - name: mention_count
+        description: >
+          How often the article names the strings of the company.
+
 unit_tests:
   - name: documents_set_a_theme_flag_for_a_whole_theme_code_only
     description: >
@@ -181,3 +217,31 @@ unit_tests:
         - {org_string_id: "aaaa", slot_date: "2026-11-25", gkg_record_id: "20261125080000-1", story_id: "s1", source: "example.com", tone: -2.5, mention_count: 3, has_bankruptcy_theme: true, has_strike_theme: false}
         - {org_string_id: "bbbb", slot_date: "2026-11-25", gkg_record_id: "20261125080000-1", story_id: "s1", source: "example.com", tone: -2.5, mention_count: 1, has_bankruptcy_theme: true, has_strike_theme: false}
         - {org_string_id: "aaaa", slot_date: "2026-11-25", gkg_record_id: "20261125080000-2", story_id: "s2", source: "example.org", tone: 4.0, mention_count: 2, has_bankruptcy_theme: false, has_strike_theme: true}
+
+  - name: company_mentions_count_an_article_once_for_a_company
+    description: >
+      Article d1 names a brand and the short name of company 1: one row with two strings and
+      the mentions of both. Article d2 names the short name: one row. Article d1 also names a
+      string of company 2: a row for company 2. The string of article d3 is not in the bridge:
+      no row.
+    model: int_news__company_mentions
+    config:
+      tags: [news]
+    given:
+      - input: ref('fct_news_org_mention')
+        rows:
+          - {org_string_id: "brand", slot_date: "2026-11-25", gkg_record_id: "d1", story_id: "t1", source: "example.com", tone: 2.0, mention_count: 3}
+          - {org_string_id: "name", slot_date: "2026-11-25", gkg_record_id: "d1", story_id: "t1", source: "example.com", tone: 2.0, mention_count: 1}
+          - {org_string_id: "name", slot_date: "2026-11-25", gkg_record_id: "d2", story_id: "t2", source: "example.org", tone: -1.0, mention_count: 2}
+          - {org_string_id: "other", slot_date: "2026-11-25", gkg_record_id: "d1", story_id: "t1", source: "example.com", tone: 2.0, mention_count: 1}
+          - {org_string_id: "unlinked", slot_date: "2026-11-25", gkg_record_id: "d3", story_id: "t3", source: "example.net", tone: 0.0, mention_count: 5}
+      - input: ref('bridge_org_company')
+        rows:
+          - {org_string_id: "brand", cik: 1}
+          - {org_string_id: "name", cik: 1}
+          - {org_string_id: "other", cik: 2}
+    expect:
+      rows:
+        - {cik: 1, slot_date: "2026-11-25", gkg_record_id: "d1", story_id: "t1", source: "example.com", tone: 2.0, strings: 2, mention_count: 4}
+        - {cik: 1, slot_date: "2026-11-25", gkg_record_id: "d2", story_id: "t2", source: "example.org", tone: -1.0, strings: 1, mention_count: 2}
+        - {cik: 2, slot_date: "2026-11-25", gkg_record_id: "d1", story_id: "t1", source: "example.com", tone: 2.0, strings: 1, mention_count: 1}
