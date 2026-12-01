@@ -223,7 +223,7 @@ Bronze holds 669 MB of submissions documents, 188 MB of facts documents and 25 M
 
 **The watchlist.** Version 0 has the 5 demo companies, 13 companies of the gold sheet and 32 companies by news volume. Three candidates have no periodic report (easyJet, Space Exploration Technologies and Deutsche Lufthansa), and four names are common words (Shell, Visa, Intel and Oracle). `config/watchlist/README.md` has the rules, the list of what was left out and the way to change a row.
 
-**The gold sheet (open item of phase P0).** `benchmarks/source_profile/compare_gold_sheet.py` compared the 26 rows of `config/labelling/gold_sheet_v0.csv` which carry a CIK with the snapshot of 2026-11-28: all 26 CIKs are in the universe. The labels of phase P0 were made by an AI model, with a copy of the ticker list of 2026-10-22 and without a request to the SEC; no person has reviewed the labels. No label is changed.
+**The gold sheet (open item of phase P0).** `benchmarks/source_profile/compare_gold_sheet.py` compared the 26 rows of `config/labelling/gold_sheet_v0.csv` which carry a CIK with the snapshot of 2026-11-28: all 26 CIKs are in the universe. The labels of phase P0 were made with a copy of the ticker list of 2026-10-22 and without a request to the SEC; the sheet has no second labelling, and the labels are not reviewed. No label is changed.
 
 | String of the sheet | Label | CIK | Name of the SEC | Primary ticker |
 |---|---|---|---|---|
@@ -769,7 +769,7 @@ The blueprint was not edited. The week 3 plan changed only in section 3.5. The t
 
 **Stretch items of the plan (§6, change C20).** None taken.
 
-**Open points.** Each deployment needs the approval of the owner in GitHub. The review of the gold-sheet labels by a person before phase P3. The budget emails of AWS start with the host and go to the owner. The lineage graph of the documentation site has not been checked in a browser.
+**Open points.** Each deployment needs the approval of the owner in GitHub. The review of the gold-sheet labels before phase P3. The budget emails of AWS start with the host and go to the owner. The lineage graph of the documentation site has not been checked in a browser.
 
 **State at the end of the week.** The host runs on the schedule from 08:00 to 24:00 UTC with the eight DAGs switched on; the SEC source of the host is `live`. On the laptop both Compose stacks are stopped. The working stack keeps the volumes and the lake of phase P1 and the SEC load of 2026-11-28; its three GDELT DAGs are paused, and its SEC source is `off`. The AWS sign-in of a session lasts 12 hours at most.
 

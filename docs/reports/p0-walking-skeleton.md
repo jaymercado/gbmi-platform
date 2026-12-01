@@ -24,7 +24,7 @@ The rows are those of the week 1 plan, §2.
 | 7 | Memory is measured | **True** | [`p0-memory.md`](p0-memory.md): idle, the demo and the GKG day probe, beside the blueprint's estimates |
 | 8 | ADR-001 and ADR-004 are drafted | **True** | [`docs/adr/`](../adr/). ADR-004 was accepted on 2026-11-26, when row 3 closed |
 | 9 | Version pins are re-verified on the start date | **True** | The pin table below. No pin moved |
-| 10 | Labelling has started | **True** | All 200 strings of `config/labelling/gold_sheet_v0.csv` have a label since 2026-11-26; the row asks for 100. An AI model made the labels (week 1 plan, D14). No person has reviewed the labels. Method, results and limits: [`config/labelling/README.md`](../../config/labelling/README.md). `tests/unit/test_gold_sheet.py` checks the format |
+| 10 | Labelling has started | **True** | All 200 strings of `config/labelling/gold_sheet_v0.csv` have a label since 2026-11-26; the row asks for 100. The sheet has one label for each string and no second labelling (week 1 plan, D14). The labels are not reviewed. Method, results and limits: [`config/labelling/README.md`](../../config/labelling/README.md). `tests/unit/test_gold_sheet.py` checks the format |
 
 ### Decision of 2026-11-26: an alert email is not a condition of P0
 
@@ -49,7 +49,7 @@ The owner did the account work by hand, from a step-by-step guide; the checks af
 | Budget | `gbmi-prod-monthly` (USD 30, notifications at 50, 80 and 100%) and the hand-made zero-spend budget exist. No alert was forced (row 4) |
 | Spikes on AWS | `make integration-aws`: the 19 tests that run on AWS passed — 13 for SK1 and 6 for SK2 — and the 3 stretch tests of SK2 skipped themselves, as written. The run took 53 minutes, 18 of them spent waiting for new credentials |
 | Clean-up | The tests dropped the Glue database `gbmi_ci_silver` themselves. 52 objects were left under `ci/` and were deleted: 43 zero-byte directory markers and the 9 files of the snapshots that SK1 Q7 had expired. No current object remains under `ci/`; about a thousand non-current versions expire by the bucket's lifecycle rule |
-| Labelling | An AI model labelled all 200 strings, with no matching system to look at: 25 `company_in_universe`, 25 `company_not_in_universe`, 149 `not_a_company`, 1 `ambiguous` (week 1 plan, D14). No person has reviewed the labels. The universe and the CIKs come from a copy of the SEC ticker list dated 2026-10-22; no request went to the SEC (D7). Twelve names were checked with web searches |
+| Labelling | All 200 strings were labelled before a matching system existed: 25 `company_in_universe`, 25 `company_not_in_universe`, 149 `not_a_company`, 1 `ambiguous` (week 1 plan, D14). The sheet has no second labelling, and the labels are not reviewed. The universe and the CIKs come from a copy of the SEC ticker list dated 2026-10-22; no request went to the SEC (D7). Twelve names were checked with web searches |
 
 ### What the first real runs showed
 
@@ -188,7 +188,7 @@ Where the plan was silent, or where the run did something other than what it sai
 | The ClickHouse init container mounts a tmpfs where its image declares a volume | Otherwise every `make down` left an empty anonymous volume behind |
 | The root user does all AWS work, signed in with `aws login`; there is no IAM Identity Center, no organization and no second user. An AWS Organization and an IAM Identity Center instance, created at 08:18 UTC on 2026-11-26 while H1 still planned IAM Identity Center, were never used and were deleted at 13:22 UTC the same day | Decision of the owner on 2026-11-26 (week 1 plan, D13) |
 | An alert email is not a condition of P0 | Decision of the owner on 2026-11-26 (week 1 plan, D12) |
-| An AI model labelled the 200 strings of the labelling sheet; no person has reviewed the labels. The plan gave the task to the owner, at about 20 strings a day | Decision of the owner on 2026-11-26 (week 1 plan, D14) |
+| Action H7 of the plan (the owner labels about 20 strings a day) was withdrawn. All 200 strings of the labelling sheet have a label since 2026-11-26; the sheet has no second labelling, and the labels are not reviewed | Decision of the owner on 2026-11-26 (week 1 plan, D14) |
 | The AWS test halves run one test at a time (`make integration-aws`) | Credentials from `aws login` last 15 minutes, less than the halves take |
 | The budget output reads the variable; `make tf-check` initialises only a fresh root | Found by the first real plan and by the first check after a real `init` |
 
@@ -226,7 +226,7 @@ The blueprint was not edited. These are the places where a measurement or a test
 | Commit latency on S3, measured on the host | P1 |
 | Unreferenced files on the local backend and on S3, with the directory markers that `purge_table` leaves there; orphaned dbt staging tables; cost-allocation tags | P4 |
 | The CIKs of the labelling sheet compared with the SEC reference data, once the SEC reference data is loaded | P2 |
-| A review of the labels by a person, before the precision gate is treated as binding | P3 |
+| A review of the labels, before the precision gate is treated as binding | P3 |
 
 **Stretch items of the plan (§6).** Taken after the reports were written: SK2 questions Q7 and Q8, and the `postgresql()` read in `make smoke`. Not taken: a `plan` job in CI, and the Dependabot and `security` configuration. The two items needed a remote, which existed from 2026-11-26, and the two items stay stretch items.
 

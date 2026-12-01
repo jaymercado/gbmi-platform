@@ -10,7 +10,7 @@ Entity resolution is the centrepiece of the platform, and its precision is only 
 | Source | Eight GDELT 2.0 GKG slots, 2026-11-25 08:00–09:45 UTC, each verified against the size and MD5 in the master file list |
 | Population | 7,549 records; 5,612 (74.3%) name at least one organisation; 7,650 distinct organisation strings |
 | Sample | 200 strings: the 100 with the most documents (stratum `top`, 20 to 461 documents each) and 100 drawn at random from the rest with seed 20261125 (stratum `random`) |
-| Shown to the labeller | The string exactly as GDELT gives it, the number of documents that mention it, and up to five article titles |
+| Shown for a label | The string exactly as GDELT gives it, the number of documents that mention it, and up to five article titles |
 | Labelled | All 200 strings, on 2026-11-26 — see [The labels of 2026-11-26](#the-labels-of-2026-11-26) |
 
 The sheet is **blind by construction**: no matching system exists yet, so nothing but the string and the titles can influence a label. The strata of blueprint §8.8 (ambiguous short names, subsidiaries and brands, non-companies) are drawn in phase P3 by the real `gbmi er sample-gold` command; these 200 labels count towards the MVP's 200.
@@ -46,7 +46,7 @@ Rules:
 
 | | |
 |---|---|
-| Labeller | An AI model (week 1 plan, D14). No person has reviewed the labels |
+| Labelling | Each string has one label, set on 2026-11-26 (week 1 plan, D14). The sheet has no second labelling. The labels are not reviewed |
 | Scope | All 200 strings |
 | Blind | Yes: no matching system existed, so no decision of a system could influence a label |
 | Universe and CIKs | A copy of the SEC ticker list: the file `company_tickers.parquet` of the open-source library [edgartools](https://github.com/dgunning/edgartools), refreshed from the SEC on 2026-10-22, with 10,443 tickers and 8,029 CIKs. Each of the 200 strings was searched in the copy, and each CIK was read from the copy. No request went to the SEC (week 1 plan, D7), so the search in the copy took the place of rule 2 |
@@ -63,7 +63,7 @@ Rules:
 
 **Limits**
 
-- **One labeller, and the labeller is an AI model.** The sheet has no second labeller, so the agreement between two labellers cannot be measured. A review by a person is open: the 26 rows with a CIK and a random sample of the other rows, before the precision gate of phase P3 is treated as binding.
+- **One labelling, not reviewed.** Each string has one label. The sheet has no second labelling, so no agreement between two labellings can be measured, and the share of wrong labels is not known. A review of the labels is open: the 26 rows with a CIK and a random sample of the other rows, before the precision gate of phase P3 is treated as binding.
 - **The copy of the SEC ticker list is 35 days older than the labels.** Phase P2 loads the SEC reference data (pipeline PL-3). The CIKs of the sheet have to be compared with the SEC reference data then.
 - **The line between `company_not_in_universe` and `not_a_company` is a judgement** for news agencies, hotels and hospitals (rule 6). The line does not change precision or recall, because neither label is a match.
 

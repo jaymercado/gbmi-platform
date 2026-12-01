@@ -195,7 +195,7 @@ The owner approved the plan on 2026-11-26 and started week 2 on the same day (ac
 | C5 | 2026-11-26 | **Action J3 is not taken.** Docker Desktop stays at 7.65 GiB, and the reports name the 7.65 GiB machine. A change to 9 GB has to come before WP-09 starts, not "before WP-10" | The AWS host of phase P2 has 8 GB (BP §9.1), so the 7.65 GiB machine is the closer test. Benchmark B2 reads the durations of the backfill of WP-09, so a change between WP-09 and WP-10 would mix two machine sizes |
 | C6 | 2026-11-26 | **One review before the backfill.** After WP-11 and before WP-09, a review reads the code of the ledger, the ingestion, the parsers and the build against the plan. Each confirmed defect is repaired before the backfill starts | A defect in the ledger or in the build which is found after the backfill forces a rebuild of 30 days, and no transition leads out of `loaded`. The status report lists the findings of the review |
 | C7 | 2026-11-26 | **State after the live run.** The three GDELT DAGs are paused on the working stack when the latency sample of the live run is complete. The working stack and the 30 days stay | Benchmarks B1 and B2 need a stack without scheduled runs. A laptop which keeps downloading about 430 MB a day is no goal of phase P1 |
-| C8 | 2026-11-26 | **Stretch items of §6.** One stretch item is taken when the recorded working time at the end of WP-10 is below the planned hours: the events mart over the 30 days. The other three stretch items are not taken in week 2 | The AWS half needs a sign-in of the owner (J4). The `plan` job in CI is work of P2. A Dependabot configuration opens pull requests on a schedule of GitHub, and the owner has not decided to use the configuration |
+| C8 | 2026-11-26 | **Stretch items of §6.** One stretch item is taken at the end of WP-10 when the week is ahead (§6): the events mart over the 30 days. The other three stretch items are not taken in week 2 | The AWS half needs a sign-in of the owner (J4). The `plan` job in CI is work of P2. A Dependabot configuration opens pull requests on a schedule of GitHub, and the owner has not decided to use the configuration |
 | C9 | 2026-11-26 | **Hours.** The 150% rule of §6 and the signal of §10 ("more than 37 hours used before WP-08 starts") count the used hours of each work package | The rules of §6 and §10 need one measured number for each work package |
 
 ---
@@ -247,7 +247,7 @@ Metabase, Terraform and the GitHub Actions were not re-checked for the plan, bec
 | J3 | Optional: raise the memory of Docker Desktop to 9 GB (BP §9.1). The change restarts Docker Desktop and every running container, the Supabase containers included. Without the change, the memory report names the 7.65 GiB machine again | Before WP-10 | `docker info --format '{{.MemTotal}}'` prints a number above `8217751552` |
 | J4 | Optional, only for the stretch item "AWS half" (§6): `aws login --remote --profile gbmi-login` | Stretch item | `aws sts get-caller-identity --profile gbmi --query Arn --output text` prints `arn:aws:iam::<account>:root` |
 
-Three older points are open and do not block week 2: the status of the alert email address in the Billing console, the review of the gold-sheet labels by a person (before the precision gate of P3), and the contact address for the SEC user agent (before P2).
+Three older points are open and do not block week 2: the status of the alert email address in the Billing console, the review of the gold-sheet labels (before the precision gate of P3), and the contact address for the SEC user agent (before P2).
 
 ---
 

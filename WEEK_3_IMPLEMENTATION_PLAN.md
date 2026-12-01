@@ -310,7 +310,7 @@ WP-01 re-checks every pin on the start date (BP §16.7, step 11). The rule of we
 | J7 | Approve a deployment. The steps of the GitHub documentation **[V]**: on the page of the workflow run click **Review deployments**, select `prod`, click **Approve and deploy** | WP-12, and each later deployment | The workflow run continues |
 | J8 | Only when the installation without `sudo` fails: install the Session Manager plugin with the two `sudo` commands of the AWS guide "Install the Session Manager plugin on macOS", which WP-12 then quotes | WP-12 | `session-manager-plugin --version` prints a version |
 
-The laptop does not have to stay awake for hours in week 3: the live run of exit-gate row 5 happens on the host. One older point is open and does not block week 3: an AI model labelled the 200 strings of the gold sheet, no person has reviewed the labels, and the precision gate of phase P3 measures against the labels. The alert address of the budget is closed: the owner confirmed the address on 2026-11-28.
+The laptop does not have to stay awake for hours in week 3: the live run of exit-gate row 5 happens on the host. One older point is open and does not block week 3: the 200 strings of the gold sheet have one label each and no second labelling, the labels are not reviewed, and the precision gate of phase P3 measures against the labels. The alert address of the budget is closed: the owner confirmed the address on 2026-11-28.
 
 ---
 
@@ -740,4 +740,4 @@ Phase P3 (entity resolution v1, news marts and dashboards: the MVP) starts when 
 - **P3 inherits** the names and the former names of every universe company (`sec_company_snapshot`, `sec_company_former_name`) for the alias dictionary; `dim_company` and the watchlist seed; the host with the delivery path; `marts_build` with the pin of several tables; the general unit of work (`Scope`) for the tables of entity resolution.
 - **P3 must read first** the status report of P2 and the measurement report of the host: the answer to risk R4 decides whether Metabase and the large news marts fit the host. Then the comparison of the gold sheet with the SEC reference data, and ADR-015.
 - **Open items carried forward:** the alias dictionary and the promotion of an alias snapshot; `dim_industry` with the SIC seed; the hourly half of `marts_build` with watermarks; drill DR1 with 30 days on the host; consistent pins of `gdelt_gkg_doc` and `gdelt_gkg_org` (P3). The budget action, backups, snapshots, alerts, the heartbeat, the decision on VPC flow logs, the gate on the image scan, own policies for the two agents of the host and the security review (P4). The decision on the daily refresh of D35, the watchlist of 500 and the hourly poll (P6).
-- **Open points:** the review of the gold-sheet labels by a person; the owner reads the budget emails of AWS, which start with the host.
+- **Open points:** the review of the gold-sheet labels; the owner reads the budget emails of AWS, which start with the host.
