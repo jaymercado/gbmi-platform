@@ -36,7 +36,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 |---|---|---|---|---|---|
 | 01 | Start: checks, pins, plan in the repository | 2026-12-01 | 2026-12-01 | #2 | Done |
 | 02 | Operational tables, the unit of fixed values, stable dbt selections | 2026-12-01 | 2026-12-01 | #3 | Done |
-| 03 | Normal form, alias dictionary and seeds | — | — | — | Open |
+| 03 | Normal form, alias dictionary and seeds | 2026-12-01 | 2026-12-01 | #4 | Done |
 | 04 | Gold set v1: second sheet and labels | — | — | — | Open |
 | 05 | Cascade, fuzzy stage, match version, run and evaluation | — | — | — | Open |
 | 06 | dbt: news facts and the bridge | — | — | — | Open |
@@ -132,3 +132,51 @@ One end-to-end test reads one run of the ledger on both sides after the demo: th
 The unit of `er_org_match` stays one match version and one decided unit, as the plan says (§3.3, "Decision table"). The fallback of WP-02 (one whole match version as the unit) is not needed.
 
 **Checks.** `make lint` passes. `make test`: 1,095 tests (951 at the start of the week), with a coverage of 98% for the gate. `make test-dags`: 35 tests. `make demo` passes on the demo stack with the tag selections and the eight migration files, with 32 end-to-end tests: 267 seconds for the first run after `make reset`, 230 seconds for a second run on the same stack.
+
+## Normal form, alias dictionary and seeds (WP-03)
+
+**Normal form.** `gbmi.er.normalise` removes the marker at the end of a name of the SEC (`/DE/`, `/CAN/`, `/MN`) and cuts the words of a legal form from the end of a normal form while more than one word remains. The frozen normal form of an organisation string and the identifier of a string are unchanged. The watchlist profile of week 3 imports the functions. 21 tests, with three properties: a base form is never empty, a string of one word stays unchanged, and a second split changes nothing.
+
+**Table and build.** `ref_company_alias` is a silver table with the key (`alias_snapshot_id`, `alias_norm`, `cik`, `alias_type`) and one partition for each snapshot (`docs/contracts/ref_company_alias.yaml`). `gbmi er build-aliases` reads the newest partition of `sec_company_snapshot`, the former names and the curated seed, checks the rows (key not empty, key unique, every row in the unit, every alias in the normal form) and commits the snapshot as one unit of fixed values. The partition version and the four check results carry the source `er` (change C40). `gbmi er status` shows the promoted snapshot.
+
+| Rule of the build | Detail |
+|---|---|
+| Alias types | `sec_name` and `former_name`: the name without the marker. `sec_name_base` and `former_name_base`: the base form, stored only when the base form differs from the name. `curated`: a row of the seed whose company the SEC snapshot holds and whose first day does not lie after the date of the snapshot |
+| Stored reasons | `shared_by_companies`: more than one company of the snapshot holds the alias, counted over every alias type. `one_word`: a base form of one word. `former_name`: the alias comes from a former name. `marked_in_seed`: the curated seed marks the alias |
+| Identifier | The letter `a`, the date of the SEC snapshot and six characters of a hash over the rows and over what the build left out (change C54). The order of the inputs changes nothing, and a second build from equal inputs replaces the unit with equal rows and keeps the row of the registry with its state |
+
+**The profile of the open side** (`benchmarks/source_profile/top_strings.py`, on the working stack, the 30 days 2026-10-26 to 2026-11-24). The script shows strings whose identifier ends with 0 to 7 and no other string.
+
+| | Value |
+|---|---|
+| Rows of `gdelt_gkg_org` in the 30 days | 6,608,297 |
+| Rows of the open side; distinct strings of the open side | 3,501,091; 408,967 |
+| Strings of the first gold sheet among the strings of the open side | 88 of 200 |
+| Strings of the open side which equal an alias; documents of these strings | 2,722; 483,514 (13.8% of the rows of the open side) |
+| Result files | `results/top-strings-open-side-2026-10-26-to-2026-11-24.json` (the 500 strings with the most documents) and `results/alias-strings-open-side-2026-10-26-to-2026-11-24.json` (the 400 strings with the most documents which equal an alias, with the companies and the reasons of each alias) |
+
+**The three curated seeds and the empty override seed** (`dbt/seeds/`, no tag until WP-07).
+
+| Seed | Rows | Content |
+|---|---|---|
+| `er_negative_list.csv` | 303 | 17 places, 181 public bodies, 64 generic words and phrases, 41 parsing errors. 239 rows come from the profile of the open side and 64 from the first gold sheet alone. A unit test refuses a string which is neither on the open side nor in the first gold sheet |
+| `er_ambiguous_alias.csv` | 11 | The four common words of the watchlist profile (`shell`, `visa`, `oracle`, `intel`) and seven names of two or three words which the exact stage would accept: a common phrase, or a name which two organisations carry |
+| `er_curated_alias.csv` | 70 | 56 short names (one or more for each of the 50 watchlist companies), 8 brands and 6 subsidiaries. Three rows are marked as ambiguous: `Reuters` (in most documents the name stands as the source of the text), `Delta` and `Pearson` (each name is also a common word or the name of other organisations) |
+| `er_override.csv` | 0 | The header alone: no review round has run |
+
+A brand or a subsidiary is in the seed when the first gold sheet or the profile of the open side shows the name and a public page outside `sec.gov` states the owner. Each of the 13 names has the page and the day of the reading (2026-12-01) in the note of the row: Instagram, Facebook, Google, YouTube, LinkedIn, ESPN, Marvel Comics, Amazon Autos, Whole Foods Market, Whole Foods, Cessna, CNN and Eastern Daily Press. CNN carries the first day 2026-10-06, the day on which the merger with Warner Bros. Discovery closed. One name stayed out: Nickelodeon, because the pages found within the limit of the rule were no reliable source for the owner in 2026. A name which neither the first gold sheet nor the profile of the open side shows stays out by the rule, whoever owns the name.
+
+**The promoted snapshot of the working stack** (`gbmi er build-aliases --promote` on 2026-12-01, after the three migration files were applied to the working database).
+
+| | Value |
+|---|---|
+| Snapshot | `a20261128c782b1`, from the SEC snapshot of 2026-11-28 |
+| Aliases; companies with an alias | 26,596; 7,988 of 7,988 |
+| By alias type | `sec_name` 7,988; `sec_name_base` 6,986; `former_name` 6,240; `former_name_base` 5,312; `curated` 70 |
+| Ambiguous aliases | 13,190. By reason (an alias can have several): `former_name` 11,552; `one_word` 2,503; `shared_by_companies` 114; `marked_in_seed` 3 |
+| Curated rows left out | 0 |
+| Duration | 0.6 seconds |
+
+**The demo stack.** The recorded SEC files hold ten companies, so a build keeps 18 of the 70 curated rows and leaves out 52. One ledger test and one end-to-end test fix the number. A second end-to-end test reads the promoted snapshot from ClickHouse through the view `ops.v_er_alias_snapshot`.
+
+**Checks.** `make lint` passes. `make test`: 1,168 tests, with a coverage of 98% for the first gate and of 99% for the new gate of the package `gbmi.er` (at least 80%, blueprint §3.4). `make test-dags`: 35 tests. `make demo` passes on the demo stack with 34 end-to-end tests.
