@@ -10,11 +10,12 @@ from pathlib import Path
 from typing import Any
 
 from gbmi.config import get_settings
-from gbmi.core.clock import parse_day, resolve_as_of
+from gbmi.core.clock import parse_day, resolve_as_of, utc_now
 from gbmi.er.aliases import build_snapshot
 from gbmi.er.gold import GoldError, sample_gold
 from gbmi.er.lake import SOURCE, ErRun
 from gbmi.er.resolve import check_published, evaluate_version, resolve
+from gbmi.er.review import export_queue, import_decisions
 from gbmi.ledger.db import connect
 from gbmi.ops import er as registry
 from gbmi.ops.runs import recorded_run
@@ -105,6 +106,63 @@ def evaluate_task(run_id: str | None = None) -> dict[str, Any]:
             run, connection, Path(settings.er_seeds_dir), threshold=settings.er_review_threshold
         )
         record.row_count = len(summary["evaluation"])
+        record.detail = summary
+        return summary
+
+
+def export_queue_task(
+    top: int = 200,
+    as_of: str | None = None,
+    out_dir: str | None = None,
+    run_id: str | None = None,
+) -> dict[str, Any]:
+    """Write the two queue files of a review round for the published match version.
+
+    ``as_of`` is the last UTC day of the 30 days of news behind the counts; without a value,
+    the day of the real clock. Without ``out_dir`` the files go below the artifacts folder of
+    the stack.
+    """
+    from gbmi.warehouse.client import connect as connect_warehouse
+
+    settings = get_settings()
+    day = parse_day(as_of) if as_of else utc_now().date()
+    run = ErRun(settings=settings, run_id=run_id)
+    with (
+        connect(autocommit=True) as connection,
+        recorded_run(connection, f"{SOURCE}.export_queue", run_id=run_id) as record,
+    ):
+        client = connect_warehouse(settings=settings)
+        try:
+            summary = export_queue(
+                run,
+                connection,
+                client,
+                top=top,
+                as_of=day,
+                out_dir=Path(out_dir) if out_dir else None,
+            )
+        finally:
+            client.close()
+        record.row_count = sum(entry["rows"] for entry in summary["files"])
+        record.detail = summary
+        return summary
+
+
+def import_decisions_task(
+    path: str, reviewed_on: str | None = None, run_id: str | None = None
+) -> dict[str, Any]:
+    """Check a filled queue file and append its decisions to the override seed of the stack."""
+    settings = get_settings()
+    day = parse_day(reviewed_on) if reviewed_on else utc_now().date()
+    run = ErRun(settings=settings, run_id=run_id)
+    with (
+        connect(autocommit=True) as connection,
+        recorded_run(connection, f"{SOURCE}.import_decisions", run_id=run_id) as record,
+    ):
+        summary = import_decisions(
+            run, connection, Path(path), Path(settings.er_seeds_dir), reviewed_on=day
+        )
+        record.row_count = summary["added"]
         record.detail = summary
         return summary
 

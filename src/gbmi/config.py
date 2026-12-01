@@ -110,12 +110,17 @@ class Settings(BaseSettings):
     #: One incremental run stops taking units when the new strings reach this number, so
     #: the rows of one commit stay inside the memory of a task (blueprint 8.1 and 9.1).
     er_max_strings: int = Field(default=250_000, ge=1)
+    #: Where a command writes a result file which is no table of the lake: the queue files of
+    #: a review round, the summary of a drill (week 4 plan 3.3). Unset, the folder is
+    #: ``artifacts`` below the lake root; the AWS host sets the prefix ``artifacts`` of the ops
+    #: bucket.
+    artifacts_uri: str | None = None
     alert_webhook: SecretStr | None = None
     #: Written to the ``_pipeline_version`` provenance column (blueprint 7.12). The image sets
     #: it to the Git commit; outside an image it falls back to the package version.
     pipeline_version: str = __version__
 
-    @field_validator("sec_user_agent", "ch_lake_role_arn", mode="before")
+    @field_validator("sec_user_agent", "ch_lake_role_arn", "artifacts_uri", mode="before")
     @classmethod
     def _empty_text_is_none(cls, value: object) -> object:
         # Compose passes an unset variable as an empty text.
@@ -158,6 +163,11 @@ class Settings(BaseSettings):
     def warehouse_uri(self) -> str:
         """Root of the Iceberg tables."""
         return f"{self.lake_root}/warehouse"
+
+    @property
+    def artifacts_root(self) -> str:
+        """The folder of the result files, without a trailing slash."""
+        return (self.artifacts_uri or f"{self.lake_root}/artifacts").rstrip("/")
 
     @property
     def silver_namespace(self) -> str:
