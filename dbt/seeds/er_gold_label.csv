@@ -1,0 +1,401 @@
+org_string_id,org_string_norm,org_string,sheet,stratum,doc_count,doc_count_basis,label,cik,note_marker,half
+981e5b3967260083,united states,United States,v0,top,461,8_slots,not_a_company,,,tuning
+eec64df481150546,australian associated,Australian Associated,v0,top,249,8_slots,company_not_in_universe,,truncated,tuning
+5ede56738376a8c5,instagram,Instagram,v0,top,213,8_slots,company_in_universe,1326801,brand,tuning
+234330834c41105a,reuters,Reuters,v0,top,195,8_slots,company_in_universe,1075124,brand,tuning
+222c720814e04274,supreme court,Supreme Court,v0,top,143,8_slots,not_a_company,,generic,tuning
+8d4321d936320802,nvidia,Nvidia,v0,top,116,8_slots,company_in_universe,1045810,,tuning
+bbdefa2950f49882,google,Google,v0,top,110,8_slots,company_in_universe,1652044,subsidiary,tuning
+3d59f7548e1af215,facebook,Facebook,v0,top,102,8_slots,company_in_universe,1326801,brand,tuning
+89ff63ce8df84a47,associated press,Associated Press,v0,top,92,8_slots,company_not_in_universe,,,tuning
+5c2df00edab240cc,united nations,United Nations,v0,top,86,8_slots,not_a_company,,,tuning
+1706429cbf67f1c9,european union,European Union,v0,top,85,8_slots,not_a_company,,,tuning
+40fc6718a81fe76c,subaru,Subaru,v0,top,79,8_slots,company_not_in_universe,,,tuning
+4be9a63400a21033,end fuel poverty coalition,End Fuel Poverty Coalition,v0,top,78,8_slots,not_a_company,,,tuning
+c75bae7088edffaf,white house,White House,v0,top,78,8_slots,not_a_company,,,tuning
+153e60515f449aa3,ministry of defence,Ministry Of Defence,v0,top,75,8_slots,not_a_company,,generic,tuning
+24e6654bfd1ab85b,youtube,Youtube,v0,top,75,8_slots,company_in_universe,1652044,brand,tuning
+c8268a17f98e2f98,espn,Espn,v0,top,74,8_slots,company_in_universe,1744489,subsidiary,tuning
+ac85892205b92e8c,hyundai,Hyundai,v0,top,73,8_slots,company_not_in_universe,,,tuning
+d50a3251f608da79,amazon autos international,Amazon Autos International,v0,top,68,8_slots,company_in_universe,1018724,brand,tuning
+94d2a6d531bf7b4d,andy burnham nuclear,Andy Burnham Nuclear,v0,top,68,8_slots,not_a_company,,parsing_error,tuning
+803bd65441cc8110,easyjet,Easyjet,v0,top,64,8_slots,company_in_universe,1470419,otc,tuning
+fc1b192ed5829737,nasdaq,Nasdaq,v0,top,60,8_slots,company_in_universe,1120193,,tuning
+edce9db47ab16dec,high court,High Court,v0,top,57,8_slots,not_a_company,,generic,tuning
+008231aaf9995698,express,Express,v0,top,56,8_slots,company_not_in_universe,,,tuning
+34a533dfd7273a9b,disney,Disney,v0,top,52,8_slots,company_in_universe,1744489,,tuning
+dcfa08fcfbede7dc,mattel,Mattel,v0,top,52,8_slots,company_in_universe,63276,,tuning
+ea0f0d3d0df542db,american civil liberties union,American Civil Liberties Union,v0,top,43,8_slots,not_a_company,,,tuning
+3faf320adebad8c3,men referral service,Men Referral Service,v0,top,43,8_slots,not_a_company,,,tuning
+529f0e5f4761eca4,terms of service,Terms Of Service,v0,top,43,8_slots,not_a_company,,parsing_error,tuning
+13ed070478ef62c3,netflix,Netflix,v0,top,41,8_slots,company_in_universe,1065280,,tuning
+b78877a212757eab,new york times,New York Times,v0,top,39,8_slots,company_in_universe,71691,,tuning
+84308bea454057aa,linkedin,Linkedin,v0,top,36,8_slots,company_in_universe,789019,subsidiary,tuning
+943c3eeb252dbd17,walmart,Walmart,v0,top,35,8_slots,company_in_universe,104169,,tuning
+cf7c53252d1d5314,melbourne museum,Melbourne Museum,v0,top,30,8_slots,not_a_company,,,tuning
+3ddf8380aa1476ac,melbourne museum on,Melbourne Museum On,v0,top,30,8_slots,not_a_company,,parsing_error,tuning
+9fbf261b62c1d7c0,microsoft,Microsoft,v0,top,30,8_slots,company_in_universe,789019,,tuning
+bed702cc90750b9e,samajwadi party,Samajwadi Party,v0,top,30,8_slots,not_a_company,,,tuning
+e8f321cc7e28c04e,european commission,European Commission,v0,top,29,8_slots,not_a_company,,,tuning
+b81c8201acfc7639,huawei,Huawei,v0,top,29,8_slots,company_not_in_universe,,,tuning
+b55ac8822fb0ce94,chevron,Chevron,v0,top,28,8_slots,company_in_universe,93410,,tuning
+53af53c11f63c1eb,justice department,Justice Department,v0,top,28,8_slots,not_a_company,,,tuning
+e15111c1fd75d9f5,cessna,Cessna,v0,top,27,8_slots,company_in_universe,217346,brand,tuning
+687f1a399f5c3768,conservation council,Conservation Council,v0,top,27,8_slots,not_a_company,,truncated,tuning
+0d56973315239675,department of water,Department Of Water,v0,top,27,8_slots,not_a_company,,truncated,tuning
+01cf24533b3ecd95,gold coast city council,Gold Coast City Council,v0,top,27,8_slots,not_a_company,,,tuning
+672421564f7f821c,national sexual abuse,National Sexual Abuse,v0,top,27,8_slots,not_a_company,,truncated,tuning
+7352f353c460e74c,twitter,Twitter,v0,top,27,8_slots,company_in_universe,1181412,brand,tuning
+66e4c6fb21f82baa,xinhua news agency,Xinhua News Agency,v0,top,26,8_slots,not_a_company,,,tuning
+6c9d9c0478d444db,libyan national army,Libyan National Army,v0,top,25,8_slots,not_a_company,,,tuning
+b8c2018da51c11dc,vassar college,Vassar College,v0,top,25,8_slots,not_a_company,,,tuning
+4aa08612a8f6e9e4,cnn,Cnn,v0,top,24,8_slots,company_in_universe,2041610,subsidiary,tuning
+e6364ad0bcdd2aec,national assembly,National Assembly,v0,top,24,8_slots,not_a_company,,generic,tuning
+0fb9765e58d296e5,bloomberg,Bloomberg,v0,top,23,8_slots,company_not_in_universe,,,tuning
+51b0f2d4483ce0c8,hasbro,Hasbro,v0,top,23,8_slots,company_in_universe,46080,,tuning
+0ee4096473849166,iowa army ammunition plant,Iowa Army Ammunition Plant,v0,top,23,8_slots,not_a_company,,,tuning
+ff2fd11edaee6f6a,national news,National News,v0,top,23,8_slots,not_a_company,,generic,tuning
+89b9b3962b3327c8,university of michigan,University Of Michigan,v0,top,23,8_slots,not_a_company,,,tuning
+6527630c76c9d56a,university of oregon,University Of Oregon,v0,top,23,8_slots,not_a_company,,,tuning
+f35e33100ef9bc98,benghazi naval,Benghazi Naval,v0,top,22,8_slots,not_a_company,,truncated,tuning
+14dc24b7f5bc8e16,free articleexplore premium services,Free Articleexplore Premium Services,v0,top,22,8_slots,not_a_company,,parsing_error,tuning
+69366edf5e3d5573,national register of historic,National Register Of Historic,v0,top,22,8_slots,not_a_company,,truncated,tuning
+d5e3b6658d01daa4,university of washington,University Of Washington,v0,top,22,8_slots,not_a_company,,,tuning
+e6153ef9f98603e3,a national police air service,A National Police Air Service,v0,top,21,8_slots,not_a_company,,,tuning
+2073c4fe8e021f75,african union,African Union,v0,top,21,8_slots,not_a_company,,,tuning
+6c9b3f1dfe28c131,bharatiya janata party,Bharatiya Janata Party,v0,top,21,8_slots,not_a_company,,,tuning
+c33d428c46a7c56f,central bank,Central Bank,v0,top,21,8_slots,not_a_company,,generic,tuning
+556024ebbe9f0f08,cornell university,Cornell University,v0,top,21,8_slots,not_a_company,,,tuning
+4e1e2805782bdeda,eastern daily,Eastern Daily,v0,top,21,8_slots,company_in_universe,1579684,brand+truncated,tuning
+327925970a524df3,forest lodge,Forest Lodge,v0,top,21,8_slots,not_a_company,,,tuning
+40b8f4b8f6c89e51,georgetown university,Georgetown University,v0,top,21,8_slots,not_a_company,,,tuning
+4c6b8eaa9cee97d7,indiana university,Indiana University,v0,top,21,8_slots,not_a_company,,,tuning
+baee9619ca421b37,peter maccallum cancer centre,Peter Maccallum Cancer Centre,v0,top,21,8_slots,not_a_company,,,tuning
+a06b09a62093c737,supreme court on,Supreme Court On,v0,top,21,8_slots,not_a_company,,parsing_error,tuning
+7d7f56dced000a09,university of chicago,University Of Chicago,v0,top,21,8_slots,not_a_company,,,tuning
+6e3493399ce76a7d,university of notre dame,University Of Notre Dame,v0,top,21,8_slots,not_a_company,,,tuning
+7cde476a98f65249,university of wisconsin,University Of Wisconsin,v0,top,21,8_slots,not_a_company,,,tuning
+80aa552d06131db7,victorian county court on,Victorian County Court On,v0,top,21,8_slots,not_a_company,,parsing_error,tuning
+0d3d34a24da64353,yale university,Yale University,v0,top,21,8_slots,not_a_company,,,tuning
+dbba921ce2051021,young,Young,v0,top,21,8_slots,not_a_company,,generic,tuning
+86c6e4f9d7b43ea3,american institute of architects,American Institute Of Architects,v0,top,20,8_slots,not_a_company,,,tuning
+e67807a0d5ab2016,amherst college,Amherst College,v0,top,20,8_slots,not_a_company,,,tuning
+3b13d6bdc086dd6a,berry college,Berry College,v0,top,20,8_slots,not_a_company,,,tuning
+292cdacd371f90ae,bowdoin college,Bowdoin College,v0,top,20,8_slots,not_a_company,,,tuning
+5d0f5278de7d2220,brook corwin flickr college stacker stacker,Brook Corwin Flickr College Stacker Stacker,v0,top,20,8_slots,not_a_company,,parsing_error,tuning
+798e0fc3bcc1f01d,bryn mawr college,Bryn Mawr College,v0,top,20,8_slots,not_a_company,,,tuning
+57125608da825d40,carleton college,Carleton College,v0,top,20,8_slots,not_a_company,,,tuning
+29796a30c4767607,city council,City Council,v0,top,20,8_slots,not_a_company,,,tuning
+9526b09fab59062e,colby college,Colby College,v0,top,20,8_slots,not_a_company,,,tuning
+49d3e40a5363ec42,college of the holy cross,College Of The Holy Cross,v0,top,20,8_slots,not_a_company,,,tuning
+5f8c07fc4e001b00,college of william mary,College Of William Mary,v0,top,20,8_slots,not_a_company,,,tuning
+ed5ffb0cebbe8889,connecticut college,Connecticut College,v0,top,20,8_slots,not_a_company,,,tuning
+3a43fb587d0dd550,dartmouth college,Dartmouth College,v0,top,20,8_slots,not_a_company,,,tuning
+2c1d948ef8100b57,drug administration,Drug Administration,v0,top,20,8_slots,not_a_company,,truncated,tuning
+781afa4ed50a74b8,duke university,Duke University,v0,top,20,8_slots,not_a_company,,,tuning
+3397766fa493fafb,emory university,Emory University,v0,top,20,8_slots,not_a_company,,,tuning
+501d4240d4f61fa7,furman university,Furman University,v0,top,20,8_slots,not_a_company,,,tuning
+db11b7c9061837d0,gettysburg college,Gettysburg College,v0,top,20,8_slots,not_a_company,,,tuning
+1731ab0e7ef24635,hamilton college,Hamilton College,v0,top,20,8_slots,not_a_company,,,tuning
+5c3b510138928bf4,harvard university,Harvard University,v0,top,20,8_slots,not_a_company,,,tuning
+be494901bb00517a,haverford college,Haverford College,v0,top,20,8_slots,not_a_company,,,tuning
+5b784c1eb044c25e,university of texas,University Of Texas,v0,random,2,8_slots,not_a_company,,,tuning
+ce635c4eabff5e4f,shell,shell,v0,random,1,8_slots,ambiguous,1306965,,tuning
+104b37c33ef4a5ce,administration of customs of china,Administration Of Customs Of China,v0,random,1,8_slots,not_a_company,,truncated,tuning
+cd86f06e7aeed6b7,global airlines,Global Airlines,v0,random,1,8_slots,company_not_in_universe,,,tuning
+a09414a4386b76c4,laurel court,Laurel Court,v0,random,1,8_slots,not_a_company,,,tuning
+82e3b2b2179b173a,national kayayei management framework,National Kayayei Management Framework,v0,random,1,8_slots,not_a_company,,,tuning
+2cc6eb692d29163f,egypt foreign ministry,Egypt Foreign Ministry,v0,random,1,8_slots,not_a_company,,,tuning
+2d5526fff1d10264,amit institute,Amit Institute,v0,random,1,8_slots,not_a_company,,parsing_error,tuning
+615dee30ba70969e,montana logging association,Montana Logging Association,v0,random,2,8_slots,not_a_company,,,tuning
+aad040ed8a7d4ce1,international domestic holidays group,International Domestic Holidays Group,v0,random,1,8_slots,not_a_company,,,tuning
+a8880d7e2e371bb0,consumer association of singapore,Consumer Association Of Singapore,v0,random,2,8_slots,not_a_company,,,tuning
+abf68995f23710dc,public service pensions,Public Service Pensions,v0,random,1,8_slots,not_a_company,,generic,tuning
+f3c057bb08586ca0,manchester airports group,Manchester Airports Group,v0,random,1,8_slots,company_not_in_universe,,,tuning
+405dcc42a4cfc5bf,st james football association,St James Football Association,v0,random,1,8_slots,not_a_company,,,tuning
+09c1d02bab4fca88,centre for equity,Centre For Equity,v0,random,2,8_slots,not_a_company,,truncated,tuning
+f5ae6d64153faa8b,foundation for operational forecasting,Foundation For Operational Forecasting,v0,random,1,8_slots,not_a_company,,,tuning
+bc53d144a9132a24,pakistan first manned space mission,Pakistan First Manned Space Mission,v0,random,1,8_slots,not_a_company,,,tuning
+49d5f902559ad33d,laura fergusson,Laura Fergusson,v0,random,1,8_slots,not_a_company,,,tuning
+87d9a45b3389372f,university of oxford,University Of Oxford,v0,random,13,8_slots,not_a_company,,,tuning
+24f3f6448a78c5c4,smithsonian,Smithsonian,v0,random,2,8_slots,not_a_company,,,tuning
+d3012bf2d1e7ff64,assembly elections,Assembly Elections,v0,random,1,8_slots,not_a_company,,generic,tuning
+0bcbfd9616c8a4a8,weaverham rangers rugby league club,Weaverham Rangers Rugby League Club,v0,random,2,8_slots,not_a_company,,,tuning
+f9dfab0fed140b5d,olaf college,Olaf College,v0,random,20,8_slots,not_a_company,,truncated,tuning
+2d1a8c5fd0f50999,zonal enforcement team in asaba,Zonal Enforcement Team In Asaba,v0,random,1,8_slots,not_a_company,,,tuning
+4dd36260fdc31900,us trade representative office,Us Trade Representative Office,v0,random,5,8_slots,not_a_company,,,tuning
+802a1112ad9f3d6b,patrick leahy burlington international airport leahy,Patrick Leahy Burlington International Airport Leahy,v0,random,1,8_slots,not_a_company,,,tuning
+587d392b6c7680ec,sony,Sony,v0,random,9,8_slots,company_in_universe,313838,,tuning
+963923dc4e968761,getaway negril hotel,Getaway Negril Hotel,v0,random,1,8_slots,company_not_in_universe,,,tuning
+b58af625b4c42db3,waaree energies,Waaree Energies,v0,random,1,8_slots,company_not_in_universe,,,tuning
+f570c63a56877095,people coalition on food sovereignty on infopages,People Coalition On Food Sovereignty On Infopages,v0,random,1,8_slots,not_a_company,,parsing_error,tuning
+062279cc9723015c,vascon engineers,Vascon Engineers,v0,random,1,8_slots,company_not_in_universe,,,tuning
+dd3c90a9ff35318b,shaare zedek medical center,Shaare Zedek Medical Center,v0,random,1,8_slots,not_a_company,,,tuning
+fc014976c6833bfd,argentine township police department,Argentine Township Police Department,v0,random,1,8_slots,not_a_company,,,tuning
+23d234080938dcc6,albany times union hearst newspapers getty,Albany Times Union Hearst Newspapers Getty,v0,random,1,8_slots,not_a_company,,parsing_error,tuning
+51327c8e592b0511,origin sciences,Origin Sciences,v0,random,1,8_slots,company_not_in_universe,,,tuning
+4071cde8b30c06f1,first friends church,First Friends Church,v0,random,1,8_slots,not_a_company,,,tuning
+322eadb06029f039,porlock information centre,porlock information centre,v0,random,1,8_slots,not_a_company,,,tuning
+2881273f79ce1838,scandesor development,Scandesor Development,v0,random,1,8_slots,company_not_in_universe,,,tuning
+595c245f172caeda,portfolio committee on budget,Portfolio Committee On Budget,v0,random,1,8_slots,not_a_company,,truncated,tuning
+757cf4a01dc5f1f9,national park service,National Park Service,v0,random,5,8_slots,not_a_company,,,tuning
+ba5f62b0a52983a7,congress on,Congress On,v0,random,4,8_slots,not_a_company,,parsing_error,tuning
+3a49c05668c1bf91,oxford crown court on,Oxford Crown Court On,v0,random,2,8_slots,not_a_company,,parsing_error,tuning
+4b62885da048fc07,bennett jones,Bennett Jones,v0,random,4,8_slots,company_not_in_universe,,,tuning
+c3762130ef931c5c,eco atlantic oil gas ltd,Eco Atlantic Oil Gas Ltd,v0,random,2,8_slots,company_not_in_universe,,,tuning
+5dedda2a24cb8cc0,federalist society,Federalist Society,v0,random,1,8_slots,not_a_company,,,tuning
+79887d46ed37ffb7,kempegowda international airport,Kempegowda International Airport,v0,random,3,8_slots,not_a_company,,,tuning
+69f121230b69a7ce,public health,Public Health,v0,random,1,8_slots,not_a_company,,,tuning
+d40c3e3e502bc669,gross development value,Gross Development Value,v0,random,1,8_slots,not_a_company,,generic,tuning
+934a3461e03156b4,sundaram clayton ltd,Sundaram-Clayton Ltd,v0,random,1,8_slots,company_not_in_universe,,,tuning
+3429c6c0fa054d4d,economic affairs,Economic Affairs,v0,random,2,8_slots,not_a_company,,truncated,tuning
+ec7bab850e65bcd5,immanuel lutheran church,Immanuel Lutheran Church,v0,random,1,8_slots,not_a_company,,,tuning
+42e04072442a275c,impact family services,Impact Family Services,v0,random,1,8_slots,not_a_company,,,tuning
+b0751abf5d45c061,revis homes,Revis Homes,v0,random,1,8_slots,company_not_in_universe,,,tuning
+5dd42b2080d3bc76,eurowings,Eurowings,v0,random,4,8_slots,company_in_universe,1049724,subsidiary+otc,tuning
+5897f6b5e5435593,society of st,Society Of St,v0,random,1,8_slots,not_a_company,,truncated,tuning
+8c97c12d4c4f1b57,nigeria national housing fund,Nigeria National Housing Fund,v0,random,1,8_slots,not_a_company,,,tuning
+bdc1aaaa23fe266f,switzerland department,Switzerland Department,v0,random,1,8_slots,not_a_company,,truncated,tuning
+1762c1c64e29035e,group effort category,Group Effort Category,v0,random,1,8_slots,not_a_company,,parsing_error,tuning
+9e45e9932662c845,agropur,Agropur,v0,random,2,8_slots,company_not_in_universe,,,tuning
+aada5ae8aefd41b1,trinamool congress tmc mp kirti azad on,Trinamool Congress Tmc Mp Kirti Azad On,v0,random,1,8_slots,not_a_company,,parsing_error,tuning
+4d1f8d5c56285f73,southeast asia finance companies outlook,Southeast Asia Finance Companies Outlook,v0,random,2,8_slots,not_a_company,,,tuning
+4ec207875891c767,green ideas technology,Green Ideas Technology,v0,random,1,8_slots,company_not_in_universe,,,tuning
+9a401d782d95b4a1,people power party,People Power Party,v0,random,1,8_slots,not_a_company,,,tuning
+82af465ba6b03bc3,organisation k c venugopal,Organisation K C Venugopal,v0,random,2,8_slots,not_a_company,,parsing_error,tuning
+b4c74f436846ab33,scottish borders housing association,Scottish Borders Housing Association,v0,random,1,8_slots,not_a_company,,,tuning
+434836b73eae6b24,kindergarten school,Kindergarten School,v0,random,1,8_slots,not_a_company,,,tuning
+e3f9b7d088386b8f,international arena,International Arena,v0,random,1,8_slots,not_a_company,,truncated,tuning
+4bb68c4ca6897937,litchfield community center,Litchfield Community Center,v0,random,1,8_slots,not_a_company,,,tuning
+bf6198161a1315d9,central board of trustees,Central Board Of Trustees,v0,random,1,8_slots,not_a_company,,,tuning
+526d193b59cd0075,rowland foulkes family funeral services,Rowland Foulkes Family Funeral Services,v0,random,1,8_slots,company_not_in_universe,,,tuning
+b260d48b5478ca1a,korea institute for international economic,Korea Institute For International Economic,v0,random,1,8_slots,not_a_company,,truncated,tuning
+c5c1f4158f75ad08,club of powell,Club Of Powell,v0,random,1,8_slots,not_a_company,,truncated,tuning
+1e2c805ed647b7b1,diocese of rochester,Diocese Of Rochester,v0,random,1,8_slots,not_a_company,,,tuning
+673fbd2514de7a8b,its drafting committee,Its Drafting Committee,v0,random,1,8_slots,not_a_company,,,tuning
+d101ece6d7a7ab82,key chamber orchestra,Key Chamber Orchestra,v0,random,1,8_slots,not_a_company,,truncated,tuning
+2e14e964e3f06293,custom designs,Custom Designs,v0,random,1,8_slots,company_not_in_universe,,truncated,tuning
+ae8b519baaab5b30,nigerian police,Nigerian Police,v0,random,1,8_slots,not_a_company,,,tuning
+4aeb741d9d603e11,kenyon college,Kenyon College,v0,random,20,8_slots,not_a_company,,,tuning
+9ec705ba1a805534,art center nabi,Art Center Nabi,v0,random,1,8_slots,not_a_company,,,tuning
+505329a485e18d41,ohio governors office,Ohio Governors Office,v0,random,1,8_slots,not_a_company,,,tuning
+8d60cbe06fcf5f4c,mai linh group,mai linh group,v0,random,1,8_slots,company_not_in_universe,,,tuning
+cbe32f63d537791e,wheaton police department,Wheaton Police Department,v0,random,1,8_slots,not_a_company,,,tuning
+6af6ec46e0b12517,senior center,Senior Center,v0,random,1,8_slots,not_a_company,,,tuning
+a7803ce64c07a75a,pierrepont schoolhouse museum,Pierrepont Schoolhouse Museum,v0,random,1,8_slots,not_a_company,,,tuning
+6a4da30d4fd94292,customs union,Customs Union,v0,random,1,8_slots,not_a_company,,,tuning
+0da909b4402f8657,fujitsu limited,Fujitsu Limited,v0,random,1,8_slots,company_not_in_universe,,,tuning
+78212d4e1d21014a,mayo abbey community,Mayo Abbey Community,v0,random,1,8_slots,not_a_company,,,tuning
+c3161ab392ee91c6,baltic energy market interconnection plan,Baltic Energy Market Interconnection Plan,v0,random,1,8_slots,not_a_company,,,tuning
+a79a957a48bf84cd,centre party,Centre Party,v0,random,1,8_slots,not_a_company,,,tuning
+dd6b022ce3a12f56,centers for disease,Centers For Disease,v0,random,1,8_slots,not_a_company,,truncated,tuning
+565cbf3a40f0e99f,national cancer institute cancer information service,National Cancer Institute Cancer Information Service,v0,random,1,8_slots,not_a_company,,,tuning
+b1f773233ed45a82,quantum institute,Quantum Institute,v0,random,1,8_slots,not_a_company,,generic,tuning
+0430019806a980a8,international standards on auditing,International Standards On Auditing,v0,random,1,8_slots,not_a_company,,,tuning
+8a595dcf26cccd4d,wright state university,Wright State University,v0,random,1,8_slots,not_a_company,,,tuning
+f75a24ac24bfd1cf,rembrandt holdings,Rembrandt Holdings,v0,random,9,8_slots,company_not_in_universe,,,tuning
+9ffc21de60b360ff,university of edinburgh,University Of Edinburgh,v0,random,4,8_slots,not_a_company,,,tuning
+18d15c3fdc906807,sidmouth international jazz,sidmouth international jazz,v0,random,1,8_slots,not_a_company,,truncated,tuning
+43a66c84dd8c84e8,national center,National Center,v0,random,2,8_slots,not_a_company,,truncated,tuning
+0e68900e25744470,cotswold district council,Cotswold District Council,v0,random,1,8_slots,not_a_company,,,tuning
+4d6b9f55c0b6b0d2,national weather service,National Weather Service,v0,random,7,8_slots,not_a_company,,,tuning
+0051176fe0bcca2f,vistra corp,Vistra Corp,v1_draw2,alias_equal,37,30_days,company_in_universe,1692819,,held_out
+01811875eb6f8869,caris life sciences,Caris Life Sciences,v1_draw2,alias_equal,21,30_days,company_in_universe,2019410,,held_out
+05b68a4852e2343b,casella waste systems,Casella Waste Systems,v1_draw2,alias_equal,28,30_days,company_in_universe,911177,,held_out
+0616a267820d2c78,gartner,Gartner,v1_draw2,alias_equal,1417,30_days,company_in_universe,749251,,held_out
+07863e7a6a2154ba,mastercard,Mastercard,v1_draw2,alias_equal,2167,30_days,company_in_universe,1141391,,held_out
+0a2cf0dd7ef59bbb,docusign inc,Docusign Inc,v1_draw2,alias_equal,13,30_days,company_in_universe,1261333,,held_out
+0ba68854765000df,astrazeneca,Astrazeneca,v1_draw2,alias_equal,784,30_days,company_in_universe,901832,,held_out
+0c44be9f7948957d,motorola,Motorola,v1_draw2,alias_equal,712,30_days,ambiguous,68505,,held_out
+0c46b08b7289f89b,forest lake area school district,Forest Lake Area School District,v1_draw2,random,2,30_days,not_a_company,,,held_out
+0c5409da22eed028,compass gold corporation,Compass Gold Corporation,v1_draw2,alias_equal,1,30_days,company_in_universe,1557440,otc,held_out
+0d02784fa6ffdf1b,country music association,Country Music Association,v1_draw2,high_volume,4022,30_days,not_a_company,,,held_out
+0e5d38334246c39c,holloway cultured books literacy foundation,Holloway Cultured Books Literacy Foundation,v1_draw2,random,1,30_days,not_a_company,,parsing_error,held_out
+0f187e5571184ecd,triumph gold corp,Triumph Gold Corp,v1_draw2,alias_equal,3,30_days,company_in_universe,1387473,otc,held_out
+0f9bf07f8abc3aab,elanco animal health incorporated,Elanco Animal Health Incorporated,v1_draw2,alias_equal,19,30_days,company_in_universe,1739104,,held_out
+0fce0578bc79a21f,solv energy,Solv Energy,v1_draw2,alias_equal,3,30_days,company_in_universe,2065636,,held_out
+10e127ab141a1ec8,wipro ltd,Wipro Ltd,v1_draw2,alias_equal,10,30_days,company_in_universe,1123799,,held_out
+11205ee674231d1a,mapungubwe national park,mapungubwe national park,v1_draw2,random,1,30_days,not_a_company,,,held_out
+1239f5232778376a,kestrel initial technology demonstrator,Kestrel Initial Technology Demonstrator,v1_draw2,random,1,30_days,not_a_company,,,held_out
+12c762a5646c61d9,prudential,Prudential,v1_draw2,alias_equal,202,30_days,ambiguous,1116578,,held_out
+140611b9ff9e8b7e,major league baseball,Major League Baseball,v1_draw2,high_volume,4255,30_days,not_a_company,,,held_out
+168f7e1e1b59ce08,culver,Culver,v1_draw2,short_name,326,30_days,not_a_company,,,held_out
+16f6634e1d0e9c4a,sea limited,Sea Limited,v1_draw2,alias_equal,14,30_days,company_in_universe,1703399,,held_out
+176b97317fa59c4c,renfe,Renfe,v1_draw2,short_name,2179,30_days,company_not_in_universe,,,held_out
+190b9763d1bc1b38,regency centers corporation,Regency Centers Corporation,v1_draw2,alias_equal,8,30_days,company_in_universe,910606,,held_out
+1a8c93cdfaa2ce6b,angel studios inc,angel studios inc,v1_draw2,alias_equal,2,30_days,company_in_universe,1865200,,held_out
+1b60654a32afe69e,robin energy,Robin Energy,v1_draw2,alias_equal,5,30_days,company_in_universe,2039060,,held_out
+1c087ac721701bca,anterix inc,Anterix Inc,v1_draw2,alias_equal,3,30_days,company_in_universe,1304492,,held_out
+1ccd575dcd6d8f48,israel leahy vetting forum,Israel Leahy Vetting Forum,v1_draw2,random,5,30_days,not_a_company,,,held_out
+1ecfde73a581d448,cxapp inc,Cxapp Inc,v1_draw2,alias_equal,32,30_days,company_in_universe,1820875,,held_out
+1f35312258d5ef6f,vought,Vought,v1_draw2,short_name,256,30_days,not_a_company,,,held_out
+20679b57fd3e24f8,posco,Posco,v1_draw2,alias_equal,106,30_days,company_in_universe,889132,,held_out
+2182a02493e32a2b,dollar general,Dollar General,v1_draw2,alias_equal,148,30_days,company_in_universe,29534,,held_out
+220b09fda2bd92f9,newmont mining,Newmont Mining,v1_draw2,alias_equal,14,30_days,company_in_universe,1164727,,held_out
+224c43700d79812b,childcare ltd,Childcare Ltd,v1_draw2,random,1,30_days,company_not_in_universe,,truncated,held_out
+22b0f9a532a118aa,f m bank corp,F M Bank Corp,v1_draw2,alias_equal,11,30_days,company_in_universe,740806,,held_out
+22ffba7a86ea9919,costco,Costco,v1_draw2,short_name,3664,30_days,company_in_universe,909832,,held_out
+23e957fbeb1a415b,democratic party,Democratic Party,v1_draw2,high_volume,18607,30_days,not_a_company,,,held_out
+242870a148442709,stern,Stern,v1_draw2,short_name,338,30_days,not_a_company,,,held_out
+27df9ed9a477af0f,bmw,Bmw,v1_draw2,high_volume,3938,30_days,company_not_in_universe,,,held_out
+292cb926b7b05748,international monetary fund,International Monetary Fund,v1_draw2,high_volume,4584,30_days,not_a_company,,,held_out
+29c5f443c859ca6a,nano dimension ltd,Nano Dimension Ltd,v1_draw2,alias_equal,10,30_days,company_in_universe,1643303,,held_out
+2c9ab3abecb51d29,vision marine technologies inc,Vision Marine Technologies Inc,v1_draw2,alias_equal,1,30_days,company_in_universe,1813783,,held_out
+2d924588f23dce1b,billiontoone inc,billiontoone inc,v1_draw2,alias_equal,2,30_days,company_in_universe,2070849,,held_out
+2e4ad53f470aeb6f,miele,Miele,v1_draw2,short_name,185,30_days,company_not_in_universe,,,held_out
+2eed322d6f11368f,stelco,Stelco,v1_draw2,short_name,336,30_days,company_in_universe,764065,subsidiary,held_out
+2f0c0d185717a15d,flexible exchange options,Flexible Exchange Options,v1_draw2,random,1,30_days,not_a_company,,generic,held_out
+2f35a149c59d4b7e,international criminal court,International Criminal Court,v1_draw2,high_volume,4437,30_days,not_a_company,,,held_out
+301f6542ef6a9978,gildan activewear inc,Gildan Activewear Inc,v1_draw2,alias_equal,268,30_days,company_in_universe,1061894,,held_out
+323f7e985454c97a,pinnacle food group,Pinnacle Food Group,v1_draw2,alias_equal,8,30_days,company_in_universe,2032755,,held_out
+32eb1046fc50198d,episcopal diocese of pennsylvania,Episcopal Diocese Of Pennsylvania,v1_draw2,random,1,30_days,not_a_company,,,held_out
+337b8d2c1e132acd,toyota,Toyota,v1_draw2,high_volume,4711,30_days,company_in_universe,1094517,,held_out
+345a10afdc32e5bd,warner bros,Warner Bros,v1_draw2,high_volume,8664,30_days,company_in_universe,2041610,subsidiary+truncated,held_out
+3631a0ce39d59abc,european political community,European Political Community,v1_draw2,high_volume,4315,30_days,not_a_company,,,held_out
+386c6fbf8701b4d9,stock yards bancorp,Stock Yards Bancorp,v1_draw2,alias_equal,2,30_days,company_in_universe,835324,,held_out
+387a0eec2a30a45f,rithm property trust,Rithm Property Trust,v1_draw2,alias_equal,1,30_days,company_in_universe,1614806,,held_out
+38a85dc0c3084c1c,brinker international inc,brinker international inc,v1_draw2,alias_equal,2,30_days,company_in_universe,703351,,held_out
+39cfa53b03a72e1e,lasertec corporation,Lasertec Corporation,v1_draw2,alias_equal,3,30_days,company_in_universe,1822989,otc,held_out
+3bcf6cdafe2ba4b8,college in kew,College In Kew,v1_draw2,random,3,30_days,not_a_company,,parsing_error,held_out
+3ee49785593999ce,fedex,Fedex,v1_draw2,short_name,1928,30_days,company_in_universe,1048911,,held_out
+3f9821c5e08d51ab,qfin holdings,Qfin Holdings,v1_draw2,alias_equal,10,30_days,company_in_universe,1741530,,held_out
+4087b2e15e1274ef,eaton corp,Eaton Corp,v1_draw2,alias_equal,15,30_days,company_in_universe,1551182,,held_out
+40d289c44c7aa4d9,blackstone group,Blackstone Group,v1_draw2,alias_equal,13,30_days,company_in_universe,1393818,,held_out
+42684357ff2d106a,booz allen hamilton holding corp,Booz Allen Hamilton Holding Corp,v1_draw2,alias_equal,2,30_days,company_in_universe,1443646,,held_out
+426c8343bd42d37f,college football playoff,College Football Playoff,v1_draw2,high_volume,4394,30_days,not_a_company,,,held_out
+4395ca378dd9ea08,micron technology,Micron Technology,v1_draw2,alias_equal,2189,30_days,company_in_universe,723125,,held_out
+44497a0b3b7a2768,veolia,Veolia,v1_draw2,short_name,175,30_days,company_not_in_universe,,,held_out
+46c2ba3e3af1bb9b,interamerican commission on human rights,Interamerican Commission On Human Rights,v1_draw2,random,1,30_days,not_a_company,,,held_out
+46f2aa5a09454d2f,intuitive machines company,Intuitive Machines Company,v1_draw2,alias_equal,1,30_days,company_in_universe,1844452,,held_out
+48272715346d6e3b,amgen,Amgen,v1_draw2,short_name,494,30_days,company_in_universe,318154,,held_out
+4ac6b1d4ae2027e9,maersk,Maersk,v1_draw2,short_name,344,30_days,company_not_in_universe,,,held_out
+4c9ced2dbb449bee,cardinal infrastructure group inc,Cardinal Infrastructure Group Inc,v1_draw2,alias_equal,24,30_days,company_in_universe,2079999,,held_out
+51059398d4faf42d,fort technology inc,Fort Technology Inc,v1_draw2,alias_equal,10,30_days,company_in_universe,2092967,,held_out
+5265836ba980de29,ford motor co,Ford Motor Co,v1_draw2,alias_equal,257,30_days,company_in_universe,37996,,held_out
+5380c0e70614c30e,forgent power solutions,Forgent Power Solutions,v1_draw2,alias_equal,46,30_days,company_in_universe,2080126,,held_out
+5528a266f145e52b,wipro,Wipro,v1_draw2,short_name,411,30_days,company_in_universe,1123799,,held_out
+5654179bcb95d30b,moody,Moody,v1_draw2,short_name,2549,30_days,ambiguous,1059556,truncated,held_out
+58b84b4802d9abeb,saba capital income opportunities fund,Saba Capital Income Opportunities Fund,v1_draw2,alias_equal,11,30_days,company_in_universe,826020,,held_out
+5caddc4c49deec8e,olympics,Olympics,v1_draw2,high_volume,4648,30_days,not_a_company,,,held_out
+5d5508663d10b42e,intel corp,Intel Corp,v1_draw2,alias_equal,105,30_days,company_in_universe,50863,,held_out
+5d7638d4b74cf48b,world health organization,World Health Organization,v1_draw2,high_volume,5816,30_days,not_a_company,,,held_out
+617f512bcb87a16c,nvidia corp,Nvidia Corp,v1_draw2,alias_equal,938,30_days,company_in_universe,1045810,,held_out
+6307f57f7cffa10c,xcel energy inc,Xcel Energy Inc,v1_draw2,alias_equal,25,30_days,company_in_universe,72903,,held_out
+6729e8f1f52fb899,ziff davis,Ziff Davis,v1_draw2,alias_equal,105,30_days,company_in_universe,1084048,,held_out
+67eb98c1d01a5aac,dawes,Dawes,v1_draw2,short_name,372,30_days,not_a_company,,,held_out
+69b0fd8d99b107a8,currys,Currys,v1_draw2,short_name,802,30_days,company_not_in_universe,,,held_out
+6b4af3c2c8567e7d,trump administration,Trump Administration,v1_draw2,high_volume,4031,30_days,not_a_company,,,held_out
+6d61bf18d13a9ff8,richardson electronics ltd,Richardson Electronics Ltd,v1_draw2,alias_equal,1,30_days,company_in_universe,355948,,held_out
+6d6f40958ad1a369,public service enterprise group inc,Public Service Enterprise Group Inc,v1_draw2,alias_equal,10,30_days,company_in_universe,788784,,held_out
+6dcecf3accb8a7be,inmed pharmaceuticals inc,Inmed Pharmaceuticals Inc,v1_draw2,alias_equal,12,30_days,company_in_universe,1728328,,held_out
+6e5edf4bda9de818,diageo,Diageo,v1_draw2,short_name,375,30_days,company_in_universe,835403,,held_out
+6e69330db1d2f9ae,genco shipping trading ltd,Genco Shipping Trading Ltd,v1_draw2,alias_equal,2,30_days,company_in_universe,1326200,,held_out
+6e7135f38129bf4b,nouveau monde graphite inc,Nouveau Monde Graphite Inc,v1_draw2,alias_equal,13,30_days,company_in_universe,1649752,,held_out
+6ef835348e58873a,postmedia network inc,Postmedia Network Inc,v1_draw2,high_volume,4127,30_days,company_not_in_universe,,,held_out
+701622b799ff9dbb,swisscom,Swisscom,v1_draw2,alias_equal,35,30_days,company_in_universe,1069336,otc,held_out
+7105a46cb4c2810f,goldman sachs,Goldman Sachs,v1_draw2,high_volume,4482,30_days,company_in_universe,886982,,held_out
+7141f56b4de7e09e,farabi university,Farabi University,v1_draw2,random,1,30_days,not_a_company,,truncated,held_out
+72c15cf71bdde66b,talbot,Talbot,v1_draw2,short_name,394,30_days,not_a_company,,,held_out
+73af47979151712f,gibson county sheriff office,Gibson County Sheriff Office,v1_draw2,random,5,30_days,not_a_company,,,held_out
+745c87c7dfe3453a,labour party,Labour Party,v1_draw2,high_volume,5240,30_days,not_a_company,,,held_out
+753db0bbefeb957f,hagerty driver club,Hagerty Driver Club,v1_draw2,random,2,30_days,company_in_universe,1840776,brand,held_out
+76e47e9f8cc002ac,european council,European Council,v1_draw2,high_volume,4195,30_days,not_a_company,,,held_out
+7b81e21314b7605e,us senate,Us Senate,v1_draw2,high_volume,5200,30_days,not_a_company,,,held_out
+7cd45bce59229999,publix,Publix,v1_draw2,short_name,520,30_days,company_not_in_universe,,,held_out
+7d09f0b534be1e2e,first canadian graphite inc,First Canadian Graphite Inc,v1_draw2,alias_equal,41,30_days,company_in_universe,1715272,otc,held_out
+7e188c1a672cca6c,warner music group,Warner Music Group,v1_draw2,alias_equal,114,30_days,company_in_universe,1319161,,held_out
+80fd50164a4bf8fd,graviton ventures,Graviton Ventures,v1_draw2,random,1,30_days,company_not_in_universe,,,held_out
+8417659f46b5b43b,honda,Honda,v1_draw2,short_name,3325,30_days,company_in_universe,715153,,held_out
+857c94689f6ba59b,federal reserve,Federal Reserve,v1_draw2,high_volume,14596,30_days,not_a_company,,,held_out
+85ddf310e1da972e,largo resources ltd,Largo Resources Ltd,v1_draw2,alias_equal,2,30_days,company_in_universe,1400438,,held_out
+881a749d796c3cf9,vanda pharmaceuticals,Vanda Pharmaceuticals,v1_draw2,alias_equal,14,30_days,company_in_universe,1347178,,held_out
+89a18c929b6f4689,colman,Colman,v1_draw2,short_name,597,30_days,ambiguous,217410,truncated,held_out
+8a1718ee736f769f,pixar,Pixar,v1_draw2,short_name,902,30_days,company_in_universe,1744489,subsidiary,held_out
+8b04431cfc11e73a,republican party,Republican Party,v1_draw2,high_volume,17725,30_days,not_a_company,,,held_out
+8e79d14173227bca,oman ministry of agriculture,Oman Ministry Of Agriculture,v1_draw2,random,1,30_days,not_a_company,,,held_out
+916a98f0fa2a39af,ibm,Ibm,v1_draw2,short_name,2652,30_days,company_in_universe,51143,,held_out
+92061fb47da44a5a,pfizer inc,Pfizer Inc,v1_draw2,alias_equal,119,30_days,company_in_universe,78003,,held_out
+9593c9dc9801f00c,google inc,Google Inc,v1_draw2,alias_equal,117,30_days,company_in_universe,1652044,subsidiary,held_out
+969bd8e1e65e5988,quantum inc,Quantum Inc,v1_draw2,alias_equal,171,30_days,company_in_universe,1907982,truncated,held_out
+96d8f76464264f0a,newsmax inc,Newsmax Inc,v1_draw2,alias_equal,23,30_days,company_in_universe,2026478,,held_out
+984281d76df7b60f,ecuador electoral council,Ecuador Electoral Council,v1_draw2,random,1,30_days,not_a_company,,,held_out
+98fb521bab2a4bfc,department of homeland security,Department Of Homeland Security,v1_draw2,high_volume,9478,30_days,not_a_company,,,held_out
+99c2ee6f7cf2bbd9,ozop energy solutions,Ozop Energy Solutions,v1_draw2,alias_equal,2,30_days,company_in_universe,1679817,otc,held_out
+99f0f573902ea0af,honeywell aerospace,Honeywell Aerospace,v1_draw2,alias_equal,185,30_days,company_in_universe,2089271,,held_out
+9a6719feb2bd39db,prologis,Prologis,v1_draw2,alias_equal,152,30_days,company_in_universe,1045609,,held_out
+9b51eb20d1670b5c,motorola solutions,Motorola Solutions,v1_draw2,alias_equal,173,30_days,company_in_universe,68505,,held_out
+9bdcb2b19f20f3d8,bae systems inc,Bae Systems Inc,v1_draw2,alias_equal,1,30_days,company_in_universe,895564,subsidiary+otc,held_out
+9ca4196090836a49,india fund,India Fund,v1_draw2,alias_equal,11,30_days,ambiguous,917100,,held_out
+9d5c39d217dc192f,ryder,Ryder,v1_draw2,short_name,757,30_days,ambiguous,85961,,held_out
+9db78258c832cd18,constellation energy,Constellation Energy,v1_draw2,alias_equal,364,30_days,company_in_universe,1868275,,held_out
+9de685549f7c693c,alset ehome international inc,Alset Ehome International Inc,v1_draw2,alias_equal,3,30_days,company_in_universe,1750106,,held_out
+9e692ad1e94307fe,cheesecake factory,Cheesecake Factory,v1_draw2,alias_equal,1326,30_days,company_in_universe,887596,,held_out
+a3902d0a396a941a,student evaluation division on,Student Evaluation Division On,v1_draw2,random,1,30_days,not_a_company,,parsing_error,held_out
+a48b24194fcb7bc8,progressives congress,Progressives Congress,v1_draw2,high_volume,4152,30_days,not_a_company,,truncated,held_out
+a5a3e3c350c11b9e,korea in group,Korea In Group,v1_draw2,random,1,30_days,not_a_company,,parsing_error,held_out
+a638e70ffa28c67e,geico,Geico,v1_draw2,short_name,345,30_days,company_in_universe,1067983,subsidiary,held_out
+a70a16a8bc2d53c9,kline,Kline,v1_draw2,short_name,222,30_days,not_a_company,,,held_out
+a7a4ded2d5035adb,yahoo,Yahoo,v1_draw2,high_volume,4349,30_days,company_not_in_universe,,,held_out
+a8e7f376739e311c,entergy,Entergy,v1_draw2,alias_equal,181,30_days,company_in_universe,65984,,held_out
+a94449847a08de9c,box ltd,Box Ltd,v1_draw2,alias_equal,3,30_days,company_not_in_universe,,truncated,held_out
+a9fa2ce73dbe0fbf,human services,Human Services,v1_draw2,high_volume,7759,30_days,not_a_company,,truncated,held_out
+ac17cb39c67da50d,coreweave inc,Coreweave Inc,v1_draw2,alias_equal,109,30_days,company_in_universe,1769628,,held_out
+acf67169c847024c,navy velvet ruched midi dress,Navy Velvet Ruched Midi Dress,v1_draw2,random,1,30_days,not_a_company,,generic,held_out
+adf308d1872b4dae,emmis acquisition corp,Emmis Acquisition Corp,v1_draw2,alias_equal,1,30_days,company_in_universe,2075816,,held_out
+ae8b47d4ac69008f,ibotta inc,Ibotta Inc,v1_draw2,alias_equal,1,30_days,company_in_universe,1538379,,held_out
+af2bf4c93e911379,arby,Arby,v1_draw2,short_name,178,30_days,company_not_in_universe,,truncated,held_out
+b043864b7ffb308f,dupont,Dupont,v1_draw2,short_name,569,30_days,ambiguous,1666700,,held_out
+b060c807bbc8e02b,ruanyun edai technology inc,Ruanyun Edai Technology Inc,v1_draw2,alias_equal,2,30_days,company_in_universe,1873454,,held_out
+b10be8738453e2ce,newegg,Newegg,v1_draw2,short_name,196,30_days,company_in_universe,1474627,,held_out
+b2c1a9207b22a06d,police scotland,Police Scotland,v1_draw2,high_volume,5762,30_days,not_a_company,,,held_out
+b57083c07162de08,failing truth social company devin nunes,Failing Truth Social Company Devin Nunes,v1_draw2,random,1,30_days,not_a_company,,parsing_error,held_out
+b5bced848634723f,buick,Buick,v1_draw2,short_name,219,30_days,company_in_universe,1467858,brand,held_out
+b66b3fc77f4a9c9e,hardee,Hardee,v1_draw2,short_name,242,30_days,not_a_company,,truncated,held_out
+b922b7e0ba4cfdb9,tesco,Tesco,v1_draw2,high_volume,4112,30_days,company_not_in_universe,,,held_out
+ba28c9cb642d693d,campbell soup company,Campbell Soup Company,v1_draw2,alias_equal,17,30_days,company_in_universe,16732,,held_out
+ba9d19e7d8f02a7d,xerox,Xerox,v1_draw2,short_name,160,30_days,company_in_universe,1770450,,held_out
+bcc679f039f9ea98,stem inc,stem inc,v1_draw2,alias_equal,2,30_days,company_in_universe,1758766,,held_out
+c078f39addf36bb8,victorian parliament darren cheeseman,Victorian Parliament Darren Cheeseman,v1_draw2,random,1,30_days,not_a_company,,parsing_error,held_out
+c0cf9d1b60f68839,m t bank,M T Bank,v1_draw2,alias_equal,103,30_days,company_in_universe,36270,,held_out
+c0e687a2d1fc85ee,capcom,Capcom,v1_draw2,short_name,551,30_days,company_not_in_universe,,,held_out
+c246825623471a2b,epicquest education group international inc,Epicquest Education Group International Inc,v1_draw2,alias_equal,2,30_days,company_in_universe,1781397,,held_out
+c2559a5389b7d65c,telus,Telus,v1_draw2,short_name,610,30_days,company_in_universe,868675,,held_out
+c3279b376799b128,jair,Jair,v1_draw2,short_name,172,30_days,not_a_company,,,held_out
+c3fe55eedfb69639,strategic program overview,Strategic Program Overview,v1_draw2,random,3,30_days,not_a_company,,generic,held_out
+c4cf94e75b6067e8,claire,Claire,v1_draw2,short_name,2939,30_days,not_a_company,,,held_out
+c7d1523bad42d478,franklin templeton,Franklin Templeton,v1_draw2,alias_equal,278,30_days,company_in_universe,38777,,held_out
+c83d31e3f755e97a,james madison university school of art,James Madison University School Of Art,v1_draw2,random,1,30_days,not_a_company,,,held_out
+cc2dc5019a58134b,progress software corporation,Progress Software Corporation,v1_draw2,alias_equal,12,30_days,company_in_universe,876167,,held_out
+cd22811fc3c2af7a,versant media group,Versant Media Group,v1_draw2,alias_equal,7,30_days,company_in_universe,2067876,,held_out
+cf32e3cff2737e48,stealthgas inc,Stealthgas Inc,v1_draw2,alias_equal,1,30_days,company_in_universe,1328919,,held_out
+d07b75ef13e87d8a,pagaya technologies ltd,Pagaya Technologies Ltd,v1_draw2,alias_equal,5,30_days,company_in_universe,1883085,,held_out
+d1e383bb3dae39f9,jefferies financial group,Jefferies Financial Group,v1_draw2,alias_equal,1184,30_days,company_in_universe,96223,,held_out
+d2906944de4b6acc,synaptics,Synaptics,v1_draw2,alias_equal,25,30_days,company_in_universe,817720,,held_out
+d4083b70096db76e,peoples financial services corp,Peoples Financial Services Corp,v1_draw2,alias_equal,5,30_days,company_in_universe,1056943,,held_out
+d6d16e4e8a95637f,kestrel group,Kestrel Group,v1_draw2,alias_equal,1,30_days,company_in_universe,2055116,,held_out
+d6db21ddecbbd0ee,united airlines,United Airlines,v1_draw2,high_volume,7539,30_days,company_in_universe,100517,,held_out
+db1f487d57ddf44e,interfor company profile,Interfor Company Profile,v1_draw2,random,1,30_days,company_not_in_universe,,,held_out
+dca89f6476d6c25f,cisco systems,Cisco Systems,v1_draw2,alias_equal,276,30_days,company_in_universe,858877,,held_out
+df77857e062ed46b,elbit systems,Elbit Systems,v1_draw2,alias_equal,222,30_days,company_in_universe,1027664,,held_out
+e0af6a641dd571ec,blue ridge elementary school,Blue Ridge Elementary School,v1_draw2,random,2,30_days,not_a_company,,,held_out
+e30b6bb87ba17f4d,ai energy consumption throughout its entire lifecycle,Ai Energy Consumption Throughout Its Entire Lifecycle,v1_draw2,random,1,30_days,not_a_company,,generic,held_out
+e458c8c60f96906f,florida voices for health,Florida Voices For Health,v1_draw2,random,11,30_days,not_a_company,,,held_out
+e759968ca9278b8d,visa,Visa,v1_draw2,high_volume,5679,30_days,ambiguous,1403161,,held_out
+e78bdebae031095b,spacex,Spacex,v1_draw2,high_volume,16381,30_days,company_in_universe,1181412,,held_out
+e920b85e8582779a,catholic church,Catholic Church,v1_draw2,high_volume,4070,30_days,not_a_company,,,held_out
+ead3ffee6bc8abdf,alamy,Alamy,v1_draw2,short_name,504,30_days,company_not_in_universe,,,held_out
+ed3838d539b8449c,nobel school on mobbsbury way,Nobel School On Mobbsbury Way,v1_draw2,random,1,30_days,not_a_company,,parsing_error,held_out
+ee0ca20290ec4a3e,medtronic,Medtronic,v1_draw2,alias_equal,275,30_days,company_in_universe,1613103,,held_out
+ee8c2c8f40876ffd,defence team,Defence Team,v1_draw2,random,3,30_days,not_a_company,,generic,held_out
+ef485df3b42d2fbf,westpac banking corp,Westpac Banking Corp,v1_draw2,alias_equal,27,30_days,company_in_universe,719245,otc,held_out
+f19cb2e90d327cf8,cigna,Cigna,v1_draw2,short_name,316,30_days,company_in_universe,1739940,,held_out
+f20ad081dcb81cd9,jetblue airways,Jetblue Airways,v1_draw2,alias_equal,296,30_days,company_in_universe,1158463,,held_out
+f4a027b5216940ae,invesco,Invesco,v1_draw2,alias_equal,292,30_days,company_in_universe,914208,,held_out
+f7ec433b290254ea,lipton,Lipton,v1_draw2,short_name,657,30_days,company_not_in_universe,,truncated,held_out
+f7f9120faf1a31f9,thomson,Thomson,v1_draw2,alias_equal,370,30_days,not_a_company,,,held_out
+f9c7d114a67cce6f,intercontinental exchange inc,Intercontinental Exchange Inc,v1_draw2,alias_equal,10,30_days,company_in_universe,1571949,,held_out
+fb73478a8028d4f8,schlumberger,Schlumberger,v1_draw2,alias_equal,60,30_days,ambiguous,87347,,held_out
+fbe9707b76bc4b9e,american parts center california,American Parts Center California,v1_draw2,random,1,30_days,company_in_universe,1094517,subsidiary+truncated,held_out
+fc3021c3e715e03c,coca cola,Coca Cola,v1_draw2,alias_equal,139,30_days,company_in_universe,21344,,held_out
+fe42c44b6fbd8e6d,circa,Circa,v1_draw2,short_name,245,30_days,not_a_company,,generic,held_out
+fedb24c98f783a5d,nestle,Nestle,v1_draw2,short_name,563,30_days,company_not_in_universe,,,held_out
