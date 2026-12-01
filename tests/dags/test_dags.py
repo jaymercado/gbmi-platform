@@ -25,8 +25,10 @@ GDELT_DAGS = ("gdelt_ingest", "gdelt_silver_hourly", "gdelt_silver_daily")
 #: The three SEC DAGs of week 3, each with its one task which asks the SEC.
 SEC_DAGS = {"sec_filings": "filings", "sec_reference_daily": "reference", "sec_xbrl_facts": "facts"}
 TRACER = "tracer_gdelt_events"
-#: The mart build of week 3: the pin task, the dbt tasks of Cosmos and the record task.
+#: The mart build: the plan task, two dbt groups of Cosmos and the record task.
 MARTS = "marts_build"
+#: The runs of entity resolution (week 4 plan 3.3).
+ER = "er_resolve"
 GBMI_PYTHON = "/opt/venvs/gbmi/bin/python"
 DBT_MANIFEST = Path(__file__).resolve().parents[2] / "dbt" / "target" / "manifest.json"
 #: The tasks which commit to silver tables, for each DAG.
@@ -38,8 +40,11 @@ SILVER_WRITERS = {
     # The SEC tasks commit to the five SEC tables only, and no other job writes the five
     # tables: the tasks take the pool sec_api and not the pool silver_writer (D49).
     **{dag_id: set() for dag_id in SEC_DAGS},
-    # The mart build reads the pinned tables and writes to ClickHouse only.
-    MARTS: set(),
+    # The plan task of the mart build pins the lake tables: no silver build may commit between
+    # two pins of one run, so the task takes the pool of the writers (week 4 plan 3.3).
+    MARTS: {"plan"},
+    # The run of entity resolution commits to the decision table.
+    ER: {"resolve"},
 }
 #: The task after each task, for the scheduled DAGs.
 ORDER = {
@@ -91,6 +96,35 @@ def timetable_of(dag: Any) -> dict[str, Any]:
     }
 
 
+def timetables_of(dag: Any) -> list[dict[str, Any]]:
+    """The cron schedules of a DAG with several schedules in one timetable, in the given order."""
+    return [
+        {
+            "expression": part.expression,
+            "timezone": getattr(part.timezone, "name", str(part.timezone)),
+            "interval": part.interval,
+        }
+        for part in dag.timetable.timetables
+    ]
+
+
+def is_dbt(task_id: str) -> bool:
+    """True for a task of a Cosmos group."""
+    return task_id.split(".")[0] in ("dbt", "dbt_core", "dbt_news")
+
+
+def model_of(task_id: str) -> str:
+    """The model or the seed of a dbt task. A model with tests has the tasks <name>.run and
+    <name>.test; a model without tests has the one task <name>_run."""
+    parts = task_id.split(".")
+    if len(parts) == 3:
+        return parts[1]
+    for suffix in ("_run", "_seed", "_test"):
+        if parts[1].endswith(suffix):
+            return parts[1][: -len(suffix)]
+    return parts[1]
+
+
 def render(template: str, **context: Any) -> str:
     """Render a template as a task does: a name which the context lacks is an error."""
     environment = jinja2.Environment(undefined=jinja2.StrictUndefined, autoescape=True)
@@ -107,7 +141,8 @@ class DagFilesTest(unittest.TestCase):
 
     def test_every_dag_file_imports_without_an_error(self) -> None:
         self.assertEqual(self.bag.import_errors, {})
-        self.assertEqual(sorted(self.bag.dags), sorted([*GDELT_DAGS, *SEC_DAGS, TRACER, MARTS]))
+        # Nine DAGs since week 4.
+        self.assertEqual(sorted(self.bag.dags), sorted([*GDELT_DAGS, *SEC_DAGS, TRACER, MARTS, ER]))
 
     def test_the_import_starts_no_dbt_command(self) -> None:
         # Cosmos renders the dbt models from the prebuilt manifest (spike answer B3).
@@ -138,7 +173,7 @@ class DagFilesTest(unittest.TestCase):
     def test_each_python_task_runs_in_the_gbmi_environment(self) -> None:
         for dag_id, dag in self.bag.dags.items():
             for task in dag.tasks:
-                if task.task_id.startswith("dbt."):
+                if is_dbt(task.task_id):
                     continue  # dbt runs through Cosmos with the executable of the dbt environment
                 with self.subTest(dag=dag_id, task=task.task_id):
                     self.assertEqual(task.python, GBMI_PYTHON)
@@ -181,7 +216,7 @@ class DagFilesTest(unittest.TestCase):
     def test_no_scheduled_dag_has_a_start_date(self) -> None:
         # With a start date, an unpause would create a run for the most recent past time at
         # once, beside the runs of a backfill (week 2 plan 3.5, change C3).
-        for dag_id in (*GDELT_DAGS, *SEC_DAGS, MARTS):
+        for dag_id in (*GDELT_DAGS, *SEC_DAGS, MARTS, ER):
             with self.subTest(dag=dag_id):
                 self.assertIsNone(self.bag.dags[dag_id].start_date)
 
@@ -266,7 +301,7 @@ class SecDagsTest(unittest.TestCase):
                 self.assertEqual({task.task_id for task in tasks}, {name, "summary"})
                 in_the_pool = {task.task_id for task in tasks if task.pool == "sec_api"}
                 self.assertEqual(in_the_pool, {name})
-        for dag_id in (*GDELT_DAGS, TRACER, MARTS):
+        for dag_id in (*GDELT_DAGS, TRACER, MARTS, ER):
             pools = {task.pool for task in self.bag.dags[dag_id].tasks}
             self.assertNotIn("sec_api", pools)
 
@@ -332,19 +367,19 @@ class SecDagsTest(unittest.TestCase):
 
 
 class MartsBuildTest(unittest.TestCase):
-    """The wiring of the mart build (week 3 plan, WP-08 step 8; blueprint 8.9)."""
+    """The wiring of the mart build (week 4 plan 3.3 and WP-09 step 5; blueprint 8.9)."""
 
     bag: Any
     dag: Any
-    #: The models of the run: the SEC models and the two operational models.
-    MODELS: frozenset[str] = frozenset(
+    manifest: dict[str, Any]
+    #: The models of the daily path: the SEC models and the dimensions.
+    CORE: frozenset[str] = frozenset(
         {
             "stg_sec__company_snapshot",
             "stg_sec__company_former_name",
             "stg_sec__filing_index",
             "stg_sec__filing_detail",
             "stg_sec__xbrl_fact",
-            "stg_ops__source_slot",
             "int_company__watchlist",
             "int_company__snapshot_versions",
             "int_company__former_name_versions",
@@ -359,15 +394,12 @@ class MartsBuildTest(unittest.TestCase):
             "fct_filing_item",
             "fct_financial_fact",
             "fct_financial_metric",
-            "ops_slot_status_daily",
         }
     )
     SEEDS: frozenset[str] = frozenset(
         {
             "watchlist",
             "metric_concept_map",
-            # The lookup seeds of the news marts and the seeds of entity resolution (week 4
-            # plan, WP-07): a seed is loaded in the daily run.
             "sic_code",
             "sic_division",
             "cameo_event_code",
@@ -379,131 +411,143 @@ class MartsBuildTest(unittest.TestCase):
             "er_gold_label",
         }
     )
-    #: The tests which read two models, each with the tasks which have to end first.
-    DETACHED: dict[str, set[str]] = {  # noqa: RUF012 (a table of the test, never changed)
-        "dbt.assert_dim_company_covers_every_snapshot_company_test": {
-            "dbt.dim_company.test",
-            "dbt.stg_sec__company_snapshot.test",
-        },
-        "dbt.assert_dim_industry_covers_every_company_code_test": {
-            "dbt.dim_company.test",
-            "dbt.dim_industry.test",
-        },
-        "dbt.assert_fct_filing_covers_index_and_submissions_test": {
-            "dbt.fct_filing.test",
-            "dbt.stg_sec__filing_index.test",
-            "dbt.stg_sec__filing_detail.test",
-        },
-        "dbt.assert_fct_financial_fact_holds_every_silver_fact_test": {
-            "dbt.fct_financial_fact.test",
-            "dbt.stg_sec__xbrl_fact.test",
-        },
-    }
+    #: The models of every run: the news models, with the two models over the ledger.
+    NEWS: frozenset[str] = frozenset(
+        {
+            "stg_gdelt__event",
+            "stg_gdelt__gkg_doc",
+            "stg_gdelt__gkg_org",
+            "stg_er__org_match",
+            "stg_ref__company_alias",
+            "stg_ops__source_slot",
+            "stg_ops__er_match_version",
+            "stg_ops__er_publication",
+            "stg_ops__er_eval_run",
+            "stg_ops__pipeline_run",
+            "stg_ops__dq_result",
+            "stg_ops__mart_watermark",
+            "int_news__documents",
+            "int_news__org_mentions",
+            "int_news__company_mentions",
+            "fct_news_document",
+            "fct_news_org_mention",
+            "bridge_org_company",
+            "fct_company_news_daily",
+            "fct_company_news_story_daily",
+            "fct_industry_news_daily",
+            "fct_gdelt_event_daily",
+            "dim_news_source",
+            "ops_slot_status_daily",
+            "ops_pipeline_runs",
+            "ops_dq_results",
+            "ops_er_metrics",
+            "ops_mart_freshness",
+        }
+    )
+    PLAIN = ("plan", "choose_path", "join", "record")
 
     @classmethod
     def setUpClass(cls) -> None:
         cls.bag, _ = load()
         cls.dag = cls.bag.dags[MARTS]
+        cls.manifest = json.loads(DBT_MANIFEST.read_text(encoding="utf-8"))
 
-    def kind(self, name: str) -> list[Any]:
-        return [task for task in self.dag.tasks if type(task).__name__ == name]
+    def group(self, name: str, kind: str | None = None) -> list[Any]:
+        """The tasks of one dbt group, of one operator class when ``kind`` names one."""
+        return [
+            task
+            for task in self.dag.tasks
+            if task.task_id.startswith(f"{name}.") and kind in (None, type(task).__name__)
+        ]
 
-    def test_the_schedule_is_1145_utc_after_the_three_sec_dags(self) -> None:
-        self.assertEqual(
-            timetable_of(self.dag),
-            {
-                "type": "CronTriggerTimetable",
-                "timezone": "UTC",
-                "run_immediately": False,
-                "interval": timedelta(0),
-                "expression": "0 7 * * *",
-            },
-        )
-
-    def test_the_run_pins_first_and_records_last(self) -> None:
-        self.assertEqual([task.task_id for task in self.dag.roots], ["pin_lake"])
-        self.assertEqual([task.task_id for task in self.dag.leaves], ["record"])
-        # The Cosmos group has the name dbt: every other task is a dbt task.
-        others = {task.task_id for task in self.dag.tasks} - {"pin_lake", "record"}
-        self.assertTrue(others)
-        self.assertEqual({task_id.split(".")[0] for task_id in others}, {"dbt"})
-
-    def test_the_run_builds_the_sec_models_the_ops_models_and_the_two_seeds(self) -> None:
-        built = {task.task_id.split(".")[1] for task in self.kind("DbtRunLocalOperator")}
-        seeded = {task.task_id.split(".")[1] for task in self.kind("DbtSeedLocalOperator")}
-
-        self.assertEqual(built, self.MODELS)
-        # Cosmos builds a seed only when the selection holds the seed.
-        self.assertEqual(seeded, self.SEEDS)
-        # No model of the news marts: their partitions belong to the tracer until phase P3.
-        self.assertEqual({name for name in built if "gdelt" in name}, set())
-
-    def test_the_run_builds_what_carries_the_tag_core_and_nothing_else(self) -> None:
-        # The selection is a tag (week 4 plan 3.3, change C31): a model or a seed without the
-        # tag joins no run, so a new dbt file cannot change the run by its folder.
-        manifest = json.loads(DBT_MANIFEST.read_text(encoding="utf-8"))
-        tags = {
-            node["name"]: set(node["tags"]) & {"core", "news"}
-            for node in manifest["nodes"].values()
+    def groups(self) -> dict[str, set[str]]:
+        """The tag of each model and each seed of the project."""
+        return {
+            node_id: set(node["tags"]) & {"core", "news"}
+            for node_id, node in self.manifest["nodes"].items()
             if node["resource_type"] in ("model", "seed") and node["package_name"] == "gbmi"
         }
 
-        # No model and no seed carries both tags.
-        self.assertEqual({name for name, found in tags.items() if len(found) > 1}, set())
+    def test_two_schedules_in_one_timetable_the_hourly_runs_and_the_daily_run(self) -> None:
+        self.assertEqual(type(self.dag.timetable).__name__, "MultipleCronTriggerTimetable")
         self.assertEqual(
-            {name for name, found in tags.items() if found == {"core"}}, self.MODELS | self.SEEDS
+            timetables_of(self.dag),
+            [
+                # Minute 40 of the hours in which the host runs, and 07:00 for the daily path.
+                {"expression": "40 16-23,0-4 * * *", "timezone": "UTC", "interval": timedelta(0)},
+                {"expression": "0 7 * * *", "timezone": "UTC", "interval": timedelta(0)},
+            ],
         )
 
-    def test_each_model_and_each_seed_is_followed_by_its_tests(self) -> None:
-        tests = {task.task_id for task in self.kind("DbtTestLocalOperator")}
+    def test_the_run_plans_first_and_records_last(self) -> None:
+        self.assertEqual([task.task_id for task in self.dag.roots], ["plan"])
+        self.assertEqual([task.task_id for task in self.dag.leaves], ["record"])
+        plain = {task.task_id for task in self.dag.tasks if not is_dbt(task.task_id)}
+        self.assertEqual(plain, set(self.PLAIN))
+        prefixes = {task.task_id.split(".")[0] for task in self.dag.tasks} - plain
+        self.assertEqual(prefixes, {"dbt_core", "dbt_news"})
 
-        self.assertEqual(
-            tests,
-            {f"dbt.{name}.test" for name in self.MODELS | self.SEEDS} | set(self.DETACHED),
-        )
-        for name in self.MODELS:
-            with self.subTest(model=name):
-                test = self.dag.get_task(f"dbt.{name}.test")
-                self.assertEqual(test.upstream_task_ids, {f"dbt.{name}.run"})
+    def test_the_branch_leads_to_the_core_group_or_straight_to_the_join(self) -> None:
+        choose, join = self.dag.get_task("choose_path"), self.dag.get_task("join")
+        core = {task.task_id for task in self.group("dbt_core")}
+        news = {task.task_id for task in self.group("dbt_news")}
+        core_roots = {name for name in core if not self.dag.get_task(name).upstream_task_ids & core}
+        core_leaves = {
+            name for name in core if not self.dag.get_task(name).downstream_task_ids & core
+        }
+        news_roots = {name for name in news if not self.dag.get_task(name).upstream_task_ids & news}
+        news_leaves = {
+            name for name in news if not self.dag.get_task(name).downstream_task_ids & news
+        }
 
-    def test_no_task_runs_a_dbt_unit_test(self) -> None:
-        # A unit test checks the code on made-up rows; it runs in make demo, not in a build.
-        manifest = json.loads(DBT_MANIFEST.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(manifest["unit_tests"]), 8)
-        tests = self.kind("DbtTestLocalOperator")
-        self.assertTrue(tests)
-        for task in tests:
-            with self.subTest(task=task.task_id):
-                self.assertIn("resource_type:unit_test", (task.exclude or "").split())
-        commands = {type(task).__name__ for task in self.dag.tasks if "dbt." in task.task_id}
-        # Neither dbt build nor dbt test without the exclusion: three kinds of command only.
+        self.assertIn("Branch", type(choose).__name__)
+        self.assertEqual(choose.upstream_task_ids, {"plan"})
+        # The daily path enters the core group; the hourly path goes to the join at once.
+        self.assertEqual(choose.downstream_task_ids, core_roots | {"join"})
+        # A task which reads the plan waits for the plan too.
+        self.assertEqual(join.upstream_task_ids, core_leaves | {"choose_path", "plan"})
+        # The core group is skipped in an hourly run: the join runs when nothing before failed.
         self.assertEqual(
-            commands, {"DbtRunLocalOperator", "DbtSeedLocalOperator", "DbtTestLocalOperator"}
+            str(getattr(join.trigger_rule, "value", join.trigger_rule)),
+            "none_failed_min_one_success",
         )
+        self.assertEqual(join.downstream_task_ids, news_roots)
+        self.assertEqual(self.dag.get_task("record").upstream_task_ids, news_leaves | {"plan"})
+        # No task of the news group waits for a task of the core group, and the other way round.
+        for name in news:
+            self.assertEqual(self.dag.get_task(name).upstream_task_ids & core, set(), name)
+
+    def test_the_core_group_builds_the_tag_core_and_the_news_group_the_tag_news(self) -> None:
+        tags = {node_id.split(".")[-1]: found for node_id, found in self.groups().items()}
+
+        built = {
+            name: {model_of(task.task_id) for task in self.group(name, "DbtRunLocalOperator")}
+            for name in ("dbt_core", "dbt_news")
+        }
+        seeded = {model_of(task.task_id) for task in self.group("dbt_core", "DbtSeedLocalOperator")}
+
+        self.assertEqual(built, {"dbt_core": self.CORE, "dbt_news": self.NEWS})
+        self.assertEqual(seeded, self.SEEDS)
+        self.assertEqual(self.group("dbt_news", "DbtSeedLocalOperator"), [])
+        # The selection is a tag (change C31): the two sets are the tags of the project.
+        self.assertEqual(
+            {name for name, found in tags.items() if found == {"core"}}, self.CORE | self.SEEDS
+        )
+        self.assertEqual({name for name, found in tags.items() if found == {"news"}}, self.NEWS)
 
     def test_every_model_and_every_seed_carries_exactly_one_tag(self) -> None:
         # Week 4 plan, change C31: from WP-07 on, no model and no seed is without a group.
-        manifest = json.loads(DBT_MANIFEST.read_text(encoding="utf-8"))
-        tags = {
-            node["name"]: sorted(set(node["tags"]) & {"core", "news"})
-            for node in manifest["nodes"].values()
-            if node["resource_type"] in ("model", "seed") and node["package_name"] == "gbmi"
-        }
+        tags = {node_id.split(".")[-1]: sorted(found) for node_id, found in self.groups().items()}
 
         self.assertGreater(len(tags), 40)
         self.assertEqual({name: found for name, found in tags.items() if len(found) != 1}, {})
 
-    def test_no_task_runs_a_test_of_the_group_news(self) -> None:
-        # A test which reads a model of each group carries the tag news (week 4 plan 3.3): the
-        # run leaves the test out, because the run builds no model of the group news.
-        manifest = json.loads(DBT_MANIFEST.read_text(encoding="utf-8"))
-        groups = {
-            node_id: set(node["tags"]) & {"core", "news"}
-            for node_id, node in manifest["nodes"].items()
-            if node["resource_type"] in ("model", "seed")
-        }
+    def test_a_test_which_reads_a_model_of_each_group_belongs_to_the_news_group(self) -> None:
+        # The core group is skipped in an hourly run, and the news group never builds a core
+        # model: a test across the groups carries the tag news and runs in the news group.
+        groups = self.groups()
         across = set()
-        for node in manifest["nodes"].values():
+        for node in self.manifest["nodes"].values():
             if node["resource_type"] != "test":
                 continue
             read = [groups.get(parent, set()) for parent in node["depends_on"]["nodes"]]
@@ -512,57 +556,121 @@ class MartsBuildTest(unittest.TestCase):
                 self.assertIn("news", node["tags"], node["name"])
         self.assertIn("assert_bridge_org_company_companies_are_current", across)
 
-        tasks = {task.task_id for task in self.dag.tasks}
-        self.assertEqual({name for name in across if f"dbt.{name}_test" in tasks}, set())
-        for task in self.kind("DbtTestLocalOperator"):
+        core = {task.task_id for task in self.group("dbt_core")}
+        news = {task.task_id for task in self.group("dbt_news")}
+        self.assertEqual({name for name in across if f"dbt_core.{name}_test" in core}, set())
+        self.assertEqual({name for name in across if f"dbt_news.{name}_test" not in news}, set())
+        for task in self.group("dbt_core", "DbtTestLocalOperator"):
             with self.subTest(task=task.task_id):
                 self.assertIn("tag:news", (task.exclude or "").split())
 
-    def test_a_test_which_reads_two_models_runs_after_both(self) -> None:
-        for task_id, parents in self.DETACHED.items():
-            with self.subTest(task=task_id):
-                self.assertEqual(self.dag.get_task(task_id).upstream_task_ids, parents)
-                # The test is no part of the tests of one of its models.
-                name = task_id.split(".")[1].removesuffix("_test")
-                for parent in parents:
-                    self.assertIn(name, self.dag.get_task(parent).exclude.split())
+    def test_no_task_runs_a_dbt_unit_test(self) -> None:
+        # A unit test checks the code on made-up rows; it runs in make demo, not in a build.
+        self.assertGreaterEqual(len(self.manifest["unit_tests"]), 14)
+        tests = [*self.group("dbt_core", "DbtTestLocalOperator")]
+        tests += self.group("dbt_news", "DbtTestLocalOperator")
+        self.assertGreater(len(tests), 40)
+        for task in tests:
+            with self.subTest(task=task.task_id):
+                self.assertIn("resource_type:unit_test", (task.exclude or "").split())
+        commands = {type(task).__name__ for task in self.dag.tasks if is_dbt(task.task_id)}
+        # Neither dbt build nor dbt test without the exclusion: three kinds of command only.
+        self.assertEqual(
+            commands, {"DbtRunLocalOperator", "DbtSeedLocalOperator", "DbtTestLocalOperator"}
+        )
 
-    def test_dbt_receives_the_pinned_snapshots_as_a_mapping(self) -> None:
+    def test_dbt_receives_the_plan_as_lists_and_mappings(self) -> None:
         from jinja2.nativetypes import NativeEnvironment
 
         self.assertIs(self.dag.render_template_as_native_obj, True)
-        expected = {
-            "silver_snapshot_ids": "{{ ti.xcom_pull(task_ids='pin_lake')['snapshot_ids'] }}",
-            "pipeline_version": "{{ ti.xcom_pull(task_ids='pin_lake')['pipeline_version'] }}",
+        pinned = {
+            "silver_snapshot_ids": "{{ ti.xcom_pull(task_ids='plan')['snapshot_ids'] }}",
+            "pipeline_version": "{{ ti.xcom_pull(task_ids='plan')['pipeline_version'] }}",
         }
-        for task in self.dag.tasks:
-            if task.task_id.startswith("dbt."):
+        planned = {
+            **pinned,
+            # One list of partitions for each partition-replaced model (change C33), and the
+            # match version which the plan read together with the pins.
+            "model_partitions": "{{ ti.xcom_pull(task_ids='plan')['model_partitions'] }}",
+            "match_version": "{{ ti.xcom_pull(task_ids='plan')['match_version'] }}",
+        }
+        for name, expected in (("dbt_core", pinned), ("dbt_news", planned)):
+            for task in self.group(name):
                 with self.subTest(task=task.task_id):
                     self.assertEqual(task.vars, expected)
-        # An Iceberg snapshot is a number of 63 bits: the mapping keeps every digit.
-        pinned = {"snapshot_ids": {"sec_xbrl_fact": 9115200626639295309}}
-        instance = SimpleNamespace(xcom_pull=lambda task_ids: pinned)
-        rendered = (
-            NativeEnvironment().from_string(expected["silver_snapshot_ids"]).render(ti=instance)
+        # A snapshot is a number of 63 bits, a day a text and a month a number: the rendered
+        # values keep their types.
+        plan = {
+            "snapshot_ids": {"gdelt_gkg_doc": 9115200626639295309},
+            "model_partitions": {
+                "fct_news_document": ["2026-11-25"],
+                "fct_company_news_daily": [202611],
+                "fct_gdelt_event_daily": [],
+            },
+        }
+        instance = SimpleNamespace(xcom_pull=lambda task_ids: plan)
+        environment = NativeEnvironment()
+        self.assertEqual(
+            environment.from_string(planned["silver_snapshot_ids"]).render(ti=instance),
+            plan["snapshot_ids"],
         )
-        self.assertEqual(rendered, {"sec_xbrl_fact": 9115200626639295309})
+        self.assertEqual(
+            environment.from_string(planned["model_partitions"]).render(ti=instance),
+            plan["model_partitions"],
+        )
 
-    def test_the_record_task_receives_what_the_pin_task_returned(self) -> None:
+    def test_a_run_names_the_mode_the_days_and_the_clock(self) -> None:
+        self.assertEqual(set(self.dag.params), {"mode", "partitions", "as_of"})
+        defaults = {name: self.dag.params[name] for name in ("mode", "partitions", "as_of")}
+        # A run without a parameter decides the mode by the clock and takes the stale days.
+        self.assertEqual(defaults, {"mode": "auto", "partitions": [], "as_of": None})
+        plan = self.dag.get_task("plan")
+        self.assertEqual(
+            plan.op_kwargs,
+            {
+                "mode": "{{ params.mode }}",
+                "partitions": "{{ params.partitions }}",
+                "as_of": "{{ params.as_of or dag_run.run_after.isoformat() }}",
+                "logical_date": (
+                    "{{ dag_run.logical_date.isoformat() if dag_run.logical_date else '' }}"
+                ),
+                "run_id": "{{ run_id }}",
+            },
+        )
+
+    def test_the_record_task_receives_what_the_plan_task_returned(self) -> None:
         record = self.dag.get_task("record")
 
-        self.assertEqual(set(record.op_kwargs), {"pinned", "run_id"})
+        self.assertEqual(set(record.op_kwargs), {"planned", "run_id"})
         self.assertEqual(record.op_kwargs["run_id"], "{{ run_id }}")
-        self.assertEqual(record.op_kwargs["pinned"].operator.task_id, "pin_lake")
+        self.assertEqual(record.op_kwargs["planned"].operator.task_id, "plan")
+        for name in ("choose_path", "join"):
+            self.assertEqual(self.dag.get_task(name).op_kwargs["planned"].operator.task_id, "plan")
+
+    def test_a_dbt_task_has_thirty_minutes_and_every_other_task_ten(self) -> None:
+        limits = {task.task_id: task.execution_timeout for task in self.dag.tasks}
+
+        self.assertEqual(
+            {name: limits[name] for name in self.PLAIN},
+            dict.fromkeys(self.PLAIN, timedelta(minutes=10)),
+        )
+        self.assertEqual(
+            {limit for name, limit in limits.items() if is_dbt(name)}, {timedelta(minutes=30)}
+        )
 
     def test_a_dbt_task_has_two_retries_at_most(self) -> None:
         configured = int(os.environ.get("GBMI_TASK_RETRIES", "3"))
         for task in self.dag.tasks:
             with self.subTest(task=task.task_id):
-                limit = min(configured, 2) if task.task_id.startswith("dbt.") else configured
+                limit = min(configured, 2) if is_dbt(task.task_id) else configured
                 self.assertEqual(task.retries, limit)
 
     def test_the_stack_decides_the_dbt_target(self) -> None:
-        targets = {task.profile_config.target_name for task in self.kind("DbtRunLocalOperator")}
+        targets = {
+            task.profile_config.target_name
+            for name in ("dbt_core", "dbt_news")
+            for task in self.group(name, "DbtRunLocalOperator")
+        }
         self.assertEqual(targets, {os.environ.get("DBT_TARGET", "local")})
 
         bag, _ = load(DBT_TARGET="prod")
@@ -581,6 +689,87 @@ class MartsBuildTest(unittest.TestCase):
             if type(task).__name__ == "DbtRunLocalOperator"
         }
         self.assertEqual(tracer, {"prod"})
+
+
+class ErResolveTest(unittest.TestCase):
+    """The wiring of the runs of entity resolution (week 4 plan 3.3 and WP-09 step 4)."""
+
+    dag: Any
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        bag, _ = load()
+        cls.dag = bag.dags[ER]
+
+    def test_two_schedules_in_one_timetable_the_hourly_runs_and_the_run_of_0500(self) -> None:
+        self.assertEqual(
+            timetables_of(self.dag),
+            [
+                {"expression": "30 16-23,0-4 * * *", "timezone": "UTC", "interval": timedelta(0)},
+                # Before the SEC jobs of 05:30: no hourly run starts between 05:00 and 07:00.
+                {"expression": "0 5 * * *", "timezone": "UTC", "interval": timedelta(0)},
+            ],
+        )
+
+    def test_the_tasks_follow_each_other_and_the_summary_reads_all_three(self) -> None:
+        order = {task.task_id: set(task.downstream_task_ids) for task in self.dag.tasks}
+
+        self.assertEqual(
+            order,
+            {
+                "resolve": {"evaluate", "summary"},
+                "evaluate": {"export_queue", "summary"},
+                "export_queue": {"summary"},
+                "summary": set(),
+            },
+        )
+
+    def test_the_run_has_thirty_minutes_and_two_retries_at_most(self) -> None:
+        configured = int(os.environ.get("GBMI_TASK_RETRIES", "3"))
+        limits = {task.task_id: task.execution_timeout for task in self.dag.tasks}
+
+        self.assertEqual(
+            limits,
+            {
+                # The full run of a new match version decides every string of the lake.
+                "resolve": timedelta(minutes=30),
+                "evaluate": timedelta(minutes=10),
+                "export_queue": timedelta(minutes=10),
+                "summary": timedelta(minutes=10),
+            },
+        )
+        for task in self.dag.tasks:
+            with self.subTest(task=task.task_id):
+                self.assertEqual(task.retries, min(configured, 2))
+
+    def test_a_run_by_hand_can_promote_aliases_and_ask_for_the_evaluation(self) -> None:
+        self.assertEqual(set(self.dag.params), {"as_of", "promote_aliases", "evaluate"})
+        self.assertEqual(
+            {name: self.dag.params[name] for name in ("promote_aliases", "evaluate")},
+            {"promote_aliases": False, "evaluate": False},
+        )
+        resolve = self.dag.get_task("resolve")
+        self.assertEqual(resolve.op_kwargs["promote_aliases"], "{{ params.promote_aliases }}")
+        # The task compares the rendered text with "True".
+        self.assertEqual(
+            render("{{ params.promote_aliases }}", params={"promote_aliases": True}), "True"
+        )
+
+    def test_the_evaluation_and_the_export_work_in_the_run_of_0500_and_on_demand(self) -> None:
+        daily = self.dag.get_task("evaluate").op_kwargs["daily"]
+        self.assertEqual(self.dag.get_task("export_queue").op_kwargs["daily"], daily)
+
+        def rendered(logical: datetime | None, evaluate: bool = False) -> str:
+            run = SimpleNamespace(logical_date=logical)
+            return render(daily, params={"evaluate": evaluate}, dag_run=run)
+
+        self.assertEqual(rendered(datetime(2026, 12, 2, 5, 0, tzinfo=UTC)), "True")
+        self.assertEqual(rendered(datetime(2026, 12, 2, 4, 30, tzinfo=UTC)), "False")
+        self.assertEqual(rendered(datetime(2026, 12, 1, 16, 30, tzinfo=UTC)), "False")
+        # A run by hand has no logical date: the parameter decides.
+        self.assertEqual(rendered(None), "False")
+        self.assertEqual(rendered(None, evaluate=True), "True")
+        self.assertEqual(rendered(datetime(2026, 12, 2, 4, 30, tzinfo=UTC), evaluate=True), "True")
 
 
 class TracerTest(unittest.TestCase):
@@ -642,7 +831,7 @@ class SchedulesOffTest(unittest.TestCase):
         bag, _ = load(schedules="off")
 
         self.assertEqual(bag.import_errors, {})
-        for dag_id in (*GDELT_DAGS, *SEC_DAGS, TRACER, MARTS):
+        for dag_id in (*GDELT_DAGS, *SEC_DAGS, TRACER, MARTS, ER):
             with self.subTest(dag=dag_id):
                 self.assertEqual(type(bag.dags[dag_id].timetable).__name__, "NullTimetable")
 

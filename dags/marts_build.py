@@ -1,83 +1,66 @@
-"""Pipeline PL-7, first version: the SEC marts and the operational marts (blueprint 8.9).
+"""Pipeline PL-7: the mart build, each hour and each day (blueprint 8.9; week 4 plan 3.3).
 
-    pin_lake -> dbt (seeds, staging, intermediate models and marts, each with its tests) -> record
+    plan -> choose_path -> dbt_core (a daily run only) -> join -> dbt_news -> record
 
-Each day at 07:00 UTC, after the three SEC pipelines and one hour before the host stops: the run
-pins the five silver tables of the SEC, builds the SEC models and the two operational models
-through Cosmos, and records the row counts of the five marts. Every model is rebuilt in full,
-so a rerun gives the same tables (blueprint 7.6). The news marts, the watermarks and the hourly
-schedule join in phase P3.
+Two schedules in one timetable, both UTC: minute 40 of the hours 16 to 4, and 07:00. The run of
+07:00 takes the daily path: the seeds, the SEC models and the dimensions (the tag core), then the
+news models (the tag news). Every other run takes the hourly path and builds the news models
+only. The first run of a stack takes the daily path whatever the clock says: an hourly run
+reads dimensions which a daily run builds.
+
+plan pins the lake tables while no silver build commits (the pool silver_writer), finds the
+stale partitions and writes the planned builds to ops.mart_build. dbt builds exactly the planned
+partitions of each partition-replaced model, through the variable model_partitions. record reads
+each built partition back and writes the result and the watermark. One run at a time: two runs
+would pin the same lake tables.
 
 The dbt tasks leave out the unit tests: a unit test checks the code of a model on made-up rows
-and not the data of a run, and runs in make demo (week 3 plan 3.3). A test which reads two
-models runs after both, as a task of its own. A test with the tag news reads a model which the
-run does not build, and is left out too.
+and not the data of a run, and runs in make demo. A test which reads a model of each group
+carries the tag news and runs in the news group.
 """
 
 from __future__ import annotations
 
 from collections.abc import Mapping
+from datetime import timedelta
 from typing import Any
 
-from airflow.sdk import CronTriggerTimetable, dag, task
+from airflow.sdk import MultipleCronTriggerTimetable, Param, TriggerRule, dag, task
 from cosmos import DbtTaskGroup, ExecutionConfig, ProfileConfig, ProjectConfig, RenderConfig
 from cosmos.constants import ExecutionMode, InvocationMode, LoadMode, TestBehavior
 
 from common import (
+    AS_OF,
     DBT_EXECUTABLE,
     DBT_MANIFEST,
     DBT_PROFILES_YML,
     DBT_PROJECT_DIR,
     DEFAULT_ARGS,
     GBMI_PYTHON,
+    LOGICAL_DATE,
+    POOL_SILVER_WRITER,
     TASK_RETRIES,
+    as_of_param,
     dbt_target,
     schedule,
 )
 
-# Values that dbt receives from the pin task, read from XCom when a dbt task runs.
-PINNED = "{{ ti.xcom_pull(task_ids='pin_lake')['%s'] }}"
-#: The models and the seeds with the tag core: the SEC models, the two operational models and
-#: the two seeds (week 3 plan 3.3). The selection is a tag, so a new dbt file joins the run
-#: only when dbt_project.yml gives the file the tag (week 4 plan 3.3, change C31).
-SELECTION = ["tag:core"]
-#: dbt selectors which no task of the DAG runs. A test which reads a model of the group news
-#: carries the tag news: the test belongs to the build of the news models (week 4 plan 3.3).
-EXCLUSION = ["resource_type:unit_test", "tag:news"]
+# Values that dbt receives from the plan task, read from XCom when a dbt task runs.
+PLANNED = "{{ ti.xcom_pull(task_ids='plan')['%s'] }}"
+#: The two schedules of the DAG (UTC): the hourly runs in the hours of the host, and the daily
+#: run after the three SEC pipelines and one hour before the host stops.
+HOURLY_CRON = "40 16-23,0-4 * * *"
+DAILY_CRON = "0 7 * * *"
+#: dbt selectors which no task of the DAG runs.
+NO_UNIT_TESTS = "resource_type:unit_test"
+#: One dbt task has 30 minutes; plan and record keep the 10 minutes of every other task.
+DBT_TIMEOUT = timedelta(minutes=30)
 
 
-@dag(
-    dag_id="marts_build",
-    description="Pin the five SEC tables, build the SEC marts and the operational marts.",
-    schedule=schedule(CronTriggerTimetable("0 7 * * *", timezone="UTC")),
-    catchup=False,
-    max_active_runs=1,
-    default_args=DEFAULT_ARGS,
-    # The snapshots of the pinned tables reach dbt as a mapping, not as a text.
-    render_template_as_native_obj=True,
-    tags=["marts", "sec"],
-)
-def marts_build() -> None:
-    @task.external_python(python=GBMI_PYTHON, expect_airflow=False)
-    def pin_lake() -> dict[str, Any]:
-        from gbmi.logging import configure_logging
-        from gbmi.warehouse.marts import pin_sec_tables_task
-
-        configure_logging()
-        return pin_sec_tables_task()
-
-    @task.external_python(python=GBMI_PYTHON, expect_airflow=False)
-    def record(pinned: Mapping[str, Any], run_id: str) -> dict[str, Any]:
-        from gbmi.logging import configure_logging
-        from gbmi.warehouse.marts import record_marts_task
-
-        configure_logging(run_id=run_id)
-        return record_marts_task(pinned, run_id)
-
-    pinned = pin_lake()
-
-    dbt_models = DbtTaskGroup(
-        group_id="dbt",
+def dbt_group(group_id: str, *, select: list[str], exclude: list[str], variables: dict[str, str]):  # type: ignore[no-untyped-def]
+    """One Cosmos group over the prebuilt manifest: each model is followed by its tests."""
+    return DbtTaskGroup(
+        group_id=group_id,
         project_config=ProjectConfig(
             dbt_project_path=DBT_PROJECT_DIR,
             manifest_path=DBT_MANIFEST,
@@ -97,8 +80,8 @@ def marts_build() -> None:
         ),
         render_config=RenderConfig(
             load_method=LoadMode.DBT_MANIFEST,
-            select=SELECTION,
-            exclude=EXCLUSION,
+            select=select,
+            exclude=exclude,
             # Each model is followed by its tests; a failed test stops the models after it.
             test_behavior=TestBehavior.AFTER_EACH,
             should_detach_multiple_parents_tests=True,
@@ -106,14 +89,105 @@ def marts_build() -> None:
         operator_args={
             # Cosmos retries a model twice at most (blueprint 8.9).
             "retries": min(TASK_RETRIES, 2),
-            "vars": {
-                "silver_snapshot_ids": PINNED % "snapshot_ids",
-                "pipeline_version": PINNED % "pipeline_version",
-            },
+            "execution_timeout": DBT_TIMEOUT,
+            "vars": variables,
         },
     )
 
-    pinned >> dbt_models >> record(pinned=pinned, run_id="{{ run_id }}")
+
+@dag(
+    dag_id="marts_build",
+    description="Plan the stale mart partitions, build them with dbt, record the watermarks.",
+    schedule=schedule(MultipleCronTriggerTimetable(HOURLY_CRON, DAILY_CRON, timezone="UTC")),
+    catchup=False,
+    # Two runs would pin the same lake tables: one build would read the pin of the other.
+    max_active_runs=1,
+    default_args=DEFAULT_ARGS,
+    params={
+        "mode": Param(
+            "auto",
+            enum=["auto", "hourly", "daily"],
+            description="auto: daily at 07:00 UTC and for the first run of a stack, else hourly.",
+        ),
+        "partitions": Param(
+            [],
+            type="array",
+            items={"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$"},
+            description="Days of the news facts to build by hand, YYYY-MM-DD. Empty: stale days.",
+        ),
+        "as_of": as_of_param(),
+    },
+    # The lists and the mappings of the plan reach dbt as lists and mappings, not as texts.
+    render_template_as_native_obj=True,
+    tags=["marts", "news", "sec"],
+)
+def marts_build() -> None:
+    @task.external_python(python=GBMI_PYTHON, expect_airflow=False, pool=POOL_SILVER_WRITER)
+    def plan(
+        mode: str, partitions: list[str], as_of: str, logical_date: str, run_id: str
+    ) -> dict[str, Any]:
+        from gbmi.logging import configure_logging
+        from gbmi.warehouse.build import plan_task
+
+        configure_logging(run_id=run_id)
+        return plan_task(mode, partitions, as_of, logical_date or None, run_id)
+
+    @task.branch_external_python(python=GBMI_PYTHON, expect_airflow=False)
+    def choose_path(planned: Mapping[str, Any]) -> str:
+        # The group of the core models in a daily run; straight to the join in an hourly run.
+        return "dbt_core" if planned["mode"] == "daily" else "join"
+
+    @task.external_python(
+        python=GBMI_PYTHON,
+        expect_airflow=False,
+        # The core group is skipped in an hourly run: the join runs when nothing before failed.
+        trigger_rule=TriggerRule.NONE_FAILED_MIN_ONE_SUCCESS,
+    )
+    def join(planned: Mapping[str, Any]) -> str:
+        return str(planned["mode"])
+
+    @task.external_python(python=GBMI_PYTHON, expect_airflow=False)
+    def record(planned: Mapping[str, Any], run_id: str) -> dict[str, Any]:
+        from gbmi.logging import configure_logging
+        from gbmi.warehouse.build import record_task
+
+        configure_logging(run_id=run_id)
+        return record_task(planned, run_id)
+
+    planned = plan(
+        mode="{{ params.mode }}",
+        partitions="{{ params.partitions }}",
+        as_of=AS_OF,
+        logical_date=LOGICAL_DATE,
+        run_id="{{ run_id }}",
+    )
+    path = choose_path(planned=planned)
+    snapshots = {
+        "silver_snapshot_ids": PLANNED % "snapshot_ids",
+        "pipeline_version": PLANNED % "pipeline_version",
+    }
+    dbt_core = dbt_group(
+        "dbt_core",
+        select=["tag:core"],
+        # A test with the tag news reads a news model, which this group does not build.
+        exclude=[NO_UNIT_TESTS, "tag:news"],
+        variables=snapshots,
+    )
+    joined = join(planned=planned)
+    dbt_news = dbt_group(
+        "dbt_news",
+        select=["tag:news"],
+        exclude=[NO_UNIT_TESTS],
+        variables={
+            **snapshots,
+            "model_partitions": PLANNED % "model_partitions",
+            "match_version": PLANNED % "match_version",
+        },
+    )
+
+    path >> dbt_core >> joined
+    path >> joined
+    joined >> dbt_news >> record(planned=planned, run_id="{{ run_id }}")
 
 
 marts_build()

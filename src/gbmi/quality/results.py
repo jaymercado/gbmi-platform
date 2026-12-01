@@ -26,6 +26,7 @@ ACCEPTED = "accepted"
 G1 = "G1"  # landing: size, MD5, the zip opens
 G2 = "G2"  # parse: column count, required keys, types
 G3 = "G3"  # pre-commit audit
+G4 = "G4"  # mart build: consistent pins, partitions which are set aside
 G6 = "G6"  # reconciliation between the layers
 
 

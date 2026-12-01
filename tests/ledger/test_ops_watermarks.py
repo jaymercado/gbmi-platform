@@ -212,6 +212,10 @@ def test_the_open_plans_of_a_partition_count_the_runs_since_the_newest_result(
     wm.plan_builds(db, [planned(DAY, model="fct_news_document")])
 
     assert wm.open_plans(db, FACT) == {DAY: 3, "2026-11-26": 1}
+    # The plan task of a run counts the runs before the run, also in a second try.
+    assert wm.open_plans(db, FACT, apart_from_run="run-1") == {DAY: 2}
+    assert wm.open_plans(db, FACT, apart_from_run="run-3") == {DAY: 2, "2026-11-26": 1}
+    assert wm.open_plans(db, FACT, apart_from_run="run-9") == {DAY: 3, "2026-11-26": 1}
 
     # A result ends the count of the partition: the older plans stay planned in the log.
     wm.record_built(db, third, row_count=1, content_digest="d")
@@ -220,6 +224,7 @@ def test_the_open_plans_of_a_partition_count_the_runs_since_the_newest_result(
     # A build which names no run counts for itself.
     wm.plan_builds(db, [planned(DAY, run_id=None), planned(DAY, run_id=None)])
     assert wm.open_plans(db, FACT) == {DAY: 3, "2026-11-26": 1}
+    assert wm.open_plans(db, FACT, apart_from_run="run-4") == {DAY: 2, "2026-11-26": 1}
 
 
 def test_a_daily_build_is_known_after_its_first_result(db: Connection) -> None:

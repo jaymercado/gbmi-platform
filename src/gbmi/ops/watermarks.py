@@ -235,21 +235,25 @@ def watermarks(connection: Connection, model: str) -> dict[str, Watermark]:
     }
 
 
-def open_plans(connection: Connection, model: str) -> dict[str, int]:
+def open_plans(
+    connection: Connection, model: str, *, apart_from_run: str | None = None
+) -> dict[str, int]:
     """For each partition of a model: the runs which planned a build since the newest result.
 
     A partition which a run planned and did not build counts 1, whatever the number of tries
     of the plan task was; the count returns to 0 with the next result. The rule for a partition
-    which is set aside reads the count.
+    which is set aside reads the count. ``apart_from_run`` leaves the plans of one run out:
+    the plan task of a run counts the runs before, also in a second try of the task.
     """
     rows = connection.execute(
         "SELECT b.partition_id, count(DISTINCT coalesce(b.run_id, b.mart_build_id::text)) "
         "FROM ops.mart_build b WHERE b.model = %s "
+        "AND (%s::text IS NULL OR b.run_id IS DISTINCT FROM %s) "
         "AND b.status = 'planned' AND b.mart_build_id > coalesce(("
         "SELECT max(d.mart_build_id) FROM ops.mart_build d WHERE d.model = b.model "
         "AND d.partition_id = b.partition_id AND d.status = 'built'), 0) "
         "GROUP BY b.partition_id",
-        (model,),
+        (model, apart_from_run, apart_from_run),
     ).fetchall()
     return {str(row[0]): int(row[1]) for row in rows}
 
