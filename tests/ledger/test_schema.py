@@ -69,7 +69,7 @@ def slot(connection: Connection, source: str, state: str = "expected", **values:
     insert(connection, "source_slot", **row)
 
 
-def test_the_migrations_create_the_eleven_tables(ops: Connection, ops_db: str) -> None:
+def test_the_migrations_create_the_tables_and_the_views(ops: Connection, ops_db: str) -> None:
     rows = ops.execute(
         "SELECT table_name FROM information_schema.tables WHERE table_schema = 'ops'"
     ).fetchall()
@@ -87,6 +87,20 @@ def test_the_migrations_create_the_eleven_tables(ops: Connection, ops_db: str) -
         "source_circuit",
         "circuit_event",
         "source_request",
+        # week 4 (phase P3): the registry of entity resolution, the log of the mart builds
+        # with the watermarks, and the views which ClickHouse reads
+        "er_alias_snapshot",
+        "er_match_version",
+        "er_publication",
+        "er_eval_run",
+        "mart_build",
+        "mart_watermark",
+        "v_pipeline_run",
+        "v_dq_result",
+        "v_er_match_version",
+        "v_er_publication",
+        "v_er_eval_run",
+        "v_mart_watermark",
     }
     report = status(ops_db, MIGRATIONS)
     assert len(report) >= 5
