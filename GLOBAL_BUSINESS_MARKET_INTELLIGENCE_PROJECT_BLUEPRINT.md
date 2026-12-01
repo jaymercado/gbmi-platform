@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | Authoritative implementation blueprint (planning only; no code exists yet) |
-| **Version / date** | 1.1 — 25 November 2026 (adds the data mining layer) |
+| **Version / date** | 1.2 — 1 December 2026 (two lines on the gold labels and on review decisions reworded; version 1.1 of 25 November 2026 added the data mining layer) |
 | **Owner** | Jay Mercado |
 | **Source brief** | `global_business_market_intelligence_brief.docx` (First Mate / Data Engineering) — treated as inspiration, not as a constraint |
 | **Working name** | `gbmi-platform` (Python package `gbmi`) |
@@ -438,7 +438,7 @@ Figures tagged [1] were measured on 2026-11-25 with read-only requests: the Engl
 |---|---|---|---|---|
 | SEC SIC code list [36] | Code, industry title, reviewing office | Public page; SEC terms | `dim_industry`; committed as a dbt seed with a derived division hierarchy | Essential |
 | Curated alias list, negative list, overrides | Authored in the repository | Own work, versioned in Git, changed by pull request | Entity resolution | Essential |
-| Gold labels | At least 800 hand-labelled organisation strings (200 for the MVP), stratified and labelled blind | Own work | Evaluation and CI gate | Essential |
+| Gold labels | At least 800 labelled organisation strings (200 for the MVP), stratified and labelled blind | Own work | Evaluation and CI gate | Essential |
 | Mining labels | About 800 document pairs labelled as the same story or not, about 600 organisation strings from the fuzzy-candidate band, up to 100 related-company pairs and up to 180 anomaly flags — all labelled blind | Own work, versioned in Git | Evaluation of the data mining tasks (§8.12) | Essential for the data mining layer |
 | Wikidata | Labels and aliases for items with a CIK (property P5531); parent and brand relations | CC0; query service limited to 60 seconds per query; dumps for bulk **[V]** [37] [38] | Brand and subsidiary aliases (for example a product name to its parent) | Optional (advanced) |
 | GLEIF | 3.5 million legal entities with names; daily files; no CIK mapping file **[V]** [39] [40] | CC0 | Legal-name variants via the `lei` field present in SEC submissions | Optional |
@@ -1682,7 +1682,7 @@ flowchart TD
 
 **Evaluation design.** The gold set holds at least 800 organisation strings at the production-grade milestone (200 at the MVP), stratified: highest-volume strings, a random sample, ambiguous short names (for example names that are also common words), subsidiaries and brands, and non-companies. It is labelled *blind*: the labelling sheet shows the string and sample titles, not the system's decision. Half is used for tuning and half is held out; thresholds are tuned only on the first half. Evaluation runs on the cascade's automatic decisions with overrides disabled, so the reviewer's own overrides cannot inflate the result; effective precision including overrides is reported separately. The gate is observed precision at auto-accept of at least 0.95 with a 95% Wilson lower bound of at least 0.90 on at least 150 auto-accepted held-out strings; with fewer, the figure is reported with its interval and the gate is advisory. Also reported: recall over strings that truly denote a universe company, review-queue rate, and a confusion breakdown by stratum. Ambiguous strings are accepted or rejected as a whole after the reviewer inspects a sample of article titles; document-level disambiguation is a listed future improvement. No published evaluation of linking GKG organisations to company identifiers was found during research **[A]**, so these numbers will be new evidence, not a comparison.
 
-**Review workflow (MVP).** `gbmi er export-queue --top 200` writes a CSV with the string, candidate company, score, volume and five sample titles. The reviewer fills a decision column. `gbmi er import-decisions` validates the file and appends to the overrides seed through a pull request, so every human decision is versioned and reviewable. Gold labels come from a separate command (`gbmi er sample-gold`) that draws the stratified sample without showing system output; review decisions are never copied into the gold set.
+**Review workflow (MVP).** `gbmi er export-queue --top 200` writes a CSV with the string, candidate company, score, volume and five sample titles. The reviewer fills a decision column. `gbmi er import-decisions` validates the file and appends to the overrides seed through a pull request, so every review decision is versioned and reviewable. Gold labels come from a separate command (`gbmi er sample-gold`) that draws the stratified sample without showing system output; review decisions are never copied into the gold set.
 
 ### 8.9 Pipeline PL-7 — `marts_build` (including signals)
 

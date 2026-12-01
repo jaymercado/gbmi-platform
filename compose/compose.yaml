@@ -120,7 +120,7 @@ services:
     restart: "no"
 
   clickhouse:
-    image: clickhouse/clickhouse-server:26.8@sha256:0cf7c7f1d66943f0ca17062dd6e6a0f459eb58770e16d6957823837f3fe1bf66
+    image: clickhouse/clickhouse-server:26.8@sha256:476b94eb0e63dac096a6ae6857a57a4cce5745d638dab750e3bd57c42cc36c34
     environment:
       # The image only opens the network to the default user, and only lets it manage roles,
       # when a password and access management are set.
@@ -157,7 +157,7 @@ services:
   # idempotent and the service runs on each start, so a change to a grant takes effect at the
   # next `make up` without recreating the volume.
   clickhouse-init:
-    image: clickhouse/clickhouse-server:26.8@sha256:0cf7c7f1d66943f0ca17062dd6e6a0f459eb58770e16d6957823837f3fe1bf66
+    image: clickhouse/clickhouse-server:26.8@sha256:476b94eb0e63dac096a6ae6857a57a4cce5745d638dab750e3bd57c42cc36c34
     entrypoint: /bin/bash
     command:
       - -c
