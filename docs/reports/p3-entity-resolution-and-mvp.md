@@ -41,7 +41,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 05 | Cascade, fuzzy stage, match version, run and evaluation | 2026-12-01 | 2026-12-01 | #6 | Done |
 | 06 | dbt: news facts and the bridge | 2026-12-01 | 2026-12-01 | #7 | Done |
 | 07 | dbt: dimensions, aggregates, events and operational marts | 2026-12-01 | 2026-12-01 | #8 | Done |
-| 08 | Review round trip | — | — | — | Open |
+| 08 | Review round trip | 2026-12-01 | 2026-12-01 | #9 | Done |
 | 09 | DAGs: `marts_build` each hour and each day, `er_resolve` | — | — | — | Open |
 | 10 | Demo, end-to-end tests and drills | — | — | — | Open |
 | 11 | Dashboards | — | — | — | Open |
@@ -352,3 +352,32 @@ Each aggregate carries the newest revision and the match version of the bridge. 
 **Not measured yet.** The three aggregates were built on the recorded hour only. The 30 days of the working stack follow in WP-12, when the facts of the working stack hold every day.
 
 **Checks.** `make lint` passes. `make test`: 1,336 tests, with a coverage of 97% for the package `gbmi.er`. `make test-dags`: 38 tests. `make integration`: 128 tests. `make demo` passes on the demo stack with 51 end-to-end tests, and a second run of the end-to-end tests on the same stack passes. `make dbt-build` (324 results) and `make docs` pass on the demo stack without a variable of a run.
+
+## Review round trip (WP-08)
+
+**The parts.** `gbmi.er.review` with the two commands `gbmi er export-queue` and `gbmi er import-decisions`; the setting `GBMI_ARTIFACTS_URI`; a seed folder of the demo stack; unit tests, tests on a lake and a database, and the round trip on the demo stack.
+
+**Export (step 1).** `gbmi er export-queue --top 200` writes two files for the published match version: `review_queue_<day>_<match version>.csv` with the 200 strings which wait for a review, and `unmatched_<day>_<match version>.csv` with the 100 strings without a match, each with the most mentions in the 30 days which end on the day of the export. A file name holds no clock time. A row shows the string in the normal form and as GDELT writes the string, the decision and the stage, the best candidate of the cascade with CIK, name and score, the mentions and the articles of the 30 days, the titles of the five newest stories, and three empty columns: `review_decision`, `review_cik` and `note`.
+
+- The mentions and the titles come from `fct_news_org_mention` and `fct_news_document`, so the export runs after a mart build.
+- The decisions come from a table of the export alone, `lake.er_org_match_review`, which the export binds to the current state of the decision table. The pinned table `lake.er_org_match` of the mart builds stays as the last build left the table: an export beside a mart build changes nothing under the build.
+- The title query reads the 40 newest mentions of a string at most, so a string with a million mentions costs no more than a string with forty.
+- The files go to the folder of the option `--out`, or to the folder `er/` below `GBMI_ARTIFACTS_URI`. Without the setting the artifacts folder is `artifacts` below the lake root; the overlay of the host sets `artifacts` of the ops bucket, where the role of the host may read and write.
+
+**Import (step 2).** `gbmi er import-decisions <file>` reads the rows with a decision and checks each: the decision is `accept` or `reject`; an accepted string names a CIK of the promoted alias snapshot, and a rejected string names none; the string is in the normal form and has a decision in the published match version; a string has one decision in a file. One bad row stops the import: the error names every bad row with the line, and the seed stays unchanged. The rows are appended to `er_override.csv` in the order of the strings, with the day of the round and the name of the file. A second import of one file adds no row. An older decision of a string stays in the file, and the latest row is the decision in force.
+
+**Tests (step 3).** 22 unit tests: a made-up queue file for each check, the order and the idempotence of the rows which an import appends, and the cascade with two rows for one string, where the latest row wins. Four tests on a lake and a database: an import reaches the decision table through a new match version, a refused file changes nothing and is recorded as a failed run, and the command reports both in one line.
+
+**Round trip on the demo stack (step 4; changes C49 and C59).** The demo stack reads the seed files of entity resolution from the folder `er-seeds` inside the lake folder of the demo, so the import of the demo changes no file of the checkout. `tests/e2e/test_sec_review_round.py` runs one round on the recorded hour:
+
+1. The export writes the two files. The counts of the largest strings equal the counts from the zip files, and the unmatched file has 100 rows.
+2. A script accepts `reuters`, which waits for a review, for the candidate which the queue names: Thomson Reuters. The import adds one row; a second import adds none.
+3. One run of `gbmi er resolve` finds a new match version, decides every string again and publishes the version. The registry then holds one published version and one retired version.
+4. One mart build: `bridge_org_company` holds `reuters` with the decision `accepted_override`, and `fct_company_news_daily` shows the articles of the company.
+5. A second export no longer lists the string.
+
+The demo stack keeps its override seed between two runs of the demo. On a stack on which the demo ran before, the string is not in the queue, the import is left out, and every other assertion is the same. The test of WP-05 for the same string now accepts both states: the string waits for a review, or an override accepts the string.
+
+**Not measured yet.** The export ran on the recorded hour only. The export on the 30 days of the working stack, with the first review round on real strings, is WP-12; the export to the ops bucket follows on the host.
+
+**Checks.** `make lint` passes. `make test`: 1,364 tests, with a coverage of 95% for the package `gbmi.er`. `make test-dags`: 38 tests. `make integration`: 128 tests. `make demo` passes from an empty demo stack with 54 end-to-end tests, and a second run of the end-to-end tests on the same stack passes. `make dbt-build` (324 results) and `make docs` pass on the demo stack without a variable of a run.

@@ -32,6 +32,9 @@ TASK_RETRIES := 3
 SEC_SOURCE := off
 # The pipelines read the first 50 rows of the seed of the watchlist (week 3 plan 3.3).
 WATCHLIST_SIZE := 50
+# The seed files of entity resolution are the files of the checkout: an import of review
+# decisions changes dbt/seeds/er_override.csv, and the change is a pull request (week 4 plan 3.3).
+ER_SEEDS_DIR := /opt/gbmi/dbt/seeds
 else ifeq ($(STACK),$(DEMO_STACK))
 LAKE_DIR := data/demo/lake
 OTHER_STACK := $(WORKING_STACK)
@@ -44,6 +47,10 @@ TASK_RETRIES := 0
 SEC_SOURCE := fixture
 # The recorded files hold the documents of the five demo companies: ranks 1 to 5 of the seed.
 WATCHLIST_SIZE := 5
+# The demo reads a copy of the seed files of entity resolution inside its lake folder: the
+# review round trip of the demo imports a decision, and must not change a file of the checkout
+# (week 4 plan 3.3, change C49).
+ER_SEEDS_DIR := /lake/er-seeds
 else
 $(error STACK is "$(STACK)"; use $(WORKING_STACK) for the working stack or $(DEMO_STACK) for the demo stack)
 endif
@@ -60,6 +67,7 @@ export GBMI_TASK_RETRIES := $(TASK_RETRIES)
 override GBMI_SEC_SOURCE := $(SEC_SOURCE)
 export GBMI_SEC_SOURCE
 export GBMI_WATCHLIST_SIZE := $(WATCHLIST_SIZE)
+export GBMI_ER_SEEDS_DIR := $(ER_SEEDS_DIR)
 
 # Compose files live in compose/, so the project directory and the env file are always passed
 # explicitly; otherwise relative paths and .env would resolve from compose/.
@@ -220,8 +228,19 @@ _other-stack-stopped:
 
 # The caller creates the lake directory: on Linux, Docker would create a missing bind-mount
 # source as root, and the containers could not write to the directory.
+#
+# The demo stack also gets its seed folder of entity resolution (change C49). The three lists
+# and the gold seed follow the checkout on every call. The override seed starts with the header
+# line alone and then keeps the decisions which the demo imports: a second run of the demo
+# starts with the override of the first run.
+ER_LIST_SEEDS := dbt/seeds/er_curated_alias.csv dbt/seeds/er_negative_list.csv dbt/seeds/er_ambiguous_alias.csv dbt/seeds/er_gold_label.csv
 _lake-dir:
 	@mkdir -p $(LAKE_DIR) tests/fixtures
+ifeq ($(STACK),$(DEMO_STACK))
+	@mkdir -p $(LAKE_DIR)/er-seeds
+	@cp $(ER_LIST_SEEDS) $(LAKE_DIR)/er-seeds/
+	@test -f $(LAKE_DIR)/er-seeds/er_override.csv || head -1 dbt/seeds/er_override.csv > $(LAKE_DIR)/er-seeds/er_override.csv
+endif
 
 up: _other-stack-stopped _lake-dir ## Start the core profile of the stack STACK and wait until it is healthy
 	@test -f .env || $(MAKE) env

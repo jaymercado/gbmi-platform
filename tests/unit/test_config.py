@@ -27,6 +27,7 @@ def _clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
         "GBMI_ER_REVIEW_THRESHOLD",
         "GBMI_ER_MAX_UNITS",
         "GBMI_ER_MAX_STRINGS",
+        "GBMI_ARTIFACTS_URI",
         "GBMI_ALERT_WEBHOOK",
         "GBMI_PIPELINE_VERSION",
     ):
@@ -177,3 +178,17 @@ def test_a_validation_error_never_shows_the_value_which_failed(
     assert "sec_source" in str(raised.value)
     assert "contact@example.org" not in str(raised.value)
     assert "input_value" not in str(raised.value)
+
+
+def test_the_artifacts_folder_lies_below_the_lake_unless_a_stack_names_another(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Week 4 plan 3.3: a folder of the lake on the laptop, a prefix of the ops bucket on the host.
+    assert Settings().artifacts_root == "file:///lake/artifacts"
+
+    monkeypatch.setenv("GBMI_ARTIFACTS_URI", "s3://gbmi-prod-ops-000000000000/artifacts/")
+    assert Settings().artifacts_root == "s3://gbmi-prod-ops-000000000000/artifacts"
+
+    # Compose passes an unset variable as an empty text.
+    monkeypatch.setenv("GBMI_ARTIFACTS_URI", "")
+    assert Settings().artifacts_root == "file:///lake/artifacts"

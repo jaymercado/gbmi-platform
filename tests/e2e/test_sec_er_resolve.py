@@ -71,18 +71,28 @@ def test_the_strings_of_the_demo_companies_are_accepted_through_the_curated_alia
         assert (row["alias_type"], row["alias_kind"]) == (alias_type, alias_kind), text
 
 
-def test_the_name_of_the_news_agency_waits_for_a_review(
+def test_the_name_of_the_news_agency_waits_for_a_review_until_a_round_decides(
     decisions: dict[str, dict[str, object]],
 ) -> None:
     # The curated seed marks the alias: in most documents the name stands as the source of
-    # the text. The review round trip of the demo decides the string (WP-08).
+    # the text, so the cascade never accepts the string. The review round trip of the demo
+    # (test_sec_review_round) accepts the string, and the demo stack keeps the decision: on a
+    # stack on which the demo ran before, the string is accepted by the override.
     row = decisions["reuters"]
 
-    assert (row["decision"], row["method"], row["cik"]) == ("needs_review", "exact", None)
-    assert (row["alias_type"], row["alias_kind"]) == ("curated", "brand")
-    # No string is accepted without a company of the ten of the recorded files.
+    if row["decision"] == "needs_review":
+        assert (row["method"], row["cik"]) == ("exact", None)
+        assert (row["alias_type"], row["alias_kind"]) == ("curated", "brand")
+    else:
+        assert (row["decision"], row["method"]) == ("accepted_override", "override")
+        assert row["cik"] is not None
+    # The cascade alone accepts a string through an alias only; an override is the one other way.
     accepted = [item for item in decisions.values() if item["cik"] is not None]
-    assert {item["decision"] for item in accepted} == {"auto_accept"}
+    assert {item["decision"] for item in accepted} <= {"auto_accept", "accepted_override"}
+    assert [item for item in accepted if item["decision"] == "accepted_override"] in (
+        [],
+        [row],
+    )
     assert len(accepted) >= len(ACCEPTED)
 
 

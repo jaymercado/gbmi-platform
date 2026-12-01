@@ -824,13 +824,21 @@ def er_status(
 def _er_run(command: str, run: Callable[[], object]) -> None:
     """Run one step of entity resolution; a refused step is one line and exit code 1."""
     from gbmi.er.resolve import ResolveError
+    from gbmi.er.review import ReviewError
     from gbmi.ledger.db import LedgerConfigurationError
     from gbmi.ops.er import RegistryError
     from gbmi.quality.audit import AuditError
 
     try:
         _print(run())
-    except (ValueError, ResolveError, AuditError, RegistryError, LedgerConfigurationError) as error:
+    except (
+        ValueError,
+        ResolveError,
+        ReviewError,
+        AuditError,
+        RegistryError,
+        LedgerConfigurationError,
+    ) as error:
         raise _fail(command, error) from error
 
 
@@ -872,6 +880,54 @@ def er_evaluate(run_id: RunId = None) -> None:
     from gbmi.er.tasks import evaluate_task
 
     _er_run("er evaluate", lambda: evaluate_task(run_id))
+
+
+@er_app.command("export-queue")
+def er_export_queue(
+    top: Annotated[
+        int,
+        typer.Option(help="Strings which wait for a review; half as many strings without a match."),
+    ] = 200,
+    as_of: Annotated[
+        str | None,
+        typer.Option(help="Last UTC day of the 30 days of news, YYYY-MM-DD (default: today)."),
+    ] = None,
+    out: Annotated[
+        str | None,
+        typer.Option(help="Folder for the two files (default: er/ below the artifacts folder)."),
+    ] = None,
+    run_id: RunId = None,
+) -> None:
+    """Write the two queue files of a review round for the published match version.
+
+    One file holds the strings which wait for a review, the other the strings without a match,
+    each with the most mentions in the trailing 30 days. A row shows the candidate company,
+    the mentions and five titles, and has three empty columns for the review. The counts come
+    from the marts: run the command after a mart build.
+    """
+    from gbmi.er.tasks import export_queue_task
+
+    _er_run("er export-queue", lambda: export_queue_task(top, as_of, out, run_id))
+
+
+@er_app.command("import-decisions")
+def er_import_decisions(
+    file: Annotated[str, typer.Argument(help="A queue file with filled review columns.")],
+    reviewed_on: Annotated[
+        str | None,
+        typer.Option(help="Day of the review round, YYYY-MM-DD (default: today)."),
+    ] = None,
+    run_id: RunId = None,
+) -> None:
+    """Check a filled queue file and append its decisions to the override seed.
+
+    A row with review_decision accept or reject is a decision; accept names a CIK of the
+    universe in review_cik. One bad row stops the import, and the seed stays unchanged. The
+    change of the seed reaches a stack through a pull request.
+    """
+    from gbmi.er.tasks import import_decisions_task
+
+    _er_run("er import-decisions", lambda: import_decisions_task(file, reviewed_on, run_id))
 
 
 @er_app.command("sample-gold")

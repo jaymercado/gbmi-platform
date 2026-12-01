@@ -181,6 +181,10 @@ def test_the_package_settings_of_the_host_name_s3_and_glue(host: dict[str, Any])
             "GBMI_LAKE_BACKEND": "aws",
             "GBMI_LAKE_URI": "s3://gbmi-prod-lake-000000000000",
             "GBMI_CATALOG_URI": "glue://us-east-1",
+            # Result files go below artifacts/ of the ops bucket (week 4 plan 3.3).
+            "GBMI_ARTIFACTS_URI": f"s3://{HOST_VALUES['GBMI_OPS_BUCKET']}/artifacts",
+            # The host reads the seed files of the image.
+            "GBMI_ER_SEEDS_DIR": "/opt/gbmi/dbt/seeds",
             "GBMI_TASK_RETRIES": "3",
             "GBMI_DAG_SCHEDULES": "on",
             "GBMI_SEC_SOURCE": "live",

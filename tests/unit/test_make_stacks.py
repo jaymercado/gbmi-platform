@@ -22,6 +22,7 @@ _MAKE_STATE = {
     "GBMI_TASK_RETRIES",
     "GBMI_SEC_SOURCE",
     "GBMI_WATCHLIST_SIZE",
+    "GBMI_ER_SEEDS_DIR",
     "CONFIRM",
     "MAKEFLAGS",
     "MFLAGS",
@@ -183,4 +184,30 @@ def test_each_stack_reads_its_number_of_watchlist_companies() -> None:
     compose = (REPO / "compose" / "compose.yaml").read_text(encoding="utf-8")
     assert "GBMI_WATCHLIST_SIZE: ${GBMI_WATCHLIST_SIZE:-50}" in compose
     assert "GBMI_WATCHLIST_FILE: /opt/gbmi/dbt/seeds/watchlist.csv" in compose
-    assert "GBMI_ER_SEEDS_DIR: /opt/gbmi/dbt/seeds" in compose
+    assert "GBMI_ER_SEEDS_DIR: ${GBMI_ER_SEEDS_DIR:-/opt/gbmi/dbt/seeds}" in compose
+
+
+def test_the_demo_stack_reads_a_copy_of_the_seeds_of_entity_resolution() -> None:
+    # Week 4 plan, change C49: the review round trip of the demo imports a decision, and the
+    # import must not change a file of the checkout.
+    working = dry_run("--print-data-base", "up")
+    demo = dry_run("--print-data-base", "up", "STACK=gbmi-demo")
+
+    assert "GBMI_ER_SEEDS_DIR := /opt/gbmi/dbt/seeds" in working.stdout
+    assert "GBMI_ER_SEEDS_DIR := /lake/er-seeds" in demo.stdout
+
+    lake_of_the_demo = dry_run("_lake-dir", "STACK=gbmi-demo").stdout
+    lake_of_the_working_stack = dry_run("_lake-dir").stdout
+
+    # The lists and the gold seed follow the checkout; the override seed is written once,
+    # with the header line alone, and then keeps the decisions of the demo.
+    assert "mkdir -p data/demo/lake/er-seeds" in lake_of_the_demo
+    for name in ("er_curated_alias", "er_negative_list", "er_ambiguous_alias", "er_gold_label"):
+        assert f"dbt/seeds/{name}.csv" in lake_of_the_demo
+    copy = next(line for line in lake_of_the_demo.splitlines() if line.startswith("cp "))
+    assert "er_override.csv" not in copy and copy.endswith(" data/demo/lake/er-seeds/")
+    assert (
+        "test -f data/demo/lake/er-seeds/er_override.csv || "
+        "head -1 dbt/seeds/er_override.csv > data/demo/lake/er-seeds/er_override.csv"
+    ) in lake_of_the_demo
+    assert "er-seeds" not in lake_of_the_working_stack

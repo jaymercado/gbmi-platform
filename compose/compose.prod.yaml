@@ -35,6 +35,9 @@ x-host-env: &host-env
   GBMI_LAKE_BACKEND: aws
   GBMI_LAKE_URI: s3://${GBMI_LAKE_BUCKET:?the name of the lake bucket}
   GBMI_CATALOG_URI: glue://${AWS_DEFAULT_REGION:-us-east-1}
+  # Result files which are no table of the lake, for example the queue files of a review round
+  # (week 4 plan 3.3): the role of the host may read and write below artifacts/ of the ops bucket.
+  GBMI_ARTIFACTS_URI: s3://${GBMI_OPS_BUCKET:?the name of the ops bucket}/artifacts
   AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
   GBMI_TASK_RETRIES: "3"
   GBMI_DAG_SCHEDULES: "on"
