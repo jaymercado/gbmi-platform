@@ -2,13 +2,15 @@
 # so the partition_replace materialisation under test is the one the marts use, and it holds
 # the spike models here so that they never enter the tracer's task group or `make dbt-build`.
 # The model f18_snapshot_versions and its two unit tests prove that dbt unit tests run on the
-# adapter (week 3 plan, finding F18).
+# adapter (week 3 plan, finding F18). The two data tests in tests/ read the partitions of a run
+# (week 4 plan 3.3).
 name: gbmi_sk3
 version: "0.0.1"
 config-version: 2
 profile: gbmi
 
 model-paths: ["models"]
+test-paths: ["tests"]
 macro-paths: ["../../../../dbt/macros"]
 target-path: target
 clean-targets: ["target"]
