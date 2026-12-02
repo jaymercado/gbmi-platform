@@ -220,8 +220,11 @@ def test_the_end_to_end_modules_run_in_the_order_of_the_pipeline(target: str) ->
     result = dry_run(target)
 
     assert result.returncode == 0, result.stderr
-    (command,) = [line for line in result.stdout.splitlines() if " pytest tests/e2e/" in line]
-    named = [word for word in command.split() if word.startswith("tests/e2e/")]
+    lines = result.stdout.splitlines()
+    pipeline, dashboards = [
+        index for index, line in enumerate(lines) if " pytest tests/e2e/" in line
+    ]
+    named = [word for word in lines[pipeline].split() if word.startswith("tests/e2e/")]
     assert named == [
         "tests/e2e/test_demo.py",
         "tests/e2e/test_gdelt_dags.py",
@@ -232,11 +235,21 @@ def test_the_end_to_end_modules_run_in_the_order_of_the_pipeline(target: str) ->
         "tests/e2e/test_news_marts.py",
         "tests/e2e/test_review_round_trip.py",
     ]
+    # The provisioning of Metabase comes behind the pipeline modules and before the module
+    # of the dashboards: the dashboards read the marts which the modules build (change C35).
+    (provisioning,) = [
+        index
+        for index, line in enumerate(lines)
+        if "python -m monitoring.metabase.provision" in line
+    ]
+    assert pipeline < provisioning < dashboards
+    last = [word for word in lines[dashboards].split() if word.startswith("tests/e2e/")]
+    assert last == ["tests/e2e/test_dashboards.py"]
     # Every test module of the folder is named: a new module cannot be forgotten.
     on_disk = sorted(
         f"tests/e2e/{path.name}" for path in (REPO / "tests" / "e2e").glob("test_*.py")
     )
-    assert sorted(named) == on_disk
+    assert sorted([*named, *last]) == on_disk
 
 
 @pytest.mark.parametrize(

@@ -78,7 +78,8 @@ select = [
 "drills/**" = ["T20", "S603"]
 "compose/**" = ["T20"]
 "tools/**" = ["T20", "S603", "S607"]
-"monitoring/**" = ["T20"]
+# The SQL of a dashboard question is put together from constants of the module.
+"monitoring/**" = ["T20", "S608"]
 "dags/**" = ["S101"]
 
 [tool.mypy]
