@@ -1,0 +1,17 @@
+{
+  "drill": "DR1",
+  "phase": "assert",
+  "from": "2026-11-27",
+  "to": "2026-11-28",
+  "commands": "package",
+  "status": "done",
+  "error": null,
+  "started_at": "2026-12-02T03:47:32+00:00",
+  "ended_at": "2026-12-02T03:47:33+00:00",
+  "facts": {
+    "partitions": 8,
+    "partitions_compared": 8,
+    "lowest_completeness": 1.0,
+    "problems": []
+  }
+}

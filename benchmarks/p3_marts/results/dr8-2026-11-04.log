@@ -1,0 +1,207 @@
+docker compose --project-name gbmi --project-directory . --env-file .env -f compose/compose.yaml -f compose/compose.bi.yaml --profile tools run --rm toolbox python -m drills.dr8_rerun_silver --day 2026-11-04
+== DR8: a second build of the day 2026-11-04 gives equal checksums (stack)
+-- build the day of the feed export
+2026-12-02 03:55:37 [info     ] silver_unit_built              [gbmi.transforms.build] committed=125229 duplicates=0 duration_ms=3975 feed=export files=96 loaded=0 parsed=125229 quarantined=0 raw_lines=125229 unit=2026-11-04
+-- build the day of the feed mentions
+2026-12-02 03:55:42 [info     ] silver_unit_built              [gbmi.transforms.build] committed=348557 duplicates=5442 duration_ms=5436 feed=mentions files=96 loaded=0 parsed=353999 quarantined=0 raw_lines=353999 unit=2026-11-04
+-- build the day of the feed gkg
+2026-12-02 03:56:11 [info     ] silver_unit_built              [gbmi.transforms.build] committed=125779 duplicates=0 duration_ms=28181 feed=gkg files=96 loaded=0 parsed=125779 quarantined=0 raw_lines=125779 unit=2026-11-04
+PASS  gdelt_event has two day builds or more
+PASS  gdelt_event: the same content checksum, rows, files and file-set hash
+PASS  gdelt_event: the second build is a new snapshot
+PASS  gdelt_mention has two day builds or more
+PASS  gdelt_mention: the same content checksum, rows, files and file-set hash
+PASS  gdelt_mention: the second build is a new snapshot
+PASS  gdelt_gkg_doc has two day builds or more
+PASS  gdelt_gkg_doc: the same content checksum, rows, files and file-set hash
+PASS  gdelt_gkg_doc: the second build is a new snapshot
+PASS  gdelt_gkg_org has two day builds or more
+PASS  gdelt_gkg_org: the same content checksum, rows, files and file-set hash
+PASS  gdelt_gkg_org: the second build is a new snapshot
+{
+  "drill": "DR8",
+  "title": "a second build of the day 2026-11-04 gives equal checksums (stack)",
+  "checks": 12,
+  "failed": [],
+  "facts": {
+    "day": "2026-11-04",
+    "seconds": {
+      "export": 4.0,
+      "mentions": 5.4,
+      "gkg": 28.2
+    },
+    "gdelt_event": {
+      "first": {
+        "committed_rows": 125229,
+        "file_count": 96,
+        "fileset_hash": "ee346b937342512b752a8858a8c291ca853e3f007d022f0883b97997f815fb82",
+        "content_digest": "49a9589902561c2f",
+        "snapshot_id": 1783524013502606932
+      },
+      "second": {
+        "committed_rows": 125229,
+        "file_count": 96,
+        "fileset_hash": "ee346b937342512b752a8858a8c291ca853e3f007d022f0883b97997f815fb82",
+        "content_digest": "49a9589902561c2f",
+        "snapshot_id": 2073882304828104477
+      }
+    },
+    "gdelt_mention": {
+      "first": {
+        "committed_rows": 348557,
+        "file_count": 96,
+        "fileset_hash": "9ffdd4780fda00e824b027c8638059df925731e72244b9960e40b3eb3027c7f3",
+        "content_digest": "70c91259b6e14701",
+        "snapshot_id": 632722955279789241
+      },
+      "second": {
+        "committed_rows": 348557,
+        "file_count": 96,
+        "fileset_hash": "9ffdd4780fda00e824b027c8638059df925731e72244b9960e40b3eb3027c7f3",
+        "content_digest": "70c91259b6e14701",
+        "snapshot_id": 7070226478035750562
+      }
+    },
+    "gdelt_gkg_doc": {
+      "first": {
+        "committed_rows": 125779,
+        "file_count": 96,
+        "fileset_hash": "758a72f4b7a54575fff34a3c79c9509c0a3842d4a5305088915c6d6d36863073",
+        "content_digest": "3369f6a4e214af69",
+        "snapshot_id": 5016716538245701559
+      },
+      "second": {
+        "committed_rows": 125779,
+        "file_count": 96,
+        "fileset_hash": "758a72f4b7a54575fff34a3c79c9509c0a3842d4a5305088915c6d6d36863073",
+        "content_digest": "3369f6a4e214af69",
+        "snapshot_id": 2307391962335690049
+      }
+    },
+    "gdelt_gkg_org": {
+      "first": {
+        "committed_rows": 291651,
+        "file_count": 96,
+        "fileset_hash": "758a72f4b7a54575fff34a3c79c9509c0a3842d4a5305088915c6d6d36863073",
+        "content_digest": "b32fddaabbdcb251",
+        "snapshot_id": 5497880465246104181
+      },
+      "second": {
+        "committed_rows": 291651,
+        "file_count": 96,
+        "fileset_hash": "758a72f4b7a54575fff34a3c79c9509c0a3842d4a5305088915c6d6d36863073",
+        "content_digest": "b32fddaabbdcb251",
+        "snapshot_id": 6799565318033030268
+      }
+    }
+  }
+}
+== DR8: passed
+docker compose --project-name gbmi --project-directory . --env-file .env -f compose/compose.yaml -f compose/compose.bi.yaml --profile tools run --rm toolbox python -m drills.dr8_rerun_marts --day 2026-11-04
+== DR8: two builds of the mart partitions of 2026-11-04 give equal content digests
+-- the first run of marts_build names the day 2026-11-04
+PASS  the first run planned the day and left no partition out
+-- the second run of marts_build names the day 2026-11-04
+PASS  the second run planned the day and left no partition out
+PASS  fct_news_document 2026-11-04: both runs recorded a build
+PASS  fct_news_document 2026-11-04: both builds read the same silver version, match version and revision
+PASS  fct_news_document 2026-11-04: equal rows and an equal content digest
+PASS  fct_news_org_mention 2026-11-04: both runs recorded a build
+PASS  fct_news_org_mention 2026-11-04: both builds read the same silver version, match version and revision
+PASS  fct_news_org_mention 2026-11-04: equal rows and an equal content digest
+PASS  fct_gdelt_event_daily 202611: both runs recorded a build
+PASS  fct_gdelt_event_daily 202611: both builds read the same silver version, match version and revision
+PASS  fct_gdelt_event_daily 202611: equal rows and an equal content digest
+PASS  fct_company_news_daily 202611: both runs recorded a build
+PASS  fct_company_news_daily 202611: both builds read the same silver version, match version and revision
+PASS  fct_company_news_daily 202611: equal rows and an equal content digest
+PASS  fct_company_news_story_daily 202611: both runs recorded a build
+PASS  fct_company_news_story_daily 202611: both builds read the same silver version, match version and revision
+PASS  fct_company_news_story_daily 202611: equal rows and an equal content digest
+PASS  fct_industry_news_daily 202611: both runs recorded a build
+PASS  fct_industry_news_daily 202611: both builds read the same silver version, match version and revision
+PASS  fct_industry_news_daily 202611: equal rows and an equal content digest
+PASS  fct_news_document: the second run replaced the partition of the day
+PASS  fct_news_org_mention: the second run replaced the partition of the day
+{
+  "drill": "DR8",
+  "title": "two builds of the mart partitions of 2026-11-04 give equal content digests",
+  "checks": 22,
+  "failed": [],
+  "facts": {
+    "day": "2026-11-04",
+    "runs": [
+      {
+        "run_id": "manual__c45b395d5225",
+        "seconds": 119
+      },
+      {
+        "run_id": "manual__ae43107e431d",
+        "seconds": 120
+      }
+    ],
+    "partitions": {
+      "fct_news_document 2026-11-04": {
+        "rows": [
+          125779,
+          125779
+        ],
+        "content_digest": [
+          "10399370106913357396",
+          "10399370106913357396"
+        ]
+      },
+      "fct_news_org_mention 2026-11-04": {
+        "rows": [
+          291651,
+          291651
+        ],
+        "content_digest": [
+          "6770784482666395789",
+          "6770784482666395789"
+        ]
+      },
+      "fct_gdelt_event_daily 202611": {
+        "rows": [
+          281720,
+          281720
+        ],
+        "content_digest": [
+          "689297300997158182",
+          "689297300997158182"
+        ]
+      },
+      "fct_company_news_daily 202611": {
+        "rows": [
+          20052,
+          20052
+        ],
+        "content_digest": [
+          "1677007325470024700",
+          "1677007325470024700"
+        ]
+      },
+      "fct_company_news_story_daily 202611": {
+        "rows": [
+          363993,
+          363993
+        ],
+        "content_digest": [
+          "10553925979579656266",
+          "10553925979579656266"
+        ]
+      },
+      "fct_industry_news_daily 202611": {
+        "rows": [
+          5598,
+          5598
+        ],
+        "content_digest": [
+          "16654382958526777478",
+          "16654382958526777478"
+        ]
+      }
+    }
+  }
+}
+== DR8: passed

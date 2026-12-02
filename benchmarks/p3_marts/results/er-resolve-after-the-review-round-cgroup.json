@@ -1,0 +1,355 @@
+{
+  "label": "er-resolve-after-the-review-round",
+  "started_at": "2026-12-02T04:20:00+00:00",
+  "finished_at": "2026-12-02T04:22:08+00:00",
+  "interval_seconds": 1.0,
+  "command": [
+    "make",
+    "toolbox",
+    "DAG_SCHEDULES=off",
+    "CMD=python data/tmp/run_er_after.py"
+  ],
+  "exit_code": 0,
+  "containers": {
+    "gbmi-clickhouse-1": {
+      "limit_mib": 2000.0,
+      "samples": 128,
+      "anonymous_peak_mib": 615.2,
+      "file_at_the_anonymous_peak_mib": 154.5,
+      "total_at_the_anonymous_peak_mib": 800.7,
+      "total_peak_mib": 1017.3,
+      "file_peak_mib": 508.7,
+      "swap_peak_mib": 44.3,
+      "times_at_the_limit": 0,
+      "processes_ended_by_the_kernel": 0,
+      "before": {
+        "limit_mib": 2000.0,
+        "highest_total_since_the_start_mib": 1365.7,
+        "swap_mib": 1.9,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "limit_mib": 2000.0,
+        "highest_total_since_the_start_mib": 1370.9,
+        "swap_mib": 43.9,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "series_seconds_anonymous_file_mib": [
+        [
+          0,
+          458.1,
+          508.5
+        ],
+        [
+          5,
+          457.2,
+          508.7
+        ],
+        [
+          10,
+          457.2,
+          508.7
+        ],
+        [
+          15,
+          415.1,
+          249.8
+        ],
+        [
+          20,
+          415.1,
+          179.4
+        ],
+        [
+          25,
+          415.1,
+          179.3
+        ],
+        [
+          30,
+          414.9,
+          181.0
+        ],
+        [
+          35,
+          414.9,
+          181.0
+        ],
+        [
+          40,
+          414.6,
+          131.1
+        ],
+        [
+          45,
+          414.6,
+          131.3
+        ],
+        [
+          50,
+          414.6,
+          119.3
+        ],
+        [
+          55,
+          414.7,
+          87.5
+        ],
+        [
+          60,
+          416.4,
+          65.9
+        ],
+        [
+          65,
+          414.6,
+          68.3
+        ],
+        [
+          71,
+          414.9,
+          69.5
+        ],
+        [
+          76,
+          414.9,
+          39.5
+        ],
+        [
+          81,
+          414.9,
+          35.5
+        ],
+        [
+          86,
+          414.9,
+          36.3
+        ],
+        [
+          91,
+          414.8,
+          36.3
+        ],
+        [
+          96,
+          414.9,
+          36.3
+        ],
+        [
+          101,
+          414.9,
+          36.4
+        ],
+        [
+          106,
+          414.9,
+          36.9
+        ],
+        [
+          111,
+          414.9,
+          37.4
+        ],
+        [
+          116,
+          414.9,
+          37.9
+        ],
+        [
+          121,
+          615.2,
+          154.5
+        ],
+        [
+          126,
+          438.8,
+          436.8
+        ]
+      ]
+    },
+    "gbmi-airflow-scheduler-1": {
+      "limit_mib": 2600.0,
+      "samples": 128,
+      "anonymous_peak_mib": 1453.4,
+      "file_at_the_anonymous_peak_mib": 116.6,
+      "total_at_the_anonymous_peak_mib": 1654.6,
+      "total_peak_mib": 1654.6,
+      "file_peak_mib": 207.5,
+      "swap_peak_mib": 176.4,
+      "times_at_the_limit": 0,
+      "processes_ended_by_the_kernel": 0,
+      "before": {
+        "limit_mib": 2600.0,
+        "highest_total_since_the_start_mib": 1931.3,
+        "swap_mib": 175.1,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "limit_mib": 2600.0,
+        "highest_total_since_the_start_mib": 1931.3,
+        "swap_mib": 176.3,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "series_seconds_anonymous_file_mib": [
+        [
+          0,
+          269.2,
+          123.4
+        ],
+        [
+          5,
+          269.2,
+          123.4
+        ],
+        [
+          10,
+          386.7,
+          168.0
+        ],
+        [
+          15,
+          967.6,
+          200.8
+        ],
+        [
+          20,
+          1134.0,
+          188.9
+        ],
+        [
+          25,
+          965.6,
+          189.3
+        ],
+        [
+          30,
+          1036.9,
+          188.8
+        ],
+        [
+          35,
+          1032.9,
+          188.8
+        ],
+        [
+          40,
+          1110.8,
+          130.5
+        ],
+        [
+          45,
+          1242.0,
+          130.5
+        ],
+        [
+          50,
+          1279.1,
+          128.1
+        ],
+        [
+          55,
+          1318.3,
+          128.1
+        ],
+        [
+          60,
+          1181.3,
+          108.9
+        ],
+        [
+          65,
+          1244.0,
+          108.9
+        ],
+        [
+          71,
+          1285.6,
+          109.1
+        ],
+        [
+          76,
+          1335.2,
+          107.4
+        ],
+        [
+          81,
+          1396.8,
+          106.5
+        ],
+        [
+          86,
+          1260.9,
+          106.6
+        ],
+        [
+          91,
+          1316.3,
+          106.6
+        ],
+        [
+          96,
+          1329.2,
+          106.6
+        ],
+        [
+          101,
+          1316.1,
+          106.6
+        ],
+        [
+          106,
+          1280.2,
+          106.6
+        ],
+        [
+          111,
+          1257.4,
+          106.6
+        ],
+        [
+          116,
+          347.0,
+          140.5
+        ],
+        [
+          121,
+          392.7,
+          160.4
+        ],
+        [
+          126,
+          268.2,
+          160.4
+        ]
+      ]
+    }
+  }
+}

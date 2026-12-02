@@ -1,0 +1,535 @@
+{
+  "match_version": "mb7d84d1970e6",
+  "bridge_strings": 5772,
+  "bridge_companies": 4128,
+  "mentions": 7368262,
+  "mentions_with_an_accepted_string": 946528,
+  "mentions_with_an_accepted_string_pct": 12.846,
+  "documents": 3244891,
+  "documents_with_an_organisation": 2483378,
+  "documents_with_an_accepted_string": 634546,
+  "documents_with_an_accepted_string_pct": 19.555,
+  "by_decision_and_method": [
+    {
+      "decision": "accepted_override",
+      "method": "override",
+      "strings": 129,
+      "strings_in_the_marts": 129,
+      "mentions": 203511
+    },
+    {
+      "decision": "auto_accept",
+      "method": "exact",
+      "strings": 5643,
+      "strings_in_the_marts": 5643,
+      "mentions": 743017
+    },
+    {
+      "decision": "needs_review",
+      "method": "exact",
+      "strings": 1279,
+      "strings_in_the_marts": 1279,
+      "mentions": 10216
+    },
+    {
+      "decision": "needs_review",
+      "method": "fuzzy",
+      "strings": 13663,
+      "strings_in_the_marts": 13663,
+      "mentions": 63314
+    },
+    {
+      "decision": "rejected_negative",
+      "method": "negative_list",
+      "strings": 303,
+      "strings_in_the_marts": 303,
+      "mentions": 1009706
+    },
+    {
+      "decision": "rejected_override",
+      "method": "override",
+      "strings": 171,
+      "strings_in_the_marts": 171,
+      "mentions": 575680
+    },
+    {
+      "decision": "unmatched",
+      "method": "none",
+      "strings": 866318,
+      "strings_in_the_marts": 866318,
+      "mentions": 4762818
+    }
+  ],
+  "watchlist": {
+    "companies": 50,
+    "companies_with_a_matched_mention": 49,
+    "documents_by_company": [
+      {
+        "cik": 1326801,
+        "name": "Meta Platforms, Inc.",
+        "ticker": "META",
+        "documents": 128970
+      },
+      {
+        "cik": 1652044,
+        "name": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "documents": 108371
+      },
+      {
+        "cik": 1075124,
+        "name": "THOMSON REUTERS CORP /CAN/",
+        "ticker": "TRI",
+        "documents": 58775
+      },
+      {
+        "cik": 1045810,
+        "name": "NVIDIA CORP",
+        "ticker": "NVDA",
+        "documents": 55129
+      },
+      {
+        "cik": 789019,
+        "name": "MICROSOFT CORP",
+        "ticker": "MSFT",
+        "documents": 50580
+      },
+      {
+        "cik": 1744489,
+        "name": "Walt Disney Co",
+        "ticker": "DIS",
+        "documents": 45496
+      },
+      {
+        "cik": 2041610,
+        "name": "Skydance Corp",
+        "ticker": "SKYD",
+        "documents": 42019
+      },
+      {
+        "cik": 1120193,
+        "name": "NASDAQ, INC.",
+        "ticker": "NDAQ",
+        "documents": 37216
+      },
+      {
+        "cik": 71691,
+        "name": "NEW YORK TIMES CO",
+        "ticker": "NYT",
+        "documents": 36444
+      },
+      {
+        "cik": 1065280,
+        "name": "NETFLIX INC",
+        "ticker": "NFLX",
+        "documents": 29199
+      },
+      {
+        "cik": 104169,
+        "name": "Walmart Inc.",
+        "ticker": "WMT",
+        "documents": 12143
+      },
+      {
+        "cik": 886982,
+        "name": "GOLDMAN SACHS GROUP INC",
+        "ticker": "GS",
+        "documents": 6362
+      },
+      {
+        "cik": 313838,
+        "name": "Sony Group Corp",
+        "ticker": "SONY",
+        "documents": 6294
+      },
+      {
+        "cik": 895421,
+        "name": "MORGAN STANLEY",
+        "ticker": "MS",
+        "documents": 5479
+      },
+      {
+        "cik": 12927,
+        "name": "BOEING CO",
+        "ticker": "BA",
+        "documents": 5410
+      },
+      {
+        "cik": 72971,
+        "name": "WELLS FARGO & COMPANY/MN",
+        "ticker": "WFC",
+        "documents": 4765
+      },
+      {
+        "cik": 312069,
+        "name": "BARCLAYS PLC",
+        "ticker": "BCS",
+        "documents": 4469
+      },
+      {
+        "cik": 1730168,
+        "name": "Broadcom Inc.",
+        "ticker": "AVGO",
+        "documents": 4346
+      },
+      {
+        "cik": 93410,
+        "name": "CHEVRON CORP",
+        "ticker": "CVX",
+        "documents": 4040
+      },
+      {
+        "cik": 831001,
+        "name": "CITIGROUP INC",
+        "ticker": "C",
+        "documents": 3531
+      },
+      {
+        "cik": 829224,
+        "name": "STARBUCKS CORP",
+        "ticker": "SBUX",
+        "documents": 3472
+      },
+      {
+        "cik": 2488,
+        "name": "ADVANCED MICRO DEVICES INC",
+        "ticker": "AMD",
+        "documents": 2991
+      },
+      {
+        "cik": 27904,
+        "name": "DELTA AIR LINES, INC.",
+        "ticker": "DAL",
+        "documents": 2622
+      },
+      {
+        "cik": 59478,
+        "name": "ELI LILLY & Co",
+        "ticker": "LLY",
+        "documents": 2538
+      },
+      {
+        "cik": 764478,
+        "name": "BEST BUY CO INC",
+        "ticker": "BBY",
+        "documents": 2536
+      },
+      {
+        "cik": 2012383,
+        "name": "BlackRock, Inc.",
+        "ticker": "BLK",
+        "documents": 2535
+      },
+      {
+        "cik": 1048911,
+        "name": "FEDEX CORP",
+        "ticker": "FDX",
+        "documents": 2512
+      },
+      {
+        "cik": 1141391,
+        "name": "Mastercard Inc",
+        "ticker": "MA",
+        "documents": 2456
+      },
+      {
+        "cik": 723125,
+        "name": "MICRON TECHNOLOGY INC",
+        "ticker": "MU",
+        "documents": 2380
+      },
+      {
+        "cik": 1018724,
+        "name": "AMAZON COM INC",
+        "ticker": "AMZN",
+        "documents": 1925
+      },
+      {
+        "cik": 4962,
+        "name": "AMERICAN EXPRESS CO",
+        "ticker": "AXP",
+        "documents": 1803
+      },
+      {
+        "cik": 77476,
+        "name": "PEPSICO INC",
+        "ticker": "PEP",
+        "documents": 1765
+      },
+      {
+        "cik": 936468,
+        "name": "LOCKHEED MARTIN CORP",
+        "ticker": "LMT",
+        "documents": 1757
+      },
+      {
+        "cik": 1067491,
+        "name": "Infosys Ltd",
+        "ticker": "INFY",
+        "documents": 1696
+      },
+      {
+        "cik": 804328,
+        "name": "QUALCOMM INC/DE",
+        "ticker": "QCOM",
+        "documents": 1679
+      },
+      {
+        "cik": 1506293,
+        "name": "PINTEREST, INC.",
+        "ticker": "PINS",
+        "documents": 1565
+      },
+      {
+        "cik": 749251,
+        "name": "GARTNER INC",
+        "ticker": "IT",
+        "documents": 1534
+      },
+      {
+        "cik": 56873,
+        "name": "KROGER CO",
+        "ticker": "KR",
+        "documents": 1407
+      },
+      {
+        "cik": 217410,
+        "name": "UNILEVER PLC",
+        "ticker": "UL",
+        "documents": 1388
+      },
+      {
+        "cik": 887596,
+        "name": "CHEESECAKE FACTORY INC",
+        "ticker": "CAKE",
+        "documents": 1340
+      },
+      {
+        "cik": 92380,
+        "name": "SOUTHWEST AIRLINES CO",
+        "ticker": "LUV",
+        "documents": 1302
+      },
+      {
+        "cik": 96223,
+        "name": "Jefferies Financial Group Inc.",
+        "ticker": "JEF",
+        "documents": 1269
+      },
+      {
+        "cik": 78003,
+        "name": "PFIZER INC",
+        "ticker": "PFE",
+        "documents": 1243
+      },
+      {
+        "cik": 1467373,
+        "name": "Accenture plc",
+        "ticker": "ACN",
+        "documents": 1196
+      },
+      {
+        "cik": 1067983,
+        "name": "BERKSHIRE HATHAWAY INC",
+        "ticker": "BRK-B",
+        "documents": 1171
+      },
+      {
+        "cik": 217346,
+        "name": "TEXTRON INC",
+        "ticker": "TXT",
+        "documents": 1005
+      },
+      {
+        "cik": 63276,
+        "name": "MATTEL INC /DE/",
+        "ticker": "MAT",
+        "documents": 771
+      },
+      {
+        "cik": 46080,
+        "name": "HASBRO, INC.",
+        "ticker": "HAS",
+        "documents": 665
+      },
+      {
+        "cik": 938323,
+        "name": "PEARSON PLC",
+        "ticker": "PSO",
+        "documents": 1
+      },
+      {
+        "cik": 1579684,
+        "name": "USA TODAY Co., Inc.",
+        "ticker": "TDAY",
+        "documents": 0
+      }
+    ]
+  },
+  "open_side_strings_with_the_most_mentions": {
+    "needs_review": [
+      {
+        "org_string_norm": "london stock exchange",
+        "mentions": 249
+      },
+      {
+        "org_string_norm": "investment fund",
+        "mentions": 215
+      },
+      {
+        "org_string_norm": "public services",
+        "mentions": 212
+      },
+      {
+        "org_string_norm": "russia federal security service",
+        "mentions": 204
+      },
+      {
+        "org_string_norm": "schroders",
+        "mentions": 196
+      },
+      {
+        "org_string_norm": "bank on",
+        "mentions": 183
+      },
+      {
+        "org_string_norm": "nasdaq stock market",
+        "mentions": 177
+      },
+      {
+        "org_string_norm": "academy sports",
+        "mentions": 174
+      },
+      {
+        "org_string_norm": "philip morris",
+        "mentions": 172
+      },
+      {
+        "org_string_norm": "reckitt benckiser",
+        "mentions": 168
+      },
+      {
+        "org_string_norm": "united airlines flight",
+        "mentions": 162
+      },
+      {
+        "org_string_norm": "global health",
+        "mentions": 158
+      },
+      {
+        "org_string_norm": "black decker",
+        "mentions": 156
+      },
+      {
+        "org_string_norm": "britain lloyds banking group",
+        "mentions": 152
+      },
+      {
+        "org_string_norm": "international league",
+        "mentions": 151
+      },
+      {
+        "org_string_norm": "cumberland farms",
+        "mentions": 150
+      },
+      {
+        "org_string_norm": "york times co",
+        "mentions": 150
+      },
+      {
+        "org_string_norm": "jpmorgan chase bank",
+        "mentions": 147
+      },
+      {
+        "org_string_norm": "sun group",
+        "mentions": 145
+      },
+      {
+        "org_string_norm": "business services",
+        "mentions": 134
+      }
+    ],
+    "unmatched": [
+      {
+        "org_string_norm": "discovery company",
+        "mentions": 3452
+      },
+      {
+        "org_string_norm": "republican national committee",
+        "mentions": 3396
+      },
+      {
+        "org_string_norm": "men referral service",
+        "mentions": 2938
+      },
+      {
+        "org_string_norm": "new york stock exchange",
+        "mentions": 2845
+      },
+      {
+        "org_string_norm": "zacks research",
+        "mentions": 2789
+      },
+      {
+        "org_string_norm": "harvard university",
+        "mentions": 2766
+      },
+      {
+        "org_string_norm": "samsung electronics",
+        "mentions": 2608
+      },
+      {
+        "org_string_norm": "columbia university",
+        "mentions": 2470
+      },
+      {
+        "org_string_norm": "chinese communist party",
+        "mentions": 2441
+      },
+      {
+        "org_string_norm": "royal shakespeare company",
+        "mentions": 2374
+      },
+      {
+        "org_string_norm": "new york knicks",
+        "mentions": 2357
+      },
+      {
+        "org_string_norm": "golden state warriors",
+        "mentions": 2310
+      },
+      {
+        "org_string_norm": "exchange online",
+        "mentions": 2304
+      },
+      {
+        "org_string_norm": "amnesty international",
+        "mentions": 2288
+      },
+      {
+        "org_string_norm": "yougov",
+        "mentions": 2282
+      },
+      {
+        "org_string_norm": "human rights watch",
+        "mentions": 2153
+      },
+      {
+        "org_string_norm": "euronext",
+        "mentions": 2069
+      },
+      {
+        "org_string_norm": "nations league",
+        "mentions": 2046
+      },
+      {
+        "org_string_norm": "democratic national committee",
+        "mentions": 2020
+      },
+      {
+        "org_string_norm": "china international import expo",
+        "mentions": 1966
+      }
+    ]
+  }
+}

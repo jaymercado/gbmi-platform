@@ -1,0 +1,27 @@
+{
+  "drill": "DR1",
+  "phase": "enqueue",
+  "from": "2026-11-27",
+  "to": "2026-11-28",
+  "commands": "package",
+  "status": "done",
+  "error": null,
+  "started_at": "2026-12-02T03:39:07+00:00",
+  "ended_at": "2026-12-02T03:39:11+00:00",
+  "facts": {
+    "enqueue": {
+      "created": 360,
+      "from": "2026-11-27",
+      "in_the_master_list": 576,
+      "listed": 360,
+      "reserved_for": null,
+      "slots": 576,
+      "to": "2026-11-28"
+    },
+    "slots": {
+      "listed": 360,
+      "loaded": 216
+    },
+    "days_with_a_slot_which_is_still_expected": []
+  }
+}

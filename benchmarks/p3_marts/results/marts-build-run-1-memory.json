@@ -1,0 +1,95 @@
+{
+  "label": "marts-build-run-1",
+  "mode": "watch",
+  "project": "gbmi",
+  "started_at": "2026-12-02T03:00:25+00:00",
+  "finished_at": "2026-12-02T03:04:40+00:00",
+  "interval_seconds": 2.0,
+  "docker": {
+    "server_version": "28.2.2",
+    "mem_total_bytes": 8217751552,
+    "cpus": 12,
+    "architecture": "aarch64",
+    "operating_system": "Docker Desktop"
+  },
+  "command": [
+    "make",
+    "toolbox",
+    "DAG_SCHEDULES=off",
+    "CMD=python -m benchmarks.p3_marts.run_build --mode daily --out benchmarks/p3_marts/results/marts-build-run-1.json"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 253.8,
+  "containers": {
+    "airflow-apiserver": {
+      "samples": 109,
+      "mem_median_bytes": 797337190,
+      "mem_min_bytes": 670774067,
+      "mem_max_bytes": 812646400,
+      "cpu_median_percent": 11.41,
+      "cpu_max_percent": 101.26,
+      "limit_bytes": 1048576000,
+      "cgroup_peak_bytes": 836349952
+    },
+    "airflow-dag-processor": {
+      "samples": 109,
+      "mem_median_bytes": 238970470,
+      "mem_min_bytes": 238131609,
+      "mem_max_bytes": 352531251,
+      "cpu_median_percent": 2.69,
+      "cpu_max_percent": 140.89,
+      "limit_bytes": 524288000,
+      "cgroup_peak_bytes": 524288000
+    },
+    "airflow-scheduler": {
+      "samples": 109,
+      "mem_median_bytes": 909220249,
+      "mem_min_bytes": 338899763,
+      "mem_max_bytes": 1452772687,
+      "cpu_median_percent": 282.41,
+      "cpu_max_percent": 428.23,
+      "limit_bytes": 2726230491,
+      "cgroup_peak_bytes": 1535873024
+    },
+    "airflow-triggerer": {
+      "samples": 109,
+      "mem_median_bytes": 255328256,
+      "mem_min_bytes": 253860249,
+      "mem_max_bytes": 257635123,
+      "cpu_median_percent": 2.57,
+      "cpu_max_percent": 44.24,
+      "limit_bytes": 419430400,
+      "cgroup_peak_bytes": 297701376
+    },
+    "clickhouse": {
+      "samples": 109,
+      "mem_median_bytes": 744488960,
+      "mem_min_bytes": 563714457,
+      "mem_max_bytes": 1749125431,
+      "cpu_median_percent": 9.11,
+      "cpu_max_percent": 331.17,
+      "limit_bytes": 2097017782,
+      "cgroup_peak_bytes": 2097152000
+    },
+    "postgres": {
+      "samples": 109,
+      "mem_median_bytes": 115343360,
+      "mem_min_bytes": 65651343,
+      "mem_max_bytes": 135266304,
+      "cpu_median_percent": 6.61,
+      "cpu_max_percent": 89.76,
+      "limit_bytes": 536870912,
+      "cgroup_peak_bytes": 147988480
+    },
+    "toolbox": {
+      "samples": 106,
+      "mem_median_bytes": 37203476,
+      "mem_min_bytes": 37077647,
+      "mem_max_bytes": 37234933,
+      "cpu_median_percent": 0.01,
+      "cpu_max_percent": 4.32,
+      "limit_bytes": 8217346179,
+      "cgroup_peak_bytes": null
+    }
+  }
+}
