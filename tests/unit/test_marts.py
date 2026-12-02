@@ -159,6 +159,20 @@ def test_the_groups_of_the_registry() -> None:
     assert {mart.group for mart in MARTS} == {CORE, NEWS}
 
 
+def test_no_mart_computes_a_mean_of_floats() -> None:
+    # Week 4 plan, change C68: a mean of floats depends on the order of the rows in its last
+    # digits, and so does the content digest of a partition. The macro mean_of adds decimals.
+    texts = {path.name: path.read_text(encoding="utf-8") for path in sorted(MODELS.rglob("*.sql"))}
+
+    assert [name for name, text in texts.items() if re.search(r"\bavg\s*\(", text)] == []
+    assert sorted(name for name, text in texts.items() if "mean_of(" in text) == [
+        "fct_company_news_daily.sql",
+        "fct_company_news_story_daily.sql",
+        "fct_gdelt_event_daily.sql",
+        "fct_industry_news_daily.sql",
+    ]
+
+
 def test_a_day_stays_a_text_and_a_month_becomes_a_number() -> None:
     # dbt compares the partition expression with the values: a Date with a text, toYYYYMM with
     # a number.

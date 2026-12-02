@@ -25,7 +25,7 @@ with daily as (
         uniqExact(story_id) as stories,
         count() as documents,
         uniqExact(source) as sources,
-        avg(tone) as mean_tone
+        {{ mean_of('tone') }} as mean_tone
     from {{ ref('int_news__company_mentions') }}
     where {{ requested_partitions_filter('toYYYYMM(slot_date)') }}
     group by

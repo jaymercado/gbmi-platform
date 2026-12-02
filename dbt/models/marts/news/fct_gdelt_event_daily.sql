@@ -23,7 +23,7 @@ select
     coalesce(actor1_type1_code, '') as actor1_type1_code,
     count() as events,
     sum(coalesce(num_mentions, 0)) as mentions,
-    avg(avg_tone) as mean_tone,
+    {{ mean_of('avg_tone') }} as mean_tone,
     {{ mart_provenance('gdelt_event') }}
 from {{ ref('stg_gdelt__event') }}
 where {{ requested_partitions_filter('toYYYYMM(slot_date)') }}
