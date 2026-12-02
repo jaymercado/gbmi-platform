@@ -178,10 +178,24 @@
     The SQL of the model for each statement of a build. With a list of two partitions or more,
     the list in the SQL of the model gives way to a list of one partition, once for each
     partition. A build without a list, a list of one partition, and a model whose SQL does not
-    hold the list give one statement: the SQL of the model as dbt compiled the SQL.
+    hold the list give one statement: the SQL of the model as dbt compiled the SQL. A partition
+    which a list names twice is built once.
 -#}
 {% macro partition_replace__statements(partitions) %}
-    {%- if partitions is none or partitions | length < 2 -%}
+    {%- if partitions is none -%}
+        {{ return([sql]) }}
+    {%- endif -%}
+    {#- A list which names one partition twice gives one statement for the partition: two
+        inserts of one partition would double its rows. -#}
+    {%- set seen = [] -%}
+    {%- set distinct = [] -%}
+    {%- for value in partitions -%}
+        {%- if (value | string) not in seen -%}
+            {%- do seen.append(value | string) -%}
+            {%- do distinct.append(value) -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- if distinct | length < 2 -%}
         {{ return([sql]) }}
     {%- endif -%}
     {%- set whole = partition_list(partitions) | string | trim -%}
@@ -189,7 +203,7 @@
         {{ return([sql]) }}
     {%- endif -%}
     {%- set statements = [] -%}
-    {%- for value in partitions -%}
+    {%- for value in distinct -%}
         {%- do statements.append(sql | replace(whole, partition_list([value]) | string | trim)) -%}
     {%- endfor -%}
     {{ return(statements) }}

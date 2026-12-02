@@ -632,6 +632,19 @@ def test_a_run_of_one_partition_is_one_statement(custom: Sk3) -> None:
     assert custom.rows() == custom.expected()
 
 
+def test_a_partition_which_the_list_names_twice_is_built_once(custom: Sk3) -> None:
+    # Found by the second review of week 4: two inserts of one partition doubled its rows.
+    custom.run()
+    staging = f"{custom.model}__dbt_new_data"
+    before = custom.inserts(staging)
+    first, second = custom.grain.value(OCT_30), custom.grain.value(NOV_01)
+
+    custom.run(extra={"model_partitions": {custom.model: [first, second, first]}})
+
+    assert custom.inserts(staging) - before == 2
+    assert custom.rows() == custom.expected()
+
+
 def test_a_first_build_with_a_list_builds_each_partition_with_one_statement(custom: Sk3) -> None:
     listed = [OCT_30, NOV_01]
 
