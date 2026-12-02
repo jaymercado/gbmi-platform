@@ -110,6 +110,9 @@ class Settings(BaseSettings):
     #: One incremental run stops taking units when the new strings reach this number, so
     #: the rows of one commit stay inside the memory of a task (blueprint 8.1 and 9.1).
     er_max_strings: int = Field(default=250_000, ge=1)
+    #: One run of the mart build takes at most this many stale days of a news fact, the oldest
+    #: first (blueprint 8.1: bounded batches; week 4 plan 3.3).
+    marts_max_partitions: int = Field(default=10, ge=1)
     #: Where a command writes a result file which is no table of the lake: the queue files of
     #: a review round, the summary of a drill (week 4 plan 3.3). Unset, the folder is
     #: ``artifacts`` below the lake root; the AWS host sets the prefix ``artifacts`` of the ops

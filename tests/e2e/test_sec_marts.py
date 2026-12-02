@@ -1,10 +1,13 @@
-"""The DAG marts_build on the demo stack, after the three SEC DAGs (week 3 plan, WP-08).
+"""The daily run of the DAG marts_build on the demo stack, after the three SEC DAGs (week 3
+plan, WP-08; week 4 plan, WP-09).
 
 The module runs after ``test_sec_dags.py``: the five silver tables hold the recorded files of
-the SEC. The run pins the five tables and builds the SEC models through Cosmos. The assertions
-are exit-gate rows 2 and 3 of week 3 on the recorded files: the name change of Meta in the
-company dimension, and the dbt unit tests for validity intervals and for as-of logic. Expected
-numbers come from ``sec_fixture_counts``, code which shares nothing with the pipeline.
+the SEC. A daily run pins the lake tables, builds the SEC models and the dimensions through
+Cosmos, and then the news models. The assertions are exit-gate rows 2 and 3 of week 3 on the
+recorded files: the name change of Meta in the company dimension, and the dbt unit tests for
+validity intervals and for as-of logic. Expected numbers come from ``sec_fixture_counts``,
+code which shares nothing with the pipeline. ``test_sec_marts_paths.py`` reads the news half
+of the same run.
 
 The module runs on a stack on which ``make demo`` may have run before: every assertion holds
 for the first demo of a stack and for a later one.
@@ -65,9 +68,9 @@ def clickhouse() -> Client:
 
 
 @pytest.fixture(scope="module")
-def build(airflow: AirflowClient) -> DagRun:
-    """One run of marts_build on the tables which the three SEC DAGs have loaded."""
-    return airflow.run(DAG, {})
+def build(daily_marts_run: DagRun) -> DagRun:
+    """The daily run of marts_build on the tables which the three SEC DAGs have loaded."""
+    return daily_marts_run
 
 
 def rows(clickhouse: Client, statement: str) -> list[tuple[Any, ...]]:
@@ -86,11 +89,11 @@ def test_the_run_builds_the_five_marts_from_the_pinned_tables(
     airflow: AirflowClient, build: DagRun
 ) -> None:
     assert set(build.task_states.values()) == {"success"}
-    assert {"pin_lake", "record", "dbt.dim_company.run"} <= set(build.task_states)
+    assert {"plan", "record", "dbt_core.dim_company.run"} <= set(build.task_states)
     # No task of the run is a dbt unit test: a build checks data, not code.
     assert [name for name in build.task_states if "unit" in name] == []
 
-    pinned = airflow.xcom(DAG, build.run_id, "pin_lake")
+    planned = airflow.xcom(DAG, build.run_id, "plan")
     record = airflow.xcom(DAG, build.run_id, "record")
 
     settings = get_settings()
@@ -100,15 +103,17 @@ def test_the_run_builds_the_five_marts_from_the_pinned_tables(
         snapshot = catalog.load_table((settings.silver_namespace, name)).current_snapshot()
         assert snapshot is not None, name
         current[name] = snapshot.snapshot_id
-    assert pinned["snapshot_ids"] == current
-    assert {name: entry["rows"] for name, entry in pinned["tables"].items()} == recorded.sec_rows()
-    assert record["created"] == []
+    # A daily run pins the lake tables of the news models too: the SEC tables are compared.
+    assert planned["mode"] == "daily"
+    assert {name: planned["snapshot_ids"][name] for name in current} == current
+    assert {name: planned["tables"][name]["rows"] for name in current} == recorded.sec_rows()
+    assert [name for name in record["created"] if name in current] == []
     assert record["status"] == "success"
     assert record["pipeline_version"] == settings.pipeline_version
     for mart, silver in MARTS.items():
         assert record["marts"][mart]["silver_snapshot_ids"] == [current[silver]], mart
         assert record["marts"][mart]["pipeline_versions"] == [settings.pipeline_version], mart
-    # The run is recorded once, with the rows of the five marts.
+    # The run is recorded once, with the rows of each mart of the run.
     with connect_ledger(autocommit=True) as connection:
         stored = connection.execute(
             "SELECT status, row_count, detail -> 'marts' FROM ops.pipeline_run "

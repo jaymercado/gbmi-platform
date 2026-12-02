@@ -28,6 +28,7 @@ def _clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
         "GBMI_ER_MAX_UNITS",
         "GBMI_ER_MAX_STRINGS",
         "GBMI_ARTIFACTS_URI",
+        "GBMI_MARTS_MAX_PARTITIONS",
         "GBMI_ALERT_WEBHOOK",
         "GBMI_PIPELINE_VERSION",
     ):

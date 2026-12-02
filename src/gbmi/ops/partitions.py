@@ -205,3 +205,26 @@ def newest_version_id(connection: Connection, *, source: str, table_name: str) -
         (source, table_name),
     ).fetchone()
     return int(row[0]) if row is not None else 0
+
+
+def newest_versions_by_day(
+    connection: Connection, *, source: str, tables: Sequence[str]
+) -> dict[str, dict[date, int]]:
+    """For each table and slot date: the highest identifier of a version of the date.
+
+    A build of an hour and a build of the whole day both give the date a version. The mart
+    build compares the number with the watermark of a mart partition: a higher number means
+    that silver holds a newer state of the date (blueprint 7.7).
+    """
+    found: dict[str, dict[date, int]] = {name: {} for name in tables}
+    if not tables:
+        return found
+    rows = connection.execute(
+        "SELECT table_name, slot_date, max(partition_version_id) FROM ops.silver_partition "
+        "WHERE source = %s AND table_name = ANY(%s) AND slot_date IS NOT NULL "
+        "GROUP BY table_name, slot_date",
+        (source, list(tables)),
+    ).fetchall()
+    for name, day, version in rows:
+        found[str(name)][day] = int(version)
+    return found

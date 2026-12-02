@@ -6,8 +6,9 @@ lake tables of the news models, builds the models with the tag news as a run of 
 will, and builds the models a second time. Expected numbers come from ``fixture_counts``, code
 which shares nothing with the pipeline.
 
-No DAG builds the news models before the DAG marts_build gains the group of the news models
-(WP-09). Until then the module is the proof that the models build from pinned tables.
+The DAG marts_build builds the same models with the same variables (WP-09). The module builds
+the models without the DAG: the proof that two builds from the same pinned tables give the same
+content.
 
 The module runs on a stack on which ``make demo`` may have run before. The first build of a
 stack creates the facts and the aggregates from one list for each model; a later build
@@ -29,6 +30,7 @@ from gbmi.lake.tables import ER_ORG_MATCH, GDELT_EVENT, GDELT_GKG_DOC
 from gbmi.ledger.db import connect as connect_ledger
 from gbmi.ops.er import published_match_version
 from gbmi.warehouse.client import connect
+from gbmi.warehouse.marts import MARTS as MART_REGISTRY
 from tests.e2e import fixture_counts as recorded
 from tests.e2e.news_marts import (
     AGGREGATES,
@@ -60,6 +62,7 @@ MODELS = {
     "stg_ops__pipeline_run",
     "stg_ops__dq_result",
     "stg_ops__mart_watermark",
+    "stg_ops__source_slot",
     "int_news__documents",
     "int_news__org_mentions",
     "int_news__company_mentions",
@@ -69,6 +72,7 @@ MODELS = {
     "ops_dq_results",
     "ops_er_metrics",
     "ops_mart_freshness",
+    "ops_slot_status_daily",
     *REPLACED,
 }
 UNIT_TESTS = {
@@ -403,8 +407,11 @@ def test_the_operational_marts_show_the_runs_and_the_published_version(
     assert recorded_rows is not None
     assert 0 < in_the_marts[0][0] <= recorded_rows[0]
     assert 0 < in_the_marts[0][1] <= recorded_rows[1]
-    # No mart has a watermark before the mart build records one (WP-09).
-    assert rows(clickhouse, "SELECT count() FROM ops.ops_mart_freshness") == [(0,)]
+    # The daily run of the mart build recorded a watermark for each mart, also for a mart which
+    # is rebuilt in full (change C60).
+    freshness = dict(rows(clickhouse, "SELECT model, partitions FROM ops.ops_mart_freshness"))
+    assert set(freshness) == {mart.name for mart in MART_REGISTRY}
+    assert min(freshness.values()) >= 1
 
 
 def test_a_build_without_a_variable_reads_the_published_version(

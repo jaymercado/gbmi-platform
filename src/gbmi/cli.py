@@ -31,6 +31,9 @@ er_app = typer.Typer(
 gdelt_app = typer.Typer(help="GDELT: expect, list and land the files.", no_args_is_help=True)
 ledger_app = typer.Typer(help="The ledger of expected source files.", no_args_is_help=True)
 lake_app = typer.Typer(help="The lake as the warehouse sees it.", no_args_is_help=True)
+marts_app = typer.Typer(
+    help="The mart build: stale partitions and watermarks.", no_args_is_help=True
+)
 quality_app = typer.Typer(help="Quality gates and reconciliation.", no_args_is_help=True)
 silver_app = typer.Typer(help="Silver: build units from verified files.", no_args_is_help=True)
 sec_app = typer.Typer(help="SEC EDGAR: the three pipelines and the client.", no_args_is_help=True)
@@ -48,6 +51,7 @@ app.add_typer(er_app, name="er")
 app.add_typer(gdelt_app, name="gdelt")
 app.add_typer(lake_app, name="lake")
 app.add_typer(ledger_app, name="ledger")
+app.add_typer(marts_app, name="marts")
 app.add_typer(quality_app, name="quality")
 app.add_typer(sec_app, name="sec")
 app.add_typer(silver_app, name="silver")
@@ -409,6 +413,23 @@ def silver_build_day(
         feed,
         lambda name: build_day_task(day, name, as_of, accept_volume, run_id),
     )
+
+
+@marts_app.command("status")
+def marts_status() -> None:
+    """What the next run of the mart build would find; the command changes nothing.
+
+    The stale partitions of the news facts and of the events mart, the days which the next run
+    takes, the partitions which are set aside after three runs without a recorded build, and
+    the newest watermark of each mart.
+    """
+    from gbmi.ledger.db import LedgerConfigurationError
+    from gbmi.warehouse.build import status_task
+
+    try:
+        _print(status_task())
+    except LedgerConfigurationError as error:
+        raise _fail("marts status", error) from error
 
 
 @lake_app.command("pin")

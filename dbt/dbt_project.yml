@@ -55,8 +55,10 @@ models:
         stg_sec__xbrl_fact:
           +tags: [core]
       ops:
+        # The ledger changes with every loaded file: the completeness of a day is rebuilt in
+        # every run of the news group (week 4 plan, WP-09).
         stg_ops__source_slot:
-          +tags: [core]
+          +tags: [news]
         stg_ops__er_match_version:
           +tags: [news]
         stg_ops__pipeline_run:
@@ -137,7 +139,7 @@ models:
       +schema: ops
       +materialized: table
       ops_slot_status_daily:
-        +tags: [core]
+        +tags: [news]
       ops_pipeline_runs:
         +tags: [news]
       ops_dq_results:
