@@ -44,7 +44,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 08 | Review round trip | 2026-12-01 | 2026-12-01 | #9 | Done |
 | 09 | DAGs: `marts_build` each hour and each day, `er_resolve` | 2026-12-01 | 2026-12-01 | #10 | Done |
 | 10 | Demo, end-to-end tests and drills | 2026-12-01 | 2026-12-02 | #11 | Done |
-| 11 | Dashboards | — | — | — | Open |
+| 11 | Dashboards | 2026-12-02 | 2026-12-02 | #12 | Done |
 | 12 | The 30 days on the laptop | — | — | — | Open |
 | 13 | Host code: facts in groups, limits, Metabase commands | — | — | — | Open |
 | 14 | Deployment and first runs on the host | — | — | — | Open |
@@ -481,3 +481,29 @@ The kill is a real kill at both points: the fallback of the plan, an error at th
 **Not measured yet.** The mart halves on a real day (WP-12, step 7). The phases of DR1 on real data: two days on the working stack (WP-12, step 6) and the 32 days on the host (WP-15).
 
 **Checks.** `make lint` passes. `make test`: 1,474 tests, with a coverage of 95% for the package `gbmi.er`. `make test-dags`: 43 tests. `make integration`: 129 tests. `make demo` passes from an empty demo stack with 59 end-to-end tests, and a second `make demo` on the same stack passes with the same 59 tests. After the two demos the drills DR2, DR4, DR5 and DR8 pass on the same stack. `make dbt-build` (324 results) and `make docs` pass on the demo stack without a variable of a run.
+
+## Dashboards (WP-11)
+
+**The parts.** `monitoring/metabase/dashboards.py` with the three dashboards and their 25 questions as data; `provision.py`, which creates or replaces every question and every dashboard by name; `check.py`, which calls every question through the filters; `tests/e2e/test_dashboards.py`; the provisioning step of the Makefile behind the pipeline modules.
+
+**One filter from end to end (step 1; change C64).** On Metabase v0.65.7.4 a question with a company variable and two date variables, a dashboard with three filters and their mappings, and calls of the question through the dashboard with two values of each filter all work, and the company filter lists the watchlist companies from a saved question. The fallbacks of the plan were not needed. A filter is a variable of the SQL in an optional clause: without a value the clause is left out. A date range is two filters, "From" and "To".
+
+**The three dashboards (steps 2 to 4).** Every question is SQL for the user `bi` over the databases `marts` and `ops`, and reads aggregates and dimensions, never the two large news facts. Each dashboard ends with a text card with the attribution of GDELT and of the SEC.
+
+| Dashboard | Filters | Questions |
+|---|---|---|
+| Watchlist: news, filings and financials (UC-1) | Company, From, To | Stories and articles by day; mean tone by day; completeness of the news feed by day; the stories with title, source, link and articles; the filings with form, date and the link to sec.gov; the newest annual revenue, net income and total assets with the change against the year before |
+| Industry: news and events (UC-2) | SIC division, From, To, CAMEO root code, Country | Stories by day and division; mean tone by division; the industries with the most stories; companies mentioned by day and division; the median change of revenue by division, watchlist companies only; GDELT events by day and CAMEO root code with the description; events by country; the question "GDELT events by CAMEO root code" of phase P0 |
+| Pipeline health (UC-6) | From, To | Completeness by day and feed; the days with files which are not loaded; runs and failed runs by day and entry point; the duration of the builds; quality results by gate; the decisions of the published match version with the review queue and the newest precision; the age of the newest build of each mart |
+
+The question with the precision of entity resolution carries the limits in its description, and the health dashboard shows the same sentence as a text card: **Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.**
+
+**Provisioning (step 5).** The script creates the four questions which list filter values, the 21 questions of the dashboards and the three dashboards with their filters and mappings, and moves the dashboard of phase P0 to the trash of Metabase; the question of phase P0 keeps its name and its two columns and is a part of the industry dashboard. A second run changes no identifier: not of a question, not of a dashboard and not of a card of a dashboard. The API of Metabase returns the cards of a dashboard in no fixed order, so the script and the check read the cards in the order of the layout.
+
+**Check (step 6).** `python -m monitoring.metabase.check` reads the definitions and prints one JSON summary. For each dashboard: every question answers without a filter; each filter is set to two values with data, and every question which uses the filter is called through the dashboard, the way in which the page of the dashboard calls the question; a filter with a list offers both values; the two values give different results for one question or more; and one result is compared with a direct query of the user `bi`. On the recorded hour of the demo stack on 2026-12-02 the check passes: 21 questions answer, the ten filters of the three dashboards each change a question, and the three comparisons are equal (the stories of one company: 1 and 1; the events of one root code: 862 and 862; the runs since the first day: equal counts).
+
+**Tests (step 7; change C35).** `tests/e2e/test_dashboards.py` runs last, behind the provisioning step of the Makefile: the three dashboards exist with their questions in the order of the layout, and each ends with the attribution; the check passes; the company filter offers the five watchlist companies of the demo; a second run of the provisioning changes no identifier; the total of the chart of phase P0 equals the 4,023 rows of the recorded files; the user `bi` reads `marts` and `ops` and nothing below, and changes nothing. `test_demo.py` no longer needs Metabase. 16 unit tests hold the definitions: each filter is a variable in an optional clause, each question reads a model of `marts` or `ops`, and no question reads a large fact.
+
+**Not measured yet.** The seconds of each question on the 30 days of the working stack (WP-12, step 5) and on the host, and the memory of Metabase on the host (WP-14). Exit-gate rows 3 and 14 stay open until the check has passed on the host (WP-15).
+
+**Checks.** `make lint` passes. `make test`: 1,490 tests, with a coverage of 95% for the package `gbmi.er`. `make test-dags`: 43 tests. `make integration`: 129 tests. `make demo` passes from an empty demo stack with 63 end-to-end tests, 56 of the pipeline and 7 of the dashboards, and a second `make demo` on the same stack passes with the same tests. `make dbt-build` (324 results) and `make docs` pass on the demo stack without a variable of a run.
