@@ -14,6 +14,9 @@ partitions of each partition-replaced model, through the variable model_partitio
 each built partition back and writes the result and the watermark. One run at a time: two runs
 would pin the same lake tables.
 
+The five news models with the largest statements run one after another: the two facts, then
+the three aggregates. The memory of ClickHouse then follows one statement at a time.
+
 The dbt tasks leave out the unit tests: a unit test checks the code of a model on made-up rows
 and not the data of a run, and runs in make demo. A test which reads a model of each group
 carries the tag news and runs in the news group.
@@ -23,6 +26,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from datetime import timedelta
+from itertools import pairwise
 from typing import Any
 
 from airflow.sdk import MultipleCronTriggerTimetable, Param, TriggerRule, dag, task
@@ -55,6 +59,16 @@ DAILY_CRON = "0 7 * * *"
 NO_UNIT_TESTS = "resource_type:unit_test"
 #: One dbt task has 30 minutes; plan and record keep the 10 minutes of every other task.
 DBT_TIMEOUT = timedelta(minutes=30)
+#: The news models with the largest statements, in the order of their builds. The models run
+#: one after another: the memory of ClickHouse then follows the largest statement and not a sum
+#: of statements (week 4 plan 3.5, change C67).
+ONE_AFTER_ANOTHER = (
+    "fct_news_document",
+    "fct_news_org_mention",
+    "fct_company_news_daily",
+    "fct_company_news_story_daily",
+    "fct_industry_news_daily",
+)
 
 
 def dbt_group(group_id: str, *, select: list[str], exclude: list[str], variables: dict[str, str]):  # type: ignore[no-untyped-def]
@@ -184,6 +198,11 @@ def marts_build() -> None:
             "match_version": PLANNED % "match_version",
         },
     )
+
+    # Each model is a group of its run and its tests: the tests of a model end before the
+    # run of the next model starts.
+    for first, second in pairwise(ONE_AFTER_ANOTHER):
+        dbt_news.children[f"dbt_news.{first}"] >> dbt_news.children[f"dbt_news.{second}"]
 
     path >> dbt_core >> joined
     path >> joined
