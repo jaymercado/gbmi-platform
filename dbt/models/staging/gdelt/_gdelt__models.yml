@@ -20,6 +20,111 @@ models:
         description: UTC date of the slot whose file carried the row.
         data_tests:
           - not_null
+      - name: slot_hour
+        description: >
+          UTC hour of the slot, from 0 to 23. An hour unit replaces the rows of one slot_date and
+          slot_hour.
+      - name: slot_ts
+        description: >
+          Start of the slot in UTC: the time in the name of the source file.
+      - name: event_date
+        description: >
+          Date which GDELT assigns to the event (SQLDATE). The date can lie years before the slot.
+      - name: actor1_code
+        description: >
+          Complete raw CAMEO code of the first actor (Actor1Code).
+      - name: actor1_name
+        description: >
+          Name of the first actor in the spelling of GDELT (Actor1Name).
+      - name: actor1_country_code
+        description: >
+          CAMEO country code of the first actor, three letters (Actor1CountryCode).
+      - name: actor1_type1_code
+        description: >
+          CAMEO role code of the first actor, for example GOV, BUS or MIL (Actor1Type1Code).
+      - name: actor2_code
+        description: >
+          Complete raw CAMEO code of the second actor (Actor2Code).
+      - name: actor2_name
+        description: >
+          Name of the second actor in the spelling of GDELT (Actor2Name).
+      - name: actor2_country_code
+        description: >
+          CAMEO country code of the second actor, three letters (Actor2CountryCode).
+      - name: actor2_type1_code
+        description: >
+          CAMEO role code of the second actor (Actor2Type1Code).
+      - name: is_root_event
+        description: >
+          Flag of GDELT for an event from the lead paragraph of the article, which GDELT offers as a
+          rough measure of importance (IsRootEvent).
+      - name: event_code
+        description: >
+          CAMEO code of the action (EventCode). Text, because a code can start with a zero.
+      - name: event_base_code
+        description: >
+          CAMEO code of the action at level two of the CAMEO taxonomy (EventBaseCode). Equal to
+          event_code for an action at level one or two.
+      - name: event_root_code
+        description: >
+          CAMEO root code of the action, two digits (EventRootCode).
+      - name: quad_class
+        description: >
+          Class of the action from 1 to 4: verbal cooperation, material cooperation, verbal
+          conflict, material conflict (QuadClass).
+      - name: goldstein_scale
+        description: >
+          Theoretical impact of the action type on the stability of a country, from -10 to +10
+          (GoldsteinScale).
+      - name: num_mentions
+        description: >
+          Mentions of the event in all source documents during the 15-minute update in which GDELT
+          first saw the event (NumMentions).
+      - name: num_sources
+        description: >
+          Information sources with one or more mentions of the event during the 15-minute update in
+          which GDELT first saw the event (NumSources).
+      - name: num_articles
+        description: >
+          Source documents with one or more mentions of the event during the 15-minute update in
+          which GDELT first saw the event (NumArticles).
+      - name: avg_tone
+        description: >
+          Average tone of the documents which mention the event, from -100 to +100 (AvgTone).
+      - name: action_geo_type
+        description: >
+          Resolution of the place of the action: 1 country, 2 US state, 3 US city, 4 world city, 5
+          world state (ActionGeo_Type).
+      - name: action_geo_full_name
+        description: >
+          Name of the place of the action (ActionGeo_FullName).
+      - name: action_geo_country_code
+        description: >
+          FIPS 10-4 country code of the place of the action, two letters (ActionGeo_CountryCode).
+      - name: date_added
+        description: >
+          Time at which the event entered the GDELT database, in UTC (DATEADDED). Equal to slot_ts.
+      - name: source_url
+        description: >
+          URL or citation of the first news report in which GDELT found the event (SOURCEURL).
+      - name: _source_file
+        description: >
+          Key of the bronze object which carried the row, relative to the lake root.
+      - name: _slot_ts
+        description: >
+          Slot of the source file. Equal to slot_ts.
+      - name: _ingested_at
+        description: >
+          Time of the build which wrote the row, in UTC. Differs between two builds of the same
+          unit.
+      - name: _run_id
+        description: >
+          Identifier of the orchestrator run which wrote the row. Differs between two builds of the
+          same unit.
+      - name: _pipeline_version
+        description: >
+          Version of the code which wrote the row: the Git commit in an image, the package version
+          elsewhere.
 
   - name: stg_gdelt__gkg_doc
     description: >
