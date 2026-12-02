@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Date** | 2026-11-25; changed on 2026-12-01 (one list for each model, and the first build with a list) |
-| **Status** | **Provisional** (draft) — the materialisation is decided and tested; watermarks and rebuilt aggregates are added in phase P3 |
-| **Sources** | Blueprint §5.6, §7.7; week 1 plan WP-08; week 4 plan §3.3 (differences D62 and D77) |
-| **Related** | TD-08 (blueprint §6.2); risk R2 |
+| **Date** | 2026-11-25; changed on 2026-12-01 (one list for each model, and the first build with a list) and on 2026-12-02 (one statement for each partition; the plan, the record and the watermarks) |
+| **Status** | **Provisional** — the materialisation, the watermarks and the builds of the aggregates are implemented, tested and measured on the laptop. The record becomes *accepted* with the second build of every partition of drill DR1 on the AWS host (week 4 plan, WP-15) |
+| **Sources** | Blueprint §5.6, §7.7; week 1 plan WP-08; week 4 plan §3.3 (differences D62, D77 and D78; changes C33, C60, C61, C67 and C68) |
+| **Related** | TD-08 (blueprint §6.2); risk R2; the drills DR1, DR2 and DR8; the runbook `docs/runbooks/mart-build-failed-or-stale.md` |
 
 ## Context
 
@@ -32,10 +32,23 @@ Until phase P3 one variable, `partitions`, held one list for a whole run, and th
 - **A data test reads the partitions of the run** (difference D62). A uniqueness test over a whole fact would read every month in every hourly run. `make dbt-build` and `make demo` pass no list for the test and read the whole table.
 - **A list which is no list stops the build:** a text which is no JSON, a mapping, or one value in place of a list.
 
+### The plan, the record and the watermarks (phase P3)
+
+The DAG `marts_build` gives the materialisation its lists and keeps the proof of each build (`gbmi.warehouse.build`).
+
+6. **One statement builds one partition** (change C67). With a list of two partitions or more, the materialisation replaces the list in the compiled SQL of the model with a list of one partition, once for each distinct partition: the staging table gets one insert for each partition. A model therefore computes the rows of a partition from the rows of the same partition of its input. A model whose SQL does not hold the list is built with one statement.
+7. **The task `plan` decides the partitions, and `ops.mart_build` holds each decision.** A day of a news fact is stale when silver holds a newer partition version of the day than the watermark of the partition names, or when the partition has no watermark. One run takes at most 10 stale days, the oldest first. The plan pins the tables of the lake under the pool `silver_writer` and writes one row for each planned partition, with the inputs of the build: the silver version, the match version of entity resolution, the revision of the bridge and, for an aggregate, the newest build of each fact which the month reads.
+8. **The task `record` writes the result and the watermark.** The task reads the rows and the **content digest** of each planned partition from ClickHouse: the digest is the sum of one hash for each row over the business columns, so the order of the rows does not matter. The task writes the result to `ops.mart_build` once, and the copy of the newest build to `ops.mart_watermark`. A run which fails writes no watermark: the next run plans the same partitions again.
+9. **An aggregate is replaced by month.** A daily run builds the three news aggregates for every month with data. An hourly run builds the months which hold a day of the run or one of the trailing three days of the clock of the run. A mart which is rebuilt in full has the one partition `all` and a watermark like every other mart.
+10. **A partition which three runs planned without a recorded build is set aside** (difference D78, change C61). A plan leaves the partition out and writes a failed check; a run which names a day of the partition builds the partition again.
+11. **A measure of a mart is exact.** The mean tone of a mart is a mean of decimal numbers (change C68): two builds from the same inputs then give the same content digest, whatever order the rows of a group arrive in.
+
 ## Alternatives considered
 
 | Alternative | Why it was not chosen |
 |---|---|
+| One statement for every partition of a run (the materialisation until 2026-12-01) | The statement of an aggregate grew with every day of news: 847 MiB for the three months of 34 days, on a host whose ClickHouse may use 1.6 GiB. With one statement for a partition the largest insert is one month, 651 MiB |
+| A mean of floats for the tone | A sum of floats depends on the order of the additions in its last digits, and ClickHouse gives the rows of a group no order: two builds from the same inputs had different content digests for the aggregates of October. The check of drill DR1, two builds with one digest, could not hold |
 | The adapter's `insert_overwrite` strategy (dbt-clickhouse 1.10.4) | It replaces only the partitions present in the new data. A partition whose rebuild returns no rows keeps its old rows — test T4. In this platform that case is real: a slot that is re-parsed and quarantined, or a correction that removes rows, must empty its partition |
 | `delete+insert` | Two non-atomic steps; readers can see a partition half-deleted |
 | `append` | Duplicates rows on every rerun |
@@ -44,7 +57,8 @@ Until phase P3 one variable, `partitions`, held one list for a whole run, and th
 ## Consequences
 
 - **Easier:** a rerun of any partition is idempotent and an emptied input empties its partition. The same materialisation serves hourly and daily builds.
-- **Harder:** the project owns about 150 lines of Jinja that depend on the adapter's internal macros (`get_create_table_as_sql`, `exchange_tables_atomic`). An adapter upgrade has to be checked against the SK3 suite, which is why the `dbt` workflow is set to run that suite on every pull request.
+- **Harder:** the project owns the Jinja of the materialisation and of the partition macros, which depend on the adapter's internal macros (`get_create_table_as_sql`, `exchange_tables_atomic`). An adapter upgrade has to be checked against the SK3 suite, which is why the `dbt` workflow is set to run that suite on every pull request.
+- **Harder since phase P3:** a partition-replaced model has to compute the rows of a partition from the rows of the same partition of its input. A run records nothing when one of its tasks fails, so the count of the set-aside rule rises for every partition of a failed run.
 - **Accepted:** a run that fails between building the staging table and replacing the partitions leaves that staging table behind. It does no harm — the next run uses a new name — and removing such tables is planned for phase P4. Replacing several partitions is not atomic as a whole; a rerun repairs a partial replacement.
 - **Watch:** the stock strategy stays in the suite as a strict expected failure. If a later adapter release makes T4 pass, the suite fails and this decision is revisited.
 
@@ -80,6 +94,21 @@ The rules of 2026-12-01 have eleven more tests in the same file, each for both g
 
 On the working stack of the laptop, with 33 days in the lake (3,165,932 rows in `gdelt_gkg_doc`, 7,195,836 rows in `gdelt_gkg_org`), the first build of `fct_news_document` and of `fct_news_org_mention` with a list of one day read the rows of the one day of each lake table and created tables with the one partition (`docs/reports/p3-entity-resolution-and-mvp.md`, section WP-06).
 
+### Phase P3 on the laptop
+
+The plan, the record and the drills, from the P3 status report (`docs/reports/p3-entity-resolution-and-mvp.md`, sections WP-09, WP-10, WP-12 and WP-13):
+
+| What | Result |
+|---|---|
+| One statement for a partition (change C67), tests of the dbt test project | Two partitions are two inserts for both grains; a first build with a list has one insert for each partition; a partition which a list names twice is built once |
+| The same change, measured on the working stack with 34 days and the memory values of the host | The largest insert falls from 847 MiB (three months of an aggregate) to 651 MiB (one month); an insert of `fct_news_org_mention` from 907 to 936 MiB for ten days to 178 MiB for one day |
+| Equal content after the change | 25 of 28 partitions which earlier runs had built from the same inputs keep their content digest; the three aggregates of October differed, which led to change C68 |
+| The decimal mean (change C68) | Over the same 200,000 rows in two orders the means are equal, and the means of the floats are not. A build with 12 threads and a build with 2 threads give equal content digests for the six partitions of the aggregates |
+| Drill DR2, mart half | A dbt process is killed before the swap and after the swap of a partition. In both cases the next run plans the day by itself and ends with the rows and the content digest of an undisturbed build (21 checks) |
+| Drill DR8, mart half | Two runs which name one day give equal rows and equal content digests for the six partitions of the day: on the recorded day of the demo, and on the real day 2026-11-04 (22 checks) |
+| Drill DR1 for two days on the working stack | After the phases `marts` and `rebuild`, each of the 8 partitions has two comparable builds with one content digest |
+| The rules of the plan | 25 unit tests without a database: the mode of a run, the stale rule, the limit of days, the months of the aggregates and the set-aside rule; ledger tests of the plan and of the record against PostgreSQL |
+
 ## Status
 
-**Provisional.** This is the draft that blueprint §16.4 asks for when a spike takes its fallback. The materialisation is decided on the evidence above. The record becomes *accepted* in phase P3, when the watermark table and the rule for aggregates that are rebuilt in full (blueprint §7.7, items 2, 5 and 7) are implemented and tested. The lists for each model and the first build with a list are implemented and tested since 2026-12-01; the watermarks and the aggregates follow in the same phase.
+**Provisional.** This is the draft that blueprint §16.4 asks for when a spike takes its fallback. The materialisation is decided on the evidence above. The lists for each model and the first build with a list are implemented and tested since 2026-12-01; the plan, the record, the watermarks and the builds of the aggregates since 2026-12-02 (blueprint §7.7, items 2, 5 and 7). One piece of evidence is open: the second build of every partition of the 32 days of drill DR1 on the AWS host, with one content digest for each pair of builds (week 4 plan, WP-15). The record becomes *accepted* with that result.
