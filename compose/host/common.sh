@@ -20,6 +20,8 @@ GBMI_PARAMETER_PREFIX="${GBMI_PARAMETER_PREFIX:-/gbmi/prod/}"
 # The lock of the fixed deployment script of the host. The start at boot takes the same lock:
 # a deployment and a start both write the environment file and call Compose.
 GBMI_DEPLOY_LOCK="${GBMI_DEPLOY_LOCK:-/run/gbmi-deploy.lock}"
+# The lock of the two scripts which start and stop Metabase: one of them works at a time.
+GBMI_BI_LOCK="${GBMI_BI_LOCK:-/run/gbmi-bi.lock}"
 export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-us-east-1}"
 
 say() {
@@ -73,4 +75,30 @@ deployed_release() {
   require_commit "$release"
   [ -d "$(release_dir "$release")" ] || die "the release folder of $release is missing"
   printf '%s' "$release"
+}
+
+# The release which the environment file names, or nothing. A deployment writes the
+# environment file first and DEPLOYED last: after a deployment which did not end, the two
+# name different releases.
+env_file_release() {
+  [ -r "$GBMI_ENV_FILE" ] || return 0
+  sed -n "s/^GBMI_RELEASE='\([0-9a-f]\{40\}\)'$/\1/p" "$GBMI_ENV_FILE"
+}
+
+# The locks of a script which starts or stops Metabase; $1 is "start" or "stop". A deployment
+# and a start at boot hold the lock of the deployments: while one of them runs, the script
+# ends. The script gives the lock back at once, so a deployment which starts later finds the
+# lock free and does not fail because of Metabase. A second lock keeps the two Metabase
+# scripts apart.
+metabase_locks() {
+  exec 9> "$GBMI_DEPLOY_LOCK"
+  if ! flock --nonblock 9; then
+    die "a deployment or a start at boot is running: $1 Metabase when it has ended"
+  fi
+  flock --unlock 9
+  exec 9>&-
+  exec 8> "$GBMI_BI_LOCK"
+  if ! flock --nonblock 8; then
+    die "another start or stop of Metabase is running: $1 Metabase when it has ended"
+  fi
 }

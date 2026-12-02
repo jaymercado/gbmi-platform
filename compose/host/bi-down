@@ -4,8 +4,8 @@
 #   compose/host/bi-down
 #
 # The questions and the dashboards stay: Metabase keeps them in the database metabase of
-# PostgreSQL. The stack keeps running. The script takes the lock of the deployments without
-# waiting, as bi-up does.
+# PostgreSQL. The stack keeps running. While a deployment or a start at boot runs, the script
+# stops nothing, as bi-up starts nothing.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -13,11 +13,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 . "$here/common.sh"
 
 release="$(deployed_release)"
-
-exec 9> "$GBMI_DEPLOY_LOCK"
-if ! flock --nonblock 9; then
-  die "a deployment or a start at boot is running: stop Metabase when it has ended"
-fi
+metabase_locks stop
 
 say "stop Metabase of the release $release"
 compose_bi "$release" rm --stop --force metabase
