@@ -2,7 +2,8 @@
 
 The readers of ``gbmi.er.seeds`` accept the files. The tests here hold the rules which the
 content has to follow: the open side for the negative list, a short name for each watchlist
-company, and a confirming page for each brand and each subsidiary.
+company, a confirming page for each brand and each subsidiary, and the form of the rows of a
+review round.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from pathlib import Path
 
 from gbmi.core.text import normalise_text
 from gbmi.er import seeds
+from gbmi.er.review import QUEUE_DECISIONS
 
 REPO = Path(__file__).resolve().parents[2]
 SEEDS = REPO / "dbt" / "seeds"
@@ -99,8 +101,24 @@ def test_a_brand_and_a_subsidiary_name_the_page_which_confirms_the_owner() -> No
         assert re.search(r"read on \d{4}-\d{2}-\d{2}", row.note), row.alias
 
 
-def test_the_override_seed_starts_without_a_decision() -> None:
-    assert seeds.read_overrides(SEEDS) == []
-    assert (SEEDS / seeds.OVERRIDE_FILE).read_text(encoding="utf-8") == (
-        ",".join(seeds.OVERRIDE_COLUMNS) + "\n"
-    )
+def test_an_override_row_names_its_queue_file_and_a_file_decides_a_string_once() -> None:
+    overrides = seeds.read_overrides(SEEDS)
+    kinds = "|".join(sorted(QUEUE_DECISIONS))
+    # The name of a queue file: the kind, the day of the export and the match version.
+    queue_file = re.compile(rf"({kinds})_\d{{4}}-\d{{2}}-\d{{2}}_m[0-9a-f]{{12}}\.csv")
+
+    assert overrides
+    assert [row.queue_file for row in overrides if not queue_file.fullmatch(row.queue_file)] == []
+    # The import refuses a file with two decisions for one string. Across files the latest
+    # row of a string wins, so a later round may decide a string again.
+    decided = [(row.queue_file, row.org_string_norm) for row in overrides]
+    assert len(decided) == len(set(decided))
+
+
+def test_no_override_decides_a_string_of_the_negative_list() -> None:
+    # The cascade rejects a string of the negative list before the cascade reads an override:
+    # an override of such a string would never come into force.
+    negative = {entry.org_string_norm for entry in seeds.read_negative_list(SEEDS)}
+    overridden = {row.org_string_norm for row in seeds.read_overrides(SEEDS)}
+
+    assert negative & overridden == set()
