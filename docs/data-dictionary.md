@@ -17,7 +17,7 @@ The address is the one which the GitHub API returns for the Pages site of the re
 
 ## What the site holds
 
-47 models, 11 seeds and 10 sources on 2026-12-02.
+47 models, 11 seeds and 10 sources on 2026-12-02. Each of the 739 columns which the models declare has a description.
 
 | Layer | Models |
 |---|---|
@@ -74,12 +74,12 @@ A mart is a model of the folders `marts` and `ops` of the dbt project: a dashboa
 
 `tools/docs_check.py` fails when one of the statements below does not hold:
 
-1. Every model has a description.
-2. Every column of a mart has a description, and every mart names its grain.
+1. Every model has a description, and every column which a model declares has a description.
+2. Every mart names its grain.
 3. Every model of week 4 exists and has the parents which the list of the script names.
 4. The table "The marts and their grain" above has a row for every mart, with the grain and the build of the model.
 
-The check runs in two places. The workflow `dbt` runs the check for every pull request, against the manifest which `dbt parse` writes; there the columns of a mart are the columns which the model declares. `make docs` runs the check against the file of the site, which also holds the columns of each table in ClickHouse: there every column of a table of a mart needs a description.
+The check runs in two places. The workflow `dbt` runs the check for every pull request, against the manifest which `dbt parse` writes. `make docs` runs the check against the file of the site, which also holds the columns of each table in ClickHouse: there every column of the table of a mart needs a description, also a column which the model does not declare.
 
 ## Build the site on the laptop
 

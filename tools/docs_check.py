@@ -8,8 +8,9 @@
 ``manifest`` reads the manifest which ``dbt parse`` writes. The workflow dbt runs the mode for
 every pull request:
 
-* every model of the project has a description;
-* every column which a mart declares has a description, and every mart names its grain;
+* every model of the project has a description, and every column which a model declares
+  has a description;
+* every mart names its grain;
 * every model of week 4 exists, with the parents which the list below names;
 * docs/data-dictionary.md has a row for every mart, with the grain of the mart.
 
@@ -120,29 +121,30 @@ def grain(node: dict[str, Any]) -> str:
 def description_problems(
     manifest: dict[str, Any], catalog: dict[str, Any] | None = None
 ) -> list[str]:
-    """A model without a description; a column of a mart without one; a mart without a grain.
-    With a catalog, the columns of a mart are the columns of its table in the warehouse."""
+    """A model without a description; a declared column without one; a mart without a grain.
+    With a catalog, the columns of a mart are the columns of its table in the warehouse: a
+    column which the model does not declare is then a column without a description."""
     problems = []
     for name, node in sorted(models(manifest).items()):
         if not node["description"].strip():
             problems.append(f"the model {name} has no description")
-        if not is_mart(node):
-            continue
-        if not grain(node):
+        mart = is_mart(node)
+        if mart and not grain(node):
             problems.append(f"the mart {name} names no grain (meta.grain)")
         described = {
             column.lower(): entry.get("description", "").strip()
             for column, entry in node["columns"].items()
         }
         columns = list(node["columns"])
-        if catalog is not None:
+        if mart and catalog is not None:
             table = catalog.get("nodes", {}).get(node["unique_id"])
             if table is None:
                 problems.append(f"the catalog of the site holds no table of the mart {name}")
                 continue
             columns = list(table["columns"])
+        kind = "mart" if mart else "model"
         problems += [
-            f"the column {column} of the mart {name} has no description"
+            f"the column {column} of the {kind} {name} has no description"
             for column in columns
             if not described.get(column.lower())
         ]
@@ -240,10 +242,10 @@ def main(arguments: list[str] | None = None) -> int:
         return 1
     found = models(manifest)
     marts = [node for node in found.values() if is_mart(node)]
-    columns = sum(len(node["columns"]) for node in marts)
+    columns = sum(len(node["columns"]) for node in found.values())
     sys.stdout.write(
-        f"docs-check: passed for the {options.mode}; {len(found)} models with a description, "
-        f"{len(marts)} marts with a grain and {columns} described columns, "
+        f"docs-check: passed for the {options.mode}; {len(found)} models with {columns} "
+        f"described columns, {len(marts)} marts with a grain, "
         f"{len(MODELS_OF_WEEK_4)} models of week 4 with their parents\n"
     )
     return 0

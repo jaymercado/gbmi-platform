@@ -59,7 +59,7 @@ def manifest(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     return {
         "metadata": {"project_name": PROJECT},
         "nodes": {
-            "model.gbmi.stg_news": model("stg_news", "staging", {"day": ""}),
+            "model.gbmi.stg_news": model("stg_news", "staging", {"day": "The UTC day."}),
             "model.gbmi.fct_news": fact,
             "model.gbmi.dim_date": model(
                 "dim_date",
@@ -85,9 +85,11 @@ def manifest(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
 
 @pytest.fixture
 def catalog() -> dict[str, Any]:
+    # The view of the staging model has a column which the model does not declare.
     return {
         "metadata": {},
         "nodes": {
+            "model.gbmi.stg_news": {"columns": {"day": {}, "_run_id": {}}},
             "model.gbmi.fct_news": {"columns": {"day": {}, "articles": {}}},
             "model.gbmi.dim_date": {"columns": {"date": {}}},
         },
@@ -103,7 +105,8 @@ def problems(manifest: dict[str, Any], catalog: dict[str, Any] | None = None) ->
 def test_a_complete_project_has_no_problem(
     manifest: dict[str, Any], catalog: dict[str, Any]
 ) -> None:
-    # The column of the staging model has no description: the rule is for the marts.
+    # The column of the staging view which the model does not declare is no problem: only a
+    # mart has to describe every column of its table.
     assert problems(manifest) == []
     assert problems(manifest, catalog) == []
 
@@ -114,10 +117,14 @@ def test_a_model_without_a_description_is_a_problem(manifest: dict[str, Any]) ->
     assert problems(manifest) == ["the model stg_news has no description"]
 
 
-def test_a_column_of_a_mart_without_a_description_is_a_problem(manifest: dict[str, Any]) -> None:
+def test_a_declared_column_without_a_description_is_a_problem(manifest: dict[str, Any]) -> None:
     manifest["nodes"]["model.gbmi.fct_news"]["columns"]["articles"]["description"] = ""
+    manifest["nodes"]["model.gbmi.stg_news"]["columns"]["day"]["description"] = " "
 
-    assert problems(manifest) == ["the column articles of the mart fct_news has no description"]
+    assert problems(manifest) == [
+        "the column articles of the mart fct_news has no description",
+        "the column day of the model stg_news has no description",
+    ]
 
 
 def test_a_column_which_only_the_warehouse_knows_is_a_problem_of_the_site(
@@ -219,7 +226,9 @@ def test_the_site_mode_reads_both_documents_out_of_the_file_of_the_site(
     code = docs_check.main(["site", str(site), "--dictionary", str(dictionary)])
 
     assert code == 0
-    assert "passed for the site; 3 models with a description, 2 marts" in capsys.readouterr().out
+    assert "passed for the site; 3 models with 4 described columns, 2 marts" in (
+        capsys.readouterr().out
+    )
 
     catalog["nodes"]["model.gbmi.fct_news"]["columns"]["sources"] = {}
     site = site_file(tmp_path, manifest, catalog)
