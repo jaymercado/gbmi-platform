@@ -7,6 +7,7 @@ the week 2 plan (§3.3) a second time, so the counts cannot inherit a mistake of
 
 from __future__ import annotations
 
+import html
 import os
 import re
 import unicodedata
@@ -23,6 +24,7 @@ FILE_NAMES = {
 COLUMNS = {"export": 61, "mentions": 16, "gkg": 27}
 
 _RECORD_ID = re.compile(r"[0-9]{14}-T?[0-9]+")
+_PAGE_TITLE = re.compile(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>", re.DOTALL)
 
 
 def lines_of(feed: str, stamp: str) -> list[str]:
@@ -183,6 +185,26 @@ def documents_naming(*names: str) -> int:
     """
     wanted = set(names)
     return sum(1 for fields in documents() if wanted & _organisations(fields))
+
+
+def _story(fields: list[str]) -> str:
+    """The story of a document, stated a second time: documents with the same title in its
+    normal form are one story, and a document without a usable title is a story of its own.
+
+    The title is the tag PAGE_TITLE of the last column, with character references resolved
+    and white space collapsed.
+    """
+    found = _PAGE_TITLE.search(fields[26]) if len(fields) > 26 else None
+    title = " ".join(html.unescape(found.group(1)).split()) if found else ""
+    form = normal_form(title) if title else ""
+    return form if form else f"url:{fields[4]}"
+
+
+def stories_naming(*names: str) -> int:
+    """The distinct stories among the documents which name an organisation with one of the
+    given normal forms."""
+    wanted = set(names)
+    return len({_story(fields) for fields in documents() if wanted & _organisations(fields)})
 
 
 def source_names() -> set[str]:

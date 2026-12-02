@@ -1,15 +1,17 @@
-"""The review round trip on the demo stack (week 4 plan, WP-08 step 4).
+"""The review round trip on the demo stack (week 4 plan, WP-08 step 4 and WP-10 steps 3 and 5).
 
-The module runs after ``test_sec_news_facts.py``: the marts hold the mentions and the articles
-of the recorded hour. One round: export the queue of the published match version; accept the
-name of the news agency, which waits for a review, for the company which the queue names as the
-candidate; import the file into the seed folder of the demo; one run of entity resolution finds
-a new match version and decides every string again; one mart build; the bridge holds the
-string.
+The module runs after ``test_news_marts.py``: the marts hold the mentions and the articles of
+the recorded hour. One round: export the queue of the published match version; accept the name
+of the news agency, which waits for a review, for the company which the queue names as the
+candidate; import the file into the seed folder of the demo; one run of the DAG er_resolve finds
+a new match version and decides every string again; one hourly run of marts_build; the bridge
+holds the string.
 
 The demo stack keeps its override seed between two runs of the demo (week 4 plan, change C49).
 The first run of a stack imports the decision; a later run finds the decision in the seed and
-the string no longer in the queue. Every assertion holds in both cases.
+the string no longer in the queue. Every assertion holds in both cases. The last test reads what
+a second demo must not change: the match versions, the revisions of the bridge and the content
+of the news marts.
 """
 
 from __future__ import annotations
@@ -25,12 +27,15 @@ from gbmi.config import get_settings
 from gbmi.er import review, seeds
 from gbmi.er.lake import ErRun
 from gbmi.er.resolve import version_rows
-from gbmi.er.tasks import export_queue_task, import_decisions_task, resolve_task
+from gbmi.er.tasks import export_queue_task, import_decisions_task
 from gbmi.ledger.db import connect as connect_ledger
 from gbmi.ops.er import published_match_version
 from gbmi.warehouse.client import connect
+from gbmi.warehouse.marts import AGGREGATES, EVENTS, FACTS
 from tests.e2e import fixture_counts as recorded
-from tests.e2e.news_marts import DAY, build, pin, rows
+from tests.e2e.airflow import AirflowClient
+from tests.e2e.conftest import MARTS_AS_OF, MARTS_DAG, MARTS_TIMEOUT
+from tests.e2e.news_marts import DAY, rows
 
 pytestmark = pytest.mark.e2e
 
@@ -48,7 +53,7 @@ def read(path: Path) -> list[dict[str, str]]:
 def published() -> str:
     with connect_ledger(autocommit=True) as connection:
         version = published_match_version(connection)
-    assert version is not None, "no match version is published: test_sec_er_resolve did not run"
+    assert version is not None, "no match version is published: test_er did not run"
     return version
 
 
@@ -103,7 +108,7 @@ def test_the_export_writes_the_two_files_of_the_published_version(
 
 
 def test_a_decision_reaches_the_bridge_through_the_seed_and_a_new_match_version(
-    exported: dict[str, Any], seed_folder: Path, clickhouse: Client, tmp_path: Path
+    exported: dict[str, Any], seed_folder: Path, clickhouse: Client
 ) -> None:
     path = exported["folder"] / exported["summary"]["files"][0]["file"]
     lines = read(path)
@@ -135,7 +140,9 @@ def test_a_decision_reaches_the_bridge_through_the_seed_and_a_new_match_version(
 
     # One run of entity resolution: the inputs with the override are a match version of their
     # own, which decides every string again and replaces the version before.
-    run = resolve_task()
+    airflow = AirflowClient()
+    resolved = airflow.run("er_resolve", {"as_of": MARTS_AS_OF})
+    run = airflow.xcom("er_resolve", resolved.run_id, "resolve")
 
     version = published()
     assert run["match_version"] == version
@@ -167,10 +174,15 @@ def test_a_decision_reaches_the_bridge_through_the_seed_and_a_new_match_version(
     ) == ("accepted_override", "override", cik)
     assert len(decisions) > 100
 
-    # One mart build: the bridge holds the string, and the company has its articles.
-    built = build(tmp_path, pin(), version, clickhouse)
+    # One hourly run of the mart build: the bridge holds the string, and the company has its
+    # articles.
+    built = airflow.run(MARTS_DAG, {"mode": "hourly", "as_of": MARTS_AS_OF}, timeout=MARTS_TIMEOUT)
+    planned = airflow.xcom(MARTS_DAG, built.run_id, "plan")
 
-    assert set(built.statuses.values()) == {"success", "pass"}
+    assert planned["match_version"] == version
+    assert {state for task, state in built.task_states.items() if task.startswith("dbt_news.")} == {
+        "success"
+    }
     assert rows(
         clickhouse,
         "SELECT cik, decision, method, match_version FROM marts.bridge_org_company "
@@ -197,3 +209,37 @@ def test_a_string_with_a_decision_of_a_review_leaves_the_queue(tmp_path: Path) -
     assert summary["match_version"] == published()
     assert AGENCY not in {line["org_string_norm"] for line in lines}
     assert {line["decision"] for line in lines} <= {"needs_review"}
+
+
+def test_a_second_demo_adds_no_match_version_no_revision_and_no_other_content() -> None:
+    # Week 4 plan, WP-10 step 5. The first demo of a stack publishes one version, imports the
+    # decision and publishes the second version with the second revision of the bridge. A
+    # later demo finds the override in the seed: no version and no revision are added. The
+    # log of the mart builds keeps every build of every demo of the stack: a partition which
+    # was built from one match version and one revision has one content digest.
+    replaced = [*FACTS, EVENTS, *AGGREGATES, "bridge_org_company"]
+    with connect_ledger(autocommit=True) as connection:
+        versions = dict(
+            connection.execute(
+                "SELECT state, count(*) FROM ops.er_match_version GROUP BY state"
+            ).fetchall()
+        )
+        revisions = connection.execute(
+            "SELECT max(bridge_revision), count(DISTINCT bridge_revision) FROM ops.er_publication"
+        ).fetchone()
+        contents = connection.execute(
+            "SELECT model, partition_id, coalesce(match_version, ''), count(*), "
+            "count(DISTINCT content_digest), count(DISTINCT row_count) FROM ops.mart_build "
+            "WHERE status = 'built' AND model = ANY(%s) GROUP BY 1, 2, 3",
+            (replaced,),
+        ).fetchall()
+
+    assert versions == {"published": 1, "retired": 1}
+    assert revisions == (2, 2)
+    assert {row[0] for row in contents} == set(replaced)
+    assert [row for row in contents if row[4:] != (1, 1)] == []
+    # Each mart which reads the bridge was built twice or more under one match version: the
+    # comparison is not empty. On a new stack the version is the first version of the demo,
+    # which the daily run and the hourly runs read before the round.
+    twice = {row[0] for row in contents if row[3] >= 2}
+    assert twice >= {*AGGREGATES, "bridge_org_company"}

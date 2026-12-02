@@ -15,7 +15,7 @@ Checked for each of the three feeds:
 4. A rebuild which is killed before the commit leaves the table as it is: the same snapshot and
    the same content checksum.
 
-The mart half of DR2 is work of phase P3.
+The mart half of DR2 is `drills/dr2_crash_marts.py`.
 """
 
 from __future__ import annotations

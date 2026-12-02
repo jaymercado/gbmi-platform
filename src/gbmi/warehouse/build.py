@@ -54,6 +54,7 @@ from gbmi.ops.watermarks import (
     BuildInputs,
     PlannedBuild,
     Watermark,
+    builds_of_partition,
     has_daily_build,
     open_plans,
     plan_builds,
@@ -753,3 +754,61 @@ def status_task(settings: Settings | None = None) -> dict[str, Any]:
     settings = settings or get_settings()
     with connect_ledger(autocommit=True) as connection:
         return status(connection, limit=settings.marts_max_partitions)
+
+
+# --- the builds of a range of days --------------------------------------------------------------
+
+
+def builds_of_range(
+    connection: Connection, first: date, last: date, *, limit: int = 6
+) -> dict[str, Any]:
+    """The newest builds of each partition of a partition-replaced mart which holds a day of a
+    range: the days of the two facts, and the months of the events mart and of the aggregates.
+
+    The backfill drill compares the two newest builds of each partition: equal inputs have to
+    give an equal content digest (blueprint 7.7, item 6).
+    """
+    if first > last:
+        raise ValueError(f"the range ends before it starts: {first} to {last}")
+    days = [first + timedelta(days=offset) for offset in range((last - first).days + 1)]
+    months = sorted({month_of(day) for day in days})
+    partitions = []
+    for mart in MARTS:
+        if not mart.replaced:
+            continue
+        values = (
+            [str(month) for month in months]
+            if mart.grain == MONTH
+            else [day.isoformat() for day in days]
+        )
+        for value in values:
+            rows = builds_of_partition(connection, mart.name, value, limit=limit)
+            partitions.append(
+                {
+                    "model": mart.name,
+                    "partition": value,
+                    "builds": [
+                        {
+                            "mart_build_id": row.mart_build_id,
+                            "status": row.status,
+                            "run_id": row.run_id,
+                            "run_mode": row.run_mode,
+                            "reason": row.reason,
+                            "row_count": row.row_count,
+                            "content_digest": row.content_digest,
+                            "silver_tables": list(row.inputs.silver_tables),
+                            "silver_partition_version_id": row.inputs.silver_partition_version_id,
+                            "match_version": row.inputs.match_version,
+                            "bridge_revision": row.inputs.bridge_revision,
+                        }
+                        for row in rows
+                    ],
+                }
+            )
+    return {"from": first.isoformat(), "to": last.isoformat(), "partitions": partitions}
+
+
+def builds_task(first: str, last: str, limit: int = 6) -> dict[str, Any]:
+    """Command entry point: the newest builds of the mart partitions of a range of days."""
+    with connect_ledger(autocommit=True) as connection:
+        return builds_of_range(connection, parse_day(first), parse_day(last), limit=limit)

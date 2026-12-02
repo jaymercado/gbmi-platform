@@ -287,6 +287,34 @@ def builds_of_run(connection: Connection, run_id: str | None) -> list[BuildRow]:
     ]
 
 
+def builds_of_partition(
+    connection: Connection, model: str, partition_id: str, *, limit: int = 6
+) -> list[BuildRow]:
+    """The newest builds which were planned for one partition of a model, the oldest first."""
+    rows = connection.execute(
+        "SELECT mart_build_id, model, partition_id, run_mode, reason, status, row_count, "
+        "content_digest, run_id, silver_tables, silver_partition_version_id, match_version, "
+        "bridge_revision, other_inputs FROM ops.mart_build "
+        "WHERE model = %s AND partition_id = %s ORDER BY mart_build_id DESC LIMIT %s",
+        (model, partition_id, limit),
+    ).fetchall()
+    return [
+        BuildRow(
+            mart_build_id=int(row[0]),
+            model=str(row[1]),
+            partition_id=str(row[2]),
+            run_mode=str(row[3]),
+            reason=str(row[4]),
+            inputs=_inputs(row[9:14]),
+            status=str(row[5]),
+            row_count=None if row[6] is None else int(row[6]),
+            content_digest=None if row[7] is None else str(row[7]),
+            run_id=None if row[8] is None else str(row[8]),
+        )
+        for row in reversed(rows)
+    ]
+
+
 def has_daily_build(connection: Connection) -> bool:
     """True when a daily run has recorded one build or more: the stack has its dimensions."""
     row = connection.execute(

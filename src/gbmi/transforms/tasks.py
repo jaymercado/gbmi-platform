@@ -8,6 +8,7 @@ built-in types, because Airflow hands the result from one Python environment to 
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from datetime import timedelta
 from typing import Any
 
 from gbmi.config import get_settings
@@ -16,7 +17,7 @@ from gbmi.core.gdelt import Feed, parse_hour
 from gbmi.lake.commit import Unit
 from gbmi.lake.tables import FEED_TABLES
 from gbmi.ledger.repository import PendingUnit, open_ledger
-from gbmi.ops.partitions import versions_of_run
+from gbmi.ops.partitions import newest_day_versions, versions_of_run
 from gbmi.ops.runs import recorded_run
 from gbmi.transforms import build
 
@@ -210,3 +211,36 @@ def build_pending_task(
     found = find_units_task(as_of, max_units)
     summary = build_units_task(found["units"], found["as_of"], run_id, "silver_pending")
     return {**summary, "pending": found["pending"]}
+
+
+def days_task(first: str, last: str) -> dict[str, Any]:
+    """The newest day build of each silver table for each UTC day of a range; reads only.
+
+    A day is built when each of the four tables has a day-level partition version. The
+    backfill drill reads the result before and after the builds of a range.
+    """
+    first_day, last_day = parse_day(first), parse_day(last)
+    if first_day > last_day:
+        raise ValueError(f"the range ends before it starts: {first} to {last}")
+    names = [name for feed in Feed for name in FEED_TABLES[feed]]
+    with open_ledger() as ledger:
+        found = newest_day_versions(
+            ledger.connection, source=ledger.source, tables=names, first=first_day, last=last_day
+        )
+    days = []
+    for offset in range((last_day - first_day).days + 1):
+        day = first_day + timedelta(days=offset)
+        tables = {name: found.get(day, {}).get(name) for name in names}
+        days.append(
+            {
+                "day": day.isoformat(),
+                "built": all(entry is not None for entry in tables.values()),
+                "tables": tables,
+            }
+        )
+    return {
+        "from": first_day.isoformat(),
+        "to": last_day.isoformat(),
+        "tables": names,
+        "days": days,
+    }
