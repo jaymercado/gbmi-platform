@@ -1,0 +1,163 @@
+{
+  "tables": {
+    "marts.bridge_org_company": {
+      "rows": 5772,
+      "bytes_on_disk": 322811,
+      "bytes_uncompressed": 1548909,
+      "partitions": 1,
+      "parts": 1
+    },
+    "marts.dim_cameo_event": {
+      "rows": 310,
+      "bytes_on_disk": 14089,
+      "bytes_uncompressed": 49189,
+      "partitions": 1,
+      "parts": 1
+    },
+    "marts.dim_company": {
+      "rows": 18150,
+      "bytes_on_disk": 889632,
+      "bytes_uncompressed": 4481492,
+      "partitions": 1,
+      "parts": 1
+    },
+    "marts.dim_country": {
+      "rows": 274,
+      "bytes_on_disk": 7788,
+      "bytes_uncompressed": 25649,
+      "partitions": 1,
+      "parts": 1
+    },
+    "marts.dim_date": {
+      "rows": 4748,
+      "bytes_on_disk": 25056,
+      "bytes_uncompressed": 379849,
+      "partitions": 1,
+      "parts": 1
+    },
+    "marts.dim_industry": {
+      "rows": 402,
+      "bytes_on_disk": 17677,
+      "bytes_uncompressed": 73787,
+      "partitions": 1,
+      "parts": 1
+    },
+    "marts.dim_news_source": {
+      "rows": 10679,
+      "bytes_on_disk": 196268,
+      "bytes_uncompressed": 1146343,
+      "partitions": 1,
+      "parts": 1
+    },
+    "marts.fct_company_news_daily": {
+      "rows": 27246,
+      "bytes_on_disk": 475887,
+      "bytes_uncompressed": 3868932,
+      "partitions": 2,
+      "parts": 2
+    },
+    "marts.fct_company_news_story_daily": {
+      "rows": 562865,
+      "bytes_on_disk": 84931379,
+      "bytes_uncompressed": 214283480,
+      "partitions": 2,
+      "parts": 4
+    },
+    "marts.fct_filing": {
+      "rows": 218367,
+      "bytes_on_disk": 9182900,
+      "bytes_uncompressed": 82442204,
+      "partitions": 1,
+      "parts": 1
+    },
+    "marts.fct_filing_item": {
+      "rows": 8044,
+      "bytes_on_disk": 116777,
+      "bytes_uncompressed": 1166672,
+      "partitions": 1,
+      "parts": 1
+    },
+    "marts.fct_financial_fact": {
+      "rows": 1255672,
+      "bytes_on_disk": 20516650,
+      "bytes_uncompressed": 351425941,
+      "partitions": 1,
+      "parts": 2
+    },
+    "marts.fct_financial_metric": {
+      "rows": 22716,
+      "bytes_on_disk": 955735,
+      "bytes_uncompressed": 5873474,
+      "partitions": 1,
+      "parts": 1
+    },
+    "marts.fct_gdelt_event_daily": {
+      "rows": 345382,
+      "bytes_on_disk": 5489032,
+      "bytes_uncompressed": 44995087,
+      "partitions": 2,
+      "parts": 2
+    },
+    "marts.fct_industry_news_daily": {
+      "rows": 7248,
+      "bytes_on_disk": 138372,
+      "bytes_uncompressed": 992840,
+      "partitions": 2,
+      "parts": 2
+    },
+    "marts.fct_news_document": {
+      "rows": 3244891,
+      "bytes_on_disk": 435396603,
+      "bytes_uncompressed": 1170138830,
+      "partitions": 34,
+      "parts": 37
+    },
+    "marts.fct_news_org_mention": {
+      "rows": 7368262,
+      "bytes_on_disk": 278375515,
+      "bytes_uncompressed": 1362684951,
+      "partitions": 34,
+      "parts": 40
+    },
+    "ops.ops_dq_results": {
+      "rows": 65,
+      "bytes_on_disk": 5995,
+      "bytes_uncompressed": 7925,
+      "partitions": 1,
+      "parts": 1
+    },
+    "ops.ops_er_metrics": {
+      "rows": 5,
+      "bytes_on_disk": 8875,
+      "bytes_uncompressed": 1791,
+      "partitions": 1,
+      "parts": 1
+    },
+    "ops.ops_mart_freshness": {
+      "rows": 17,
+      "bytes_on_disk": 4538,
+      "bytes_uncompressed": 2342,
+      "partitions": 1,
+      "parts": 1
+    },
+    "ops.ops_pipeline_runs": {
+      "rows": 28,
+      "bytes_on_disk": 5778,
+      "bytes_uncompressed": 3573,
+      "partitions": 1,
+      "parts": 1
+    },
+    "ops.ops_slot_status_daily": {
+      "rows": 136,
+      "bytes_on_disk": 8490,
+      "bytes_uncompressed": 15975,
+      "partitions": 1,
+      "parts": 1
+    }
+  },
+  "total": {
+    "rows": 13101279,
+    "bytes_on_disk": 837085847,
+    "bytes_uncompressed": 3245609235
+  }
+}

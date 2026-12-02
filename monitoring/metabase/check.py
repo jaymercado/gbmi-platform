@@ -141,7 +141,8 @@ def check_dashboard(client: MetabaseClient, bi: Client, dashboard: Dashboard) ->
 
     # 4. One result against a direct query as the user bi.
     comparison = dashboard.comparison
-    value = (chosen.get(comparison.parameter) or [None])[0]
+    values = chosen.get(comparison.parameter) or []
+    value = values[0] if values else None
     if value is not None:
         data = run(comparison.question, {comparison.parameter: value})
         if data is not None:

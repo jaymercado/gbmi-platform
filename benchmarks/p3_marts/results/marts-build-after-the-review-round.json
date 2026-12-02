@@ -1,0 +1,142 @@
+{
+  "run_id": "manual__107b2019e34f",
+  "conf": {
+    "mode": "daily"
+  },
+  "mode": "daily",
+  "as_of": "2026-12-02",
+  "started_at": "2026-12-02T04:22:33+00:00",
+  "ended_at": "2026-12-02T04:27:39+00:00",
+  "seconds": 305,
+  "tasks": {
+    "success": 119
+  },
+  "days": [],
+  "left_out": {
+    "pin_consistency": [],
+    "mart_partition_stuck": []
+  },
+  "model_partitions": {
+    "fct_news_document": [],
+    "fct_news_org_mention": [],
+    "fct_gdelt_event_daily": [],
+    "fct_company_news_daily": [
+      202610,
+      202611,
+      202612
+    ],
+    "fct_industry_news_daily": [
+      202610,
+      202611,
+      202612
+    ],
+    "fct_company_news_story_daily": [
+      202610,
+      202611,
+      202612
+    ]
+  },
+  "planned_builds": 20,
+  "recorded_builds": 20,
+  "match_version": "mb7d84d1970e6",
+  "bridge_revision": 5,
+  "pipeline_version": "0.0.1",
+  "rows_of_the_lake_tables": {
+    "gdelt_event": 3465446,
+    "er_org_match": 2647227,
+    "gdelt_gkg_doc": 3244891,
+    "gdelt_gkg_org": 7368262,
+    "sec_xbrl_fact": 1255672,
+    "sec_filing_index": 127763,
+    "ref_company_alias": 26596,
+    "sec_filing_detail": 96326,
+    "sec_company_snapshot": 7988,
+    "sec_company_former_name": 6489
+  },
+  "rows_of_the_built_partitions": {
+    "bridge_org_company": 5772,
+    "dim_cameo_event": 310,
+    "dim_company": 18150,
+    "dim_country": 274,
+    "dim_date": 4748,
+    "dim_industry": 402,
+    "dim_news_source": 10679,
+    "fct_company_news_daily": 27246,
+    "fct_company_news_story_daily": 562865,
+    "fct_filing": 218367,
+    "fct_filing_item": 8044,
+    "fct_financial_fact": 1255672,
+    "fct_financial_metric": 22716,
+    "fct_industry_news_daily": 7248
+  },
+  "seconds_of_the_longest_tasks": {
+    "dbt_news.fct_company_news_story_daily.run": 30.5,
+    "dbt_news.fct_company_news_daily.run": 16.2,
+    "dbt_core.fct_financial_metric.run": 13.3,
+    "dbt_news.fct_industry_news_daily.run": 12.4,
+    "dbt_core.stg_sec__filing_detail.run": 12.1,
+    "dbt_core.stg_sec__company_snapshot.run": 12.0,
+    "dbt_core.stg_sec__xbrl_fact.run": 11.8,
+    "dbt_news.ops_mart_freshness.run": 11.7,
+    "dbt_news.stg_ops__dq_result.test": 11.6,
+    "dbt_news.assert_bridge_org_company_companies_are_current_test": 11.2
+  },
+  "queries_of_dbt": {
+    "statements": 2818,
+    "statements_with_an_error": 0,
+    "seconds_of_all_statements": 107.9,
+    "largest_memory_mib": 846.9,
+    "with_the_most_memory": [
+      {
+        "model": "fct_company_news_story_daily",
+        "kind": "Insert",
+        "memory_mib": 846.9,
+        "seconds": 23.0,
+        "read_rows": 10630469,
+        "read_mib": 1285.5,
+        "written_rows": 562865,
+        "statement": "insert into `marts`.`fct_company_news_story_daily__dbt_new_data_2a9173e1_cc3a_4f68_9e3a_6054fd5d3a74` (\"cik\", \"date\", \""
+      },
+      {
+        "model": "fct_financial_fact",
+        "kind": "Insert",
+        "memory_mib": 587.0,
+        "seconds": 3.1,
+        "read_rows": 1351998,
+        "read_mib": 8.1,
+        "written_rows": 1255672,
+        "statement": "insert into `marts`.`fct_financial_fact__dbt_backup` (\"cik\", \"taxonomy\", \"concept\", \"unit\", \"period_start\", \"period_end"
+      },
+      {
+        "model": "fct_industry_news_daily",
+        "kind": "Insert",
+        "memory_mib": 567.6,
+        "seconds": 6.1,
+        "read_rows": 7403728,
+        "read_mib": 490.2,
+        "written_rows": 7248,
+        "statement": "insert into `marts`.`fct_industry_news_daily__dbt_new_data_df7ef9cd_34af_4690_aeaf_7c37c1fdf65e` (\"sic\", \"date\", \"stori"
+      },
+      {
+        "model": "fct_company_news_daily",
+        "kind": "Insert",
+        "memory_mib": 401.3,
+        "seconds": 7.6,
+        "read_rows": 7385714,
+        "read_mib": 613.8,
+        "written_rows": 27246,
+        "statement": "insert into `marts`.`fct_company_news_daily__dbt_new_data_2f3d446d_16a4_414a_8e56_aaaeecc00184` (\"cik\", \"date\", \"storie"
+      },
+      {
+        "model": "assert_fct_financial_fact_grain_is_unique",
+        "kind": "Select",
+        "memory_mib": 392.0,
+        "seconds": 1.1,
+        "read_rows": 1255672,
+        "read_mib": 120.6,
+        "written_rows": 0,
+        "statement": "select count(*) as failures, count(*) != 0 as should_warn, count(*) != 0 as should_error from ( -- The declared grain o"
+      }
+    ]
+  }
+}

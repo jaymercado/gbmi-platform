@@ -1,0 +1,156 @@
+{
+  "run_id": "manual__9e97144e6075",
+  "conf": {
+    "mode": "daily"
+  },
+  "mode": "daily",
+  "as_of": "2026-12-02",
+  "started_at": "2026-12-02T03:16:47+00:00",
+  "ended_at": "2026-12-02T03:22:34+00:00",
+  "seconds": 347,
+  "tasks": {
+    "success": 119
+  },
+  "days": [
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "left_out": {
+    "pin_consistency": [],
+    "mart_partition_stuck": []
+  },
+  "model_partitions": {
+    "fct_news_document": [
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27"
+    ],
+    "fct_news_org_mention": [
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27"
+    ],
+    "fct_gdelt_event_daily": [],
+    "fct_company_news_daily": [
+      202610,
+      202611,
+      202612
+    ],
+    "fct_industry_news_daily": [
+      202610,
+      202611,
+      202612
+    ],
+    "fct_company_news_story_daily": [
+      202610,
+      202611,
+      202612
+    ]
+  },
+  "planned_builds": 26,
+  "recorded_builds": 26,
+  "match_version": "m9214e8aafdff",
+  "bridge_revision": 3,
+  "pipeline_version": "0.0.1",
+  "rows_of_the_lake_tables": {
+    "gdelt_event": 3383053,
+    "er_org_match": 1744430,
+    "gdelt_gkg_doc": 3165932,
+    "gdelt_gkg_org": 7195836,
+    "sec_xbrl_fact": 1255672,
+    "sec_filing_index": 127763,
+    "ref_company_alias": 26596,
+    "sec_filing_detail": 96326,
+    "sec_company_snapshot": 7988,
+    "sec_company_former_name": 6489
+  },
+  "rows_of_the_built_partitions": {
+    "bridge_org_company": 5631,
+    "dim_cameo_event": 310,
+    "dim_company": 18150,
+    "dim_country": 274,
+    "dim_date": 4748,
+    "dim_industry": 402,
+    "dim_news_source": 10638,
+    "fct_company_news_daily": 24433,
+    "fct_company_news_story_daily": 433489,
+    "fct_filing": 218367,
+    "fct_filing_item": 8044,
+    "fct_financial_fact": 1255672,
+    "fct_financial_metric": 22716,
+    "fct_industry_news_daily": 6736,
+    "fct_news_document": 259994,
+    "fct_news_org_mention": 587539
+  },
+  "seconds_of_the_longest_tasks": {
+    "dbt_news.fct_company_news_story_daily.run": 65.1,
+    "dbt_news.fct_industry_news_daily.run": 37.5,
+    "dbt_news.ops_mart_freshness.run": 24.5,
+    "dbt_news.fct_company_news_daily.run": 22.1,
+    "dbt_news.stg_ops__pipeline_run.test": 21.7,
+    "dbt_news.stg_gdelt__event.test": 17.6,
+    "dbt_news.stg_ops__dq_result.test": 16.8,
+    "dbt_news.fct_company_news_daily.test": 16.6,
+    "dbt_news.ops_er_metrics.run": 16.3,
+    "dbt_news.dim_news_source.run": 16.0
+  },
+  "queries_of_dbt": {
+    "statements": 2832,
+    "statements_with_an_error": 0,
+    "seconds_of_all_statements": 182.6,
+    "largest_memory_mib": 635.7,
+    "with_the_most_memory": [
+      {
+        "model": "fct_company_news_story_daily",
+        "kind": "Insert",
+        "memory_mib": 635.7,
+        "seconds": 45.2,
+        "read_rows": 10378661,
+        "read_mib": 1254.2,
+        "written_rows": 433489,
+        "statement": "insert into `marts`.`fct_company_news_story_daily__dbt_new_data_f9ee8be8_6b8c_4d4a_9a01_b3fc55b9bfc2` (\"cik\", \"date\", \""
+      },
+      {
+        "model": "fct_financial_fact",
+        "kind": "Insert",
+        "memory_mib": 585.4,
+        "seconds": 1.8,
+        "read_rows": 1351998,
+        "read_mib": 8.1,
+        "written_rows": 1255672,
+        "statement": "insert into `marts`.`fct_financial_fact__dbt_backup` (\"cik\", \"taxonomy\", \"concept\", \"unit\", \"period_start\", \"period_end"
+      },
+      {
+        "model": "fct_industry_news_daily",
+        "kind": "Insert",
+        "memory_mib": 540.0,
+        "seconds": 21.7,
+        "read_rows": 7230879,
+        "read_mib": 478.3,
+        "written_rows": 6736,
+        "statement": "insert into `marts`.`fct_industry_news_daily__dbt_new_data_c3737c47_7c78_488e_ad96_4d282bef5f69` (\"sic\", \"date\", \"stori"
+      },
+      {
+        "model": "fct_news_org_mention",
+        "kind": "Insert",
+        "memory_mib": 457.7,
+        "seconds": 3.0,
+        "read_rows": 847533,
+        "read_mib": 17.8,
+        "written_rows": 587539,
+        "statement": "insert into `marts`.`fct_news_org_mention__dbt_new_data_3178a213_c3bf_48df_94f2_82e2851e96e0` (\"org_string_id\", \"slot_d"
+      },
+      {
+        "model": "fct_company_news_daily",
+        "kind": "Insert",
+        "memory_mib": 398.1,
+        "seconds": 7.3,
+        "read_rows": 7212861,
+        "read_mib": 598.8,
+        "written_rows": 24433,
+        "statement": "insert into `marts`.`fct_company_news_daily__dbt_new_data_847bb933_20dc_4d01_a15e_0e7f11ccf817` (\"cik\", \"date\", \"storie"
+      }
+    ]
+  }
+}
