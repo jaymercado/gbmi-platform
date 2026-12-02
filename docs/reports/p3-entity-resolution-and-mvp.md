@@ -46,7 +46,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 10 | Demo, end-to-end tests and drills | 2026-12-01 | 2026-12-02 | #11 | Done |
 | 11 | Dashboards | 2026-12-02 | 2026-12-02 | #12 | Done |
 | 12 | The 30 days on the laptop | 2026-12-02 | 2026-12-02 | #13, #14 | Done |
-| 13 | Host code: facts in groups, limits, Metabase commands | — | — | — | Open |
+| 13 | Host code: facts in groups, limits, Metabase commands | 2026-12-02 | 2026-12-02 | #15 | Done |
 | 14 | Deployment and first runs on the host | — | — | — | Open |
 | 15 | Drill DR1 and the evidence of the MVP on the host | — | — | — | Open |
 | 16 | Documentation: dictionary, README, decision records, runbooks | — | — | — | Open |
@@ -665,3 +665,47 @@ The summaries of the phases are in `dr1-<phase>.json`.
 **Not measured yet.** A daily run in which one statement builds one partition (WP-13). The runs by schedule, the dashboards and drill DR1 on the host (WP-14 and WP-15).
 
 **Checks.** `make lint`, `make test` (1,491 tests) and `make redact-check` pass. The working stack is stopped.
+
+## Host code: bounded statements, a stable mean, facts in groups and Metabase commands (WP-13)
+
+**What the measurement of WP-12 changed in the build (changes C67 and C68).**
+
+1. **One statement builds one partition.** The materialisation `partition_replace` built all partitions of a run with one statement. With a list of two partitions or more, the list in the SQL of the model now gives way to a list of one partition, once for each partition: the new table gets one insert for each partition, and the swap of the partitions and the two hold points of drill DR2 stay as they were. The macro `partition_list` writes the list for the filters and for the materialisation, so the materialisation finds the list by its text; a model whose SQL does not hold the list is built with one statement, as before. The SQL of a model therefore computes the rows of a partition from the rows of the same partition of its input, which holds for the two facts, the events mart and the three aggregates.
+2. **The large news models run one after another.** In the news group of `marts_build`, the two facts and the three aggregates form a chain: the tests of a model end before the run of the next model starts.
+3. **The mean tone is a mean of decimal numbers.** On the working stack, builds from the same inputs gave different content digests for the partitions of October of the three aggregates: two digests over five builds for `fct_company_news_daily`, two for `fct_company_news_story_daily` and three for `fct_industry_news_daily`, each time with equal rows. The cause is the mean of floats: a sum of floats depends on the order of the additions in its last digits, and ClickHouse gives the rows of a group no order. For the rows of October in two orders, the mean of the floats differed in 881 of 5,143 groups, by 0.000000000000006 at most. The macro `mean_of` adds the values as decimal numbers with nine places, which is exact, and divides once; the result differs from the mean of the floats by less than 0.000000001. The four marts with a mean tone use the macro.
+
+**Tests of the three changes.** Four integration tests of the dbt test project count the inserts of a run: two partitions are two inserts for both grains, one partition is one insert, a first build with a list has one insert for each partition, and a model which reads its input through two filters gets one partition in both filters. An integration test runs the expression of `mean_of` in ClickHouse over the same 200,000 rows in two orders: the means are equal, the means of the floats are not, and a value which is no finite number counts as no value. A unit test keeps `avg()` out of the mart models, and a DAG test holds the chain of the five models.
+
+**Measured again on the working stack**, with the memory values of the host and the 34 days of WP-12 (`benchmarks/p3_marts/results/`).
+
+| Run | Seconds | Largest statement | ClickHouse: memory of the processes, highest sample, MiB | ClickHouse: times at the limit | ClickHouse: highest swap, MiB |
+|---|---:|---|---:|---:|---:|
+| Before: run 4 of WP-12 (three days of the facts) | 347 | 635.7 MiB, `fct_company_news_story_daily`, three months in one statement | 1,339 | 744 | 83.3 |
+| Before: the daily run after the review round | 305 | 846.9 MiB, `fct_company_news_story_daily`, three months in one statement | 1,251 | 0 | 44.7 |
+| After change C67: a daily run which names the ten days of run 1 | 245 | 650.8 MiB, `fct_company_news_story_daily` | 1,120 | 488 | 5.6 |
+| After changes C67 and C68: a daily run without a stale day | 185 | 651 MiB, `fct_company_news_story_daily` | 1,131 | 1,635 | 4.4 |
+| After changes C67 and C68: a daily run which names the ten days, with two CPUs for ClickHouse | 221 | 655.8 MiB, `fct_company_news_story_daily` | 1,048 | 1,097 | 0.4 |
+
+- The largest insert is now one month of an aggregate: 651 to 656 MiB for the 28 days of November, in place of 847 MiB for the three months together. An insert of `fct_news_org_mention` needs 178 MiB for one day (907 to 936 MiB for ten days in one statement before), and an insert of `fct_news_document` 145 MiB.
+- The largest statement of a run with ten days of the facts which is no insert is the test of the grain of `fct_news_org_mention`, which reads the ten days at once: 637 to 646 MiB. `GBMI_MARTS_MAX_PARTITIONS` bounds the statement.
+- **Equal content with the new build.** The first run with change C67 rebuilt 28 partitions which earlier runs had built from the same inputs. 25 of the 28 have the content digest of the earlier build: the 20 partitions of the two facts, the two months of the events mart and the three aggregates of November. The three aggregates of October differed again, which led to change C68. With both changes, the six partitions of the aggregates have equal content digests in the build with 12 threads and in the build with 2 threads.
+
+**Facts in groups (step 1; difference D69).** A run of the facts pipeline now works through the selected companies in groups of `GBMI_SEC_FACTS_GROUP` companies (10), in the order of their CIKs: for each group the run lands and checks the documents, replaces the facts of the group in one commit and records the commit. A run which fails in one group keeps the groups before, and the next run takes the companies which are still due. The summary lists the unit of each commit; a run of one group keeps the keys of its unit at the top. Two tests on the recorded files: five companies in groups of two are three commits with the rows of one commit; a second commit which fails leaves two companies loaded and two documents stored, and the next run loads the three companies with one request.
+
+One full run on the working stack read the 50 stored documents of 2026-11-28 and sent no request (`benchmarks/p3_host/results/facts-in-groups-working-stack.json`): 5 groups, 1,255,672 rows, 14.4 seconds, and a peak of 1,100 MiB of resident memory in the process. The plan lowers the group size to 5 above 1,500 MiB, so the group size stays 10. The one-commit load of phase P2 held 1,883 MiB in one process on the host; the number of the host with groups follows in WP-14.
+
+**Compose and the limits (step 2; changes C42 and C43).** A test with Compose v2.36.2, the release which the host pins, showed what change C42 needs: with `scale: 0` in the overlay, the service stays in the rendered files, `up` stops and removes a running container of the service, and a second `up` changes nothing. The overlay of the host gives the triggerer the scale 0. The five services which the host starts have limits of 6,600 MiB together; with Metabase at 1,300 MiB and a heap of 640 MiB the limits add up to 7,900 MiB while WP-14 measures Metabase, and the last deployment of the week sets the final limits. The smoke test of the host expects five long-running services and no container of the triggerer.
+
+**Metabase commands (step 3).** `compose/host/bi-up` starts Metabase with the four Compose files, runs the provisioning and the check of the dashboards in the toolbox, and keeps the stack running; `bi-down` stops Metabase and removes its container. Both scripts take the lock of the deployments and print no value of the environment file. The runtime image carries the folder `monitoring`, and the check of the image imports the provisioning and the check in the environment of the package. `make host-rehearsal` runs both scripts and renders the four files with the real Compose plugin: 88 checks pass, 8 of them new.
+
+**Commands of the laptop (steps 3 and 4).** `make host-bi-up`, `make host-bi-down` and `make host-drill PHASE=… FROM=… TO=…` start a command on the host through Systems Manager with a time limit, and ask for the status every 15 seconds. A phase of drill DR1 runs the script of the deployed release with the Python 3.12 of the host for two hours at most; the summary of the phase goes to a file on the host and is read with a second command, because Systems Manager keeps the first 24,000 characters of an output. Tests with a stand-in `aws` read what the laptop sends.
+
+**Evidence script (step 5).** `benchmarks/p3_host/evidence.py` reads, for exit-gate rows 1, 2, 7 and 10: the rows of the two news facts for each day and the days without rows; the rows of the four GDELT silver tables for the 30 days beside the counts of phase P1; the watchlist companies with a matched mention and the rows of the five SEC marts; the completeness of each day and the loaded files whose raw lines differ from the parsed rows plus the quarantined rows; the counts of `gbmi er status` with the match versions and the scheduled runs of `er_resolve`; and for each scheduled run of `marts_build` the days of the plan beside the days which `ops.mart_build` holds. The script ran on the demo stack; the host follows in WP-15.
+
+**Runbooks.** `docs/runbooks/backfill-days-on-the-host.md` is the draft for drill DR1 on the host. `docs/runbooks/deploy-and-roll-back.md` now says that a release which is older than an applied migration file cannot start, lists the steps before a deployment with a new migration file (change C46), and has a section on Metabase on the host.
+
+**The second review (step 6; change C30).** The review reads the pull request before the merge: the build with its three changes, the tasks `plan` and `record`, the run of `er_resolve` with its commits, the facts load in groups, the host scripts, the smoke test, the drill script and the two runbooks. The findings and the repairs follow in the pull request and in the section below.
+
+**Checks.** `make lint`, `make test` (1,510 tests), `make test-dags` (44 tests), `make integration` (141 tests) and `make redact-check` pass. `make demo` passes from an empty demo stack and a second time on the same stack, with 63 end-to-end tests. The four drills pass on the demo stack, DR2 and DR8 with their mart halves. `make docs`, `make dbt-build`, `make images` with the check of the runtime image, and `make host-rehearsal` (88 checks) pass.
+
+**Not measured yet.** The facts load in groups, Metabase and the mart build on the host (WP-14); drill DR1 on the host with the runbook (WP-15).
