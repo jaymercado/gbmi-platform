@@ -1,1 +1,301 @@
 org_string_norm,decision,cik,reviewed_on,queue_file,note
+aerospace defense,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: name of a sector (aerospace and defense), no company; only one title names the candidate Applied Aerospace & Defense"
+aflac,accept,4977,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Aflac Inc (AFL)
+ai data centers,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a kind of facility, no company name; the candidate AIB Data Centers Inc. only looks similar"
+alcoa,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,ambiguous: Alcoa Corp and the city of Alcoa in Tennessee; two titles are local event calendars which mean the city
+alibaba group,accept,1577552,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Alibaba Group Holding Ltd (BABA on NYSE)
+alphabet capital,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,a small private company named in a British court case; not Alphabet Inc. and not the candidate; not in the lookup
+amdocs,accept,1062579,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Amdocs Ltd (DOX)
+american airlines,accept,6201,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,American Airlines Group Inc. (AAL)
+american airlines center,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a sports arena in Dallas; a venue is no company (rule 6), although the arena carries the name of the sponsor American Airlines"
+american airlines flight,accept,6201,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,truncated: cut from the form American Airlines Flight plus a number; the name is that of American Airlines Group Inc. (AAL)
+american legion,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"an association of veterans, no company (rule 6); the candidate Planet Green Holdings is wrong"
+ametek,accept,1037868,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,AMETEK Inc (AME)
+amgen,accept,318154,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Amgen Inc (AMGN)
+animal health,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a field and a part of several names (World Organisation for Animal Health, Elanco Animal Health and others); no single company"
+ant group,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Ant Group is a private Chinese fintech company (Alibaba holds a minority share); not in the lookup; the candidate VAT Group is wrong
+applovin corporation,accept,1751008,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,AppLovin Corp (APP)
+asia group,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"The Asia Group, a private advisory firm whose analysts the articles quote on China; not in the universe; the candidate is wrong"
+astrazeneca,accept,901832,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,AstraZeneca PLC (AZN)
+atlanta braves,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a baseball club; a club or sports team is no company (rule 6); four titles are baseball news; the listed owner Atlanta Braves Holdings, Inc. is in the lookup, but the string names the team"
+atlantic records,accept,1319161,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,subsidiary: Atlantic Records is a record label of Warner Music Group Corp. (WMG); the candidate Rise Gold Corp. is wrong
+autodesk,accept,769397,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Autodesk, Inc. (ADSK)"
+autozone,accept,866787,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,AutoZone Inc (AZO)
+bank group,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of the African Development Bank Group (all five titles) and of the World Bank Group, public development banks and no companies; the candidate is wrong"
+bank indonesia,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"the central bank of Indonesia, a public body and no company; the candidate Bank Negara Indonesia is a different, commercial bank"
+barnes noble,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"the bookseller Barnes & Noble, Inc. is private (owned by Elliott) and not in the lookup; the candidate Barnes & Noble Education is a separate listed company for college bookstores"
+bj wholesale club,accept,1531152,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"BJ's Wholesale Club Holdings, Inc. (BJ); the normal form drops the possessive"
+brown university,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a university, no company (rule 6); the candidate Brown & Brown is wrong"
+buckley,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: a surname and a town (Buckley in Flintshire, Wales), no universe company; the candidate Buckle Inc is wrong"
+canadian army,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a public body (armed service), no company; the candidate Canadian Solar is wrong"
+canadian imperial bank,accept,1045520,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,truncated: cut name of Canadian Imperial Bank of Commerce (CM on NYSE)
+cantor fitzgerald,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Cantor Fitzgerald L.P. is a private financial firm, not in the universe; the candidate (a real-estate trust that carries the name) is a different company"
+capital partners,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,generic: the last words of many names of investment firms; no single company; the candidate is wrong
+caterpillar,accept,18230,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Caterpillar Inc (CAT); all titles mean the machinery maker
+celestica,accept,1030894,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Celestica Inc (CLS)
+center parcs,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: two separate companies share the brand: Center Parcs UK and Ireland (owned by Brookfield through a property fund) and Center Parcs Europe (Pierre & Vacances, listed in Paris, not in the lookup); the candidate ConnectOne Bancorp is wrong"
+cf industries,accept,1324404,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"CF Industries Holdings, Inc. (CF)"
+charles schwab,accept,316709,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Charles Schwab Corp (SCHW), the broker"
+chemours company,accept,1627223,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Chemours Co (CC)
+cigna,accept,1739940,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,The Cigna Group (CI)
+clean energy,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a kind of energy, no company name; the titles do not mean the candidate Clean Energy Fuels Corp."
+cleveland cavaliers,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a basketball team (NBA), no company in the sense of rule 6; the candidate Cleveland-Cliffs is wrong"
+clorox,accept,21076,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Clorox Co (CLX)
+comcast,accept,1166691,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Comcast Corp (CMCSA)
+community development,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a policy field and part of names of public offices, no company; the candidate is wrong"
+community health,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,generic: a field of health care and part of names of local health bodies; the titles do not mean the candidate Community Health Systems
+cracker barrel,accept,1067294,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Cracker Barrel Old Country Store, Inc (CBRL), the restaurant chain"
+creative industries,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: name of a sector, no company; the candidate is wrong"
+critical minerals,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a kind of raw material and a policy topic, no company name; the candidate only shares the words"
+cummins,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,ambiguous: Cummins Inc and the surname Cummins; four titles mean the cricket player Pat Cummins
+danone,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Danone S.A. is listed in Paris and has no entry in the lookup; the candidate Dankon Corp is wrong
+data centers,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a kind of facility, no name; the candidate AIB Data Centers Inc. only shares the words"
+dave buster,accept,1525769,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Dave & Buster's Entertainment, Inc. (PLAY); the normal form drops the ampersand and the possessive"
+deere company,accept,315189,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Deere & Co (DE); the normal form drops the ampersand
+delta airlines,accept,27904,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Delta Air Lines, Inc. (DAL); a common spelling of the name"
+deutsche bank,accept,1159508,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Deutsche Bank AG (DB on NYSE)
+diageo,accept,835403,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Diageo plc (DEO on NYSE)
+dick sporting goods,accept,1089063,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Dick's Sporting Goods, Inc. (DKS); the normal form drops the possessive"
+digital health,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a field of health care, no company name; the candidate only has the words in a former name"
+digital realty,accept,1297996,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Digital Realty Trust, Inc. (DLR)"
+dillard,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: cut form of Dillard's (DILLARD'S, INC.) and also a surname; only one title clearly means the department stores"
+domino pizza,accept,1286681,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Domino's Pizza Inc (DPZ); the normal form drops the possessive; franchise holders abroad use the same brand
+dow jones,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: mostly the Dow Jones Industrial Average (a stock index, no company), sometimes the publisher Dow Jones & Company of News Corp; the candidate ETF trust is the wrong company"
+dow jones co,accept,1564708,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"subsidiary: Dow Jones & Company, the publisher of MarketWatch and The Wall Street Journal, belongs to News Corp (NWSA); the candidate ETF trust is wrong"
+dr pepper,accept,1418135,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,brand: Dr Pepper is a soft-drink brand of Keurig Dr Pepper Inc. (KDP)
+easyjet,accept,1470419,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"otc: easyJet plc, listed in London, only OTC tickers (ESYJY, EJTTF) in the lookup"
+eaton,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: Eaton Corp plc, a surname and places (Eaton County in Michigan, Eaton in Norwich); only one title means the power-equipment company"
+economic development,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a policy field or part of names of ministries and agencies, no company; the candidate is wrong"
+enbridge,accept,895728,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Enbridge Inc (ENB on NYSE)
+energy services,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,generic: common words and the last words of many company names; no single company; the candidate is wrong
+energy solutions,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,generic: common words and the last words of many company names; no single company; the candidate only shares the words
+energy transition,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a policy topic, no company name; the candidate only shares the words"
+entergy,accept,65984,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Entergy Corp (ETR), the parent of the Entergy utilities"
+equifax,accept,33185,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Equifax Inc (EFX)
+expedia,accept,1324424,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Expedia Group, Inc. (EXPE)"
+experian,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Experian plc is listed in London and has no entry in the lookup; the candidate Expedia is a different company
+fannie mae,accept,310522,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Federal National Mortgage Association (Fannie Mae), in the lookup with ticker FNMA; a shareholder-owned mortgage company under government conservatorship"
+financial services,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: name of a sector, no company name; the candidate only shares the words"
+first bank,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: truncated: cut name of several banks (IDFC First Bank in India, First Bank of Nigeria) and the name of many small banks; the candidate US Bancorp only has the words in a former name"
+first trust,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"First Trust is a private fund sponsor (First Trust Portfolios, First Trust Advisors); the lookup holds only single funds that carry the name, so the string names no one universe company; the candidate is wrong"
+first united methodist church,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a church (many local churches carry the name), no company (rule 6); the candidate First United Corp is wrong"
+fiserv,accept,798354,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Fiserv Inc (FISV)
+fortis,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: several companies share the name: Fortis Inc. (the candidate, a Canadian utility), Fortis Healthcare in India and a property developer in Australia; no title clearly means the utility"
+gamestop,accept,1326380,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,GameStop Corp. (GME)
+garmin,accept,1121788,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Garmin Ltd (GRMN)
+ge healthcare,accept,1932393,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"GE HealthCare Technologies Inc. (GEHC), a separate listed company since 2023"
+glencore,accept,1524684,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"otc: Glencore plc, listed in London, only an OTC ticker (GLCNF) in the lookup"
+global airlines,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,ambiguous: the British start-up Global Airlines (private) and the cut name of Western Global Airlines (private cargo airline); neither is in the lookup; the candidate Global Crossing Airlines (GlobalX) is a different company
+globalstar,accept,1366868,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Globalstar, Inc. (GSAT)"
+goldman sachs international,accept,886982,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,subsidiary: Goldman Sachs International is the London broker-dealer of Goldman Sachs Group Inc (GS)
+group holdings,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: the last words of many company names (in the titles Permanent TSB Group Holdings plc, an Irish bank that is not in the lookup); no single company"
+group of companies,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: the last words of many company names, no name alone; the candidate only shares the words"
+halliburton,accept,45012,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Halliburton Co (HAL); four titles are energy news
+health care,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: name of a sector, no company name; the candidate Solventum only has the words in a former name"
+health sciences,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a field of study and part of names of universities and faculties, no company; the candidate fund only shares the words"
+hershey company,accept,47111,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,The Hershey Co (HSY)
+hitachi,accept,47710,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"otc: Hitachi Ltd, listed in Tokyo, only OTC tickers (HTHIY, HTHIF) in the lookup"
+hospitality group,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: the last words of several company names (ONYX Hospitality Group, Prime Hospitality Group and others); no single company"
+innovation fund,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,generic: common words for many public and private funds (for example the GSMA Innovation Fund); no single company; the candidate is wrong
+intel,accept,50863,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Intel Corp (INTC); all titles are about chips and computers
+intel corporation,accept,50863,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Intel Corp (INTC)
+international business,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: common words and a cut part of several names (University of International Business and Economics, International Business Times, International Business Machines); the titles do not mean IBM"
+invesco,accept,914208,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Invesco Ltd. (IVZ), the asset manager"
+johnson controls,accept,833444,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Johnson Controls International plc (JCI)
+johnson space center,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a centre of the public body NASA, no company; the candidate Johnson & Johnson is wrong"
+jp morgan chase,accept,19617,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,JPMorgan Chase & Co (JPM)
+lauder companies,accept,1001250,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,truncated: cut name of The Estee Lauder Companies Inc (EL)
+law group,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"truncated: cut from the names of law firms (in all titles DJS Law Group, a private firm); the words alone are generic; the candidate is wrong"
+lazard,accept,1311370,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Lazard, Inc. (LAZ), the investment bank; four titles mean the bank or its energy-cost study"
+lennar corporation,accept,920760,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Lennar Corp (LEN)
+life sciences,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: name of a sector, no company name; the candidate only shares the words"
+lincoln center,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a performing-arts venue in New York (non-profit), no company (rule 6); the candidate Lincoln Electric is wrong"
+linde,accept,1707925,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Linde plc (LIN), the industrial-gas company; three titles on hydrogen mean the company"
+lowe companies,accept,60667,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Lowe's Companies Inc (LOW); the normal form drops the possessive
+makemytrip,accept,1495153,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,MakeMyTrip Ltd (MMYT)
+mcdonald,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,ambiguous: cut form of McDonald's (MCDONALDS CORP) and also a common surname; no title is about the restaurant company
+mcdonalds,accept,63908,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"McDonald's Corp (MCD), written without the apostrophe; the titles mean the restaurants"
+mckesson,accept,927653,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,McKesson Corp (MCK)
+media group,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: the last words of many company names (Charlton Media Group, New Media Group and others); no single company; the candidate is wrong"
+medtronic,accept,1613103,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Medtronic plc (MDT)
+mercadolibre,accept,1099590,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,MercadoLibre Inc (MELI)
+merck co,accept,310158,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Merck & Co., Inc. (MRK); the normal form drops the ampersand"
+merrill lynch,accept,70858,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,subsidiary: Merrill Lynch is the brokerage and wealth-management arm of Bank of America Corp (BAC) since 2009; the candidate trust is wrong
+metlife,accept,1099219,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,MetLife Inc (MET)
+michaels,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"The Michaels Companies (craft stores) is private, owned by funds of Apollo, and is not in the lookup; the string is also a surname; the candidate Siebert Financial is wrong"
+mitsubishi ufj,accept,67088,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Mitsubishi UFJ Financial Group Inc (MUFG on NYSE); short form of the name
+moody,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: cut form of Moody's (MOODYS CORP) and also a surname, a county (Moody County, South Dakota) and a common word; three titles are not about the rating agency"
+motorola,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,ambiguous: two companies share the name: Motorola Solutions (universe) and the phone maker Motorola Mobility of Lenovo (not in the universe); four titles mean the phones
+music group,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: the last words of several names (Universal Music Group, Warner Music Group, Sony Music Group); no single company; the candidate Tencent Music is only one of them"
+national development,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: cut part of names of public bodies (Ministry of National Development of Singapore, National Development and Reform Commission of China); no company; the candidate is wrong"
+national health,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: cut part of names of public bodies and programmes (National Health Service, National Health Insurance and others); no company; the candidate is wrong"
+nature communications,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a scientific journal of Springer Nature, which is listed in Frankfurt and not in the lookup; the candidate Nuvera Communications is wrong"
+nebius group,accept,1513845,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Nebius Group N.V. (NBIS)
+netgear,accept,1122904,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"NETGEAR, Inc. (NTGR)"
+nexpoint residential,accept,1620393,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of NexPoint Residential Trust, Inc. (NXRT)"
+nokia,accept,924613,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Nokia Corp (NOK on NYSE)
+northwestern energy,accept,1993004,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"NorthWestern Energy Group, Inc. (NWE), the utility in Montana and South Dakota"
+norwegian cruise line,accept,1513761,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Norwegian Cruise Line Holdings Ltd. (NCLH)
+novartis,accept,1114448,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Novartis AG (NVS on NYSE)
+novo nordisk,accept,353278,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Novo Nordisk A/S (NVO on NYSE)
+oil gas,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: name of a sector (oil and gas), no company; the candidate is wrong"
+oracle,accept,1341439,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Oracle Corp (ORCL); all titles are about cloud and software
+oreilly automotive,accept,898173,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,O'Reilly Automotive Inc (ORLY)
+pacific division,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a division of the ice-hockey league NHL, no company; the candidate Anterix is wrong"
+paychex,accept,723531,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Paychex Inc (PAYX)
+pearson,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: Pearson plc, a common surname and Toronto Pearson airport; the titles are not about the publisher"
+playboy,accept,1803914,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Playboy, Inc. (PLBY); the titles mean the magazine, which is the main brand of the company"
+polaroid,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Polaroid is a private camera company (Polaroid B.V.) and not in the lookup; the candidate Polaris Inc. is wrong
+portillo inc,accept,1871509,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Portillo's Inc. (PTLO); the normal form drops the possessive
+posco,accept,889132,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"POSCO Holdings Inc. (PKX on NYSE), the parent of the POSCO group"
+prologis,accept,1045609,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Prologis, Inc. (PLD)"
+prudential,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: two companies share the name: Prudential plc (the candidate) and Prudential Financial, Inc.; two titles mean a street (Prudential Drive)"
+public service,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: common words (the civil service, part of names of utilities and commissions), no single company; the candidate is wrong"
+pultegroup,accept,822416,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,PulteGroup Inc (PHM)
+quantum computers,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a kind of product and technology, no brand; only one title names the candidate IQM Quantum Computers"
+quantum inc,accept,1907982,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of D-Wave Quantum Inc. (QBTS), which all five titles name; the cut falls at the hyphen; the candidate Quantum Corp is a different company"
+red robin,accept,1171759,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Red Robin Gourmet Burgers Inc (RRGB), the restaurant chain"
+renewable energy,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: a kind of energy, no company name; the candidate only shares the words"
+restaurant group,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: the last words of many company names (for example The Restaurant Group, First Watch Restaurant Group); no single company"
+reuters,accept,1075124,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"subsidiary: Reuters is the news agency of Thomson Reuters Corp (TRI); a commercial agency, no state agency"
+rio tinto,accept,863064,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Rio Tinto plc (RIO on NYSE); Rio Tinto Ltd is the Australian half of the same group
+royal bank,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: truncated: cut name of Royal Bank of Scotland (NatWest Group) and of Royal Bank of Canada; the titles mean the Scottish bank, the candidate is the Canadian bank"
+royal caribbean,accept,884887,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Royal Caribbean Cruises Ltd (RCL)
+sandisk,accept,2023554,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Sandisk Corp (SNDK)
+sanrio,accept,1584273,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"otc: Sanrio Company, Ltd., listed in Tokyo, only OTC tickers (SNROY, SNROF) in the lookup"
+sasol,accept,314590,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Sasol Ltd (SSL on NYSE)
+seagate technology,accept,1137789,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Seagate Technology Holdings plc (STX)
+security matters,accept,1940674,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,truncated: the part in brackets of the name SMX (Security Matters) Public Ltd Co (SMX on Nasdaq); all five titles are news of this company
+semiconductor index,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of the Philadelphia Semiconductor Index, a stock index and no company; the candidate indie Semiconductor is wrong"
+shell,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: Shell plc and the common word shell (shell company, shell casing); titles show several meanings"
+smart energy,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: a private petrol retailer in Singapore, the campaign body Smart Energy GB and common words; no universe company; the candidate PN Smart Energy is wrong"
+softbank,accept,1065521,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"otc: SoftBank Group Corp, listed in Tokyo, only OTC tickers (SFTBF, SFBQF) in the lookup"
+southern company,accept,92122,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Southern Co (SO), the utility"
+stmicroelectronics,accept,932787,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,STMicroelectronics N.V. (STM on NYSE)
+super league,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a name of sports leagues (rugby league, basketball, a stage of a cricket tournament), no company; the candidate Super League Enterprise is wrong"
+synopsys,accept,883241,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Synopsys Inc (SNPS)
+taiwan semiconductor,accept,1046179,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,truncated: short form of Taiwan Semiconductor Manufacturing Co Ltd (TSM on NYSE)
+technical services,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: common words, no company name; the candidate only shares the words"
+technology solutions,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: the last words of several company names (Cognizant Technology Solutions, Figure Technology Solutions and others); no single company"
+telus,accept,868675,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,TELUS Corp (TU)
+teradyne,accept,97210,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Teradyne, Inc (TER)"
+third bancorp,accept,35527,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,truncated: cut name of Fifth Third Bancorp (FITB)
+thomson,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"ambiguous: a common surname (all titles mean persons, for example Alan Thomson) and the short name of Thomson Reuters"
+united airlines,accept,100517,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"United Airlines Holdings, Inc. (UAL)"
+united express,accept,100517,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"brand: United Express is the regional brand of United Airlines (United Airlines Holdings, Inc.), flown by partners such as SkyWest; the candidate OZ Vision Inc. is wrong"
+united states armed,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of the United States Armed Forces, a public body, no company; the candidate is wrong"
+united states army,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"a public body (armed service), no company; the candidate United States Antimony is wrong"
+universal music group,accept,1890126,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"otc: Universal Music Group N.V., listed in Amsterdam, only OTC tickers (UNVGY, UMGNF) in the lookup"
+vertex pharmaceuticals,accept,875320,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Vertex Pharmaceuticals Inc (VRTX)
+victoria secret,accept,1856437,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Victoria's Secret & Co.; the normal form drops the possessive
+virgin galactic,accept,1706946,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Virgin Galactic Holdings, Inc (SPCE)"
+visa,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,ambiguous: Visa Inc. and the common word visa (travel document); titles on diplomacy and politics show the second meaning
+washington post,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"the newspaper belongs to Nash Holdings of Jeff Bezos (private, not in the universe); the candidate Graham Holdings sold the newspaper in 2013"
+water solutions,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"generic: the last words of several company names (Select Water Solutions, Xylem Water Solutions and others) and common words; no single company"
+wealth management,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,generic: a kind of financial service and the last words of many firm names; the candidate Waste Management is wrong
+webull corporation,accept,1866364,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Webull Corp (BULL)
+wipro,accept,1123799,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,Wipro Ltd (WIT on NYSE)
+wolters kluwer,accept,861967,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"otc: Wolters Kluwer N.V., listed in Amsterdam, only OTC tickers (WTKWY, WOLTF) in the lookup"
+women health,reject,,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,ambiguous: the magazine Women's Health of Hearst (private) and the general topic; no universe company; the candidate Aspira Women's Health is wrong
+yelp,accept,1345016,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,"Yelp Inc (YELP), the review site"
+york mellon corp,accept,1390777,2026-12-02,review_queue_2026-11-27_m9214e8aafdff.csv,truncated: cut name of Bank of New York Mellon Corp (BNY); the titles are reports on share holdings which name the bank
+aer lingus,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"the Irish airline is a subsidiary of International Consolidated Airlines Group (IAG), which is listed in London and Madrid and has no entry in the lookup"
+al jazeera,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,a broadcaster funded by the state of Qatar; not in the universe
+arlington national cemetery,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a military cemetery run by the United States Army, a public body and place, no company"
+associated press,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,a not-for-profit news cooperative of its member newspapers; no company of the universe
+australian associated,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of Australian Associated Press, a not-for-profit news agency; not in the universe"
+bharatiya janata party,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a political party in India, no company (rule 6)"
+big news network,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,a private news aggregation service whose name stands on its articles; not in the lookup
+bloomberg,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Bloomberg L.P. is a private news and data company and not in the lookup; the string is also the surname of Michael Bloomberg
+bmw,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,BMW AG is listed in Frankfurt and has no entry in the lookup
+bonds,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"generic: a kind of security (also a surname), no organisation name"
+braun,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,ambiguous: a surname (three titles mean persons) and the appliance brand Braun of Procter & Gamble (two titles)
+catholic church,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a church, no company (rule 6)"
+center square,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"The Center Square, a news service of a non-profit foundation; not in the universe"
+champions league,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a football competition of UEFA (and similar competitions in other sports), no company"
+christie,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"ambiguous: cut form of Christie's (a private auction house), a surname and The Christie hospital in Manchester; no universe company"
+circuit court,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a kind of court (many courts carry the name), a public body and no company"
+claire,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"ambiguous: a first name (the titles mean persons) and the cut form of Claire's, a private retailer of accessories; no universe company"
+college football playoff,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a sports competition of American college football, no company"
+commonwealth bank,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Commonwealth Bank of Australia is listed in Sydney and has no entry in the lookup
+costco,accept,909832,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Costco Wholesale Corp (COST)
+country music association,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a trade association, no company (rule 6)"
+cox media group,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,a private media company (owned by funds of Apollo and by Cox Enterprises) whose name stands on syndicated articles; not in the lookup
+data center,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"generic: a kind of facility, no company name"
+deloitte,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Deloitte is a private network of partnerships (audit and consulting); not in the lookup
+democratic party,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a political party, no company (rule 6)"
+department of homeland security,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a public body (United States government department), no company"
+detroit lions,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"an American-football team (NFL), no company (rule 6)"
+emirates,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"ambiguous: the airline Emirates (owned by the government of Dubai, not listed), the United Arab Emirates and the Emirates Stadium of Arsenal; no universe company"
+european council,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"an institution of the European Union, a public body and no company"
+european political community,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a forum of European heads of state and government, no company"
+express,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"ambiguous: the British newspaper Daily Express (three titles), a common word and part of many names (American Express, Orient Express); no single company"
+exxonmobil,accept,2115436,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Exxon Mobil (XOM); the lookup holds the company as ExxonMobil Holdings Corp
+federal reserve,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"the central bank of the United States, a public body and no company"
+ferrari,accept,1648416,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Ferrari N.V. (RACE on NYSE); the car maker also owns the Formula 1 team Scuderia Ferrari
+gibson,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,ambiguous: a common surname and the private guitar maker Gibson (two titles); the lookup only holds the unrelated Gibson Energy
+health news,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of KFF Health News, a non-profit news service; the words alone are generic"
+honble supreme court,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a court (the Supreme Court of India, written with the honorific), a public body and no company"
+honda,accept,715153,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Honda Motor Co Ltd (HMC on NYSE); cars and motorcycles
+house oversight committee,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a committee of the United States House of Representatives, a public body and no company"
+huawei,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Huawei is a private company owned by its employees and has no entry in the lookup
+human services,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of the Department of Health and Human Services (federal and state), a public body and no company"
+hyundai,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Hyundai Motor and the other Hyundai companies are listed in Seoul and have no entry in the lookup
+ibm,accept,51143,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,International Business Machines Corp (IBM)
+international court,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of the International Court of Justice, a court of the United Nations and no company"
+international criminal court,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"an international court, a public body and no company"
+international monetary fund,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"an international public body, no company"
+jetblue,accept,1158463,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,JetBlue Airways Corp (JBLU)
+junior,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"generic: a common word (school year, age group, name suffix), no organisation name"
+kennedy center,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a performing-arts venue in Washington, no company (rule 6)"
+labour party,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a political party (United Kingdom and other countries), no company (rule 6)"
+levi korsinsky,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"Levi & Korsinsky, a private law firm which publishes notices to shareholders; not in the universe"
+major league baseball,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a sports league owned by its clubs, no company in the sense of rule 6"
+marvel studios,accept,1744489,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,subsidiary: Marvel Studios is a film studio of the Walt Disney Co (DIS)
+megaspeed international,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,a private company in Singapore named in reports on sales of Nvidia servers to China; not in the lookup
+mercedes,accept,1067318,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"brand: otc: Mercedes is the car brand of Mercedes-Benz Group AG, which the lookup holds under the former name DAIMLER AG with only an OTC ticker (MBGAF); the Formula 1 team carries the same brand"
+michelin,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Michelin (tyres and the restaurant guide) is listed in Paris and has no entry in the lookup
+morgan,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,ambiguous: a common first name and surname (the titles mean persons) and part of the names of JPMorgan Chase and Morgan Stanley
+morris,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"ambiguous: a common surname and first name, places (Morris in Manitoba) and part of the name Philip Morris; the titles do not mean a company"
+morrison,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,ambiguous: a common surname (the titles mean several persons) and close to the supermarket chain Morrisons; no universe company
+morrisons,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"the British supermarket chain Morrisons is private (owned by funds of Clayton, Dubilier & Rice) and has no entry in the lookup"
+national guard,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a public body (reserve force of the United States military), no company"
+national security agency,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a public body (United States intelligence agency), no company"
+new york post,accept,1564708,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,subsidiary: the New York Post is a newspaper of News Corp (NWSA)
+newsfile corp,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Newsfile Corp. is a private Canadian press-release service whose name stands on the releases it sends out; not in the lookup
+nissan,accept,800937,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"otc: Nissan Motor Co Ltd, listed in Tokyo, only OTC tickers (NSANY, NSANF) in the lookup"
+olympics,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a sports event, no company"
+pew research center,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a non-profit research institute, no company"
+police scotland,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a public body (police force), no company"
+porsche,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Porsche AG is listed in Frankfurt and belongs mainly to Volkswagen; neither company has an entry in the lookup
+progressives congress,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of the All Progressives Congress, a political party in Nigeria; no company (rule 6)"
+qantas,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Qantas Airways is listed in Sydney and has no entry in the lookup
+red bull,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Red Bull GmbH is a private Austrian company; all five titles mean its Formula 1 team; not in the lookup
+republican party,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a political party, no company (rule 6)"
+royal mail,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,the British postal operator; the parent International Distribution Services was bought by the private EP Group in 2025 and has no entry in the lookup
+ryanair,accept,1038683,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Ryanair Holdings plc (RYAAY on Nasdaq)
+salvation army,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a church and charity, no company (rule 6)"
+samajwadi party,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a political party in India, no company (rule 6)"
+samsung,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Samsung Electronics and the Samsung group are listed in Seoul and have no entry in the lookup
+schwartz,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,a surname; the titles mean several different persons; no company
+security council,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of the United Nations Security Council (and of national security councils), public bodies and no companies"
+sotheby,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"truncated: cut form of Sotheby's, a private auction house (owned by Patrick Drahi) and not in the lookup; the estate-agency brand Sotheby's International Realty is run by a different company under licence"
+spacex,accept,1181412,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"Space Exploration Technologies Corp (SPCX on Nasdaq), in the lookup since the listing in 2026"
+sterling,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"ambiguous: the British currency, sterling silver, a surname, places (Sterling in Massachusetts) and several companies (for example Sterling Infrastructure)"
+suzuki,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"ambiguous: a Japanese surname (three titles mean the baseball player Seiya Suzuki) and Suzuki Motor, which is listed in Tokyo and has no entry in the lookup"
+tesco,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Tesco PLC is listed in London and has no entry in the lookup
+ticketmaster,accept,1335258,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"subsidiary: Ticketmaster is the ticket seller of Live Nation Entertainment, Inc. (LYV)"
+toyota,accept,1094517,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Toyota Motor Corp (TM on NYSE)
+trump administration,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"the government of the United States under President Trump, a public body and no company"
+twitter,accept,1181412,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"brand: Twitter is the former name of the social network X of X Corp., which belongs to SpaceX (Space Exploration Technologies Corp) since SpaceX bought xAI in February 2026"
+ueno bank,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,a private bank in Paraguay; not in the lookup
+university of california,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a public university, no company (rule 6)"
+university of michigan,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a public university, no company (rule 6)"
+us senate,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"a public body (chamber of the United States Congress), no company"
+venture exchange,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"truncated: cut name of TSX Venture Exchange, a stock exchange of TMX Group, which is listed in Toronto and not in the lookup; the titles are press releases of companies listed there"
+volkswagen,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Volkswagen AG is listed in Frankfurt and has no entry in the lookup
+warner bros,accept,2041610,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"subsidiary: the film and television studio Warner Bros. belongs to Skydance Corp (SKYD, formerly Paramount Skydance), which bought Warner Bros. Discovery in October 2026"
+wendy,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,ambiguous: cut form of Wendy's (Wendy's Co) and also a first name; three titles mean persons or a stage character
+world health organization,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"an agency of the United Nations, a public body and no company"
+xinhua,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,"the state news agency of China, no company (rule 6)"
+yahoo,reject,,2026-12-02,unmatched_2026-11-27_m9214e8aafdff.csv,Yahoo is a private company (owned mainly by funds of Apollo) and has no entry in the lookup
