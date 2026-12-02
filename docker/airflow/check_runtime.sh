@@ -46,4 +46,7 @@ run test -s /opt/gbmi/dbt/target/manifest.json || fail "the image holds no dbt m
 echo "== the DAG files, the migration files and the seed of the watchlist"
 run bash -c 'ls /opt/gbmi/dags/*.py | wc -l; ls /opt/gbmi/db/postgres/migrations/*.sql | wc -l; test -s /opt/gbmi/dbt/seeds/watchlist.csv'
 
+echo "== the dashboards, their provisioning and their check import in the environment of the package"
+run bash -c 'cd /opt/gbmi && /opt/venvs/gbmi/bin/python -c "import monitoring.metabase.provision, monitoring.metabase.check; from monitoring.metabase.dashboards import DASHBOARDS; print(len(DASHBOARDS), \"dashboards\")"'
+
 echo "check_runtime: passed for $image"

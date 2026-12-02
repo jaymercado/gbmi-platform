@@ -11,6 +11,7 @@
 !dags/**
 !dbt/**
 !db/postgres/migrations/**
+!monitoring/**
 !docker/airflow/requirements.txt
 
 dbt/.venv

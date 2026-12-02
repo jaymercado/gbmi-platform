@@ -112,6 +112,9 @@ COPY --chown=airflow:0 dags /opt/gbmi/dags
 COPY --chown=airflow:0 dbt /opt/gbmi/dbt
 # The deploy workflow runs `gbmi db migrate` from the image (blueprint 9.7).
 COPY --chown=airflow:0 db/postgres/migrations /opt/gbmi/db/postgres/migrations
+# The dashboards as data, their provisioning and their check: the toolbox of the host runs
+# both from its working directory /opt/gbmi (week 4 plan 3.3).
+COPY --chown=airflow:0 monitoring /opt/gbmi/monitoring
 # The manifest is built here so that DAG files never call dbt when they are parsed (blueprint 5.5).
 RUN cd /opt/gbmi/dbt \
  && /opt/venvs/dbt/bin/dbt parse --profiles-dir profiles --target local \
