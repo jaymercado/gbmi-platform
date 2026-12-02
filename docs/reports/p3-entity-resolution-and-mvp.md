@@ -23,7 +23,7 @@ The exit gate of the week 4 plan (§2). A row changes from "Open" to "Holds" wit
 | 9 | The review round trip works: export of the queue, decisions in the file, import, pull request, new match version, changed bridge | Open | — |
 | 10 | The incremental contract of BP §7.7 is complete: `ops.mart_watermark` exists; an hourly run builds the stale days of the two facts, at most 10 days in one run, and no other day; a run without a stale day replaces no partition of a fact; ADR-006 is accepted | Open | — |
 | 11 | One mart build reads `gdelt_gkg_doc` and `gdelt_gkg_org` in the same state | Holds | `tests/dags/test_dags.py`: the task `plan` of `marts_build` holds the pool `silver_writer`. `tests/integration/warehouse/test_pin_consistency.py`: a build of the recorded hour stops between the two commits; the plan leaves the day out, and `ops.dq_result` holds the failed check `pin_consistency`; after a complete build the next plan takes the day. Pull request #10 (section WP-09) |
-| 12 | The mart halves of the drills DR2 and DR8 pass | Open | — |
+| 12 | The mart halves of the drills DR2 and DR8 pass | Holds | `make drill DR=2` and `make drill DR=8` run the silver part and the mart half; both pass on the demo stack and in the job "make demo and the drills" of the workflow `e2e`. DR2: the dbt process is killed before and after the swap of a partition, and the next run of `marts_build` ends with the content digest of the undisturbed build. DR8: two builds of six partitions from the same inputs have equal content digests. Pull request #11 (section WP-10) |
 | 13 | Metabase is measured on the host; the memory limits of the services which run at the same time add up to at most 7,200 MiB after the last deployment; the full load of the SEC facts works in groups of companies | Open | — |
 | 14 | The pipeline health dashboard v1 shows the completeness, the runs, the quality results of the gates G1 to G3, the numbers of entity resolution and the age of each mart | Open | — |
 | 15 | ADR-008 exists; three runbooks exist (backfill of days on the host; mart build failed or stale; review round and match version); the two new silver tables have a contract file; the version pins are re-verified on the start date; the five workflows are green on `main` after the last merge; `make redact-check` passes; the last commit of the week is deployed | Open | — |
@@ -43,7 +43,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 07 | dbt: dimensions, aggregates, events and operational marts | 2026-12-01 | 2026-12-01 | #8 | Done |
 | 08 | Review round trip | 2026-12-01 | 2026-12-01 | #9 | Done |
 | 09 | DAGs: `marts_build` each hour and each day, `er_resolve` | 2026-12-01 | 2026-12-01 | #10 | Done |
-| 10 | Demo, end-to-end tests and drills | — | — | — | Open |
+| 10 | Demo, end-to-end tests and drills | 2026-12-01 | 2026-12-02 | #11 | Done |
 | 11 | Dashboards | — | — | — | Open |
 | 12 | The 30 days on the laptop | — | — | — | Open |
 | 13 | Host code: facts in groups, limits, Metabase commands | — | — | — | Open |
@@ -437,3 +437,47 @@ On the working lake the two numbers agree for each of the 33 days from 2026-10-2
 **Not measured yet.** The run times of a daily run and of an hourly run on the 30 days of the working stack, and whether 10 days fit into one run (WP-12). The two DAGs by schedule, the smoke test and the time limit of `resolve` on the host (WP-14).
 
 **Checks.** `make lint` passes. `make test`: 1,414 tests, with a coverage of 95% for the package `gbmi.er`. `make test-dags`: 43 tests. `make integration`: 129 tests. `make demo` passes from an empty demo stack with 57 end-to-end tests, and a second run of the end-to-end tests on the same stack passes. `make dbt-build` (324 results) and `make docs` pass on the demo stack without a variable of a run.
+
+## Demo, end-to-end tests and drills (WP-10)
+
+**The parts.** The end-to-end modules in a fixed order; three modules which read the runs of the DAGs; the mart halves of the drills DR2 and DR8 with a hold point in the materialisation; the script of drill DR1 with three read-only commands of the package; a second job in the workflow `e2e`.
+
+**Order of the modules (step 1; change C62).** The Makefile names the end-to-end modules, and pytest takes the modules in the order of the command line: the tracer, the GDELT DAGs, the operational models, the SEC DAGs, entity resolution, the SEC marts, the news marts, the review round trip. A unit test compares the list with the files of the folder, so a new module cannot be left out. Entity resolution runs before the SEC marts: one daily run of `marts_build` then serves the SEC module and the news module.
+
+**The modules (steps 2 and 3).**
+
+- `test_er.py` starts one run of the DAG `er_resolve` with the parameter `promote_aliases`, as the first run of a new stack does: the run builds and promotes the alias snapshot of the ten companies and decides each string of the recorded hour. The evaluation and the export report that they did nothing.
+- `test_sec_marts.py` reads the SEC half of the daily run.
+- `test_news_marts.py` reads the news half of the same run: the rows of the two facts equal the rows of the two silver tables; each of the eight marts of the news group has a watermark, and its partition carries the pinned snapshot which the watermark names; the completeness of the company aggregate equals the ledger model. Then the two hourly runs of WP-09 follow. The facts and the aggregates are built by the DAG alone; one test builds the bridge with dbt and without a variable, as `make dbt-build` does. The module runs every dbt unit test of the project, 14 tests, in one step (change C35).
+- `test_review_round_trip.py` is the round of WP-08 with one run of `er_resolve` and one hourly run of `marts_build` in place of the calls of the package.
+
+**Counts from separate code (step 4).** `fixture_counts.py` counts, from the zip files, the documents which name a string and the distinct titles of the documents, with a second statement of the title rule. A table of the test names four of the five demo companies with their strings. For each company the two numbers equal `fct_company_news_daily` and `fct_company_news_story_daily`: Mattel 3 documents in 1 story, Microsoft 4 in 3, NVIDIA 4 in 4, Meta 7 in 7. The fifth company is named by the string of the review round trip, which the test leaves out.
+
+**A second run of the demo (step 5).** The last test of the round trip reads what a later demo must not change: the registry holds one published and one retired match version, the bridge has two revisions, and in the log of the mart builds each partition has one content digest for each match version. `make demo` passes twice in a row on one stack.
+
+**DR2, mart half (step 6; changes C37 and C38).** `drills/dr2_crash_marts.py` works on the marts of the demo stack after `make demo`, or on a real day with `--day`; another stack is refused. The materialisation `partition_replace` holds a build at one of two points when the variable `partition_replace_hold` names the model: the hold is a query which sleeps, and its text names the model and the point. For each point the drill makes the day stale with one more silver build of the same files, plans the run with the plan task, starts dbt for `fct_news_org_mention` as a process of its own, waits until the list of the running queries shows the hold, kills the process with SIGKILL and ends the query.
+
+- Killed before the swap: the mart shows the partition of the build before, and the new rows wait in the staging table of the killed build.
+- Killed after the swap: the partition holds the rows of the new build; the watermark still names the build before, and the planned build has no result.
+- In both cases the next run of `marts_build` lists the day without a parameter and ends with the rows and the content digest of the undisturbed build.
+
+The kill is a real kill at both points: the fallback of the plan, an error at the point, was not needed. The drill has 21 checks.
+
+**DR8, mart half (step 7).** `drills/dr8_rerun_marts.py` starts two runs of `marts_build` which name the day. For the day of the two facts and the month of the events mart and of the three aggregates, both runs recorded a build, both builds read the same silver version, match version and revision of the bridge, and the rows and the content digests are equal. The drill has 22 checks. `make drill DR=2` and `make drill DR=8` run the silver part first and then the mart half.
+
+**DR1 (step 8; changes C39 and C63).** `drills/dr1_backfill.py` has the six phases `enqueue`, `drain`, `silver`, `marts`, `rebuild` and `assert`. The script imports the standard library only and calls the commands of the stack through a command prefix. Each phase reads the state first and does the missing work only, prints one JSON summary and stores the summary below the artifacts folder.
+
+- Three new commands give the script its readings: `gbmi silver days` (the newest day build of each silver table for each day), `gbmi marts builds` (the newest builds of each mart partition of a range, with inputs and content digests) and `gbmi artifacts put` (a result file below the artifacts folder).
+- `drain` and `silver` work in two ways: with runs of `gdelt_ingest` and one backfill of `gdelt_silver_daily`, or with the commands of the package and a fixed clock, for a stack whose GDELT DAGs stay paused. Before a backfill the phase reads the dry run and compares the logical dates with the days to build.
+- `marts` leaves `er_resolve` paused, so the two builds which `assert` compares read one revision of the bridge. `rebuild` refuses to start while `er_resolve` is switched on.
+- `assert` compares the two newest builds of each partition only when both read the same silver version, match version and revision of the bridge; two builds with different inputs are a problem of the phase, not a pass.
+
+39 unit tests run the phases against a stand-in for the stack: a phase which finds the work done changes nothing; a phase which is cut continues; the phase `silver` waits for a running backfill and creates no second one; the phase `assert` refuses two builds with different inputs. On the demo stack the phases `drain`, `silver`, `marts`, `rebuild` and `assert` ran against the real commands on 2026-12-02: `marts` started one run of `er_resolve` and `rebuild` one run of `marts_build` through the command line of Airflow, and `assert` compared six partitions with equal content. The phase `assert` then failed on the completeness of the demo day, which holds 4 of 96 slots for each feed: the expected result on the recorded hour. The backfill command of Airflow and the phase `enqueue` did not run: the demo stack has no schedule, and the phase would read the live master list. Both run first in WP-12 and on the host.
+
+**Workflow (step 9).** The job of pull request #10 took 24 minutes and 19 seconds, of which `make demo` took 11 minutes and 28 seconds. The mart halves and one more hourly run add about 8 minutes on the laptop, so the drills run in a second job of the workflow `e2e`, "make demo and the drills", which runs the demo first (change C37).
+
+**The start of a stack.** `make up` now creates the folders `dbt/target` and `dbt/logs` on the host before the containers start. On 2026-12-02 one start right after `make reset` failed in the service `dbt-manifest`: dbt could not open its log file in `dbt/logs`, a folder which `make reset` had removed on the host seconds before. The next start, with the two folders in place, passed.
+
+**Not measured yet.** The mart halves on a real day (WP-12, step 7). The phases of DR1 on real data: two days on the working stack (WP-12, step 6) and the 32 days on the host (WP-15).
+
+**Checks.** `make lint` passes. `make test`: 1,474 tests, with a coverage of 95% for the package `gbmi.er`. `make test-dags`: 43 tests. `make integration`: 129 tests. `make demo` passes from an empty demo stack with 59 end-to-end tests, and a second `make demo` on the same stack passes with the same 59 tests. After the two demos the drills DR2, DR4, DR5 and DR8 pass on the same stack. `make dbt-build` (324 results) and `make docs` pass on the demo stack without a variable of a run.
