@@ -153,6 +153,7 @@
     {% set partition_ids = run_query(partition_query).rows | map(attribute='partition_id') | list %}
 
     {% if partition_ids %}
+        {% do partition_replace__hold('before_swap') %}
         {% call statement('replace_partitions') %}
             alter table {{ existing_relation }}
             {%- for partition_id in partition_ids %}
@@ -165,10 +166,36 @@
                 settings allow_replace_partition_from_empty_source = 1
             {%- endif %}
         {% endcall %}
+        {% do partition_replace__hold('after_swap') %}
     {% endif %}
 
     {#- 4. The staging table has served its purpose. -#}
     {% do adapter.drop_relation(staging_relation) %}
+{% endmacro %}
+
+
+{#-
+    Holds a build at a named point, for drill DR2 (week 4 plan 3.3). The variable
+    partition_replace_hold names the model, the point (before_swap or after_swap) and the
+    seconds: {"model": "fct_news_org_mention", "point": "before_swap", "seconds": 240}. The
+    hold is one query which sleeps 3 seconds for each block, the longest sleep which ClickHouse
+    allows for a block. The text of the query names the model and the point: the drill finds
+    the query in system.processes, kills the dbt process and ends the query. No DAG sets the
+    variable, and a build without the variable never holds.
+-#}
+{% macro partition_replace__hold(point) %}
+    {%- set hold = var('partition_replace_hold', none) -%}
+    {%- if execute and hold is mapping and hold.get('model') == this.identifier and hold.get('point') == point -%}
+        {%- set blocks = ((hold.get('seconds', 120) | int) + 2) // 3 -%}
+        {% set hold_query %}
+            select
+                sleepEachRow(3) as slept,
+                'gbmi partition_replace hold: {{ this.identifier }} {{ point }}' as held
+            from numbers({{ blocks }})
+            settings max_block_size = 1
+        {% endset %}
+        {% do run_query(hold_query) %}
+    {%- endif -%}
 {% endmacro %}
 
 

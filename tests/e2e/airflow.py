@@ -75,6 +75,10 @@ class AirflowClient:
         """DAGs are paused at creation; a run triggered on a paused DAG stays queued."""
         self._http.patch(f"/api/v2/dags/{dag_id}", json={"is_paused": False}).raise_for_status()
 
+    def pause(self, dag_id: str) -> None:
+        """Pause a DAG: no new run starts, and Airflow does not go on with a run of the DAG."""
+        self._http.patch(f"/api/v2/dags/{dag_id}", json={"is_paused": True}).raise_for_status()
+
     def dag(self, dag_id: str) -> dict[str, Any]:
         """What Airflow knows about a DAG: the schedule, the pause state."""
         details: dict[str, Any] = self._get(f"/dags/{dag_id}")

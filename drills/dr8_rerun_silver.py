@@ -13,7 +13,7 @@ the function behind ``gbmi silver build-day``, and compares the new partition ve
 stored versions: the proof for the 30 days of the backfill (week 2 plan, exit-gate row 4). In
 that form the drill adds one partition version for each table, with an equal checksum.
 
-The mart half of DR8 is work of phase P3.
+The mart half of DR8 is `drills/dr8_rerun_marts.py`.
 """
 
 from __future__ import annotations
