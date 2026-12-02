@@ -4,10 +4,10 @@ plan, WP-08; week 4 plan, WP-09).
 The module runs after ``test_sec_dags.py``: the five silver tables hold the recorded files of
 the SEC. A daily run pins the lake tables, builds the SEC models and the dimensions through
 Cosmos, and then the news models. The assertions are exit-gate rows 2 and 3 of week 3 on the
-recorded files: the name change of Meta in the company dimension, and the dbt unit tests for
-validity intervals and for as-of logic. Expected numbers come from ``sec_fixture_counts``,
-code which shares nothing with the pipeline. ``test_sec_marts_paths.py`` reads the news half
-of the same run.
+recorded files: the name change of Meta in the company dimension, and the as-of logic of the
+financial facts. Expected numbers come from ``sec_fixture_counts``, code which shares nothing
+with the pipeline. ``test_news_marts.py`` reads the news half of the same run and runs the dbt
+unit tests.
 
 The module runs on a stack on which ``make demo`` may have run before: every assertion holds
 for the first demo of a stack and for a later one.
@@ -15,11 +15,8 @@ for the first demo of a stack and for a later one.
 
 from __future__ import annotations
 
-import json
-import subprocess
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
-from pathlib import Path
 from typing import Any
 
 import pytest
@@ -35,7 +32,6 @@ from tests.e2e.airflow import AirflowClient, DagRun
 pytestmark = pytest.mark.e2e
 
 DAG = "marts_build"
-DBT = Path(__file__).resolve().parents[2] / "dbt"
 META, MATTEL = 1326801, 63276
 #: Each mart with its main silver table (the table whose snapshot the mart records).
 MARTS = {
@@ -310,45 +306,3 @@ def test_the_metric_mart_keeps_the_first_and_the_latest_value(
     assert {name: coverage.get(name) for name in ("revenue", "net_income", "total_assets")} == (
         dict.fromkeys(("revenue", "net_income", "total_assets"), watched)
     )
-
-
-def test_the_dbt_unit_tests_pass(tmp_path: Path, build: DagRun) -> None:
-    # Exit-gate row 3 of week 3: the unit tests for validity intervals and for as-of logic.
-    # The models of the stack give the unit tests the types of their input columns, so the
-    # tests run after the build; they build no model. The unit tests of the models with the
-    # tag news run in test_sec_news_facts, which builds the input views of the tests.
-    result = subprocess.run(
-        [
-            "/opt/venvs/dbt/bin/dbt",
-            "test",
-            "--project-dir",
-            str(DBT),
-            "--profiles-dir",
-            str(DBT / "profiles"),
-            "--target-path",
-            str(tmp_path / "target"),
-            "--select",
-            "test_type:unit",
-            "--exclude",
-            "tag:news",
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-        timeout=600,
-    )
-
-    assert result.returncode == 0, result.stdout[-4000:]
-    results = json.loads((tmp_path / "target" / "run_results.json").read_text(encoding="utf-8"))
-    statuses = {entry["unique_id"]: entry["status"] for entry in results["results"]}
-    assert set(statuses.values()) == {"pass"}
-    assert all(name.startswith("unit_test.gbmi.") for name in statuses)
-    # The step fails when no unit test ran: an empty selection is no proof.
-    names = {name.rsplit(".", 1)[-1] for name in statuses}
-    assert len(names) >= 8
-    assert {
-        "snapshot_versions_a_b_a_gives_three_intervals",
-        "former_name_versions_end_where_the_snapshots_start",
-        "metric_facts_as_of_a_time_before_the_restatement_give_the_first_value",
-        "quarters_derive_the_missing_quarter_as_year_minus_nine_months",
-    } <= names

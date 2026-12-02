@@ -114,7 +114,7 @@ TOOLBOX := $(COMPOSE_BI) --profile tools run --rm toolbox
 
 .PHONY: help setup fmt lint test test-dags env images up up-bi down reset ps logs smoke toolbox psql integration \
 	integration-aws dbt-build demo docs e2e drill bench logs-dump tf-check plan redact-check host-secrets host-sec-source \
-	host-rehearsal host-policy-check host-status host-deploy-log host-start host-stop host-shell host-forward deploy _other-stack-stopped _lake-dir _demo _docs _e2e
+	host-rehearsal host-policy-check host-status host-deploy-log host-start host-stop host-shell host-forward deploy drill-dr1 _other-stack-stopped _lake-dir _demo _docs _e2e
 
 help: ## List the available targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-14s %s\n", $$1, $$2}'
@@ -234,8 +234,12 @@ _other-stack-stopped:
 # line alone and then keeps the decisions which the demo imports: a second run of the demo
 # starts with the override of the first run.
 ER_LIST_SEEDS := dbt/seeds/er_curated_alias.csv dbt/seeds/er_negative_list.csv dbt/seeds/er_ambiguous_alias.csv dbt/seeds/er_gold_label.csv
+# dbt writes its log and its manifest into the checkout. A start right after make reset, which
+# removes the two folders, failed once: dbt could not open its log file (2026-12-02). The two
+# folders are created here, on the host, before a container starts.
 _lake-dir:
 	@mkdir -p $(LAKE_DIR) tests/fixtures
+	@mkdir -p dbt/target dbt/logs
 ifeq ($(STACK),$(DEMO_STACK))
 	@mkdir -p $(LAKE_DIR)/er-seeds
 	@cp $(ER_LIST_SEEDS) $(LAKE_DIR)/er-seeds/
@@ -294,13 +298,30 @@ psql: ## Run one SQL statement on the operational database of the stack: make ps
 
 # A drill injects a fault, runs the documented recovery and checks the outcome (blueprint 9.8).
 # Each drill works in a throwaway database and in a lake directory of its own under _test/.
-DRILL_2 := dr2_crash_silver
+# The drills DR2 and DR8 have a silver part, in a world of its own, and a mart half, which works
+# on the marts of the stack: on the recorded day of the demo stack after make demo, or on a real
+# day with ARGS="--day YYYY-MM-DD" (week 4 plan 3.3).
+DRILL_2 := dr2_crash_silver dr2_crash_marts
 DRILL_4 := dr4_corrupt_file
 DRILL_5 := dr5_sec_throttling
-DRILL_8 := dr8_rerun_silver
-drill: _other-stack-stopped _lake-dir ## Run a failure drill on the recorded files: make drill DR=2 (2, 4, 5 or 8); needs make up
+DRILL_8 := dr8_rerun_silver dr8_rerun_marts
+drill: _other-stack-stopped _lake-dir ## Run a failure drill on the recorded files: make drill DR=2 (2, 4, 5 or 8); needs make up, and make demo for 2 and 8
 	@if [ -z "$(DRILL_$(DR))" ]; then echo "make drill DR=<n>: n is 2 (crash), 4 (corrupt file), 5 (SEC throttling) or 8 (rerun)"; exit 1; fi
-	$(TOOLBOX) python -m drills.$(DRILL_$(DR)) $(ARGS)
+	@for module in $(DRILL_$(DR)); do \
+		echo "$(TOOLBOX) python -m drills.$$module $(ARGS)"; \
+		$(TOOLBOX) python -m drills.$$module $(ARGS) || exit 1; \
+	done
+
+# Drill DR1, the backfill of a range of days, one phase at a time (week 4 plan 3.3). The script
+# runs outside the containers, with the Python of the checkout, and calls the commands of the
+# stack STACK through docker compose. The three GDELT DAGs of a laptop stack stay paused: the
+# phases drain and silver use the commands of the package, with the clock AS_OF when one is
+# given. On the host the same script runs through tools/host.sh.
+drill-dr1: _other-stack-stopped ## Drill DR1 on the stack STACK, one phase: make drill-dr1 PHASE=silver FROM=2026-11-27 TO=2026-11-28
+	@if [ -z "$(PHASE)" ] || [ -z "$(FROM)" ] || [ -z "$(TO)" ]; then \
+		echo "make drill-dr1 PHASE=<enqueue|drain|silver|marts|rebuild|assert> FROM=YYYY-MM-DD TO=YYYY-MM-DD [AS_OF=<clock>]"; exit 1; fi
+	uv run python drills/dr1_backfill.py $(PHASE) --from $(FROM) --to $(TO) --commands package \
+		--prefix "$(COMPOSE) exec -T airflow-scheduler" $(if $(AS_OF),--as-of $(AS_OF),)
 
 # The benchmarks of blueprint 15.6 which phase P1 measures. A benchmark needs the real days of
 # the working stack; B1 and B2 also need the three GDELT DAGs paused. Each script writes the
@@ -329,6 +350,14 @@ integration-aws: ## The Glue/S3 halves of the spikes, one test at a time with fr
 dbt-build: _other-stack-stopped _lake-dir ## Build and test every dbt model against the Compose ClickHouse (full refresh)
 	$(TOOLBOX) dbt build --project-dir dbt --profiles-dir dbt/profiles --full-refresh
 
+# The end-to-end modules in the order of the pipeline (week 4 plan 3.3): a module reads what the
+# modules before have built. The tracer, the three GDELT DAGs, the operational models, the
+# three SEC DAGs, entity resolution, the daily run of the mart build with the SEC marts, the
+# news marts with the hourly runs, and the review round trip.
+E2E_MODULES := tests/e2e/test_demo.py tests/e2e/test_gdelt_dags.py tests/e2e/test_ops_models.py \
+	tests/e2e/test_sec_dags.py tests/e2e/test_er.py tests/e2e/test_sec_marts.py \
+	tests/e2e/test_news_marts.py tests/e2e/test_review_round_trip.py
+
 demo: ## The whole pipeline on committed fixtures, with one chart, on the demo stack; needs no cloud account
 	@$(MAKE) --no-print-directory STACK=$(DEMO_STACK) _demo
 
@@ -342,7 +371,7 @@ _demo:
 	@echo "== Metabase: connection, question and dashboard"
 	$(TOOLBOX) python -m monitoring.metabase.provision
 	@echo "== end-to-end assertions"
-	$(TOOLBOX) pytest tests/e2e -m e2e -p no:cacheprovider
+	$(TOOLBOX) pytest $(E2E_MODULES) -m e2e -p no:cacheprovider
 	@echo
 	@echo "Demo passed. Dashboard: http://127.0.0.1:3000  (sign in with METABASE_ADMIN_EMAIL"
 	@echo "and METABASE_ADMIN_PASSWORD from .env). Airflow: http://127.0.0.1:8080"
@@ -366,7 +395,7 @@ e2e: ## End-to-end assertions against the demo stack, on which the demo has run
 	@$(MAKE) --no-print-directory STACK=$(DEMO_STACK) _e2e
 
 _e2e: _other-stack-stopped _lake-dir
-	$(TOOLBOX) pytest tests/e2e -m e2e -p no:cacheprovider $(PYTEST_ARGS)
+	$(TOOLBOX) pytest $(E2E_MODULES) -m e2e -p no:cacheprovider $(PYTEST_ARGS)
 
 # A root that is already initialised keeps its S3 backend, and `init -backend=false` would then
 # ask for credentials. `validate` needs only the installed providers, so init runs only in a

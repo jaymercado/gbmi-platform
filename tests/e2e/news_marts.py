@@ -1,29 +1,19 @@
-"""One build of the news marts on the demo stack, for the modules which need one.
-
-A module pins the lake tables of the news models and builds every model with the tag news as a
-run of the mart build does: one list of partitions for each partition-replaced model, the
-pinned snapshots, the version of the code and the published match version.
-"""
+"""What the modules of the news marts share on the demo stack: the day and the month of the
+recorded hour, a reader for ClickHouse, the watermark of a partition, and dbt in the toolbox."""
 
 from __future__ import annotations
 
 import json
 import subprocess
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from clickhouse_connect.driver.client import Client
 
-from gbmi.lake.tables import (
-    ER_ORG_MATCH,
-    GDELT_EVENT,
-    GDELT_GKG_DOC,
-    GDELT_GKG_ORG,
-    REF_COMPANY_ALIAS,
-)
-from gbmi.warehouse.digest import PartitionContent, PartitionValue, partition_contents
-from gbmi.warehouse.pin import pin_silver_tables_task
+from gbmi.ledger.db import connect as connect_ledger
+from gbmi.warehouse.marts import ALL, MART
+from gbmi.warehouse.marts import DAY as BY_DAY
+from gbmi.warehouse.marts import MONTH as BY_MONTH
 from tests.e2e import fixture_counts as recorded
 
 DBT = Path(__file__).resolve().parents[2] / "dbt"
@@ -31,31 +21,6 @@ STAMP = recorded.HOUR_STAMPS[0]
 #: The UTC day and the month of the recorded hour: the one partition of each model on the stack.
 DAY = f"{STAMP[:4]}-{STAMP[4:6]}-{STAMP[6:8]}"
 MONTH = int(STAMP[:6])
-#: The lake tables of the news models.
-TABLES = (GDELT_EVENT, GDELT_GKG_DOC, GDELT_GKG_ORG, ER_ORG_MATCH, REF_COMPANY_ALIAS)
-#: The two facts by day, each with the silver table whose snapshot the fact records.
-FACTS = {"fct_news_document": GDELT_GKG_DOC, "fct_news_org_mention": GDELT_GKG_ORG}
-#: The aggregates by month, each with the silver table whose snapshot the aggregate records.
-AGGREGATES = {
-    "fct_company_news_daily": GDELT_GKG_ORG,
-    "fct_company_news_story_daily": GDELT_GKG_ORG,
-    "fct_industry_news_daily": GDELT_GKG_ORG,
-    "fct_gdelt_event_daily": GDELT_EVENT,
-}
-#: Every partition-replaced model with its partition expression and the partition of the hour.
-REPLACED: dict[str, tuple[str, PartitionValue]] = {
-    **dict.fromkeys(FACTS, ("slot_date", DAY)),
-    **dict.fromkeys(AGGREGATES, ("toYYYYMM(date)", MONTH)),
-}
-
-
-@dataclass(frozen=True)
-class Build:
-    """One dbt build of the news models and what each partition-replaced model held after."""
-
-    statuses: dict[str, str]
-    contents: dict[str, PartitionContent]
-    invocations: dict[str, str]
 
 
 def dbt(work: Path, *arguments: str, variables: dict[str, Any] | None = None) -> dict[str, str]:
@@ -82,42 +47,37 @@ def rows(clickhouse: Client, statement: str) -> list[tuple[Any, ...]]:
     return list(clickhouse.query(statement).result_rows)
 
 
+def partition_of(model: str) -> str:
+    """The partition of a mart which holds the recorded hour, as a watermark names it."""
+    grain = MART[model].grain
+    return DAY if grain == BY_DAY else str(MONTH) if grain == BY_MONTH else ALL
+
+
 def in_partition(model: str) -> str:
     """The condition which is true for the rows of the partition of the recorded hour."""
-    expression, value = REPLACED[model]
-    return f"{expression} = {value!r}" if isinstance(value, str) else f"{expression} = {value}"
+    mart = MART[model]
+    if mart.grain == BY_DAY:
+        return f"{mart.partition_expression} = '{DAY}'"
+    if mart.grain == BY_MONTH:
+        return f"{mart.partition_expression} = {MONTH}"
+    return "1 = 1"
 
 
-def pin() -> dict[str, Any]:
-    """The lake tables of the news models, each bound to the current metadata file."""
-    return pin_silver_tables_task(list(TABLES))
-
-
-def build(work: Path, pinned: dict[str, Any], published: str, clickhouse: Client) -> Build:
-    """Build the models with the tag news as a run of the mart build will: one list of
-    partitions for each partition-replaced model, the pinned snapshots, the version of the
-    code and the published match version."""
-    statuses = dbt(
-        work,
-        "build",
-        "--select",
-        "tag:news",
-        "--exclude",
-        "resource_type:unit_test",
-        variables={
-            "model_partitions": {model: [value] for model, (_, value) in REPLACED.items()},
-            "silver_snapshot_ids": pinned["snapshot_ids"],
-            "pipeline_version": pinned["pipeline_version"],
-            "match_version": published,
-        },
-    )
-    contents, invocations = {}, {}
-    for model, (expression, value) in REPLACED.items():
-        contents[model] = partition_contents(
-            clickhouse, "marts", model, expression, partitions=[value]
-        )[str(value)]
-        ((invocations[model],),) = rows(
-            clickhouse,
-            f"SELECT DISTINCT _dbt_invocation_id FROM marts.{model} WHERE {in_partition(model)}",
-        )
-    return Build(statuses, contents, invocations)
+def watermark(model: str) -> dict[str, Any]:
+    """The watermark of the partition of a mart which holds the recorded hour."""
+    with connect_ledger(autocommit=True) as connection:
+        row = connection.execute(
+            "SELECT mart_build_id, silver_snapshot_ids, pipeline_version, row_count, "
+            "content_digest, silver_partition_version_id FROM ops.mart_watermark "
+            "WHERE model = %s AND partition_id = %s",
+            (model, partition_of(model)),
+        ).fetchone()
+    assert row is not None, f"{model} has no watermark for the partition {partition_of(model)}"
+    return {
+        "mart_build_id": int(row[0]),
+        "snapshot_ids": dict(row[1]),
+        "pipeline_version": str(row[2]),
+        "rows": int(row[3]),
+        "digest": str(row[4]),
+        "silver_version": row[5],
+    }

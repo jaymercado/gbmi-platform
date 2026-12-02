@@ -211,3 +211,67 @@ def test_the_demo_stack_reads_a_copy_of_the_seeds_of_entity_resolution() -> None
         "head -1 dbt/seeds/er_override.csv > data/demo/lake/er-seeds/er_override.csv"
     ) in lake_of_the_demo
     assert "er-seeds" not in lake_of_the_working_stack
+
+
+@pytest.mark.parametrize("target", ["demo", "e2e"])
+def test_the_end_to_end_modules_run_in_the_order_of_the_pipeline(target: str) -> None:
+    # A module reads what the modules before have built (week 4 plan 3.3), so the Makefile
+    # names the modules, and pytest takes the modules in the order of the command line.
+    result = dry_run(target)
+
+    assert result.returncode == 0, result.stderr
+    (command,) = [line for line in result.stdout.splitlines() if " pytest tests/e2e/" in line]
+    named = [word for word in command.split() if word.startswith("tests/e2e/")]
+    assert named == [
+        "tests/e2e/test_demo.py",
+        "tests/e2e/test_gdelt_dags.py",
+        "tests/e2e/test_ops_models.py",
+        "tests/e2e/test_sec_dags.py",
+        "tests/e2e/test_er.py",
+        "tests/e2e/test_sec_marts.py",
+        "tests/e2e/test_news_marts.py",
+        "tests/e2e/test_review_round_trip.py",
+    ]
+    # Every test module of the folder is named: a new module cannot be forgotten.
+    on_disk = sorted(
+        f"tests/e2e/{path.name}" for path in (REPO / "tests" / "e2e").glob("test_*.py")
+    )
+    assert sorted(named) == on_disk
+
+
+@pytest.mark.parametrize(
+    ("number", "modules"),
+    [
+        ("2", "dr2_crash_silver dr2_crash_marts"),
+        ("4", "dr4_corrupt_file"),
+        ("8", "dr8_rerun_silver dr8_rerun_marts"),
+    ],
+)
+def test_a_drill_with_a_mart_half_runs_the_silver_part_first(number: str, modules: str) -> None:
+    result = dry_run("drill", f"DR={number}", "STACK=gbmi-demo", "ARGS=--day 2026-11-04")
+
+    assert result.returncode == 0, result.stderr
+    # One call of the toolbox for each module, in the order of the list; a failed module stops
+    # the drill.
+    assert f"for module in {modules}; do" in result.stdout
+    assert "run --rm toolbox python -m drills.$module --day 2026-11-04 || exit 1" in result.stdout
+    assert "--project-name gbmi-demo " in result.stdout
+
+
+def test_the_backfill_drill_runs_one_phase_through_the_commands_of_the_stack() -> None:
+    result = dry_run(
+        "drill-dr1",
+        "PHASE=silver",
+        "FROM=2026-11-27",
+        "TO=2026-11-28",
+        "AS_OF=2026-11-29T16:25:00+00:00",
+    )
+    refused = dry_run("drill-dr1", "PHASE=silver")
+
+    assert result.returncode == 0, result.stderr
+    (command,) = [line for line in result.stdout.splitlines() if "dr1_backfill.py" in line]
+    assert (
+        "drills/dr1_backfill.py silver --from 2026-11-27 --to 2026-11-28 --commands package"
+        in command
+    )
+    assert "make drill-dr1 PHASE=<enqueue|drain|silver|marts|rebuild|assert>" in refused.stdout
