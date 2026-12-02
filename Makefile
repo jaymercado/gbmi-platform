@@ -357,8 +357,11 @@ dbt-build: _other-stack-stopped _lake-dir ## Build and test every dbt model agai
 E2E_MODULES := tests/e2e/test_demo.py tests/e2e/test_gdelt_dags.py tests/e2e/test_ops_models.py \
 	tests/e2e/test_sec_dags.py tests/e2e/test_er.py tests/e2e/test_sec_marts.py \
 	tests/e2e/test_news_marts.py tests/e2e/test_review_round_trip.py
+# The provisioning of Metabase and the module of the dashboards come behind the pipeline modules:
+# the dashboards read the marts which the modules build (week 4 plan, change C35).
+E2E_DASHBOARDS := tests/e2e/test_dashboards.py
 
-demo: ## The whole pipeline on committed fixtures, with one chart, on the demo stack; needs no cloud account
+demo: ## The whole pipeline on committed fixtures, with three dashboards, on the demo stack; needs no cloud account
 	@$(MAKE) --no-print-directory STACK=$(DEMO_STACK) _demo
 
 _demo:
@@ -368,10 +371,12 @@ _demo:
 	$(TOOLBOX) python -m tests.e2e.airflow --hour $(DEMO_HOUR) --source fixture
 	@echo "== operational models: slot status and completeness from the ledger"
 	$(TOOLBOX) dbt build --project-dir dbt --profiles-dir dbt/profiles --select +ops_slot_status_daily
-	@echo "== Metabase: connection, question and dashboard"
-	$(TOOLBOX) python -m monitoring.metabase.provision
-	@echo "== end-to-end assertions"
+	@echo "== end-to-end assertions: the pipeline"
 	$(TOOLBOX) pytest $(E2E_MODULES) -m e2e -p no:cacheprovider
+	@echo "== Metabase: the connection, the questions and the three dashboards"
+	$(TOOLBOX) python -m monitoring.metabase.provision
+	@echo "== end-to-end assertions: the dashboards"
+	$(TOOLBOX) pytest $(E2E_DASHBOARDS) -m e2e -p no:cacheprovider
 	@echo
 	@echo "Demo passed. Dashboard: http://127.0.0.1:3000  (sign in with METABASE_ADMIN_EMAIL"
 	@echo "and METABASE_ADMIN_PASSWORD from .env). Airflow: http://127.0.0.1:8080"
@@ -396,6 +401,8 @@ e2e: ## End-to-end assertions against the demo stack, on which the demo has run
 
 _e2e: _other-stack-stopped _lake-dir
 	$(TOOLBOX) pytest $(E2E_MODULES) -m e2e -p no:cacheprovider $(PYTEST_ARGS)
+	$(TOOLBOX) python -m monitoring.metabase.provision
+	$(TOOLBOX) pytest $(E2E_DASHBOARDS) -m e2e -p no:cacheprovider
 
 # A root that is already initialised keeps its S3 backend, and `init -backend=false` would then
 # ask for credentials. `validate` needs only the installed providers, so init runs only in a
