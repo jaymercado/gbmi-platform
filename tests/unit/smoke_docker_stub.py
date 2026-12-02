@@ -83,6 +83,7 @@ if "airflow" in arguments:
     airflow(arguments[arguments.index("airflow") + 1 :])
 if f" {line} ".find(" ps ") >= 0:
     if "{{.Health}}" in line:
+        state.setdefault("health_asked", []).append(arguments[-1])
         done(text="healthy")
     if "{{.ExitCode}}" in line:
         done(text="0")

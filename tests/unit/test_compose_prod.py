@@ -46,6 +46,8 @@ LONG_RUNNING = (
     "airflow-dag-processor",
     "airflow-triggerer",
 )
+#: The host starts no triggerer: the overlay gives the service the scale 0 (change C42).
+NOT_STARTED_ON_THE_HOST = ("airflow-triggerer",)
 ONE_SHOT = ("clickhouse-init", "ops-migrate", "postgres-roles", "airflow-init", "dbt-manifest")
 
 _STACK = ("GBMI_", "COMPOSE_", "AIRFLOW_", "DBT_", "MEM_", "CH_", "METABASE_", "POSTGRES_", "AWS_")
@@ -104,6 +106,11 @@ def laptop(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
     return render(tmp_path_factory.mktemp("laptop"), "compose.yaml")
 
 
+def starts(service: dict[str, Any]) -> bool:
+    """Whether "up" starts a container of the service."""
+    return service.get("scale", 1) != 0
+
+
 def mounts(service: dict[str, Any]) -> list[tuple[str, str, str]]:
     return [
         (volume["type"], volume.get("source", ""), volume["target"])
@@ -117,6 +124,20 @@ def test_the_overlay_adds_no_service_and_drops_none(
     assert sorted(host) == sorted(laptop)
     assert set(host) == {*AIRFLOW_IMAGE_SERVICES, "toolbox", "postgres", "clickhouse",
                          "clickhouse-init", "postgres-roles"}  # fmt: skip
+
+
+def test_the_host_starts_no_triggerer_and_the_laptop_starts_every_service(
+    host: dict[str, Any], laptop: dict[str, Any]
+) -> None:
+    # Week 4 plan, change C42: no DAG uses a deferred task. The service stays in the rendered
+    # files, so the overlay still adds no service and drops none.
+    assert sorted(name for name, service in host.items() if not starts(service)) == sorted(
+        NOT_STARTED_ON_THE_HOST
+    )
+    assert [name for name, service in laptop.items() if not starts(service)] == []
+    # No service waits for the triggerer.
+    for name, service in host.items():
+        assert "airflow-triggerer" not in service.get("depends_on", {}), name
 
 
 def test_the_airflow_image_comes_from_the_registry_by_the_commit(host: dict[str, Any]) -> None:
@@ -243,21 +264,20 @@ def test_the_memory_limits_fit_a_host_with_eight_gigabytes(host: dict[str, Any])
     limits = {
         name: int(service["mem_limit"]) // mebibyte
         for name, service in host.items()
-        if service.get("mem_limit")
+        if service.get("mem_limit") and starts(service)
     }
 
     assert limits == {
         "airflow-apiserver": 700,
         "airflow-scheduler": 3000,
         "airflow-dag-processor": 500,
-        "airflow-triggerer": 400,
         "postgres": 400,
         "clickhouse": 2000,
     }
-    # 7,000 MiB for the six services of a host with 7,808 MiB; Metabase starts on demand only
-    # (week 3 plan, WP-10 step 4). The scheduler and the DAG processor have the limits which
-    # the measurements of WP-13 gave (docs/reports/p2-host-measurements.md).
-    assert sum(limits.values()) == 7000
+    # 6,600 MiB for the five services which the host starts, of 7,808 MiB; Metabase starts on
+    # demand only (week 3 plan, WP-10 step 4). The scheduler and the DAG processor have the
+    # limits which the measurements of phase P2 gave (docs/reports/p2-host-measurements.md).
+    assert sum(limits.values()) == 6600
 
 
 def test_the_toolbox_of_the_host_carries_no_variable_of_the_tests(host: dict[str, Any]) -> None:
@@ -301,7 +321,11 @@ def test_metabase_starts_on_demand_with_a_limit_of_its_own(tmp_path: Path) -> No
     assert "@sha256:" in metabase["image"]
     # Metabase runs while an operator looks at a dashboard: no restart on its own.
     assert metabase["restart"] == "no"
-    total = sum(int(service.get("mem_limit", 0)) for service in services.values())
-    # More than the 7,808 MiB of the host: phase P3 lowers a limit before Metabase runs on the
-    # host (docs/reports/p2-host-measurements.md, "What phase P3 has to decide").
-    assert total == 8300 * 1024 * 1024
+    total = sum(
+        int(service.get("mem_limit", 0)) for service in services.values() if starts(service)
+    )
+    # 7,900 MiB with Metabase while phase P3 measures Metabase on the host; the last deployment
+    # of the week sets the final limits (week 4 plan, change C43).
+    assert total == 7900 * 1024 * 1024
+    # The heap of Metabase stays below the limit of the container.
+    assert "-Xmx640m" in metabase["environment"]["JAVA_OPTS"]

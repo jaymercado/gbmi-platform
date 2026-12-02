@@ -60,9 +60,16 @@ ch() {
     --user default --password "$CLICKHOUSE_ADMIN_PASSWORD" --query "$1"
 }
 
+# The services which run all the time. The host starts no triggerer: no DAG uses a deferred
+# task (week 4 plan 3.3, change C42).
+LONG_RUNNING="postgres clickhouse airflow-apiserver airflow-scheduler airflow-dag-processor"
+if [ "$MODE" != "host" ]; then
+  LONG_RUNNING="$LONG_RUNNING airflow-triggerer"
+fi
+
 services_healthy() {
   local status service bad=0
-  for service in postgres clickhouse airflow-apiserver airflow-scheduler airflow-dag-processor airflow-triggerer; do
+  for service in $LONG_RUNNING; do
     status="$("${COMPOSE[@]}" ps --format '{{.Health}}' "$service" 2>/dev/null)"
     if [ "$status" != "healthy" ]; then
       echo "$service: ${status:-not running}"
@@ -234,6 +241,14 @@ environments_are_isolated() {
 }
 
 # --- the checks of the AWS host (week 3 plan, WP-10 step 5) -----------------------------------
+
+no_triggerer_on_the_host() {
+  # The overlay of the host gives the triggerer the scale 0: "up" starts no container of the
+  # service and removes a container of an earlier release.
+  local found
+  found="$("${COMPOSE[@]}" ps --all --quiet airflow-triggerer 2> /dev/null)"
+  [ -z "$found" ] || { echo "a container of the triggerer exists on the host"; return 1; }
+}
 
 task_retries_are_three() {
   local retries
@@ -437,6 +452,7 @@ check "ClickHouse reads PostgreSQL through postgresql()" clickhouse_reads_postgr
 check "the dbt user reads the ledger through the named collection pg_ops" dbt_reads_the_ledger
 check "Airflow, gbmi and dbt environments are isolated" environments_are_isolated
 if [ "$MODE" = "host" ]; then
+  check "the host runs no triggerer" no_triggerer_on_the_host
   check "a failed task is tried again three times" task_retries_are_three
   check "the pipeline version is the commit of the release" pipeline_version_is_the_release
   check "Glue, S3 and the pinned read through the lake role answer (gbmi lake check)" lake_backend_answers

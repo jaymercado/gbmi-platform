@@ -51,3 +51,26 @@ compose() {
     -f "$(release_dir "$release")/compose/compose.yaml" \
     -f "$(release_dir "$release")/compose/compose.prod.yaml" "$@"
 }
+
+# Compose for one release with Metabase: the four files, in the order which
+# compose/compose.prod.bi.yaml names.
+compose_bi() {
+  local release="$1"
+  shift
+  docker compose --project-name gbmi --project-directory "$(release_dir "$release")" \
+    --env-file "$GBMI_ENV_FILE" \
+    -f "$(release_dir "$release")/compose/compose.yaml" \
+    -f "$(release_dir "$release")/compose/compose.bi.yaml" \
+    -f "$(release_dir "$release")/compose/compose.prod.yaml" \
+    -f "$(release_dir "$release")/compose/compose.prod.bi.yaml" "$@"
+}
+
+# The release which the host runs: the commit which $GBMI_HOME/DEPLOYED names.
+deployed_release() {
+  local release
+  [ -s "$GBMI_HOME/DEPLOYED" ] || die "no release is deployed: $GBMI_HOME/DEPLOYED is missing"
+  release="$(tr -d '[:space:]' < "$GBMI_HOME/DEPLOYED")"
+  require_commit "$release"
+  [ -d "$(release_dir "$release")" ] || die "the release folder of $release is missing"
+  printf '%s' "$release"
+}

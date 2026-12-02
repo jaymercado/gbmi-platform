@@ -434,6 +434,72 @@ def test_the_start_does_nothing_while_a_deployment_holds_the_lock(host: Host) ->
     assert not host.env_file.exists()
 
 
+def with_metabase(host: Host) -> str:
+    """Compose with the four files of the host with Metabase, as bi-up and bi-down call it."""
+    release = host.home / "releases" / COMMIT
+    return (
+        f"docker compose --project-name gbmi --project-directory {release} "
+        f"--env-file {host.env_file} -f {release}/compose/compose.yaml "
+        f"-f {release}/compose/compose.bi.yaml -f {release}/compose/compose.prod.yaml "
+        f"-f {release}/compose/compose.prod.bi.yaml"
+    )
+
+
+def test_metabase_starts_beside_the_stack_and_the_dashboards_are_checked(host: Host) -> None:
+    missing = host.run(host.script("bi-up"))
+    assert missing.returncode == 1
+    assert "no release is deployed" in missing.stderr
+
+    (host.home / "DEPLOYED").write_text(COMMIT + "\n", encoding="utf-8")
+    result = host.run(host.script("bi-up"))
+
+    assert result.returncode == 0, result.stderr
+    no_value_in(result)
+    compose = with_metabase(host)
+    # The lock first; then the one service, the provisioning and the check in the toolbox.
+    assert host.called() == [
+        "flock --nonblock 9",
+        f"{compose} up --detach --wait --quiet-pull metabase",
+        f"{compose} --profile tools run --rm -T toolbox python -m monitoring.metabase.provision",
+        f"{compose} --profile tools run --rm -T toolbox python -m monitoring.metabase.check",
+    ]
+    # The stack keeps running: no call removes a container, and no call reads a parameter.
+    assert not [call for call in host.called() if "--remove-orphans" in call or "aws " in call]
+    assert not host.env_file.exists()
+
+
+def test_a_failed_start_of_metabase_stops_before_the_provisioning(host: Host) -> None:
+    (host.home / "DEPLOYED").write_text(COMMIT + "\n", encoding="utf-8")
+
+    result = host.run(host.script("bi-up"), STUB_UP_EXIT="1")
+
+    assert result.returncode != 0
+    assert [call for call in host.called() if "toolbox" in call] == []
+
+
+def test_metabase_is_stopped_and_removed_and_the_stack_keeps_running(host: Host) -> None:
+    (host.home / "DEPLOYED").write_text(COMMIT + "\n", encoding="utf-8")
+
+    result = host.run(host.script("bi-down"))
+
+    assert result.returncode == 0, result.stderr
+    assert host.called() == [
+        "flock --nonblock 9",
+        f"{with_metabase(host)} rm --stop --force metabase",
+    ]
+
+
+@pytest.mark.parametrize("name", ["bi-up", "bi-down"])
+def test_metabase_waits_for_a_deployment_or_a_start_at_boot(host: Host, name: str) -> None:
+    (host.home / "DEPLOYED").write_text(COMMIT + "\n", encoding="utf-8")
+
+    result = host.run(host.script(name), STUB_FLOCK_EXIT="1")
+
+    assert result.returncode == 1
+    assert "a deployment or a start at boot is running" in result.stderr
+    assert host.called() == ["flock --nonblock 9"]
+
+
 def test_no_host_script_traces_its_commands() -> None:
     # A trace would print each command with its values into the output of a deployment.
     for script in sorted(path for path in HOST.iterdir() if path.is_file()):

@@ -160,6 +160,22 @@ def test_the_tracer_runs_while_marts_build_is_paused_and_the_dag_is_switched_on_
     assert smoke.slept == []
 
 
+def test_the_host_mode_expects_no_triggerer(smoke: Smoke) -> None:
+    # Week 4 plan, change C42: the overlay of the host gives the triggerer the scale 0.
+    result = smoke.run()
+
+    assert result.returncode == 0, result.stdout
+    assert "the host runs no triggerer" in lines(result, "PASS")
+    asked = json.loads(smoke.state.read_text(encoding="utf-8"))["health_asked"]
+    assert asked == [
+        "postgres",
+        "clickhouse",
+        "airflow-apiserver",
+        "airflow-scheduler",
+        "airflow-dag-processor",
+    ]
+
+
 def test_a_dag_which_was_found_paused_stays_paused(smoke: Smoke) -> None:
     smoke.set(paused=True)
 

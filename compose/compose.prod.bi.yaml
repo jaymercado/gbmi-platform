@@ -1,12 +1,15 @@
-# Metabase on the AWS host, on demand (week 3 plan, WP-10 step 4). An operator starts Metabase
-# with the four Compose files, in the order compose.yaml, compose.bi.yaml, compose.prod.yaml,
-# compose.prod.bi.yaml. The daily stack runs without Metabase: the limits of its six services
-# add up to 7,000 MiB of the 7,808 MiB of the host. With Metabase the limits add up to 8,300 MiB,
-# more than the host has: before Metabase runs on the host, phase P3 measures Metabase on the
-# host and lowers a limit (docs/reports/p2-host-measurements.md, "What phase P3 has to decide").
+# Metabase on the AWS host, on demand (week 3 plan, WP-10 step 4; week 4 plan 3.3). The scripts
+# compose/host/bi-up and bi-down start and stop Metabase with the four Compose files, in the
+# order compose.yaml, compose.bi.yaml, compose.prod.yaml, compose.prod.bi.yaml. The daily
+# stack runs without Metabase: the limits of its five services add up to 6,600 MiB of the
+# 7,808 MiB of the host. With Metabase the limits add up to 7,900 MiB while phase P3 measures
+# Metabase on the host (week 4 plan, change C43); the last deployment of the week sets the
+# final limits, with at most 7,200 MiB for the services which run at the same time.
 #
 # Metabase listens on 127.0.0.1 of the host (compose.bi.yaml); an operator reaches the port
-# through a port forward of Session Manager.
+# through a port forward of Session Manager. A deployment and a start at boot remove the
+# container of Metabase: both start the stack with two Compose files and remove every
+# container which the two files do not name.
 services:
   metabase:
     mem_limit: 1300m
