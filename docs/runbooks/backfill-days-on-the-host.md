@@ -16,7 +16,7 @@ Every command of the runbook runs on the laptop, in the repository folder, unles
 
 ## The rules
 
-1. **One phase at a time, in the order of the table below.** A phase has two hours. A phase which reaches its limit, or which a stop of the host cuts, is started again with the same command.
+1. **One phase at a time, in the order of the table below.** A phase has two hours. A phase which reaches its limit, or which a stop of the host cuts, is started again with the same command. A lock on the host keeps a second phase away while one runs: the command of the second phase ends with the exit code 75 and changes nothing.
 2. **No deployment while a phase runs**, and no phase while a deployment runs: a deployment restarts the scheduler, which ends the runs of the phase.
 3. **No phase starts between 05:00 and 07:10 UTC.** The three SEC jobs and the daily run of `marts_build` own the hours.
 4. **The host stops at 08:00 UTC.** A phase which starts after 06:00 UTC may be cut by the stop; the phase continues after the next start of the host.
@@ -48,10 +48,14 @@ The first command shows the slots of each day by state, the second the days with
 
 Before the first phase, on the host:
 
-1. **The DAGs.** Pause `er_resolve` and `marts_build`: the daily builds of the phase `silver` hold the pool `silver_writer`, which the two DAGs need too.
+1. **The DAGs.** Pause `er_resolve` and `marts_build`: the daily builds of the phase `silver` hold the pool `silver_writer`, which the two DAGs need too. Pause a DAG at a moment at which the DAG has no run which runs or waits: Airflow starts no task of a run inside a paused DAG, so such a run does not end before the DAG is switched on again. The two list commands of a DAG have to show no run before the pause.
 
    ```bash
+   sudo docker exec gbmi-airflow-scheduler-1 airflow dags list-runs er_resolve --state running
+   sudo docker exec gbmi-airflow-scheduler-1 airflow dags list-runs er_resolve --state queued
    sudo docker exec gbmi-airflow-scheduler-1 airflow dags pause er_resolve
+   sudo docker exec gbmi-airflow-scheduler-1 airflow dags list-runs marts_build --state running
+   sudo docker exec gbmi-airflow-scheduler-1 airflow dags list-runs marts_build --state queued
    sudo docker exec gbmi-airflow-scheduler-1 airflow dags pause marts_build
    ```
 
@@ -69,10 +73,10 @@ make host-drill PHASE=enqueue FROM=2026-10-26 TO=2026-11-26
 
 | Phase | What the phase does | The phase fails when |
 |---|---|---|
-| `enqueue` | Reads the master list of GDELT and creates the ledger rows of the range | A day of the range has a slot which the master list does not name: the summary lists the days |
+| `enqueue` | Reads the master list of GDELT and creates the ledger rows of the range | A command of the phase fails. A slot which the master list does not name does not fail the phase: the slot stays `expected`, and the summary lists the days with such a slot below `days_with_a_slot_which_is_still_expected`. Read the list before the phase `drain`: the phase `assert` counts each of the slots against the completeness of its day |
 | `drain` | Runs `gdelt_ingest` with a batch limit of 1,500 files until no slot of the range is `listed` | A slot is `quarantined`, or two runs in a row bring no progress: decide each slot with the runbook [a slot is quarantined or overdue](gdelt-slot-quarantined-or-overdue.md), then start the phase again |
-| `silver` | Creates one backfill of `gdelt_silver_daily` for the days without a day build of every table, after a dry run which has to name each day, and waits for the runs. A backfill which runs already is not created a second time | Days stay without a day build: read the runs of `gdelt_silver_daily` and the runbook [a silver build failed](silver-build-failed-or-wrong-data.md), then start the phase again; a failed run of the backfill is built again |
-| `marts` | Runs `er_resolve` until the publication has read every unit, and leaves `er_resolve` paused. Then runs `marts_build` until no day of a fact and no month of the events mart is stale: the first run of a stack in the mode `daily`, each later run in the mode `hourly` | No match version is published, a partition is set aside, or a run fails: the summary names the cause |
+| `silver` | Creates one backfill of `gdelt_silver_daily`, from the first to the last day without a day build of every table, and waits for the runs. Airflow creates a run for a day which has no run and for a day whose run failed; a day whose run succeeded gets no second run. A dry run comes first: the dry run has to name each day without a day build, and no day outside the days of the backfill. A backfill which runs already is not created a second time | Days stay without a day build: read the runs of `gdelt_silver_daily` and the runbook [a silver build failed](silver-build-failed-or-wrong-data.md), then start the phase again; a failed run of the backfill is built again. The dry run names no run for a day without a day build: a run of the day exists which succeeded, runs or waits; the summary names the day, and one run of `gdelt_silver_daily` which names the day with the parameter `day` builds the day |
+| `marts` | Runs `er_resolve` until the publication has read every unit, and leaves `er_resolve` paused. Then runs `marts_build` until no day of a fact and no month of the events mart is stale: the first run of a stack in the mode `daily`, each later run in the mode `hourly`. The phase pauses a DAG only at a moment at which no run of the DAG runs or waits | No match version is published, a partition is set aside, or a run fails: the summary names the cause |
 | `rebuild` | Names each day of a fact, and one day of each month of an aggregate or of the events mart, which has no comparable pair of builds, ten days in one run of `marts_build` | `er_resolve` is switched on: pause the DAG, then start the phase again |
 | `assert` | Compares the two newest builds of each mart partition of the range, and reads the completeness of each day | A partition has fewer than two builds, the two builds read different inputs, the two builds differ in rows or in the content digest, or a day has a completeness below 99.5% |
 
@@ -87,9 +91,13 @@ sudo docker exec gbmi-airflow-scheduler-1 airflow dags unpause marts_build
 
 Start the same command again. The phase `drain` continues with the slots which are still `listed`; the phase `silver` waits for a backfill which still runs and builds only the days which are left; the phases `marts` and `rebuild` plan from the watermarks and from the recorded builds.
 
+### A DAG was paused with a run inside
+
+A phase which reaches its limit while a run of a DAG still runs pauses the DAG anyway, when the phase found the DAG paused. The summary then names the DAG and its runs below `dags_paused_with_a_run_inside`. The runs go on when the DAG is switched on again: the next phase which needs the DAG switches the DAG on, and the two commands after the phase `assert` do the same.
+
 ### The command of the laptop ends before the phase
 
-Systems Manager keeps the phase running when the laptop loses the connection. Read the summary of the phase on the host:
+Systems Manager keeps the phase running when the laptop loses the connection or the sign-in ends. The command of the laptop then ends by itself, after 20 questions for the status without an answer, and names the id of the command on the host. Read the summary of the phase on the host:
 
 ```bash
 sudo cat /tmp/gbmi-dr1-<phase>.json
@@ -103,8 +111,10 @@ sudo tail -n 40 /tmp/gbmi-dr1-<phase>.log
 
   ```bash
   cd /opt/gbmi/releases/"$(cat /opt/gbmi/DEPLOYED)"
-  sudo docker exec -i gbmi-airflow-scheduler-1 /opt/venvs/gbmi/bin/python - < benchmarks/p3_host/evidence.py > /tmp/gbmi-evidence.json
+  sudo docker exec -i gbmi-airflow-scheduler-1 /opt/venvs/gbmi/bin/python - --from 2026-10-26 --to 2026-11-26 < benchmarks/p3_host/evidence.py > /tmp/gbmi-evidence.json
   ```
+
+  The two options name the range of the backfill. Without the two options the script reads the 30 days of phase P1.
 
 - Both DAGs are switched on again, and the next scheduled run of each ends with success.
 

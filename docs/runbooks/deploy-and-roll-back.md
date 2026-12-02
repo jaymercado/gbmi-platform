@@ -21,7 +21,7 @@ Every command of the runbook runs on the laptop, in the repository folder, unles
 
 1. **Only a commit of `main` is deployed, and only through the workflow `deploy`.** The script of the host refuses a commit which is not part of `main` and a commit without an image in the registry.
 2. **The owner approves each deployment in GitHub.** Nobody else approves, and nobody bypasses the approval.
-3. **Database changes go forward only** (blueprint §9.7). A release never removes a migration. **A release which is older than an applied migration file cannot start:** the service which applies the migrations refuses a database which holds a file which the release does not have, and every other service waits for that service. Going back is possible only to a release which holds every migration file of the database.
+3. **Database changes go forward only** (blueprint §9.7). A release never removes a migration. **A release which is older than an applied migration file cannot start:** the service which applies the migrations refuses a database which holds a file which the release does not have, and the services of Airflow wait for that service: PostgreSQL and ClickHouse start, and no service of Airflow does. Going back is possible only to a release which holds every migration file of the database.
 4. **No deployment during a live period which is being measured** (exit-gate row 5 of week 3).
 5. **The SEC source of the host is a separate switch.** A deployment never turns requests to the SEC on. See "The SEC source of the host".
 6. **Never cancel the spot request of the host, and never terminate the instance, in the AWS console.** AWS terminates a stopped spot instance when its request is cancelled. The operational database lives on the disk of the instance and has no backup before phase P4.
@@ -123,7 +123,7 @@ Going back does not undo a migration, and the release before starts only when it
 git diff --stat <the earlier commit> <the commit of the failed deployment> -- db/postgres/migrations
 ```
 
-When the command lists a file, the release before cannot start: the service `ops-migrate` ends with an error, and no other service starts. Repair the new release and deploy forward.
+When the command lists a file, the release before cannot start: the service `ops-migrate` ends with an error, and no service of Airflow starts. Repair the new release and deploy forward.
 
 ## Before a deployment with a new migration file
 
@@ -155,7 +155,11 @@ make host-forward PORT=3000
 make host-bi-down
 ```
 
-`make host-bi-up` prints the summary of the check: the exit code is 0 only when every question answers and every filter changes a question. While a deployment or a start at boot runs, both commands refuse to start.
+`make host-bi-up` prints the summary of the check: the exit code is 0 only when every question answers and every filter changes a question. The command starts the one service and the toolbox, and no service on which the two depend: the containers of the stack stay as they are.
+
+- While a deployment or a start at boot runs, both commands refuse to start. Neither command holds the lock of the deployments during its work: a deployment which starts later runs, and removes the container of Metabase. A `make host-bi-up` which was running can fail then: start the command again after the deployment.
+- After a deployment which did not end, `make host-bi-up` refuses to start: the environment file of the host names the new release, and `DEPLOYED` names the release before. Bring the host to one release first, with the steps above.
+- One of the two commands works at a time: a second one ends with the message "another start or stop of Metabase is running".
 
 ## The host did not start at 16:00 UTC
 
