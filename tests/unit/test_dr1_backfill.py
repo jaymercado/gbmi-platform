@@ -29,6 +29,43 @@ BY_MONTH = (
 )
 
 
+#: What Airflow 3.4.0 prints for a dry run of a backfill: a line of a log which starts with the
+#: day of the clock, the two dates of the command, and one row for each run it would create.
+DRY_RUN = """{clock}T06:53:23.060737Z [warning  ] a line of a log [airflow.sdk] loc=parser.py:1463
+Performing dry run of backfill.
+Printing params:
+    - dag_id = gdelt_silver_daily
+    - from_date = {start} 16:25:00+00:00
+    - to_date = {end} 16:25:00+00:00
+    - max_active_runs = 1
+    - reverse = False
+    - dag_run_conf = None
+    - reprocess_behavior = ReprocessBehavior.FAILED
+    - run_on_latest_version = True
+Runs to be attempted:
+{table}
+"""
+RULE = "+---------------------------+-----------------+------------------+"
+#: The last line of the error with which Airflow refuses a second backfill of a DAG.
+ALREADY_RUNNING = (
+    "airflow.models.backfill.AlreadyRunningBackfill: Another backfill is running for Dag "
+    "gdelt_silver_daily. There can be only one running backfill per Dag.\n"
+)
+
+
+def dry_run(start: date, end: date, logical: list[str]) -> str:
+    rows = [RULE, "| logical_date              | partition_key   | partition_date   |"]
+    rows.append(RULE.replace("-", "="))
+    for day in logical:
+        rows += [f"| {day} 16:25:00+00:00 |                 |                  |", RULE]
+    return DRY_RUN.format(
+        clock=end.isoformat(),
+        start=start.isoformat(),
+        end=end.isoformat(),
+        table="\n".join(rows) if logical else "",
+    )
+
+
 class CutError(Exception):
     """The stand-in stops a phase from outside, as a stop of the host does."""
 
@@ -67,6 +104,12 @@ class Stack:
         self.builds: dict[tuple[str, str], list[dict[str, Any]]] = {}
         #: The days which a running backfill still has to build: one day for each look.
         self.backfill: list[str] = []
+        #: The days whose run of gdelt_silver_daily succeeded: Airflow creates no second run.
+        self.succeeded: set[str] = set()
+        #: The days whose run of a backfill fails.
+        self.failing_days: set[str] = set()
+        #: The next creations of a backfill which Airflow refuses: an earlier one still counts.
+        self.refusals = 0
         #: For each DAG: the scheduled runs which the next looks find.
         self.busy: dict[str, list[int]] = {}
         #: Slots which no ingest run can download.
@@ -266,7 +309,9 @@ class Stack:
                 return self._answer([])
             if dag == DAILY and self.backfill:
                 day = self.backfill.pop(0)
-                self._build_day(day)
+                if day not in self.failing_days:
+                    self._build_day(day)
+                    self.succeeded.add(day)
                 return self._answer([{"dag_id": dag, "run_id": f"backfill__{day}T16:25:00+00:00"}])
             waiting = self.busy.get(dag) or [0]
             number = waiting.pop(0) if len(waiting) > 1 else waiting[0]
@@ -282,13 +327,18 @@ class Stack:
         if command == "backfill create":
             start = date.fromisoformat(words[words.index("--from-date") + 1][:10])
             end = date.fromisoformat(words[words.index("--to-date") + 1][:10])
-            logical = [
+            window = [
                 (start + timedelta(days=n - 1 + self.dry_run_shift)).isoformat()
                 for n in range((end - start).days + 1)
             ]
+            # Airflow creates a run for a day without a run and for a day whose run failed.
+            logical = [day for day in window if day not in self.succeeded]
             if "--dry-run" in words:
-                return Result(0, "".join(f"{day} 16:25:00+00:00\n" for day in logical))
-            self.backfill = [day for day in logical if day not in self.built]
+                return Result(0, dry_run(start, end, logical))
+            if self.refusals:
+                self.refusals -= 1
+                return Result(1, "", ALREADY_RUNNING)
+            self.backfill = logical
             return Result(0, "")
         raise AssertionError(f"the stand-in knows no command airflow {' '.join(words)}")
 
@@ -510,9 +560,36 @@ def test_the_silver_phase_creates_one_backfill_for_the_days_which_are_left() -> 
     assert summary["facts"]["backfill"] == {
         "from": "2026-11-30",
         "to": "2026-12-01",
+        "days": ["2026-11-30", "2026-12-01"],
         "command": command,
     }
     assert summary["facts"]["built_by_the_phase"] == ["2026-11-30", "2026-12-01"]
+    assert stack.built == set(stack.days)
+
+
+def test_two_failed_days_which_are_not_neighbours_are_built_by_a_second_backfill() -> None:
+    first, last = date(2026, 11, 26), date(2026, 12, 1)
+    stack = Stack(first, last)
+    stack.ledger("verified")
+    stack.failing_days = {"2026-11-27", "2026-11-30"}
+    clock = Clock()
+    drill = Backfill(runner=stack, first=first, last=last, sleep=clock.sleep, now=clock.now)
+
+    failed = drill.run("silver")
+
+    assert failed["status"] == dr1.FAILED
+    assert "2 day(s) of the range have no day build" in failed["error"]
+    assert failed["facts"]["days_without_a_day_build"] == ["2026-11-27", "2026-11-30"]
+
+    # The cause is repaired, and the phase starts again. Airflow creates a run for a failed
+    # day only: the dry run names two of the four days between the two dates of the command.
+    stack.failing_days = set()
+    summary = drill.run("silver")
+
+    assert summary["status"] == dr1.DONE
+    assert summary["facts"]["backfill"]["days"] == ["2026-11-27", "2026-11-30"]
+    command = summary["facts"]["backfill"]["command"]
+    assert "--from-date 2026-11-28T16:25:00+00:00 --to-date 2026-12-01T16:25:00+00:00" in command
     assert stack.built == set(stack.days)
 
 
@@ -524,8 +601,51 @@ def test_a_dry_run_which_names_other_days_creates_no_backfill() -> None:
     summary = backfill(stack).run("silver")
 
     assert summary["status"] == dr1.FAILED
-    assert "does not name the logical dates ['2026-11-29']" in summary["error"]
+    assert "names the logical dates ['2026-12-02'], outside the days" in summary["error"]
     assert [call for call in stack.changes() if "--dry-run" not in call] == []
+
+
+def test_a_day_whose_run_succeeded_without_a_day_build_creates_no_backfill() -> None:
+    stack = Stack()
+    stack.ledger("verified")
+    stack.built = {"2026-11-29"}
+    # The date of the day stands in the lines of the dry run above the table: as the first
+    # date of the command and as the day of the clock. No row of the table names the day.
+    stack.succeeded = {"2026-12-01"}
+
+    summary = backfill(stack).run("silver")
+
+    assert summary["status"] == dr1.FAILED
+    assert "names no run for the days ['2026-12-01']" in summary["error"]
+    assert [call for call in stack.changes() if "--dry-run" not in call] == []
+
+
+def test_a_backfill_which_airflow_refuses_for_an_earlier_one_is_asked_for_again() -> None:
+    stack, clock = Stack(), Clock()
+    stack.ledger("verified")
+    stack.refusals = 2
+
+    summary = backfill(stack, clock).run("silver")
+
+    assert summary["status"] == dr1.DONE
+    created = [call for call in stack.changes() if "backfill create" in call]
+    assert len([call for call in created if "--dry-run" not in call]) == 3
+    assert clock.sleeps[:2] == [15.0, 15.0]
+    assert stack.built == set(stack.days)
+
+
+def test_a_backfill_which_airflow_keeps_refusing_stops_the_phase() -> None:
+    stack, clock = Stack(), Clock()
+    stack.ledger("verified")
+    stack.refusals = 1000
+
+    summary = backfill(stack, clock).run("silver")
+
+    assert summary["status"] == dr1.FAILED
+    assert "Another backfill is running" in summary["error"]
+    # The drill asks for three minutes, every 15 seconds.
+    assert clock.sleeps == [15.0] * 13
+    assert stack.built == set()
 
 
 def test_the_silver_phase_comes_after_the_drain() -> None:
@@ -608,6 +728,62 @@ def test_a_failed_run_stops_the_phase_and_gives_the_dag_its_pause_state_back() -
     assert summary["status"] == dr1.FAILED
     assert "of marts_build failed" in summary["error"]
     assert stack.paused[MARTS] is True
+
+
+def stale_day_with_a_paused_marts_build() -> Stack:
+    stack = Stack()
+    stack.everything_done()
+    stack.stale = ["2026-11-30"]
+    return stack
+
+
+def test_a_dag_is_paused_again_only_after_a_scheduled_run_has_ended() -> None:
+    stack, clock = stale_day_with_a_paused_marts_build(), Clock()
+    # The DAG is switched on for the phase, and a scheduled run starts beside the run of the
+    # drill: Airflow starts no task of a run inside a paused DAG.
+    stack.busy[MARTS] = [0, 1, 0]
+
+    summary = backfill(stack, clock).run("marts")
+
+    assert summary["status"] == dr1.DONE
+    assert clock.sleeps == [15.0]
+    assert [call for call in stack.changes() if "pause" in call] == [
+        f"airflow dags unpause {MARTS}",
+        f"airflow dags pause {MARTS}",
+    ]
+    assert "dags_paused_with_a_run_inside" not in summary
+
+
+def test_a_run_which_starts_between_the_look_and_the_pause_gets_the_dag_back() -> None:
+    stack = stale_day_with_a_paused_marts_build()
+    stack.busy[MARTS] = [0, 0, 1, 0]
+
+    summary = backfill(stack).run("marts")
+
+    assert summary["status"] == dr1.DONE
+    assert [call for call in stack.changes() if "pause" in call] == [
+        f"airflow dags unpause {MARTS}",
+        f"airflow dags pause {MARTS}",
+        f"airflow dags unpause {MARTS}",
+        f"airflow dags pause {MARTS}",
+    ]
+    assert stack.paused[MARTS] is True
+    assert "dags_paused_with_a_run_inside" not in summary
+
+
+def test_a_dag_which_is_paused_with_a_run_inside_stands_in_the_summary() -> None:
+    stack, clock = stale_day_with_a_paused_marts_build(), Clock()
+    # A scheduled run which does not end before the time of the phase is over.
+    stack.busy[MARTS] = [0, 1]
+
+    summary = backfill(stack, clock, limit=60.0).run("marts")
+
+    assert summary["status"] == dr1.DONE
+    assert stack.paused[MARTS] is True
+    assert summary["dags_paused_with_a_run_inside"] == {MARTS: ["scheduled__0"]}
+    # The next phase starts with an empty list.
+    stack.busy[MARTS] = [0]
+    assert "dags_paused_with_a_run_inside" not in backfill(stack, clock).run("rebuild")
 
 
 def test_the_rebuild_names_the_days_without_a_second_build_ten_for_each_run() -> None:
