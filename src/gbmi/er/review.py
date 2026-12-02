@@ -49,7 +49,7 @@ from gbmi.er.seeds import (
     read_overrides,
 )
 from gbmi.lake.commit import Scope
-from gbmi.lake.objects import write_object
+from gbmi.lake.objects import store_artifact
 from gbmi.lake.tables import ER_ORG_MATCH
 from gbmi.ledger.db import Connection
 from gbmi.ops import er as registry
@@ -290,9 +290,7 @@ def _store(run: ErRun, out_dir: Path | None, name: str, text: str) -> str:
         path = out_dir / name
         path.write_text(text, encoding="utf-8", newline="")
         return str(path)
-    root = run.settings.artifacts_root
-    write_object(root, f"{FOLDER}/{name}", text.encode("utf-8"))
-    return f"{root}/{FOLDER}/{name}"
+    return store_artifact(run.settings.artifacts_root, f"{FOLDER}/{name}", text.encode("utf-8"))
 
 
 def export_queue(

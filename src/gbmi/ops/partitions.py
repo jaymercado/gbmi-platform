@@ -228,3 +228,29 @@ def newest_versions_by_day(
     for name, day, version in rows:
         found[str(name)][day] = int(version)
     return found
+
+
+def newest_day_versions(
+    connection: Connection, *, source: str, tables: Sequence[str], first: date, last: date
+) -> dict[date, dict[str, dict[str, Any]]]:
+    """For each date of a range and each table: the newest day-level version of the date.
+
+    A date without a day build of a table has no entry for the table. The backfill drill reads
+    the result: a day is built when each table has a day-level version.
+    """
+    rows = connection.execute(
+        "SELECT DISTINCT ON (table_name, slot_date) table_name, slot_date, partition_version_id, "
+        "committed_rows, content_digest FROM ops.silver_partition "
+        "WHERE source = %s AND table_name = ANY(%s) AND unit_kind = 'day' "
+        "AND slot_date BETWEEN %s AND %s "
+        "ORDER BY table_name, slot_date, partition_version_id DESC",
+        (source, list(tables), first, last),
+    ).fetchall()
+    found: dict[date, dict[str, dict[str, Any]]] = {}
+    for table_name, slot_date, version, committed, digest in rows:
+        found.setdefault(slot_date, {})[str(table_name)] = {
+            "partition_version_id": int(version),
+            "rows": int(committed),
+            "content_digest": str(digest),
+        }
+    return found

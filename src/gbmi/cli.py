@@ -23,6 +23,9 @@ app = typer.Typer(
     no_args_is_help=True,
     add_completion=False,
 )
+artifacts_app = typer.Typer(
+    help="Result files below the artifacts folder of the stack.", no_args_is_help=True
+)
 config_app = typer.Typer(help="Inspect the active configuration.", no_args_is_help=True)
 db_app = typer.Typer(help="The operational database: schema migrations.", no_args_is_help=True)
 er_app = typer.Typer(
@@ -45,6 +48,7 @@ sec_requests_app = typer.Typer(help="The request log of the SEC.", no_args_is_he
 sec_app.add_typer(sec_circuit_app, name="circuit")
 sec_app.add_typer(sec_objects_app, name="objects")
 sec_app.add_typer(sec_requests_app, name="requests")
+app.add_typer(artifacts_app, name="artifacts")
 app.add_typer(config_app, name="config")
 app.add_typer(db_app, name="db")
 app.add_typer(er_app, name="er")
@@ -370,6 +374,17 @@ def silver_units(as_of: AsOf = None) -> None:
         raise _fail("silver units", error) from error
 
 
+@silver_app.command("days")
+def silver_days(first: FromDay, last: ToDay) -> None:
+    """Show the newest day build of each silver table for each UTC day of a range."""
+    from gbmi.transforms.tasks import days_task
+
+    try:
+        _print(days_task(first, last))
+    except ValueError as error:
+        raise _fail("silver days", error) from error
+
+
 @silver_app.command("build-hour")
 def silver_build_hour(
     hour: HourArgument, feed: Feeds = None, as_of: AsOf = None, run_id: RunId = None
@@ -430,6 +445,50 @@ def marts_status() -> None:
         _print(status_task())
     except LedgerConfigurationError as error:
         raise _fail("marts status", error) from error
+
+
+@marts_app.command("builds")
+def marts_builds(
+    first: FromDay,
+    last: ToDay,
+    limit: Annotated[
+        int, typer.Option(min=2, help="Builds of one partition at most: the newest.")
+    ] = 6,
+) -> None:
+    """List the newest builds of each mart partition which holds a day of a range.
+
+    The days of the two news facts, and the months of the events mart and of the three
+    aggregates, each with the inputs and the content digest of its builds.
+    """
+    from gbmi.ledger.db import LedgerConfigurationError
+    from gbmi.warehouse.build import builds_task
+
+    try:
+        _print(builds_task(first, last, limit))
+    except (ValueError, LedgerConfigurationError) as error:
+        raise _fail("marts builds", error) from error
+
+
+@artifacts_app.command("put")
+def artifacts_put(
+    key: Annotated[
+        str,
+        typer.Argument(help="Path below the artifacts folder, for example drills/summary.json."),
+    ],
+) -> None:
+    """Store what standard input holds as one result file below the artifacts folder."""
+    import sys
+
+    from gbmi.lake.objects import store_artifact
+
+    content = sys.stdin.buffer.read()
+    try:
+        if not content:
+            raise ValueError("standard input holds nothing to store")
+        location = store_artifact(get_settings().artifacts_root, key, content)
+    except ValueError as error:
+        raise _fail("artifacts put", error) from error
+    _print({"location": location, "bytes": len(content)})
 
 
 @lake_app.command("pin")

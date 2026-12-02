@@ -105,3 +105,20 @@ def delete_object(lake_uri: str, key: str, *, client: Any | None = None) -> bool
         return False
     filesystem.delete_file(path)
     return True
+
+
+def store_artifact(artifacts_root: str, key: str, content: bytes) -> str:
+    """Write one result file below the artifacts folder of the stack; returns the location.
+
+    ``key`` is a path below the folder, such as ``drills/dr1_assert_20261202T010203Z.json``:
+    letters, digits, dots, dashes, underscores and slashes, with no part which leaves the
+    folder.
+    """
+    parts = key.split("/")
+    allowed = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")
+    if not key or any(not part or part.startswith(".") or set(part) - allowed for part in parts):
+        raise ValueError(
+            f"the name of a result file is a path below the artifacts folder, got {key!r}"
+        )
+    write_object(artifacts_root, key, content)
+    return f"{artifacts_root.rstrip('/')}/{key}"
