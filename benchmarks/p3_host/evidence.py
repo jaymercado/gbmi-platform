@@ -13,12 +13,16 @@ JSON document with the readings of four rows of the exit gate:
 * row 10: the runs of marts_build by schedule, each with the days of its plan beside the
   days which ops.mart_build holds for the run, and the watermarks.
 
+A run by schedule is one entry, also when Airflow started one of its tasks a second time: the
+entry shows the newest try and the number of tries.
+
 The script sends no request to a source and changes nothing. The script is not part of the
 image. On the host it reaches the interpreter of the scheduler container on standard input,
-from the release folder:
+from the release folder. The two options name the window of the rows 1 and 2; without the
+options the window is the 30 days of phase P1:
 
     docker exec -i gbmi-airflow-scheduler-1 /opt/venvs/gbmi/bin/python - \\
-        < benchmarks/p3_host/evidence.py > evidence.json
+        --from 2026-10-26 --to 2026-11-24 < benchmarks/p3_host/evidence.py > evidence.json
 
 On the laptop the same command works in the toolbox of a stack.
 """
@@ -63,6 +67,21 @@ def rows(connection: Any, statement: str, *arguments: Any) -> list[dict[str, Any
     cursor = connection.execute(statement, arguments)
     names = [column.name for column in cursor.description]
     return [dict(zip(names, row, strict=True)) for row in cursor.fetchall()]
+
+
+def newest_tries(connection: Any, entry_point: str, columns: str) -> list[dict[str, Any]]:
+    """One row for each run by schedule of an entry point, in the order of the runs: the
+    newest try, with the number of tries. A task which Airflow starts a second time writes a
+    second row for the same run."""
+    return rows(
+        connection,
+        f"SELECT run_id, {columns}, tries FROM ("
+        "SELECT DISTINCT ON (run_id) *, count(*) OVER (PARTITION BY run_id) AS tries "
+        "FROM ops.pipeline_run WHERE entry_point = %s AND run_id LIKE %s "
+        "ORDER BY run_id, pipeline_run_id DESC) AS newest ORDER BY pipeline_run_id",
+        entry_point,
+        SCHEDULED,
+    )
 
 
 def successes_at_the_end(runs: list[dict[str, Any]]) -> int:
@@ -198,12 +217,7 @@ def accounting(connection: Any, first: date, last: date) -> dict[str, Any]:
 
 
 def entity_resolution(connection: Any) -> dict[str, Any]:
-    runs = rows(
-        connection,
-        "SELECT run_id, status, started_at, duration_ms, row_count FROM ops.pipeline_run "
-        "WHERE entry_point = 'er.resolve' AND run_id LIKE %s ORDER BY pipeline_run_id",
-        SCHEDULED,
-    )
+    runs = newest_tries(connection, "er.resolve", "status, started_at, duration_ms, row_count")
     return {
         "status": status_task(check=True),
         "match_versions": rows(
@@ -224,22 +238,12 @@ def entity_resolution(connection: Any) -> dict[str, Any]:
 
 
 def mart_builds(connection: Any) -> dict[str, Any]:
-    plans = rows(
+    plans = newest_tries(
         connection,
-        "SELECT run_id, status, started_at, duration_ms, detail ->> 'mode' AS mode, "
-        "detail -> 'days' AS days FROM ops.pipeline_run "
-        "WHERE entry_point = 'marts.plan' AND run_id LIKE %s ORDER BY pipeline_run_id",
-        SCHEDULED,
+        "marts.plan",
+        "status, started_at, duration_ms, detail ->> 'mode' AS mode, detail -> 'days' AS days",
     )
-    records = {
-        row["run_id"]: row["status"]
-        for row in rows(
-            connection,
-            "SELECT run_id, status FROM ops.pipeline_run "
-            "WHERE entry_point = 'marts.build' AND run_id LIKE %s ORDER BY pipeline_run_id",
-            SCHEDULED,
-        )
-    }
+    records = {row["run_id"]: row for row in newest_tries(connection, "marts.build", "status")}
     built: dict[str, dict[str, list[str]]] = {}
     for row in rows(
         connection,
@@ -254,10 +258,9 @@ def mart_builds(connection: Any) -> dict[str, Any]:
     for plan in plans:
         planned = sorted(plan["days"] or [])
         days = built.get(plan["run_id"], {})
+        record = records.get(plan["run_id"], {})
         status = (
-            "success"
-            if (plan["status"], records.get(plan["run_id"])) == ("success",) * 2
-            else "failed"
+            "success" if (plan["status"], record.get("status")) == ("success",) * 2 else "failed"
         )
         runs.append(
             {
@@ -265,6 +268,8 @@ def mart_builds(connection: Any) -> dict[str, Any]:
                 "mode": plan["mode"],
                 "started_at": plan["started_at"],
                 "status": status,
+                "tries_of_the_plan": plan["tries"],
+                "tries_of_the_record": record.get("tries"),
                 "days_of_the_plan": planned,
                 "days_built": {fact: days.get(fact, []) for fact in FACTS},
                 # A fact is built for a day of the plan only when the fact is stale for the day.
