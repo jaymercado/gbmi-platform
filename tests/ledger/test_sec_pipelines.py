@@ -963,10 +963,12 @@ def test_a_run_which_fails_in_one_group_keeps_the_groups_before(
     assert states(database, "companyfacts") == {"loaded": 2, "verified": 2}
     loaded = by_cik("sec_xbrl_fact")
     assert len(loaded) == 2
+    # The record of the failed run holds what the first group committed (second review).
     failed = database.execute(
-        "SELECT status FROM ops.pipeline_run WHERE entry_point = 'sec.facts'"
+        "SELECT status, row_count, detail ->> 'groups_done', detail ->> 'groups', "
+        "detail ->> 'documents' FROM ops.pipeline_run WHERE entry_point = 'sec.facts'"
     ).fetchall()
-    assert failed == [("failed",)]
+    assert failed == [("failed", sum(len(rows) for rows in loaded.values()), "1", "3", "2")]
 
     # The next run takes the companies which are still due: three companies, and one request,
     # because the two stored documents are read from bronze.

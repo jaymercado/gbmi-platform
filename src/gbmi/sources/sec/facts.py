@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import time
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from datetime import time as clock_time
@@ -149,20 +149,44 @@ class _Totals:
     units: list[dict[str, Any]] = field(default_factory=list)
 
 
-def run_facts(run: SecRun, *, watchlist: Sequence[int], full: bool = False) -> dict[str, Any]:
+def run_facts(
+    run: SecRun,
+    *,
+    watchlist: Sequence[int],
+    full: bool = False,
+    progress: Callable[[dict[str, Any]], None] | None = None,
+) -> dict[str, Any]:
     """One run of the pipeline; returns a summary of built-in types.
 
     The selected companies are loaded in groups, in the order of their CIKs. The summary adds
     the groups up and lists the unit of each commit. A run of one group also shows the keys of
     its one unit at the top, as a run before the groups did.
+
+    ``progress`` is called after each group with what the run has committed so far: a run
+    which fails in a later group can still record the groups before.
     """
     selected, why = select_companies(run, watchlist, full=full)
     ordered = sorted(selected)
     size = run.settings.sec_facts_group
     groups = [ordered[start : start + size] for start in range(0, len(ordered), size)]
     totals = _Totals()
-    for group in groups:
+    for number, group in enumerate(groups, start=1):
         _load_group(run, group, totals)
+        if progress is not None:
+            progress(
+                {
+                    "pipeline": "sec.facts",
+                    "day": run.day.isoformat(),
+                    "selection": why,
+                    "selected": len(selected),
+                    "groups": len(groups),
+                    "groups_done": number,
+                    "documents": totals.documents,
+                    "rows": totals.rows,
+                    "refused": dict(totals.refused),
+                    "units": [unit["unit"] for unit in totals.units],
+                }
+            )
     summary: dict[str, Any] = {
         "pipeline": "sec.facts",
         "day": run.day.isoformat(),
