@@ -28,6 +28,7 @@ from gbmi.ledger.db import Connection, connect
 from gbmi.ops.partitions import PartitionVersion, record_versions
 from gbmi.ops.requests import max_requests_in_window
 from gbmi.sources.sec import bulk, silver, tasks
+from gbmi.sources.sec import facts as facts_module
 from gbmi.sources.sec import filings as filings_module
 from gbmi.sources.sec import reference as reference_module
 from gbmi.sources.sec.client import SecClient
@@ -892,6 +893,91 @@ def test_a_new_report_selects_the_company_and_a_sunday_selects_every_company(
     assert (sunday["selected"], sunday["selection"]) == (5, "a Sunday run takes every company")
     assert len(rows_of("sec_xbrl_fact")) == 12264
     assert states(database, "companyfacts") == {"loaded": 11}
+
+
+# --- the facts load in groups of companies ------------------------------------------------------
+
+
+def test_the_facts_of_five_companies_in_groups_of_two_are_three_commits(
+    database: Connection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Week 4 plan, difference D69: the memory of a run holds the documents of one group.
+    monkeypatch.setenv("GBMI_SEC_FACTS_GROUP", "2")
+    get_settings.cache_clear()
+
+    _, _, facts = load_day()
+
+    assert (facts["selected"], facts["groups"], facts["documents"]) == (5, 3, 5)
+    assert facts["rows"] == 12264 and facts["facts"] == 12264
+    assert [unit["committed"] for unit in facts["units"]] == [True, True, True]
+    assert sum(unit["rows"] for unit in facts["units"]) == 12264
+    # The keys of one unit stand at the top of a summary only when the run has one unit.
+    assert "unit" not in facts and "checksum" not in facts
+    versions = database.execute(
+        "SELECT committed_rows, file_count, detail -> 'ciks' FROM ops.silver_partition "
+        "WHERE table_name = 'sec_xbrl_fact' ORDER BY partition_version_id"
+    ).fetchall()
+    assert [row[1] for row in versions] == [2, 2, 1]
+    assert sum(row[0] for row in versions) == 12264
+    # The groups follow the order of the CIKs, and each company is in one group.
+    assert [cik for row in versions for cik in row[2]] == sorted(
+        [META, NVIDIA, MICROSOFT, MATTEL, THOMSON_REUTERS]
+    )
+    assert states(database, "companyfacts") == {"loaded": 5}
+    assert {cik: len(rows) for cik, rows in by_cik("sec_xbrl_fact").items()} == {
+        META: 2061,
+        NVIDIA: 2780,
+        MICROSOFT: 3599,
+        MATTEL: 3215,
+        THOMSON_REUTERS: 609,
+    }
+    runs = database.execute(
+        "SELECT status, row_count FROM ops.pipeline_run WHERE entry_point = 'sec.facts'"
+    ).fetchall()
+    assert runs == [("success", 12264)]
+
+
+def test_a_run_which_fails_in_one_group_keeps_the_groups_before(
+    database: Connection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("GBMI_SEC_FACTS_GROUP", "2")
+    get_settings.cache_clear()
+    tasks.filings_task(as_of=THURSDAY)
+    tasks.reference_task(as_of=THURSDAY)
+    real = facts_module.commit
+    commits: list[str] = []
+
+    def second_commit_fails(run: Any, name: str, data: Any, unit: Any) -> Any:
+        commits.append(unit.label)
+        if len(commits) == 2:
+            raise RuntimeError("the catalog is away")
+        return real(run, name, data, unit)
+
+    monkeypatch.setattr(facts_module, "commit", second_commit_fails)
+
+    with pytest.raises(RuntimeError, match="the catalog is away"):
+        tasks.facts_task(as_of=THURSDAY)
+
+    # The first group is committed and recorded. The documents of the second group are
+    # stored and wait. The run did not ask for the document of the third group.
+    assert states(database, "companyfacts") == {"loaded": 2, "verified": 2}
+    loaded = by_cik("sec_xbrl_fact")
+    assert len(loaded) == 2
+    failed = database.execute(
+        "SELECT status FROM ops.pipeline_run WHERE entry_point = 'sec.facts'"
+    ).fetchall()
+    assert failed == [("failed",)]
+
+    # The next run takes the companies which are still due: three companies, and one request,
+    # because the two stored documents are read from bronze.
+    monkeypatch.setattr(facts_module, "commit", real)
+    again = tasks.facts_task(as_of=THURSDAY)
+
+    assert (again["selected"], again["groups"], again["documents"]) == (3, 2, 3)
+    assert again["requests"]["sent"] == 1
+    assert states(database, "companyfacts") == {"loaded": 5}
+    assert len(rows_of("sec_xbrl_fact")) == 12264
+    assert set(by_cik("sec_xbrl_fact")) == {META, NVIDIA, MICROSOFT, MATTEL, THOMSON_REUTERS}
 
 
 # --- more companies than one unit of keys holds -------------------------------------------------

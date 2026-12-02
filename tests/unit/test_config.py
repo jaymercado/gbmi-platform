@@ -23,6 +23,7 @@ def _clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
         "GBMI_SEC_MAX_RPS",
         "GBMI_SEC_FIXTURES_DIR",
         "GBMI_WATCHLIST_SIZE",
+        "GBMI_SEC_FACTS_GROUP",
         "GBMI_ER_SEEDS_DIR",
         "GBMI_ER_REVIEW_THRESHOLD",
         "GBMI_ER_MAX_UNITS",

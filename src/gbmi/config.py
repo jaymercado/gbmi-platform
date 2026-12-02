@@ -94,6 +94,10 @@ class Settings(BaseSettings):
     #: Recorded SEC files for the source ``fixture`` (make demo and CI).
     sec_fixtures_dir: str = "/fixtures/sec"
     watchlist_size: int = Field(default=50, ge=1, le=10_000)
+    #: One run of the SEC facts pipeline loads the companies in groups of this size. The
+    #: documents of one group are in memory at a time, and each group is one commit (week 4
+    #: plan 3.3, difference D69).
+    sec_facts_group: int = Field(default=10, ge=1)
     #: The seed of the watchlist. dbt reads the same file. The default fits a checkout; the
     #: stacks and the image set an absolute path.
     watchlist_file: str = "dbt/seeds/watchlist.csv"
