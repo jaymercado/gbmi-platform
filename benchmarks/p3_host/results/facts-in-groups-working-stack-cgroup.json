@@ -1,0 +1,87 @@
+{
+  "label": "facts-in-groups",
+  "started_at": "2026-12-02T05:11:24+00:00",
+  "finished_at": "2026-12-02T05:11:39+00:00",
+  "interval_seconds": 1,
+  "command": [
+    "docker",
+    "compose",
+    "exec",
+    "-T",
+    "-e",
+    "GBMI_SEC_SOURCE=fixture",
+    "airflow-scheduler",
+    "gbmi",
+    "sec",
+    "facts",
+    "--full",
+    "--as-of",
+    "2026-11-28T12:00:00+00:00",
+    "--run-id",
+    "wp13-facts-in-groups"
+  ],
+  "exit_code": 0,
+  "containers": {
+    "gbmi-airflow-scheduler-1": {
+      "limit_mib": 2600,
+      "samples": 16,
+      "anonymous_peak_mib": 1164.1,
+      "file_at_the_anonymous_peak_mib": 334.2,
+      "total_at_the_anonymous_peak_mib": 1584.1,
+      "total_peak_mib": 1594.7,
+      "file_peak_mib": 386.4,
+      "swap_peak_mib": 74.1,
+      "times_at_the_limit": 0,
+      "processes_ended_by_the_kernel": 0,
+      "before": {
+        "limit_mib": 2600,
+        "highest_total_since_the_start_mib": 1474.5,
+        "swap_mib": 74.1,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "limit_mib": 2600,
+        "highest_total_since_the_start_mib": 1774.7,
+        "swap_mib": 74.1,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "series_seconds_anonymous_file_mib": [
+        [
+          0,
+          339.1,
+          159.4
+        ],
+        [
+          5,
+          956.8,
+          258.9
+        ],
+        [
+          10,
+          1164.1,
+          334.2
+        ],
+        [
+          15,
+          339.3,
+          386.4
+        ]
+      ]
+    }
+  },
+  "note": "The command ran through a small wrapper which reads the peak resident memory of the process; the paths of the laptop are left out of the command."
+}

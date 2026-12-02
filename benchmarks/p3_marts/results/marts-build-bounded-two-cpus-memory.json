@@ -1,0 +1,95 @@
+{
+  "label": "marts-build-bounded-two-cpus",
+  "mode": "watch",
+  "project": "gbmi",
+  "started_at": "2026-12-02T05:03:24+00:00",
+  "finished_at": "2026-12-02T05:07:18+00:00",
+  "interval_seconds": 2.0,
+  "docker": {
+    "server_version": "28.2.2",
+    "mem_total_bytes": 8217751552,
+    "cpus": 12,
+    "architecture": "aarch64",
+    "operating_system": "Docker Desktop"
+  },
+  "command": [
+    "make",
+    "toolbox",
+    "DAG_SCHEDULES=off",
+    "CMD=python -m benchmarks.p3_marts.run_build --mode daily --partitions 2026-10-26,2026-10-27,2026-10-28,2026-10-29,2026-10-30,2026-10-31,2026-11-01,2026-11-02,2026-11-03,2026-11-04 --out benchmarks/p3_marts/results/marts-build-bounded-two-cpus.json"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 233.1,
+  "containers": {
+    "airflow-apiserver": {
+      "samples": 105,
+      "mem_median_bytes": 847144550,
+      "mem_min_bytes": 696988467,
+      "mem_max_bytes": 853645721,
+      "cpu_median_percent": 10.29,
+      "cpu_max_percent": 61.52,
+      "limit_bytes": 1048576000,
+      "cgroup_peak_bytes": 882151424
+    },
+    "airflow-dag-processor": {
+      "samples": 105,
+      "mem_median_bytes": 231106150,
+      "mem_min_bytes": 211183206,
+      "mem_max_bytes": 307966771,
+      "cpu_median_percent": 2.86,
+      "cpu_max_percent": 101.69,
+      "limit_bytes": 524288000,
+      "cgroup_peak_bytes": 519589888
+    },
+    "airflow-scheduler": {
+      "samples": 105,
+      "mem_median_bytes": 797966336,
+      "mem_min_bytes": 409364070,
+      "mem_max_bytes": 1410896756,
+      "cpu_median_percent": 199.45,
+      "cpu_max_percent": 422.02,
+      "limit_bytes": 2726230491,
+      "cgroup_peak_bytes": 1546092544
+    },
+    "airflow-triggerer": {
+      "samples": 105,
+      "mem_median_bytes": 237607321,
+      "mem_min_bytes": 154979532,
+      "mem_max_bytes": 237712179,
+      "cpu_median_percent": 2.05,
+      "cpu_max_percent": 12.8,
+      "limit_bytes": 419430400,
+      "cgroup_peak_bytes": 295481344
+    },
+    "clickhouse": {
+      "samples": 105,
+      "mem_median_bytes": 874302668,
+      "mem_min_bytes": 622015283,
+      "mem_max_bytes": 1489279909,
+      "cpu_median_percent": 9.14,
+      "cpu_max_percent": 188.88,
+      "limit_bytes": 2097017782,
+      "cgroup_peak_bytes": 2097152000
+    },
+    "postgres": {
+      "samples": 105,
+      "mem_median_bytes": 144179200,
+      "mem_min_bytes": 126982553,
+      "mem_max_bytes": 146590924,
+      "cpu_median_percent": 5.92,
+      "cpu_max_percent": 21.0,
+      "limit_bytes": 536870912,
+      "cgroup_peak_bytes": 170106880
+    },
+    "toolbox": {
+      "samples": 103,
+      "mem_median_bytes": 37203476,
+      "mem_min_bytes": 0,
+      "mem_max_bytes": 37234933,
+      "cpu_median_percent": 0.01,
+      "cpu_max_percent": 1.93,
+      "limit_bytes": 0,
+      "cgroup_peak_bytes": null
+    }
+  }
+}
