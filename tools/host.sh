@@ -7,6 +7,11 @@
 #                                    8080 is the API server of Airflow (the default), 3000 Metabase
 #   tools/host.sh deploy-log         the status and the output of the newest deployment
 #   tools/host.sh start | stop       start or stop the instance by hand, and wait for the state
+#   tools/host.sh bi-up | bi-down    start Metabase with the dashboards and their check, or stop
+#                                    Metabase (compose/host/bi-up and bi-down of the release)
+#   tools/host.sh drill <phase> <first day> <last day>
+#                                    one phase of drill DR1 for a range of days, with the
+#                                    script of the deployed release (drills/dr1_backfill.py)
 #
 # The host has no inbound rule and no key pair: Session Manager is the only way in (exit-gate
 # row 4). The commands use the profile gbmi of "aws login" (infra/terraform/README.md). The
@@ -48,7 +53,88 @@ on_host() {
   [ "$status" = "Success" ] || echo "the command on the host ended with: $status"
 }
 
+# Systems Manager shows the output of a command only after the command has ended, and keeps
+# the first 24,000 characters. A long command therefore gets a time limit, the status is asked
+# every 15 seconds, and a result which may be long goes to a file on the host.
+POLL_SECONDS="${GBMI_HOST_POLL_SECONDS:-15}"
+
+json_list() {
+  # The arguments as one JSON list of texts: the form of the parameter "commands".
+  python3 -c 'import json, sys; print(json.dumps(sys.argv[1:]))' "$@"
+}
+
+on_host_long() {
+  # $1: the instance; $2: the time limit in seconds; $3: the commands as a JSON list.
+  # Prints the output and the error output of the command; fails unless the command succeeded.
+  local id="$1" limit="$2" command status
+  command="$(aws ssm send-command --document-name AWS-RunShellScript --instance-ids "$id" \
+    --parameters "{\"commands\":$3,\"executionTimeout\":[\"$limit\"]}" \
+    --query Command.CommandId --output text)"
+  echo "The command $command runs on the host, with a limit of $limit seconds." >&2
+  status="Pending"
+  while true; do
+    status="$(aws ssm get-command-invocation --command-id "$command" --instance-id "$id" \
+      --query Status --output text 2> /dev/null || echo Pending)"
+    case "$status" in
+      Pending | InProgress | Delayed) sleep "$POLL_SECONDS" ;;
+      *) break ;;
+    esac
+  done
+  aws ssm get-command-invocation --command-id "$command" --instance-id "$id" \
+    --query StandardOutputContent --output text
+  aws ssm get-command-invocation --command-id "$command" --instance-id "$id" \
+    --query StandardErrorContent --output text >&2
+  if [ "$status" != "Success" ]; then
+    echo "the command on the host ended with: $status" >&2
+    return 1
+  fi
+}
+
+# The folder of the release which the host runs, as the host reads the folder itself.
+RELEASE='/opt/gbmi/releases/$(tr -d "[:space:]" < /opt/gbmi/DEPLOYED)'
+
 case "${1:-}" in
+  bi-up)
+    # Metabase needs some minutes for its first start on the host; the provisioning and the
+    # check follow in the same command.
+    on_host_long "$(instance)" 1800 "$(json_list "$RELEASE/compose/host/bi-up")"
+    ;;
+  bi-down)
+    on_host_long "$(instance)" 600 "$(json_list "$RELEASE/compose/host/bi-down")"
+    ;;
+  drill)
+    phase="${2:-}"
+    first="${3:-}"
+    last="${4:-}"
+    case "$phase" in
+      enqueue | drain | silver | marts | rebuild | assert) ;;
+      *)
+        echo "usage: tools/host.sh drill <enqueue|drain|silver|marts|rebuild|assert> <first day> <last day>" >&2
+        exit 2
+        ;;
+    esac
+    day='^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+    if ! [[ "$first" =~ $day && "$last" =~ $day ]]; then
+      echo "a day is written YYYY-MM-DD: tools/host.sh drill $phase 2026-10-26 2026-11-26" >&2
+      exit 2
+    fi
+    id="$(instance)"
+    summary="/tmp/gbmi-dr1-$phase.json"
+    progress="/tmp/gbmi-dr1-$phase.log"
+    # The script of the release runs with the Python 3.12 of the host, outside any container,
+    # and calls the commands of the stack through docker exec. A phase has two hours; a phase
+    # which is cut continues when the phase is started again.
+    code=0
+    on_host_long "$id" 7200 "$(json_list \
+      "cd $RELEASE" \
+      "python3.12 drills/dr1_backfill.py $phase --from $first --to $last > $summary 2> $progress; code=\$?" \
+      "tail -n 40 $progress" \
+      "echo \"exit code of the phase: \$code\"" \
+      "exit \$code")" || code=$?
+    # The summary of the phase, read with a second short command.
+    on_host "$id" "$(json_list "cat $summary")"
+    exit "$code"
+    ;;
   status)
     id="$(instance)"
     aws ec2 describe-instances --instance-ids "$id" --output table \
@@ -122,7 +208,7 @@ case "${1:-}" in
     echo "The host is stopped. The schedule starts the host at 16:00 UTC; make host-start starts it now."
     ;;
   *)
-    echo "usage: tools/host.sh status | shell | forward [port] | deploy-log | start | stop" >&2
+    echo "usage: tools/host.sh status | shell | forward [port] | deploy-log | start | stop | bi-up | bi-down | drill <phase> <first day> <last day>" >&2
     exit 2
     ;;
 esac
