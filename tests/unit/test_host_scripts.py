@@ -60,9 +60,13 @@ esac
 exit 0
 """
 # The lock tool of Linux, which macOS does not bring. The stand-in records the call and
-# answers "free" or "held"; the rehearsal in the container uses the real tool.
+# answers "free" or "held"; the rehearsal in the container uses the real tool. STUB_FLOCK_HELD
+# names the one file descriptor whose lock is held.
 FLOCK_STUB = """#!/bin/bash
 printf 'flock %s\\n' "$*" >> "$STUB_CALLS"
+if [ -n "${STUB_FLOCK_HELD:-}" ] && [ "$*" = "--nonblock $STUB_FLOCK_HELD" ]; then
+  exit 1
+fi
 exit "${STUB_FLOCK_EXIT:-0}"
 """
 SMOKE_STUB = """#!/bin/bash
@@ -129,6 +133,7 @@ class Host:
                 "GBMI_HOME": str(self.home),
                 "GBMI_ENV_FILE": str(self.env_file),
                 "GBMI_DEPLOY_LOCK": str(self.root / "deploy.lock"),
+                "GBMI_BI_LOCK": str(self.root / "bi.lock"),
                 "STUB_CALLS": str(self.calls),
                 "STUB_PARAMETERS": str(self.parameters),
                 "STUB_ACCOUNT": ACCOUNT,
@@ -432,6 +437,115 @@ def test_the_start_does_nothing_while_a_deployment_holds_the_lock(host: Host) ->
     assert "a deployment is running" in result.stdout
     assert host.called() == ["flock --nonblock 9"]
     assert not host.env_file.exists()
+
+
+def with_metabase(host: Host) -> str:
+    """Compose with the four files of the host with Metabase, as bi-up and bi-down call it."""
+    release = host.home / "releases" / COMMIT
+    return (
+        f"docker compose --project-name gbmi --project-directory {release} "
+        f"--env-file {host.env_file} -f {release}/compose/compose.yaml "
+        f"-f {release}/compose/compose.bi.yaml -f {release}/compose/compose.prod.yaml "
+        f"-f {release}/compose/compose.prod.bi.yaml"
+    )
+
+
+#: The lock of the deployments is tested and given back; the lock of the Metabase scripts stays.
+LOCKS = ["flock --nonblock 9", "flock --unlock 9", "flock --nonblock 8"]
+
+
+def after_a_deployment(host: Host, commit: str = COMMIT, *, env_file: str | None = COMMIT) -> None:
+    """A host after a deployment: DEPLOYED and the environment file name the release."""
+    (host.home / "DEPLOYED").write_text(commit + "\n", encoding="utf-8")
+    if env_file is not None:
+        host.env_file.parent.mkdir(parents=True, exist_ok=True)
+        host.env_file.write_text(
+            f"# a made-up environment file\nGBMI_RELEASE='{env_file}'\n", encoding="utf-8"
+        )
+
+
+def test_metabase_starts_beside_the_stack_and_the_dashboards_are_checked(host: Host) -> None:
+    missing = host.run(host.script("bi-up"))
+    assert missing.returncode == 1
+    assert "no release is deployed" in missing.stderr
+
+    after_a_deployment(host)
+    written = host.env_file.read_text(encoding="utf-8")
+    result = host.run(host.script("bi-up"))
+
+    assert result.returncode == 0, result.stderr
+    no_value_in(result)
+    compose = with_metabase(host)
+    # The locks first; then the one service, the provisioning and the check in the toolbox.
+    # No call starts a service on which Metabase or the toolbox depends.
+    toolbox = f"{compose} --profile tools run --rm --no-deps -T toolbox python -m"
+    assert host.called() == [
+        *LOCKS,
+        f"{compose} up --detach --wait --quiet-pull --no-deps metabase",
+        f"{toolbox} monitoring.metabase.provision",
+        f"{toolbox} monitoring.metabase.check",
+    ]
+    # The stack keeps running: no call removes a container, and no call reads a parameter.
+    assert not [call for call in host.called() if "--remove-orphans" in call or "aws " in call]
+    assert host.env_file.read_text(encoding="utf-8") == written
+
+
+def test_a_failed_start_of_metabase_stops_before_the_provisioning(host: Host) -> None:
+    after_a_deployment(host)
+
+    result = host.run(host.script("bi-up"), STUB_UP_EXIT="1")
+
+    assert result.returncode != 0
+    assert [call for call in host.called() if "toolbox" in call] == []
+
+
+@pytest.mark.parametrize("env_file", [PREVIOUS, None])
+def test_metabase_does_not_start_after_a_deployment_which_did_not_end(
+    host: Host, env_file: str | None
+) -> None:
+    # A deployment writes the environment file first and DEPLOYED last. After a deployment
+    # which failed between the two, Compose would mix the files of one release with the image
+    # of the other.
+    after_a_deployment(host, env_file=env_file)
+
+    result = host.run(host.script("bi-up"))
+
+    assert result.returncode == 1
+    assert "the environment file does not name the deployed release" in result.stderr
+    assert PREVIOUS not in result.stdout + result.stderr
+    assert host.called() == LOCKS
+
+
+def test_metabase_is_stopped_and_removed_and_the_stack_keeps_running(host: Host) -> None:
+    after_a_deployment(host)
+
+    result = host.run(host.script("bi-down"))
+
+    assert result.returncode == 0, result.stderr
+    assert host.called() == [*LOCKS, f"{with_metabase(host)} rm --stop --force metabase"]
+
+
+@pytest.mark.parametrize("name", ["bi-up", "bi-down"])
+def test_metabase_waits_for_a_deployment_or_a_start_at_boot(host: Host, name: str) -> None:
+    after_a_deployment(host)
+
+    result = host.run(host.script(name), STUB_FLOCK_HELD="9")
+
+    assert result.returncode == 1
+    assert "a deployment or a start at boot is running" in result.stderr
+    assert host.called() == ["flock --nonblock 9"]
+
+
+@pytest.mark.parametrize("name", ["bi-up", "bi-down"])
+def test_one_metabase_script_works_at_a_time(host: Host, name: str) -> None:
+    after_a_deployment(host)
+
+    result = host.run(host.script(name), STUB_FLOCK_HELD="8")
+
+    assert result.returncode == 1
+    assert "another start or stop of Metabase is running" in result.stderr
+    # The lock of the deployments was given back before: a deployment does not wait.
+    assert host.called() == LOCKS
 
 
 def test_no_host_script_traces_its_commands() -> None:

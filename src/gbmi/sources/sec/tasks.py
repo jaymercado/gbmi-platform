@@ -115,7 +115,14 @@ def facts_task(
     """One run of the facts pipeline (PL-5). ``full`` takes every watchlist company."""
     settings = get_settings()
     with _pipeline("facts", as_of, run_id, accept_volume) as (run, record, client):
-        summary = run_facts(run, watchlist=watchlist(settings), full=full)
+
+        def committed(state: dict[str, Any]) -> None:
+            # A run which fails in a later group records the groups which it committed.
+            record.row_count = state["rows"]
+            record.byte_count = run.lander.counts.bytes
+            record.detail = state
+
+        summary = run_facts(run, watchlist=watchlist(settings), full=full, progress=committed)
         return _finish(summary, run, record, client, summary.get("rows", 0))
 
 

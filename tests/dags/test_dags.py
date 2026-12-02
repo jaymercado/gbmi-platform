@@ -12,6 +12,7 @@ import os
 import subprocess
 import unittest
 from datetime import UTC, datetime, timedelta
+from itertools import pairwise
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -516,6 +517,21 @@ class MartsBuildTest(unittest.TestCase):
         # No task of the news group waits for a task of the core group, and the other way round.
         for name in news:
             self.assertEqual(self.dag.get_task(name).upstream_task_ids & core, set(), name)
+
+    def test_the_large_news_models_run_one_after_another(self) -> None:
+        # Week 4 plan, change C67: the two facts, then the three aggregates. The tests of a
+        # model end before the run of the next model starts.
+        order = [
+            "fct_news_document",
+            "fct_news_org_mention",
+            "fct_company_news_daily",
+            "fct_company_news_story_daily",
+            "fct_industry_news_daily",
+        ]
+
+        for before, after in pairwise(order):
+            run = self.dag.get_task(f"dbt_news.{after}.run")
+            self.assertIn(f"dbt_news.{before}.test", run.upstream_task_ids, after)
 
     def test_the_core_group_builds_the_tag_core_and_the_news_group_the_tag_news(self) -> None:
         tags = {node_id.split(".")[-1]: found for node_id, found in self.groups().items()}

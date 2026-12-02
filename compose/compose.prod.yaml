@@ -14,7 +14,7 @@
 #   - the long-running services start again after a failure and after a restart of the host;
 #   - a failed task is tried again three times (blueprint 8.1);
 #   - the containers log to CloudWatch, and the task logs of Airflow go to S3;
-#   - the memory limits fit a host with 8 GB.
+#   - the memory limits fit a host with 8 GB, and the host starts no triggerer.
 #
 # Compose merges a mapping key by key and appends a list to a list. The tag !override replaces
 # a list, and the tag !reset removes a key. Both tags stand at the key of the service itself:
@@ -161,6 +161,11 @@ services:
     mem_limit: 500m
     logging: *host-logging
 
+  # The host starts no triggerer: no DAG of the platform uses a deferred task (week 4 plan 3.3,
+  # difference D68). With scale 0 Compose starts no container of the service, and "up" stops
+  # and removes a container which an earlier release started (change C42; tested with Compose
+  # v2.36.2). The service stays in the rendered files: the laptop and the host share one set of
+  # service definitions.
   airflow-triggerer:
     image: *airflow-image
     build: !reset null
@@ -171,6 +176,7 @@ services:
     restart: unless-stopped
     mem_limit: 400m
     logging: *host-logging
+    scale: 0
 
   # One-off commands of an operator, for example "gbmi sec circuit status". The image holds
   # the code; the variables of the tests and the administrator of PostgreSQL stay on the laptop.

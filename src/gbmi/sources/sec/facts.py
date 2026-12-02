@@ -10,16 +10,22 @@ Each run:
 3. checks each document alone. Exact repeats of a row are dropped and counted. A document with
    two values for one key, or with more than 2% fewer facts than the load before, is
    quarantined, and the old facts of the company stay;
-4. replaces the facts of the companies whose documents passed, in one commit.
+4. replaces the facts of the companies whose documents passed.
 
 One bad document holds back one company only.
+
+The companies are loaded in groups of ``GBMI_SEC_FACTS_GROUP`` companies (week 4 plan 3.3,
+difference D69). The steps 2 to 4 run for each group: the memory of a run holds the documents
+of one group, and each group is one commit with its own record. A run which fails in one group
+keeps the groups before, and the next run takes the companies which are still due.
 """
 
 from __future__ import annotations
 
 import time
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from datetime import time as clock_time
 from typing import Any
@@ -127,25 +133,108 @@ def select_companies(
     return selected, "companies with a new filing since their last facts load"
 
 
-def run_facts(run: SecRun, *, watchlist: Sequence[int], full: bool = False) -> dict[str, Any]:
-    """One run of the pipeline; returns a summary of built-in types."""
-    started = time.monotonic()
+@dataclass
+class _Totals:
+    """What the groups of one run add up to."""
+
+    documents: int = 0
+    facts: int = 0
+    exact_repeats: int = 0
+    filed_before_period_end: int = 0
+    rounded_values: int = 0
+    rows: int = 0
+    not_read: Counter[str] = field(default_factory=Counter)
+    refused: dict[str, str] = field(default_factory=dict)
+    #: What each commit did to the table, in the order of the groups.
+    units: list[dict[str, Any]] = field(default_factory=list)
+
+
+def run_facts(
+    run: SecRun,
+    *,
+    watchlist: Sequence[int],
+    full: bool = False,
+    progress: Callable[[dict[str, Any]], None] | None = None,
+) -> dict[str, Any]:
+    """One run of the pipeline; returns a summary of built-in types.
+
+    The selected companies are loaded in groups, in the order of their CIKs. The summary adds
+    the groups up and lists the unit of each commit. A run of one group also shows the keys of
+    its one unit at the top, as a run before the groups did.
+
+    ``progress`` is called after each group with what the run has committed so far: a run
+    which fails in a later group can still record the groups before.
+    """
     selected, why = select_companies(run, watchlist, full=full)
+    ordered = sorted(selected)
+    size = run.settings.sec_facts_group
+    groups = [ordered[start : start + size] for start in range(0, len(ordered), size)]
+    totals = _Totals()
+    for number, group in enumerate(groups, start=1):
+        _load_group(run, group, totals)
+        if progress is not None:
+            progress(
+                {
+                    "pipeline": "sec.facts",
+                    "day": run.day.isoformat(),
+                    "selection": why,
+                    "selected": len(selected),
+                    "groups": len(groups),
+                    "groups_done": number,
+                    "documents": totals.documents,
+                    "rows": totals.rows,
+                    "refused": dict(totals.refused),
+                    "units": [unit["unit"] for unit in totals.units],
+                }
+            )
+    summary: dict[str, Any] = {
+        "pipeline": "sec.facts",
+        "day": run.day.isoformat(),
+        "selection": why,
+        "selected": len(selected),
+        "groups": len(groups),
+        "documents": totals.documents,
+        "not_read": dict(sorted(totals.not_read.items())),
+        "refused": totals.refused,
+    }
+    if not totals.units:
+        return {**summary, "landing": run.lander.counts.as_dict(), "seconds": run.seconds()}
+    return {
+        **summary,
+        "facts": totals.facts,
+        "exact_repeats": totals.exact_repeats,
+        "filed_before_period_end": totals.filed_before_period_end,
+        "rounded_values": totals.rounded_values,
+        **(totals.units[0] if len(totals.units) == 1 else {}),
+        "rows": totals.rows,
+        "committed": any(unit["committed"] for unit in totals.units),
+        "units": totals.units,
+        "landing": run.lander.counts.as_dict(),
+        "seconds": run.seconds(),
+    }
+
+
+def _load_group(run: SecRun, group: Sequence[int], totals: _Totals) -> None:
+    """Land, check, commit and record the facts documents of one group of companies.
+
+    Raises when the rows of the group fail a check of the unit: the groups before stay
+    committed, and no later group is loaded.
+    """
+    started = time.monotonic()
     builds: dict[int, FactsBuild] = {}
     items: list[ObjectRecord] = []
     entries: list[ObjectAccounting] = []
     # The checks of each document alone. A refused document fails its own check and does
     # not stop the commit of the other companies.
     documents: list[CheckResult] = []
-    states: Counter[str] = Counter()
     refused: dict[str, str] = {}
-    for cik in sorted(selected):
+    for cik in group:
         key = ObjectKey(Dataset.COMPANYFACTS, run.day, cik_file_name(cik))
         item = run.lander.land(
             Expected(key, companyfacts_url(cik), cik=cik), check=json_opens, listed=False
         )
         if item.state not in _READABLE:
-            states[item.state.value] += 1
+            totals.not_read[item.state.value] += 1
             continue
         build, reason = _check_document(run, cik, item, documents)
         if build is None:
@@ -154,18 +243,10 @@ def run_facts(run: SecRun, *, watchlist: Sequence[int], full: bool = False) -> d
         builds[cik] = build
         items.append(item)
         entries.append(ObjectAccounting(key, build.facts, build.facts))
-    summary: dict[str, Any] = {
-        "pipeline": "sec.facts",
-        "day": run.day.isoformat(),
-        "selection": why,
-        "selected": len(selected),
-        "documents": len(builds),
-        "not_read": dict(sorted(states.items())),
-        "refused": refused,
-    }
+    totals.refused.update(refused)
     if not builds:
         record_results_only(run, documents)
-        return {**summary, "landing": run.lander.counts.as_dict(), "seconds": run.seconds()}
+        return
     ciks = sorted(builds)
     unit, data = company_unit(
         run, SEC_XBRL_FACT, pa.concat_tables([builds[cik].table for cik in ciks]), ciks
@@ -223,16 +304,13 @@ def run_facts(run: SecRun, *, watchlist: Sequence[int], full: bool = False) -> d
         Dataset.COMPANYFACTS, run.day, [item.key.name for item in items], as_of=run.as_of
     )
     log.info("sec_facts_built", companies=len(ciks), rows=data.num_rows, refused=len(refused))
-    return {
-        **summary,
-        "facts": total,
-        "exact_repeats": repeats,
-        "filed_before_period_end": late,
-        "rounded_values": rounded,
-        **table_summary(data, result, unit),
-        "landing": run.lander.counts.as_dict(),
-        "seconds": run.seconds(),
-    }
+    totals.documents += len(ciks)
+    totals.facts += total
+    totals.exact_repeats += repeats
+    totals.filed_before_period_end += late
+    totals.rounded_values += rounded
+    totals.rows += data.num_rows
+    totals.units.append(table_summary(data, result, unit))
 
 
 def _check_document(

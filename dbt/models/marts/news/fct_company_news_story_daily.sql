@@ -52,7 +52,7 @@ stories as (
         ) as earliest,
         count() as documents,
         uniqExact(mentions.source) as sources,
-        avg(mentions.tone) as mean_tone
+        {{ mean_of('mentions.tone') }} as mean_tone
     from articles
     inner join mentions
         on

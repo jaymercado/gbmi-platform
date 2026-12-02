@@ -403,6 +403,103 @@ no_start() {
 }
 check "without DEPLOYED the start script fails and calls docker not once" no_start
 
+# --- 4. Metabase on demand -----------------------------------------------------------------------
+section "4. Metabase on demand (bi-up and bi-down of the release)"
+mv /opt/gbmi/DEPLOYED.away /opt/gbmi/DEPLOYED
+bi_of() {
+  printf 'compose --project-name gbmi --project-directory /opt/gbmi/releases/%s --env-file /etc/gbmi/env -f /opt/gbmi/releases/%s/compose/compose.yaml -f /opt/gbmi/releases/%s/compose/compose.bi.yaml -f /opt/gbmi/releases/%s/compose/compose.prod.yaml -f /opt/gbmi/releases/%s/compose/compose.prod.bi.yaml' "$1" "$1" "$1" "$1" "$1"
+}
+bi_script() {
+  env -i PATH="$deploy_path" "/opt/gbmi/releases/$third/compose/host/$1" > /root/deploy.out 2>&1
+}
+
+rm -f /var/log/rehearsal-docker.log
+bi_script bi-up
+passed "bi-up ends with the exit code 0" $?
+expected="docker $(bi_of "$third") up --detach --wait --quiet-pull --no-deps metabase
+docker $(bi_of "$third") --profile tools run --rm --no-deps -T toolbox python -m monitoring.metabase.provision
+docker $(bi_of "$third") --profile tools run --rm --no-deps -T toolbox python -m monitoring.metabase.check"
+check "docker was called three times, in the order: Metabase, the provisioning, the check" \
+  test "$(cat /var/log/rehearsal-docker.log)" = "$expected"
+check "no call of bi-up starts a service on which Metabase or the toolbox depends" \
+  test "$(grep --count -- ' --no-deps ' /var/log/rehearsal-docker.log)" = "3"
+check "no value of a parameter stands in the output of bi-up" lacks /root/deploy.out "value of"
+check "after bi-up the lock of the deployments is free" \
+  flock --nonblock /run/gbmi-deploy.lock true
+
+# The real Compose plugin reads the four files with the environment file of the release.
+# shellcheck disable=SC2046
+/usr/bin/docker $(bi_of "$third") config --format json > /root/config-bi.json 2> /root/config.err
+if [ -s /root/config-bi.json ]; then
+  ok "the real Compose plugin renders the four Compose files with the environment file"
+else
+  bad "the real Compose plugin renders the four Compose files with the environment file"
+  show /root/config.err
+fi
+check "Metabase has its limit of 1,300 MiB, and only the triggerer has the scale 0" python3 -c '
+import json
+with open("/root/config-bi.json", encoding="utf-8") as stream:
+    services = json.load(stream)["services"]
+assert int(services["metabase"]["mem_limit"]) == 1300 * 1024 * 1024
+assert sorted(name for name, service in services.items() if service.get("scale", 1) == 0) == ["airflow-triggerer"]
+'
+
+rm /var/log/rehearsal-docker.log
+bi_script bi-down
+passed "bi-down ends with the exit code 0" $?
+check "docker was called once: Metabase is stopped and removed" \
+  test "$(cat /var/log/rehearsal-docker.log)" = "docker $(bi_of "$third") rm --stop --force metabase"
+
+# A deployment holds the lock: bi-up starts nothing.
+rm /var/log/rehearsal-docker.log
+(
+  flock 8
+  sleep 3
+) 8> /run/gbmi-deploy.lock &
+sleep 1
+bi_script bi-up
+code=$?
+wait
+bi_gave_way() {
+  [ "$code" -ne 0 ] && [ ! -e /var/log/rehearsal-docker.log ] \
+    && has /root/deploy.out "a deployment or a start at boot is running"
+}
+check "while a deployment holds the lock, bi-up fails and calls docker not once" bi_gave_way
+
+# One of the two Metabase scripts works at a time.
+rm -f /var/log/rehearsal-docker.log
+(
+  flock 7
+  sleep 3
+) 7> /run/gbmi-bi.lock &
+sleep 1
+bi_script bi-down
+code=$?
+wait
+bi_waited() {
+  [ "$code" -ne 0 ] && [ ! -e /var/log/rehearsal-docker.log ] \
+    && has /root/deploy.out "another start or stop of Metabase is running"
+}
+check "while a Metabase script holds its lock, bi-down fails and calls docker not once" bi_waited
+
+# A deployment which did not end: the environment file names the new release, DEPLOYED the
+# release before.
+rm -f /var/log/rehearsal-docker.log
+sed -i "s/^GBMI_RELEASE='$third'\$/GBMI_RELEASE='$second'/" /etc/gbmi/env
+check "the rehearsal changed the release of the environment file" \
+  has /etc/gbmi/env "GBMI_RELEASE='$second'"
+bi_script bi-up
+code=$?
+sed -i "s/^GBMI_RELEASE='$second'\$/GBMI_RELEASE='$third'/" /etc/gbmi/env
+bi_refused_two_releases() {
+  [ "$code" -ne 0 ] && [ ! -e /var/log/rehearsal-docker.log ] \
+    && has /root/deploy.out "the environment file does not name the deployed release"
+}
+check "after a deployment which did not end, bi-up fails and calls docker not once" \
+  bi_refused_two_releases
+check "the output of the refusal names no release of the environment file" \
+  lacks /root/deploy.out "$second"
+
 section "Result"
 if [ "$failures" -eq 0 ]; then
   printf '  all %s checks passed\n' "$checks"

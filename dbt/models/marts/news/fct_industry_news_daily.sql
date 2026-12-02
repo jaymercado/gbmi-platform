@@ -49,7 +49,7 @@ select
     toUInt32(uniqExact(story_id)) as stories,
     toUInt32(count()) as documents,
     toUInt32(length(groupUniqArrayArray(ciks))) as companies_mentioned,
-    avg(tone) as mean_tone,
+    {{ mean_of('tone') }} as mean_tone,
     -- A scalar subquery gives a Nullable type; an empty bridge gives the revision 0 and no version.
     coalesce((select max(bridge.bridge_revision) from {{ ref('bridge_org_company') }} as bridge), 0) as bridge_revision,
     coalesce((select any(bridge.match_version) from {{ ref('bridge_org_company') }} as bridge), '') as _match_version,

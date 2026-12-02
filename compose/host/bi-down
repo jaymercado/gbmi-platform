@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Stops Metabase on the AWS host and removes its container (week 4 plan 3.3).
+#
+#   compose/host/bi-down
+#
+# The questions and the dashboards stay: Metabase keeps them in the database metabase of
+# PostgreSQL. The stack keeps running. While a deployment or a start at boot runs, the script
+# stops nothing, as bi-up starts nothing.
+set -euo pipefail
+
+here="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=compose/host/common.sh
+. "$here/common.sh"
+
+release="$(deployed_release)"
+metabase_locks stop
+
+say "stop Metabase of the release $release"
+compose_bi "$release" rm --stop --force metabase
+say "Metabase is stopped"

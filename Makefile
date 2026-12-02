@@ -199,6 +199,19 @@ host-shell: ## A shell on the AWS host through Session Manager
 host-forward: ## Forward a port of the host to the laptop: make host-forward (Airflow, 8080 to 18080) or PORT=3000 (Metabase)
 	@AWS_PROFILE=$(AWS_PROFILE) tools/host.sh forward $(or $(PORT),8080)
 
+host-bi-up: ## Start Metabase on the AWS host, provision the three dashboards and run their check
+	@AWS_PROFILE=$(AWS_PROFILE) tools/host.sh bi-up
+
+host-bi-down: ## Stop Metabase on the AWS host; the dashboards stay in PostgreSQL
+	@AWS_PROFILE=$(AWS_PROFILE) tools/host.sh bi-down
+
+# One phase of drill DR1 on the host (week 4 plan 3.3). The script of the deployed release
+# runs through Systems Manager with a limit of two hours; start no deployment while a phase runs.
+host-drill: ## One phase of drill DR1 on the AWS host: make host-drill PHASE=silver FROM=2026-10-26 TO=2026-11-26
+	@if [ -z "$(PHASE)" ] || [ -z "$(FROM)" ] || [ -z "$(TO)" ]; then \
+		echo "make host-drill PHASE=<enqueue|drain|silver|marts|rebuild|assert> FROM=YYYY-MM-DD TO=YYYY-MM-DD"; exit 1; fi
+	@AWS_PROFILE=$(AWS_PROFILE) tools/host.sh drill $(PHASE) $(FROM) $(TO)
+
 deploy: ## Start the workflow deploy for the head of main; the owner approves the deployment in GitHub
 	@git fetch origin main --quiet
 	gh workflow run deploy.yml --ref main -f commit=$$(git rev-parse origin/main)

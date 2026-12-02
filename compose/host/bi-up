@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Starts Metabase on the AWS host and brings the dashboards up to date (week 4 plan 3.3).
+#
+#   compose/host/bi-up
+#
+# The script works on the release which $GBMI_HOME/DEPLOYED names:
+#
+#   1. start the service metabase with the four Compose files, and wait until it is healthy
+#   2. run the provisioning in the toolbox: the questions and the three dashboards
+#   3. run the check in the toolbox: every question answers, and every filter changes a question
+#
+# The stack keeps running: the script names the one service, starts no service on which
+# Metabase or the toolbox depends, and never removes a container. The provisioning and the
+# check print the names and the numbers of the dashboards, and no value of the environment
+# file.
+#
+# While a deployment or a start at boot runs, the script starts nothing. The script does not
+# hold the lock of the deployments during its work: a deployment which starts later runs, and
+# removes the container of Metabase. After a deployment which did not end, the environment
+# file names another release than DEPLOYED, and the script starts nothing either.
+set -euo pipefail
+
+here="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=compose/host/common.sh
+. "$here/common.sh"
+
+release="$(deployed_release)"
+metabase_locks start
+
+# Compose reads the image of the toolbox from the environment file and the services from the
+# files of the release: the two have to belong to one release.
+if [ "$(env_file_release)" != "$release" ]; then
+  die "the environment file does not name the deployed release $release: a deployment did not end. Follow docs/runbooks/deploy-and-roll-back.md, then start Metabase"
+fi
+
+say "1/3 start Metabase of the release $release"
+compose_bi "$release" up --detach --wait --quiet-pull --no-deps metabase
+
+say "2/3 provision the questions and the dashboards"
+compose_bi "$release" --profile tools run --rm --no-deps -T toolbox \
+  python -m monitoring.metabase.provision
+
+say "3/3 check the dashboards"
+compose_bi "$release" --profile tools run --rm --no-deps -T toolbox \
+  python -m monitoring.metabase.check
+
+say "Metabase is up on 127.0.0.1:3000 of the host"

@@ -159,6 +159,17 @@ class Sk3:
     def values(self, days: Sequence[date]) -> list[str | int]:
         return sorted({self.grain.value(day) for day in days}, key=str)
 
+    def inserts(self, table_prefix: str) -> int:
+        """The finished inserts into the tables of the case whose names start with the prefix."""
+        self.admin.command("SYSTEM FLUSH LOGS")
+        result = self.admin.query(
+            "SELECT count() FROM system.query_log "
+            "WHERE type = 'QueryFinish' AND query_kind = 'Insert' "
+            "AND arrayExists(name -> startsWith(name, %(prefix)s), tables)",
+            parameters={"prefix": f"{self.database}.{table_prefix}"},
+        ).result_rows
+        return int(result[0][0])
+
     def staging_tables(self) -> list[str]:
         result = self.admin.query(
             "SELECT name FROM system.tables "
@@ -278,6 +289,11 @@ def custom(make_case: Any) -> Sk3:
 @pytest.fixture
 def stock(make_case: Any) -> Sk3:
     return make_case("stock")
+
+
+@pytest.fixture
+def two_filters(make_case: Any) -> Sk3:
+    return make_case("twofilters")
 
 
 # --- The partition_replace materialisation: all six must pass ---------------------------------
@@ -586,6 +602,71 @@ def test_a_data_test_reads_the_partitions_of_the_run(custom: Sk3) -> None:
 
 
 # --- The adapter's insert_overwrite: why it was not adopted -----------------------------------
+
+
+# --- One statement builds one partition (week 4 plan 3.5, change C67) --------------------------
+
+
+def test_a_run_builds_each_listed_partition_with_one_statement(custom: Sk3) -> None:
+    custom.run()
+    custom.load_source([*SOURCE_ROWS, (OCT_30, 9, "d", 256.0), (NOV_01, 10, "d", 512.0)])
+    staging = f"{custom.model}__dbt_new_data"
+    before = custom.inserts(staging)
+
+    custom.run([OCT_30, NOV_01])
+
+    # Two partitions for both grains: two days, and the two months of the days.
+    assert custom.inserts(staging) - before == 2
+    assert custom.rows() == custom.expected()
+    assert custom.staging_tables() == []
+
+
+def test_a_run_of_one_partition_is_one_statement(custom: Sk3) -> None:
+    custom.run()
+    staging = f"{custom.model}__dbt_new_data"
+    before = custom.inserts(staging)
+
+    custom.run([NOV_01])
+
+    assert custom.inserts(staging) - before == 1
+    assert custom.rows() == custom.expected()
+
+
+def test_a_partition_which_the_list_names_twice_is_built_once(custom: Sk3) -> None:
+    # Found by the second review of week 4: two inserts of one partition doubled its rows.
+    custom.run()
+    staging = f"{custom.model}__dbt_new_data"
+    before = custom.inserts(staging)
+    first, second = custom.grain.value(OCT_30), custom.grain.value(NOV_01)
+
+    custom.run(extra={"model_partitions": {custom.model: [first, second, first]}})
+
+    assert custom.inserts(staging) - before == 2
+    assert custom.rows() == custom.expected()
+
+
+def test_a_first_build_with_a_list_builds_each_partition_with_one_statement(custom: Sk3) -> None:
+    listed = [OCT_30, NOV_01]
+
+    custom.run(extra=custom.entry(listed))
+
+    # A first build writes into the table of the model: no staging table exists.
+    assert custom.inserts(custom.model) == 2
+    assert custom.rows() == custom.expected(custom.grain.predicate(listed))
+
+
+def test_a_model_with_two_filters_builds_one_partition_with_one_statement(two_filters: Sk3) -> None:
+    two_filters.run()
+    two_filters.load_source([*SOURCE_ROWS, (OCT_30, 9, "d", 256.0), (NOV_01, 10, "d", 512.0)])
+    staging = f"{two_filters.model}__dbt_new_data"
+    before = two_filters.inserts(staging)
+
+    two_filters.run([OCT_30, NOV_01])
+
+    # Both filters of a statement name the same partition: a statement with the list in one
+    # filter and one partition in the other would lose the rows of the other partition.
+    assert two_filters.inserts(staging) - before == 2
+    assert two_filters.rows() == two_filters.expected()
 
 
 def test_stock_t1_to_t3_pass(stock: Sk3) -> None:

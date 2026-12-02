@@ -5,7 +5,8 @@
     Each run replaces exactly the partitions that were requested, whether or not the new data
     contains rows for them. A run on an existing table:
 
-      1. Build the model into a staging table with the target's structure.
+      1. Build the model into a staging table with the target's structure, one partition
+         with one statement.
       2. Refuse to continue if the staging table holds rows outside the requested partitions.
       3. ALTER TABLE target REPLACE PARTITION ID ... FROM staging, for every partition that
          the staging table holds and every requested partition that exists in the target.
@@ -32,6 +33,11 @@
     new table holds the listed partitions only, so the first run on a lake with many days is
     as bounded as every later run (week 4 plan 3.3). A first build without a list builds the
     whole table, and so does --full-refresh, which ignores the list.
+
+    One statement builds one partition (week 4 plan 3.5, change C67): the memory of a statement
+    follows one partition, and not the number of the partitions of a run. The SQL of a model
+    therefore computes the rows of a partition from the rows of the same partition of its
+    input. A model whose SQL does not hold the list of the run is built with one statement.
 -#}
 {% materialization partition_replace, adapter='clickhouse' %}
 
@@ -59,18 +65,14 @@
     {#- First build: create the table with every partition the model returns. With a list
         the model returns the listed partitions; a model which returns more is refused, and
         no table stays. -#}
-    {% call statement('main') %}
-        {{ get_create_table_as_sql(False, target_relation, sql) }}
-    {% endcall %}
+    {% do partition_replace__build(target_relation, partitions if listed else none) %}
     {% if listed %}
       {% do partition_replace__refuse_rows_outside(target_relation, partition_expression, partitions) %}
     {% endif %}
 
   {% elif full_refresh_mode %}
     {#- Full refresh: build beside the old table and swap atomically. -#}
-    {% call statement('main') %}
-        {{ get_create_table_as_sql(False, intermediate_relation, sql) }}
-    {% endcall %}
+    {% do partition_replace__build(intermediate_relation, partitions if listed else none) %}
     {#- A view which becomes a table without --full-refresh is a first build with a list. -#}
     {% if listed %}
       {% do partition_replace__refuse_rows_outside(intermediate_relation, partition_expression, partitions) %}
@@ -130,10 +132,8 @@
     {%- set requested_filter = partition_in_filter(partition_expression, partitions) -%}
     {{ drop_relation_if_exists(staging_relation) }}
 
-    {#- 1. Build the new data with the target's structure. -#}
-    {% call statement('main') %}
-        {{ get_create_table_as_sql(False, staging_relation, sql) }}
-    {% endcall %}
+    {#- 1. Build the new data with the target's structure, one partition with one statement. -#}
+    {% do partition_replace__build(staging_relation, partitions) %}
 
     {#- 2. The model must return rows of the requested partitions only; otherwise a partition
            that nobody asked for would be replaced. -#}
@@ -171,6 +171,59 @@
 
     {#- 4. The staging table has served its purpose. -#}
     {% do adapter.drop_relation(staging_relation) %}
+{% endmacro %}
+
+
+{#-
+    The SQL of the model for each statement of a build. With a list of two partitions or more,
+    the list in the SQL of the model gives way to a list of one partition, once for each
+    partition. A build without a list, a list of one partition, and a model whose SQL does not
+    hold the list give one statement: the SQL of the model as dbt compiled the SQL. A partition
+    which a list names twice is built once.
+-#}
+{% macro partition_replace__statements(partitions) %}
+    {%- if partitions is none -%}
+        {{ return([sql]) }}
+    {%- endif -%}
+    {#- A list which names one partition twice gives one statement for the partition: two
+        inserts of one partition would double its rows. -#}
+    {%- set seen = [] -%}
+    {%- set distinct = [] -%}
+    {%- for value in partitions -%}
+        {%- if (value | string) not in seen -%}
+            {%- do seen.append(value | string) -%}
+            {%- do distinct.append(value) -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- if distinct | length < 2 -%}
+        {{ return([sql]) }}
+    {%- endif -%}
+    {%- set whole = partition_list(partitions) | string | trim -%}
+    {%- if whole not in sql -%}
+        {{ return([sql]) }}
+    {%- endif -%}
+    {%- set statements = [] -%}
+    {%- for value in distinct -%}
+        {%- do statements.append(sql | replace(whole, partition_list([value]) | string | trim)) -%}
+    {%- endfor -%}
+    {{ return(statements) }}
+{% endmacro %}
+
+
+{#-
+    Builds a new table from the model: the empty table with the structure of the model, then
+    one insert for each statement of partition_replace__statements. The last insert is the
+    statement "main" of the materialisation.
+-#}
+{% macro partition_replace__build(relation, partitions) %}
+    {%- set has_contract = config.get('contract').enforced -%}
+    {%- set statements = partition_replace__statements(partitions) -%}
+    {{ clickhouse__create_empty_table(False, relation, statements[0], has_contract) }}
+    {% for statement_sql in statements %}
+        {% call statement('main') %}
+            {{ clickhouse__insert_into(relation, statement_sql, has_contract) }}
+        {% endcall %}
+    {% endfor %}
 {% endmacro %}
 
 

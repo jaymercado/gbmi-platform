@@ -31,7 +31,9 @@ Two ways to do the work of the phases drain and silver (option --commands):
 
 The phases marts and rebuild start runs of er_resolve and of marts_build in both ways. The
 phase marts leaves er_resolve paused: the two builds which the phase assert compares have to
-read one revision of the bridge. marts_build keeps the pause state which a phase found.
+read one revision of the bridge. marts_build keeps the pause state which a phase found. A
+phase pauses a DAG at a moment at which no run of the DAG runs or waits; a DAG which a phase
+had to pause with a run inside stands in the summary.
 """
 
 from __future__ import annotations
@@ -65,6 +67,14 @@ SCHEDULE_TIME = "16:25:00+00:00"
 COMPLETENESS = 0.995
 #: Runs of one loop at most: a loop which needs more does not come to an end by itself.
 MAX_RUNS = 60
+#: The line of a dry run of a backfill above the table of the runs.
+RUNS_TO_CREATE = "Runs to be attempted:"
+#: Seconds for which the drill asks again for a backfill which Airflow refuses because an
+#: earlier backfill of the DAG still counts as running: the scheduler closes a backfill up to
+#: 30 seconds after the last run of the backfill has ended.
+BACKFILL_WAIT = 180.0
+#: Looks at the runs of a DAG at most before the DAG is paused with a run inside.
+PAUSE_ROUNDS = 3
 
 
 class DrillError(Exception):
@@ -149,6 +159,8 @@ class Backfill:
     now: Callable[[], float] = time.monotonic
     started: float = field(init=False, default=0.0)
     triggered: int = field(init=False, default=0)
+    #: For each DAG which was paused with a run inside: the ids of the runs.
+    caught: dict[str, list[str]] = field(init=False, default_factory=dict)
 
     def __post_init__(self) -> None:
         if self.first > self.last:
@@ -234,8 +246,7 @@ class Backfill:
             yield
         finally:
             if found or leave_paused:
-                self.switch(dag, on=False)
-                note(f"{dag} is paused again")
+                self.pause_when_free(dag)
 
     def active_runs(self, dag: str) -> list[dict[str, Any]]:
         """The runs of a DAG which run or wait."""
@@ -249,6 +260,34 @@ class Backfill:
         while self.active_runs(dag):
             self.check_time()
             self.sleep(self.poll)
+
+    def pause_when_free(self, dag: str) -> None:
+        """Pause a DAG at a moment at which no run of the DAG runs or waits. Airflow starts no
+        task of a run inside a paused DAG: a scheduled run which a pause catches does not end
+        before the DAG is switched on again."""
+        for _ in range(PAUSE_ROUNDS):
+            try:
+                self.wait_until_free(dag)
+                self.switch(dag, on=False)
+                if not self.active_runs(dag):
+                    note(f"{dag} is paused")
+                    return
+                # A run started between the look and the pause: the run needs the DAG.
+                self.switch(dag, on=True)
+            except DrillError:
+                # The time of the phase is over, or a command failed.
+                break
+        self.switch(dag, on=False)
+        try:
+            runs = sorted(str(run.get("run_id")) for run in self.active_runs(dag))
+        except DrillError:
+            runs = ["the runs could not be read"]
+        if runs:
+            self.caught[dag] = runs
+            note(
+                f"{dag} is paused with {len(runs)} run(s) inside: the runs go on when the DAG "
+                "is switched on again"
+            )
 
     def run_dag(self, dag: str, conf: dict[str, Any]) -> str:
         """Start one run of a DAG and wait for its end; a failed run stops the phase."""
@@ -386,30 +425,75 @@ class Backfill:
             self.check_time()
             self.sleep(self.poll)
 
-    def _create_backfill(self, first: date, last: date) -> dict[str, Any]:
-        """One backfill for the days first to last. The two dates of the command are the times
-        at which the runs may start: the run of one day builds the day before."""
+    @staticmethod
+    def _days_of_a_dry_run(output: str) -> set[date]:
+        """The days which the runs of a dry run would build: the date of each logical date in
+        the table below the line "Runs to be attempted:". The lines above the table repeat the
+        two dates of the command, and a line of a log starts with the day of the clock: neither
+        is a day which a run builds."""
+        _, line, table = output.partition(RUNS_TO_CREATE)
+        if not line:
+            raise DrillError(
+                f"the dry run of the backfill printed no line {RUNS_TO_CREATE!r}, so its runs "
+                f"cannot be read: {output.strip()[-300:]!r}"
+            )
+        days: set[date] = set()
+        for row in table.splitlines():
+            cells = [cell.strip() for cell in row.split("|")]
+            if len(cells) > 2 and re.fullmatch(r"\d{4}-\d{2}-\d{2}[ T]\S+", cells[1]):
+                days.add(date.fromisoformat(cells[1][:10]))
+        return days
+
+    def _create_backfill(self, unbuilt: Sequence[date]) -> dict[str, Any]:
+        """One backfill for the days without a day build, from the first to the last of them.
+        The two dates of the command are the times at which the runs may start: the run of one
+        day builds the day before. Airflow creates a run for a day which has no run and for a
+        day whose run failed, so a phase which was cut can continue; a day whose run succeeded
+        gets no second run."""
+        first, last = unbuilt[0], unbuilt[-1]
         window = [
             "--from-date",
             f"{(first + timedelta(days=1)).isoformat()}T{SCHEDULE_TIME}",
             "--to-date",
             f"{(last + timedelta(days=1)).isoformat()}T{SCHEDULE_TIME}",
         ]
-        # A run which failed in an earlier backfill is built again, so a phase which was cut
-        # can continue.
         command = ["backfill", "create", "--dag-id", DAILY, *window, "--max-active-runs", "1"]
         command += ["--reprocess-behavior", "failed"]
-        printed = set(re.findall(r"\d{4}-\d{2}-\d{2}", self.airflow(*command, "--dry-run").output))
-        wanted = [(first + timedelta(days=n)).isoformat() for n in range((last - first).days + 1)]
-        absent = [day for day in wanted if day not in printed]
+        words = f"airflow {' '.join(command)}"
+        named = self._days_of_a_dry_run(self.airflow(*command, "--dry-run").output)
+        outside = sorted(day.isoformat() for day in named if not first <= day <= last)
+        if outside:
+            raise DrillError(
+                f"the dry run of the backfill names the logical dates {outside}, outside the "
+                f"days {first} to {last}: no backfill was created. The command: {words} --dry-run"
+            )
+        absent = [day.isoformat() for day in unbuilt if day not in named]
         if absent:
             raise DrillError(
-                f"the dry run of the backfill does not name the logical dates {absent}: no "
-                f"backfill was created. The command: airflow {' '.join(command)} --dry-run"
+                f"the dry run of the backfill names no run for the days {absent}, which have "
+                "no day build: a run of each day exists which succeeded, runs or waits. No "
+                f"backfill was created. Read the runs of {DAILY} for the days; one run which "
+                "names a day with the parameter day builds the day. The command: "
+                f"{words} --dry-run"
             )
-        note(f"silver: backfill of {DAILY} for {wanted[0]} to {wanted[-1]}")
-        self.airflow(*command)
-        return {"from": wanted[0], "to": wanted[-1], "command": f"airflow {' '.join(command)}"}
+        note(f"silver: backfill of {DAILY} for {len(named)} day(s) from {first} to {last}")
+        asked = self.now()
+        while True:
+            result: Result = self.runner.run("airflow", *command)
+            if result.code == 0:
+                break
+            answer = f"{result.output}\n{result.error}".strip()
+            if "Another backfill is running" not in answer or self.now() - asked > BACKFILL_WAIT:
+                raise DrillError(f"{words} ended with exit code {result.code}: {answer[-600:]}")
+            note("silver: Airflow still counts an earlier backfill as running: asked again")
+            self.check_time()
+            self.sleep(self.poll)
+        return {
+            "from": first.isoformat(),
+            "to": last.isoformat(),
+            "days": sorted(day.isoformat() for day in named),
+            "command": words,
+        }
 
     def silver(self) -> tuple[str, dict[str, Any]]:
         missing = self.unbuilt_days()
@@ -436,7 +520,7 @@ class Backfill:
                 facts["waited_for_a_running_backfill"] = self._wait_for_backfill(created=False)
                 still = self.unbuilt_days()
                 if still:
-                    facts["backfill"] = self._create_backfill(still[0], still[-1])
+                    facts["backfill"] = self._create_backfill(still)
                     self._wait_for_backfill(created=True)
             facts["built_by_the_phase"] = [
                 day.isoformat() for day in missing if day not in set(self.unbuilt_days())
@@ -498,8 +582,7 @@ class Backfill:
                     facts["er_resolve_runs"] += 1
         elif not self.paused(ER):
             # The phases after compare two builds: no publication may come between the two.
-            self.switch(ER, on=False)
-            note(f"{ER} is paused")
+            self.pause_when_free(ER)
         stale, mode = self._marts_status(facts)
         if stale:
             with self.switched_on(MARTS):
@@ -611,6 +694,7 @@ class Backfill:
         }[phase]
         started = datetime.now(UTC)
         self.started = self.now()
+        self.caught = {}
         error = None
         try:
             status, facts = work()
@@ -629,6 +713,8 @@ class Backfill:
             "ended_at": ended.isoformat(timespec="seconds"),
             "facts": facts,
         }
+        if self.caught:
+            summary["dags_paused_with_a_run_inside"] = self.caught
         key = f"drills/dr1_{phase}_{ended.strftime('%Y%m%dT%H%M%SZ')}.json"
         stored = self.runner.run(GBMI, "artifacts", "put", key, stdin=json.dumps(summary, indent=2))
         try:

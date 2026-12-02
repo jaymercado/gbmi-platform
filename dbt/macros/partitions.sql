@@ -15,6 +15,9 @@
     model reads exactly the listed partitions from its input, and the materialisation replaces
     exactly the listed partitions in the mart. With a list and without a full refresh, the
     first build of a model holds the listed partitions only.
+
+    The materialisation builds one partition with one statement: the SQL of a model computes
+    the rows of a partition from the rows of the same partition of its input.
 -#}
 
 {#-
@@ -85,16 +88,25 @@
     {%- endif -%}
 {%- endmacro %}
 
+{#-
+    The values of a list as one SQL list in parentheses, for example (202610, 202611). The
+    materialisation partition_replace finds the list of a run in the SQL of a model by its
+    text, so every filter writes the list with this macro.
+-#}
+{% macro partition_list(partitions) -%}
+    (
+    {%- for value in partitions -%}
+        {{ partition_literal(value) }}{{ ', ' if not loop.last }}
+    {%- endfor -%}
+    )
+{%- endmacro %}
+
 {#- A predicate that is true for rows of the given partitions. An empty list matches nothing. -#}
 {% macro partition_in_filter(expression, partitions) -%}
     {%- if partitions | length == 0 -%}
         0 = 1
     {%- else -%}
-        {{ expression }} in (
-            {%- for value in partitions -%}
-                {{ partition_literal(value) }}{{ ', ' if not loop.last }}
-            {%- endfor -%}
-        )
+        {{ expression }} in {{ partition_list(partitions) }}
     {%- endif -%}
 {%- endmacro %}
 

@@ -11,7 +11,9 @@
 #   2. deployments with the fixed script and the scripts of the release: three commits, and
 #      each refusal (a wrong argument, a commit outside main, a missing image, a failed smoke
 #      test, a second deployment at the same time);
-#   3. the start at boot.
+#   3. the start at boot;
+#   4. Metabase on demand: the scripts bi-up and bi-down of the release, and the four Compose
+#      files as the real Compose plugin renders them.
 #
 # Stand-ins replace what a container cannot do: systemctl and swapon (no systemd as the first
 # process, no swap), docker and aws during the deployments (no Docker daemon, no AWS access),

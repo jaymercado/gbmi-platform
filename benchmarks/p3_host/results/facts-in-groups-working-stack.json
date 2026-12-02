@@ -1,0 +1,148 @@
+{
+  "exit_code": 0,
+  "seconds": 14.4,
+  "peak_resident_memory_mib": 1100.2,
+  "summary": {
+    "committed": true,
+    "day": "2026-11-28",
+    "documents": 50,
+    "exact_repeats": 0,
+    "facts": 1255672,
+    "filed_before_period_end": 166,
+    "groups": 5,
+    "landing": {
+      "bytes": 0,
+      "failed_tries": 0,
+      "from_bronze": 0,
+      "not_published": 0,
+      "quarantined": 0,
+      "requests": 0,
+      "verified": 0
+    },
+    "not_read": {},
+    "objects": [
+      {
+        "dataset": "bulk",
+        "first_date": "2026-11-28",
+        "last_date": "2026-11-28",
+        "objects": 1,
+        "state": "loaded"
+      },
+      {
+        "dataset": "companyfacts",
+        "first_date": "2026-11-28",
+        "last_date": "2026-11-28",
+        "objects": 50,
+        "state": "loaded"
+      },
+      {
+        "dataset": "index",
+        "first_date": "2026-11-28",
+        "last_date": "2026-11-28",
+        "objects": 1,
+        "state": "loaded"
+      },
+      {
+        "dataset": "reference",
+        "first_date": "2026-11-28",
+        "last_date": "2026-11-28",
+        "objects": 1,
+        "state": "loaded"
+      },
+      {
+        "dataset": "submissions",
+        "first_date": "2026-11-28",
+        "last_date": "2026-11-28",
+        "objects": 7988,
+        "state": "loaded"
+      }
+    ],
+    "pipeline": "sec.facts",
+    "pipeline_version": "0.0.1",
+    "refused": {},
+    "requests": {
+      "blocks": 0,
+      "missing": 0,
+      "retries": 0,
+      "seconds_waited": 0,
+      "sent": 0
+    },
+    "rounded_values": 0,
+    "rows": 1255672,
+    "seconds": 13.628,
+    "selected": 50,
+    "selection": "a full run was asked for",
+    "units": [
+      {
+        "checksum": {
+          "digest": "c0f8a6a904904f7c",
+          "rows": 299027
+        },
+        "committed": true,
+        "rows": 299027,
+        "snapshot_id": 4849295687441363000,
+        "snapshot_operations": [
+          "delete",
+          "append"
+        ],
+        "unit": "cik:10:a2fab33c"
+      },
+      {
+        "checksum": {
+          "digest": "f33dc6600dcfaacc",
+          "rows": 251511
+        },
+        "committed": true,
+        "rows": 251511,
+        "snapshot_id": 5342258246015516000,
+        "snapshot_operations": [
+          "delete",
+          "append"
+        ],
+        "unit": "cik:10:08838ed1"
+      },
+      {
+        "checksum": {
+          "digest": "783a8c0ea6dad2aa",
+          "rows": 346465
+        },
+        "committed": true,
+        "rows": 346465,
+        "snapshot_id": 8935643494377131000,
+        "snapshot_operations": [
+          "delete",
+          "append"
+        ],
+        "unit": "cik:10:11289911"
+      },
+      {
+        "checksum": {
+          "digest": "b213c0a36e287590",
+          "rows": 193773
+        },
+        "committed": true,
+        "rows": 193773,
+        "snapshot_id": 3863490247528509000,
+        "snapshot_operations": [
+          "delete",
+          "append"
+        ],
+        "unit": "cik:10:0c2155dd"
+      },
+      {
+        "checksum": {
+          "digest": "3155894eb473608d",
+          "rows": 164896
+        },
+        "committed": true,
+        "rows": 164896,
+        "snapshot_id": 4393855832073915000,
+        "snapshot_operations": [
+          "delete",
+          "append"
+        ],
+        "unit": "cik:10:26dbfc3c"
+      }
+    ]
+  }
+}
