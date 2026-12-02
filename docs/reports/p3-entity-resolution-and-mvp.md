@@ -45,7 +45,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 09 | DAGs: `marts_build` each hour and each day, `er_resolve` | 2026-12-01 | 2026-12-01 | #10 | Done |
 | 10 | Demo, end-to-end tests and drills | 2026-12-01 | 2026-12-02 | #11 | Done |
 | 11 | Dashboards | 2026-12-02 | 2026-12-02 | #12 | Done |
-| 12 | The 30 days on the laptop | — | — | — | Open |
+| 12 | The 30 days on the laptop | 2026-12-02 | 2026-12-02 | #13, #14 | Done |
 | 13 | Host code: facts in groups, limits, Metabase commands | — | — | — | Open |
 | 14 | Deployment and first runs on the host | — | — | — | Open |
 | 15 | Drill DR1 and the evidence of the MVP on the host | — | — | — | Open |
@@ -507,3 +507,161 @@ The question with the precision of entity resolution carries the limits in its d
 **Not measured yet.** The seconds of each question on the 30 days of the working stack (WP-12, step 5) and on the host, and the memory of Metabase on the host (WP-14). Exit-gate rows 3 and 14 stay open until the check has passed on the host (WP-15).
 
 **Checks.** `make lint` passes. `make test`: 1,490 tests, with a coverage of 95% for the package `gbmi.er`. `make test-dags`: 43 tests. `make integration`: 129 tests. `make demo` passes from an empty demo stack with 63 end-to-end tests, 56 of the pipeline and 7 of the dashboards, and a second `make demo` on the same stack passes with the same tests. `make dbt-build` (324 results) and `make docs` pass on the demo stack without a variable of a run.
+
+## The days of the working stack: marts, review round, dashboards and drills (WP-12)
+
+**The stack.** The working stack on the laptop holds the news from 2026-10-26 on: 33 days at the start of the work package, the last day (2026-11-27) with 72 of 96 slots, and 34 complete days after drill DR1. The files of the stack were the files of `main` after pull request #12, and after pull request #13 for the runs which follow the review round. ClickHouse ran with the two memory values of the host: a container limit of 2,000 MiB (`MEM_CLICKHOUSE=2000m`) and a server limit of 1.6 GiB (`CH_MAX_SERVER_MEMORY_USAGE=1717986918`). The schedules were off (`DAG_SCHEDULES=off`), so no run started by schedule, and the three GDELT DAGs stayed paused. Docker Desktop gives the containers 12 CPUs and 7,837 MiB. The scripts are in `benchmarks/p3_marts/`, the raw results in `benchmarks/p3_marts/results/`.
+
+**The tables of earlier builds (change C34).** The stack held `fct_gdelt_event_daily`, `fct_news_document` and `fct_news_org_mention` from earlier builds. The names and the types of the columns of the three tables equal the contracts, so the first run replaced partitions and no table was renamed.
+
+**The mart runs (step 2).** `run_build.py` starts one run of `marts_build` in the mode `daily` and reads the result. `docker_stats.py watch` samples the working set of each container every two seconds. From run 3 on, `cgroup_memory.py` reads the control group of the ClickHouse container and of the scheduler container once a second: the memory of the processes (the anonymous memory), the page cache, the swap, and how often the container reached its limit. Four runs built the 33 days; no day was left out, and no partition was set aside.
+
+| Run | Days of the two facts | Seconds | Builds recorded | Statements of dbt (failed) | Largest statement | ClickHouse: highest working set, MiB | ClickHouse: memory of the processes, highest sample, MiB | ClickHouse: times at the limit | ClickHouse: highest swap, MiB | Scheduler: highest working set, MiB |
+|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| 1 | 10: 2026-10-26 to 2026-11-04 | 244 | 42 | 2,804 (0) | 935.5 MiB, the insert of `fct_news_org_mention` | 1,668 | not sampled | 183 | not sampled | 1,385 |
+| 2 | 10: 2026-11-05 to 2026-11-14 | 281 | 40 | 2,832 (0) | 907.1 MiB, the insert of `fct_news_org_mention` | 1,306 | not sampled | 603 | not sampled | 1,370 |
+| 3 | 10: 2026-11-15 to 2026-11-24 | 357 | 40 | 2,832 (0) | 906.6 MiB, the insert of `fct_news_org_mention` | 1,439 | 1,285 | 626 | 1.1 | 1,270 |
+| 4 | 3: 2026-11-25 to 2026-11-27 | 347 | 26 | 2,832 (0) | 635.7 MiB, the insert of `fct_company_news_story_daily` | 1,777 | 1,339 | 744 | 83.3 | 1,270 |
+| 5, with two CPUs for ClickHouse | 10, named: 2026-10-26 to 2026-11-04 | 420 | 42 | 2,840 (0) | 834.9 MiB, the insert of `fct_news_org_mention` | 1,399 | 1,169 | 1,232 | 11.6 | 1,303 |
+
+- Run 1 was the first run of the stack and took the daily path with the dimensions (change C41). The times at the limit of run 1 were read at the start of run 2, and the number of run 2 is the difference to the reading after run 2.
+- Runs 3 to 5 ran beside the second sampler, which starts two `docker exec` commands each second. The seconds of the runs 3 to 5 are therefore not compared with the seconds of the runs 1 and 2.
+- Run 5 repeats the days of run 1 with two CPUs for the ClickHouse container (`docker update --cpus 2` and a restart; a statement then uses 2 threads, as on the host with its 2 vCPUs). The container had 12 CPUs again after the run.
+
+**What the memory numbers say.**
+
+1. No statement failed, and the kernel ended no process.
+2. The total memory of the ClickHouse container reached the limit of 2,000 MiB in each of the runs 1 to 5. The total holds the page cache: in the three runs with the second sampler, the page cache held 424 to 767 MiB at the highest sample of the memory of the processes, and the kernel dropped page cache each time the container reached the limit. The memory of the processes peaked at 1,339 MiB, 67% of the limit. The swap of the container stayed below 84 MiB.
+3. An hourly run after a restart of the container never reached the limit. The phases `marts` and `rebuild` of drill DR1 (below) each ran one hourly run for two days: the memory of the processes peaked at 948 and 966 MiB, the total stayed at 1,356 MiB or below, and the container reached the limit 0 times.
+4. Two CPUs change the seconds, not the memory: the insert of `fct_news_org_mention` for ten days needs 835 MiB with 2 threads and 907 to 936 MiB with 12.
+5. The memory of a statement follows the days which the statement reads.
+
+| Statement | 1 day | 2 days | 3 days | 10 days |
+|---|---:|---:|---:|---:|
+| Insert of `fct_news_org_mention`, MiB | 178 | 323 | 458 | 907 to 936 |
+| Insert of `fct_news_document`, MiB | 145 to 147 | 290 | 388 | 650 to 686 |
+
+| Statement, for every month of the run | 10 days in the marts | 20 days | 28 days (November alone) | 30 days | 33 days | 34 days, after the review round |
+|---|---:|---:|---:|---:|---:|---:|
+| Insert of `fct_company_news_story_daily`, MiB | 309 | 465 | 536 to 539 | 590 | 636 to 644 | 847 |
+| Insert of `fct_industry_news_daily`, MiB | 170 | 247 | 520 | 531 | 540 | 568 |
+| Insert of `fct_company_news_daily`, MiB | 106 | 183 | 269 to 270 | 269 | 398 | 401 |
+
+**The rule of the plan and the value of `GBMI_MARTS_MAX_PARTITIONS` (change C66).** The plan calls a run of ten days too large when the run ends with a memory error of ClickHouse or when the memory of the ClickHouse container reaches the limit, and lowers the number of days then. The second condition held in every daily run, also in run 4 with three days of the facts: the total of a container holds the page cache, and the largest statements of run 4 are the statements of the monthly aggregates, which do not depend on the number of days of the facts. A lower number of days would not change the condition. The rule therefore reads the memory of the processes: a run does not fit when a statement ends with a memory error or when the kernel ends a process. Neither happened, and `GBMI_MARTS_MAX_PARTITIONS` stays at 10. The times at the limit and the swap stay part of each measurement, also on the host (WP-14).
+
+**A finding for WP-13: the statement of an aggregate grows with every day of news.** A daily run builds the three aggregates for every month with data, and the materialisation builds all partitions of a model with one statement. Before the review round the statement of `fct_company_news_story_daily` grew by about 14 MiB for each day of news: 309 MiB for 10 days, 636 MiB for 33 days. With the bridge after the review round the statement needs 847 MiB for 34 days. In the daily run after the review round (305 seconds, no failed statement), the statement ran beside the statement of `fct_industry_news_daily` (568 MiB), and the memory of the processes of ClickHouse peaked at 1,251 MiB; the server limit is 1,638 MiB. On the host the news grows by one day each day, so the memory of a daily run has no upper bound. WP-13 bounds the statements before the first deployment: one statement builds one partition, so a statement of an aggregate reads one month at most, and the large statements of the news marts run one after another. WP-13 then measures a daily run again with the memory values of the host.
+
+**The size of the marts (step 2)**, read from `system.parts` after the last run, with 34 days (`mart_sizes.py`).
+
+| Table | Rows | MiB on disk | MiB before compression | Partitions |
+|---|---:|---:|---:|---:|
+| `marts.bridge_org_company` | 5,772 | 0.3 | 1.5 | 1 |
+| `marts.dim_cameo_event` | 310 | 0.0 | 0.0 | 1 |
+| `marts.dim_company` | 18,150 | 0.8 | 4.3 | 1 |
+| `marts.dim_country` | 274 | 0.0 | 0.0 | 1 |
+| `marts.dim_date` | 4,748 | 0.0 | 0.4 | 1 |
+| `marts.dim_industry` | 402 | 0.0 | 0.1 | 1 |
+| `marts.dim_news_source` | 10,679 | 0.2 | 1.1 | 1 |
+| `marts.fct_company_news_daily` | 27,246 | 0.5 | 3.7 | 2 |
+| `marts.fct_company_news_story_daily` | 562,865 | 81.0 | 204.4 | 2 |
+| `marts.fct_filing` | 218,367 | 8.8 | 78.6 | 1 |
+| `marts.fct_filing_item` | 8,044 | 0.1 | 1.1 | 1 |
+| `marts.fct_financial_fact` | 1,255,672 | 19.6 | 335.1 | 1 |
+| `marts.fct_financial_metric` | 22,716 | 0.9 | 5.6 | 1 |
+| `marts.fct_gdelt_event_daily` | 345,382 | 5.2 | 42.9 | 2 |
+| `marts.fct_industry_news_daily` | 7,248 | 0.1 | 0.9 | 2 |
+| `marts.fct_news_document` | 3,244,891 | 415.2 | 1115.9 | 34 |
+| `marts.fct_news_org_mention` | 7,368,262 | 265.5 | 1299.6 | 34 |
+| `ops.ops_dq_results` | 65 | 0.0 | 0.0 | 1 |
+| `ops.ops_er_metrics` | 5 | 0.0 | 0.0 | 1 |
+| `ops.ops_mart_freshness` | 17 | 0.0 | 0.0 | 1 |
+| `ops.ops_pipeline_runs` | 28 | 0.0 | 0.0 | 1 |
+| `ops.ops_slot_status_daily` | 136 | 0.0 | 0.0 | 1 |
+| **Sum** | 13,101,279 | 798.3 | 3095.3 | |
+
+**Numbers of entity resolution (step 3)** (`er_numbers.py`; 34 days; a mention is a row of `fct_news_org_mention`: one organisation string in one article).
+
+| | Before the review round | After the review round |
+|---|---:|---:|
+| Published match version | `m9214e8aafdff` | `mb7d84d1970e6` |
+| Strings of the bridge; companies of the bridge | 5,643; 4,098 | 5,772; 4,128 |
+| Mentions | 7,368,262 | 7,368,262 |
+| Mentions with an accepted string | 743,017 (10.1%) | 946,528 (12.8%) |
+| Documents; documents which name an organisation | 3,244,891; 2,483,378 | 3,244,891; 2,483,378 |
+| Documents with an accepted string | 528,892 (16.3% of all documents) | 634,546 (19.6%) |
+| Watchlist companies with one matched mention or more | 49 of 50 | 49 of 50 |
+
+- The watchlist company without a matched mention is USA TODAY Co., Inc., before and after the round.
+- Before the round, the strings which equal an alias had 862,692 mentions, and 119,675 of the mentions (13.9%) waited in `needs_review`; the signal of the plan is 20% (§10). After the round, 10,216 such mentions wait.
+- The mentions by decision before the round: `auto_accept` 743,017; `needs_review` 258,095 (119,675 through an equal alias, 138,420 through the fuzzy stage); `rejected_negative` 1,009,706; `unmatched` 5,357,444.
+- **The 20 strings with the most mentions among `needs_review`, before the round, open side only:** `mcdonald` (7,850), `intel` (4,721), `washington post` (2,150), `atlanta braves` (1,073), `york mellon corp` (1,062), `novo nordisk` (1,054), `softbank` (984), `easyjet` (911), `caterpillar` (907), `eaton` (892), `united express` (830), `experian` (822), `victoria secret` (750), `novartis` (679), `united states army` (675), `asia group` (636), `yelp` (622), `playboy` (578), `charles schwab` (564), `pacific division` (559).
+- **The 20 strings with the most mentions among `unmatched`, before the round, open side only:** `associated press` (85,940), `australian associated` (61,637), `bloomberg` (13,608), `xinhua` (11,792), `new york post` (10,058), `samsung` (7,330), `al jazeera` (7,169), `newsfile corp` (6,878), `champions league` (6,236), `detroit lions` (5,384), `cox media group` (5,109), `university of california` (4,979), `bharatiya janata party` (4,864), `morgan` (4,299), `venture exchange` (4,275), `pew research center` (3,576), `discovery company` (3,452), `republican national committee` (3,396), `ryanair` (3,356), `ferrari` (3,162).
+- The two lists show strings of the open side only: the strings whose identifier ends with 0 to 7. The held-out half of the gold set is drawn from the other side, and no string of the other side is listed one by one (§6).
+
+**The first real review round (step 4).** `gbmi er export-queue --top 200 --as-of 2026-11-27` wrote two files for the match version `m9214e8aafdff`: the 200 strings with the most mentions which waited for a review, and the 100 strings with the most mentions without a match. The round decided both files (change C65). `gbmi er import-decisions` checked each row and appended 300 rows to `dbt/seeds/er_override.csv`; pull request #13 brought the rows to `main`. The two decided files are in `benchmarks/p3_marts/results/review-round/`.
+
+| File | Accepted | Rejected | Notes |
+|---|---:|---:|---|
+| Strings which waited for a review (200) | 113 | 87 | 108 accepted strings keep the company which the cascade proposed, and 5 name another company. By method: 69 of 80 strings with an equal alias and 44 of 120 strings of the fuzzy stage are accepted |
+| Strings without a match (100) | 16 | 84 | The 16 accepted strings name 15 companies of the universe |
+
+**Limits of the round.** The entries of the round were decided in one pass from the exported files. The decisions are not checked a second time, and the decisions come from the same source as the gold labels.
+
+**The new match version.** After the merge, one run of `er_resolve` with the parameter `evaluate` found the new override digest, decided every string again and published the version `mb7d84d1970e6` with the bridge revision 5; the version `m9214e8aafdff` is retired. The registry of the working stack is in `er-match-versions.json`.
+
+| | Value |
+|---|---|
+| Strings, each with one decision | 887,506 |
+| Decisions by kind | `auto_accept` 5,643; `accepted_override` 129; `rejected_override` 171; `rejected_negative` 303; `needs_review` 14,942; `unmatched` 866,318 |
+| Overrides which name a company outside the alias snapshot | 0 |
+| Seconds of the run of the DAG; of the task `resolve` | 120; 102, in 5 commits |
+| Peak memory of the process; highest memory of the processes of the scheduler container | 1,279 MiB; 1,453 MiB |
+
+**The gain of the bridge.** The bridge grows from 5,643 to 5,772 strings and from 4,098 to 4,128 companies. The mentions with an accepted string grow from 743,017 to 946,528 (by 27.4%), and the documents with an accepted string from 528,892 to 634,546 (by 20.0%). The 171 rejected strings carry 575,680 mentions and leave the queue. One watchlist company takes a large part of the gain: the documents of Thomson Reuters rise from 257 to 58,775, because the round accepted the name of the news agency of the company. An article names a news agency also when the agency is the source of the article, and the counts of a company do not separate the two cases.
+
+**The second evaluation** (version `mb7d84d1970e6`, gold set v1; precision on the gold sample, with the 95% Wilson interval).
+
+| Variant | Half | Accepted | Correct | Errors | Precision | Recall | Wait for a review |
+|---|---|---:|---:|---:|---|---|---|
+| `automatic` | tuning | 19 | 19 | 0 | 1.000 (0.832 to 1.000) | 0.760 (19 of 25) | 6 of 200 |
+| `automatic` | held-out | 79 | 79 | 0 | 1.000 (0.954 to 1.000) | 0.681 (79 of 116) | 31 of 200 |
+| `without_lists` | tuning | 19 | 19 | 0 | 1.000 (0.832 to 1.000) | 0.760 (19 of 25) | 7 of 200 |
+| `without_lists` | held-out | 79 | 79 | 0 | 1.000 (0.954 to 1.000) | 0.681 (79 of 116) | 31 of 200 |
+| `effective` | tuning | 22 | 22 | 0 | 1.000 (0.851 to 1.000) | 0.880 (22 of 25) | 2 of 200 |
+| `effective` | held-out | 98 | 98 | 0 | 1.000 (0.962 to 1.000) | 0.845 (98 of 116) | 13 of 200 |
+
+**Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.**
+
+- The variants `automatic` and `without_lists` read no override: both give the numbers of the first evaluation (section WP-05).
+- With the overrides, recall rises from 0.760 to 0.880 on the tuning half and from 0.681 to 0.845 on the held-out half; 19 accepted strings of the held-out half and 3 of the tuning half come from an override, and none is an error against the gold labels. The labels and the decisions come from one source, so the variant `effective` is no second measurement from another source.
+- By stratum of the held-out half, the variant `effective` accepts 84 of the 94 universe strings of `alias_equal` (77 without the overrides), 9 of 15 of `short_name` (1), 5 of 5 of `high_volume` (1) and 0 of 2 of `random`.
+- The errors of the tuning half were read: none. The errors of the held-out half were counted: 0.
+
+**Dashboards (step 5).** With Metabase on the working stack, the provisioning wrote the 25 questions and the three dashboards and moved the dashboard of phase P0 to the trash, and the check passed (`dashboard-check.json`): each of the 21 questions answers, each of the ten filters changes a question, and the three comparisons with a direct query of the user `bi` are equal. `question_seconds.py` called each question five times through its dashboard, without a filter and with the first value of every filter of the question.
+
+| Dashboard | Questions | Highest median, seconds | Highest call, seconds | With two CPUs: highest median | With two CPUs: highest call |
+|---|---:|---:|---:|---:|---:|
+| Watchlist: news, filings and financials | 6 | 0.190 | 0.321 | 0.187 | 0.272 |
+| Industry: news and events | 8 | 0.072 | 0.093 | 0.084 | 0.148 |
+| Pipeline health | 7 | 0.068 | 0.107 | 0.045 | 0.095 |
+
+The slowest question is "Watchlist: stories" without a filter, with a median of 0.19 seconds. Blueprint §3.4 names 2 seconds as the target for the 95th percentile on the watchlist page and the industry page; the numbers of the host follow in WP-15.
+
+**Drill DR1 for two days (step 6).** `make drill-dr1` ran the six phases for 2026-11-27 and 2026-11-28 with the commands of the package (change C39). The phases `enqueue`, `drain` and `silver` ran with the clock `2026-11-28T23:44:00+00:00`: the newest slot which the clock expects is the last slot of 2026-11-28, so no newer file was loaded.
+
+| Phase | Seconds | Result |
+|---|---:|---|
+| `enqueue` | 4 | The master list names 576 files for the two days; 216 were loaded already, and 360 rows were created and listed |
+| `drain` | 37 | One ingest run verified the 360 files |
+| `silver` | 56 | One day build of each silver table for each of the two days |
+| `marts` | 224 | One run of `er_resolve` read the new units and added 15,291 strings to the match version; one hourly run of `marts_build` built the two days |
+| `rebuild` | 154 | One run of `marts_build` named the two days |
+| `assert` | 1 | 8 partitions, each with two comparable builds and one content digest; the lowest completeness of a day is 1.0 |
+
+The summaries of the phases are in `dr1-<phase>.json`.
+
+**DR8 on a real day (step 7).** `make drill DR=8 ARGS="--day 2026-11-04"` passed with both halves (`dr8-2026-11-04.log`). Silver: two builds of the day give equal content digests for the four tables (125,229 events, 348,557 mentions of events, 125,779 documents, 291,651 organisation rows). Marts: two runs of `marts_build` which name the day, 119 and 120 seconds, give equal rows and equal content digests for the six partitions; 22 checks pass.
+
+**Not measured yet.** A daily run in which one statement builds one partition (WP-13). The runs by schedule, the dashboards and drill DR1 on the host (WP-14 and WP-15).
+
+**Checks.** `make lint`, `make test` (1,491 tests) and `make redact-check` pass. The working stack is stopped.
