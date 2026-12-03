@@ -30,6 +30,7 @@ case "$1 $2" in
     fi
     echo "command-1"
     ;;
+  "ssm list-commands") printf '%b' "${STUB_COMMANDS:-}" ;;
   "ssm get-command-invocation")
     case "$*" in
       *"--query Status"*)
@@ -186,6 +187,30 @@ def test_a_status_which_cannot_be_read_ends_the_wait_after_twenty_questions(tool
     assert len([call for call in calls if "--query Status" in call]) == 20
     assert [call for call in calls if call.startswith("sleep")] == ["sleep 15"] * 19
     assert not summary_was_read(tool)
+
+
+NEWEST, OLDER = "0a1b2c3d-1111-2222-3333-444455556666", "ffffffff-9999-8888-7777-666655554444"
+
+
+def test_the_deploy_log_reads_the_newest_deployment_behind_a_page_without_one(tool: Tool) -> None:
+    # Systems Manager filters after it has cut the pages: the first page holds other commands
+    # only, and the AWS CLI prints the word None for the page.
+    result = tool.run("deploy-log", STUB_COMMANDS=f"None\\n{NEWEST}\\t{OLDER}\\nNone\\n")
+
+    assert result.returncode == 0, result.stderr
+    asked = [call for call in tool.called() if call.startswith("ssm get-command-invocation")]
+    assert len(asked) == 3
+    assert all(f"--command-id {NEWEST} " in call for call in asked)
+    assert "output of the host" in result.stdout
+
+
+@pytest.mark.parametrize("answer", ["", "None\\n", "\\n\\n"])
+def test_the_deploy_log_says_when_no_deployment_was_sent(tool: Tool, answer: str) -> None:
+    result = tool.run("deploy-log", STUB_COMMANDS=answer)
+
+    assert result.returncode == 0
+    assert "no deployment was sent to the host yet" in result.stdout
+    assert [call for call in tool.called() if "get-command-invocation" in call] == []
 
 
 def test_a_command_which_does_not_end_is_given_up_after_its_limit(tool: Tool) -> None:
