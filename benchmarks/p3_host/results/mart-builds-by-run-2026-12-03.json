@@ -1,0 +1,951 @@
+{
+ "read_at": "2026-12-03T19:38+00:00",
+ "note": "The rows of ops.mart_build of the host which were planned on 2026-12-03 (UTC), grouped by the run of marts_build: the partitions of each mart which the run built, and the reason of the plan for each build.",
+ "rows": 372,
+ "runs": [
+  {
+   "run_id": "scheduled__2026-12-03T01:40:00+00:00",
+   "run_mode": "daily",
+   "planned_at": "2026-12-03 02:15:40",
+   "built_at": "2026-12-03 02:24:59",
+   "builds": 33,
+   "not_built": 0,
+   "partitions": {
+    "dim_company": [
+     "all"
+    ],
+    "fct_filing": [
+     "all"
+    ],
+    "fct_filing_item": [
+     "all"
+    ],
+    "fct_financial_fact": [
+     "all"
+    ],
+    "fct_financial_metric": [
+     "all"
+    ],
+    "dim_industry": [
+     "all"
+    ],
+    "dim_date": [
+     "all"
+    ],
+    "dim_cameo_event": [
+     "all"
+    ],
+    "dim_country": [
+     "all"
+    ],
+    "fct_news_document": [
+     "2026-11-27",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-11-30",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03"
+    ],
+    "fct_news_org_mention": [
+     "2026-11-27",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-11-30",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03"
+    ],
+    "fct_gdelt_event_daily": [
+     "202611",
+     "202612"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "daily_run": 9,
+    "every_run": 2,
+    "holds_a_day_of_the_run": 6,
+    "stale": 16
+   }
+  },
+  {
+   "run_id": "marts_build_first_daily__20261203T021507",
+   "run_mode": "daily",
+   "planned_at": "2026-12-03 02:25:09",
+   "built_at": "2026-12-03 02:34:20",
+   "builds": 17,
+   "not_built": 0,
+   "partitions": {
+    "dim_company": [
+     "all"
+    ],
+    "fct_filing": [
+     "all"
+    ],
+    "fct_filing_item": [
+     "all"
+    ],
+    "fct_financial_fact": [
+     "all"
+    ],
+    "fct_financial_metric": [
+     "all"
+    ],
+    "dim_industry": [
+     "all"
+    ],
+    "dim_date": [
+     "all"
+    ],
+    "dim_cameo_event": [
+     "all"
+    ],
+    "dim_country": [
+     "all"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "daily_run": 9,
+    "every_run": 2,
+    "month_with_data": 6
+   }
+  },
+  {
+   "run_id": "scheduled__2026-12-03T02:40:00+00:00",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 02:40:07",
+   "built_at": "2026-12-03 02:44:20",
+   "builds": 8,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-12-03"
+    ],
+    "fct_news_org_mention": [
+     "2026-12-03"
+    ],
+    "fct_gdelt_event_daily": [
+     "202612"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "holds_a_day_of_the_run": 3,
+    "stale": 3
+   }
+  },
+  {
+   "run_id": "scheduled__2026-12-03T03:40:00+00:00",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 03:40:07",
+   "built_at": "2026-12-03 03:44:30",
+   "builds": 8,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-12-03"
+    ],
+    "fct_news_org_mention": [
+     "2026-12-03"
+    ],
+    "fct_gdelt_event_daily": [
+     "202612"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "holds_a_day_of_the_run": 3,
+    "stale": 3
+   }
+  },
+  {
+   "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 05:01:48",
+   "built_at": "2026-12-03 05:06:16",
+   "builds": 34,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-10-26",
+     "2026-10-27",
+     "2026-10-28",
+     "2026-10-29",
+     "2026-10-30",
+     "2026-10-31",
+     "2026-11-01",
+     "2026-11-02",
+     "2026-11-03",
+     "2026-11-04"
+    ],
+    "fct_news_org_mention": [
+     "2026-10-26",
+     "2026-10-27",
+     "2026-10-28",
+     "2026-10-29",
+     "2026-10-30",
+     "2026-10-31",
+     "2026-11-01",
+     "2026-11-02",
+     "2026-11-03",
+     "2026-11-04"
+    ],
+    "fct_gdelt_event_daily": [
+     "202610",
+     "202611",
+     "202612"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202610",
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202610",
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202610",
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "holds_a_day_of_the_run": 6,
+    "stale": 23,
+    "trailing_days": 3
+   }
+  },
+  {
+   "run_id": "scheduled__2026-12-03T07:00:00+00:00",
+   "run_mode": "daily",
+   "planned_at": "2026-12-03 07:00:16",
+   "built_at": "2026-12-03 07:08:45",
+   "builds": 29,
+   "not_built": 0,
+   "partitions": {
+    "dim_company": [
+     "all"
+    ],
+    "fct_filing": [
+     "all"
+    ],
+    "fct_filing_item": [
+     "all"
+    ],
+    "fct_financial_fact": [
+     "all"
+    ],
+    "fct_financial_metric": [
+     "all"
+    ],
+    "dim_industry": [
+     "all"
+    ],
+    "dim_date": [
+     "all"
+    ],
+    "dim_cameo_event": [
+     "all"
+    ],
+    "dim_country": [
+     "all"
+    ],
+    "fct_news_document": [
+     "2026-11-05",
+     "2026-11-06",
+     "2026-11-26",
+     "2026-12-03"
+    ],
+    "fct_news_org_mention": [
+     "2026-11-05",
+     "2026-11-06",
+     "2026-11-26",
+     "2026-12-03"
+    ],
+    "fct_gdelt_event_daily": [
+     "202612"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202610",
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202610",
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202610",
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "daily_run": 9,
+    "every_run": 2,
+    "holds_a_day_of_the_run": 6,
+    "month_with_data": 3,
+    "stale": 9
+   }
+  },
+  {
+   "run_id": "dr1__20261203T071026__1",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 07:10:40",
+   "built_at": "2026-12-03 07:15:07",
+   "builds": 33,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-10-26",
+     "2026-10-27",
+     "2026-10-28",
+     "2026-10-29",
+     "2026-10-30",
+     "2026-10-31",
+     "2026-11-01",
+     "2026-11-02",
+     "2026-11-03",
+     "2026-11-04"
+    ],
+    "fct_news_org_mention": [
+     "2026-10-26",
+     "2026-10-27",
+     "2026-10-28",
+     "2026-10-29",
+     "2026-10-30",
+     "2026-10-31",
+     "2026-11-01",
+     "2026-11-02",
+     "2026-11-03",
+     "2026-11-04"
+    ],
+    "fct_gdelt_event_daily": [
+     "202610",
+     "202611"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202610",
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202610",
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202610",
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "named": 28,
+    "trailing_days": 3
+   }
+  },
+  {
+   "run_id": "dr1__20261203T071521__2",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 07:15:35",
+   "built_at": "2026-12-03 07:19:31",
+   "builds": 13,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-11-05",
+     "2026-11-06"
+    ],
+    "fct_news_org_mention": [
+     "2026-11-05",
+     "2026-11-06"
+    ],
+    "fct_gdelt_event_daily": [
+     "202611"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "named": 8,
+    "trailing_days": 3
+   }
+  },
+  {
+   "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 17:24:43",
+   "built_at": "2026-12-03 17:29:51",
+   "builds": 30,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-11-07",
+     "2026-11-08",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-14",
+     "2026-11-15",
+     "2026-11-16"
+    ],
+    "fct_news_org_mention": [
+     "2026-11-07",
+     "2026-11-08",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-14",
+     "2026-11-15",
+     "2026-11-16"
+    ],
+    "fct_gdelt_event_daily": [
+     "202611",
+     "202612"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "holds_a_day_of_the_run": 3,
+    "stale": 22,
+    "trailing_days": 3
+   }
+  },
+  {
+   "run_id": "dr1__20261203T173002__1",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 17:30:29",
+   "built_at": "2026-12-03 17:34:53",
+   "builds": 29,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-26"
+    ],
+    "fct_news_org_mention": [
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-26"
+    ],
+    "fct_gdelt_event_daily": [
+     "202612"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "holds_a_day_of_the_run": 3,
+    "stale": 21,
+    "trailing_days": 3
+   }
+  },
+  {
+   "run_id": "dr1__20261203T173519__2",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 17:35:34",
+   "built_at": "2026-12-03 17:40:05",
+   "builds": 9,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-12-02",
+     "2026-12-03"
+    ],
+    "fct_news_org_mention": [
+     "2026-12-02",
+     "2026-12-03"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "holds_a_day_of_the_run": 3,
+    "stale": 4
+   }
+  },
+  {
+   "run_id": "scheduled__2026-12-03T17:40:00+00:00",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 17:40:13",
+   "built_at": "2026-12-03 17:45:08",
+   "builds": 5,
+   "not_built": 0,
+   "partitions": {
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "trailing_days": 3
+   }
+  },
+  {
+   "run_id": "dr1__20261203T174649__1",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 17:47:04",
+   "built_at": "2026-12-03 18:01:20",
+   "builds": 29,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-11-07",
+     "2026-11-08",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-14",
+     "2026-11-15",
+     "2026-11-16"
+    ],
+    "fct_news_org_mention": [
+     "2026-11-07",
+     "2026-11-08",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-14",
+     "2026-11-15",
+     "2026-11-16"
+    ],
+    "fct_gdelt_event_daily": [
+     "202611"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "named": 24,
+    "trailing_days": 3
+   }
+  },
+  {
+   "run_id": "dr1__20261203T180140__1",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 18:01:55",
+   "built_at": "2026-12-03 18:23:55",
+   "builds": 29,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-11-07",
+     "2026-11-08",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-14",
+     "2026-11-15",
+     "2026-11-16"
+    ],
+    "fct_news_org_mention": [
+     "2026-11-07",
+     "2026-11-08",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-14",
+     "2026-11-15",
+     "2026-11-16"
+    ],
+    "fct_gdelt_event_daily": [
+     "202611"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "named": 24,
+    "trailing_days": 3
+   }
+  },
+  {
+   "run_id": "dr1__20261203T182420__1",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 18:24:47",
+   "built_at": "2026-12-03 18:55:25",
+   "builds": 29,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-26"
+    ],
+    "fct_news_org_mention": [
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-26"
+    ],
+    "fct_gdelt_event_daily": [
+     "202611"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "named": 24,
+    "trailing_days": 3
+   }
+  },
+  {
+   "run_id": "scheduled__2026-12-03T18:40:00+00:00",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 18:55:53",
+   "built_at": "2026-12-03 19:00:12",
+   "builds": 8,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-12-03"
+    ],
+    "fct_news_org_mention": [
+     "2026-12-03"
+    ],
+    "fct_gdelt_event_daily": [
+     "202612"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "holds_a_day_of_the_run": 3,
+    "stale": 3
+   }
+  },
+  {
+   "run_id": "dr1__20261203T190022__1",
+   "run_mode": "hourly",
+   "planned_at": "2026-12-03 19:00:39",
+   "built_at": "2026-12-03 19:05:05",
+   "builds": 29,
+   "not_built": 0,
+   "partitions": {
+    "fct_news_document": [
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-26"
+    ],
+    "fct_news_org_mention": [
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-26"
+    ],
+    "fct_gdelt_event_daily": [
+     "202611"
+    ],
+    "bridge_org_company": [
+     "all"
+    ],
+    "dim_news_source": [
+     "all"
+    ],
+    "fct_company_news_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_company_news_story_daily": [
+     "202611",
+     "202612"
+    ],
+    "fct_industry_news_daily": [
+     "202611",
+     "202612"
+    ]
+   },
+   "reasons": {
+    "every_run": 2,
+    "named": 24,
+    "trailing_days": 3
+   }
+  }
+ ]
+}

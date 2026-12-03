@@ -1,0 +1,238 @@
+{
+ "read_at": "2026-12-03T19:38+00:00",
+ "note": "The rows of ops.pipeline_run of the host for the entry points of entity resolution, started on 2026-12-03 (UTC), with the numbers which each run recorded. peak_memory_mib is the peak of the process of the run.",
+ "runs": [
+  {
+   "run_id": "er_resolve_first__20261203T021249",
+   "entry_point": "er.build_aliases",
+   "status": "success",
+   "started_at": "2026-12-03 02:12:59",
+   "ended_at": "2026-12-03 02:13:05",
+   "row_count": 26498,
+   "seconds": 5.751
+  },
+  {
+   "run_id": "er_resolve_first__20261203T021249",
+   "entry_point": "er.resolve",
+   "status": "success",
+   "started_at": "2026-12-03 02:13:05",
+   "ended_at": "2026-12-03 02:13:55",
+   "row_count": 209791,
+   "run_kind": "full",
+   "units_read": 108,
+   "strings_read": 209791,
+   "strings_added": 209791,
+   "commits": 2,
+   "peak_memory_mib": 1100.6,
+   "seconds": {
+    "read": 5.301,
+    "total": 50.185,
+    "inputs": 0.999,
+    "evaluate": 0.292,
+    "decide_and_commit": 42.899
+   },
+   "decided_unit": "full",
+   "bridge_revision": 1
+  },
+  {
+   "run_id": "scheduled__2026-12-03T02:30:00+00:00",
+   "entry_point": "er.resolve",
+   "status": "success",
+   "started_at": "2026-12-03 02:30:16",
+   "ended_at": "2026-12-03 02:30:20",
+   "row_count": 0,
+   "run_kind": "incremental",
+   "units_read": 0,
+   "strings_read": 0,
+   "strings_added": 0,
+   "commits": 0,
+   "peak_memory_mib": 345.9,
+   "seconds": {
+    "read": 0.731,
+    "total": 4.039,
+    "inputs": 2.228,
+    "evaluate": 0.0,
+    "decide_and_commit": 0.306
+   },
+   "decided_unit": null,
+   "bridge_revision": 1
+  },
+  {
+   "run_id": "scheduled__2026-12-03T03:30:00+00:00",
+   "entry_point": "er.resolve",
+   "status": "success",
+   "started_at": "2026-12-03 03:30:01",
+   "ended_at": "2026-12-03 03:30:08",
+   "row_count": 1297,
+   "run_kind": "incremental",
+   "units_read": 2,
+   "strings_read": 6373,
+   "strings_added": 1297,
+   "commits": 1,
+   "peak_memory_mib": 380.6,
+   "seconds": {
+    "read": 2.088,
+    "total": 6.882,
+    "inputs": 1.321,
+    "evaluate": 0.0,
+    "decide_and_commit": 2.876
+   },
+   "decided_unit": "2026-12-03",
+   "bridge_revision": 2
+  },
+  {
+   "run_id": "scheduled__2026-12-03T04:30:00+00:00",
+   "entry_point": "er.resolve",
+   "status": "success",
+   "started_at": "2026-12-03 04:53:41",
+   "ended_at": "2026-12-03 04:54:56",
+   "row_count": 258076,
+   "run_kind": "incremental",
+   "units_read": 30,
+   "strings_read": 550031,
+   "strings_added": 258076,
+   "commits": 1,
+   "peak_memory_mib": 1264.9,
+   "seconds": {
+    "read": 25.482,
+    "total": 75.391,
+    "inputs": 1.236,
+    "evaluate": 0.0,
+    "decide_and_commit": 47.957
+   },
+   "decided_unit": "2026-12-03",
+   "bridge_revision": 3
+  },
+  {
+   "run_id": "scheduled__2026-12-03T05:00:00+00:00",
+   "entry_point": "er.resolve",
+   "status": "success",
+   "started_at": "2026-12-03 05:00:02",
+   "ended_at": "2026-12-03 05:00:37",
+   "row_count": 118235,
+   "run_kind": "incremental",
+   "units_read": 6,
+   "strings_read": 276340,
+   "strings_added": 118235,
+   "commits": 1,
+   "peak_memory_mib": 1406.2,
+   "seconds": {
+    "read": 7.093,
+    "total": 35.478,
+    "inputs": 1.326,
+    "evaluate": 0.0,
+    "decide_and_commit": 26.072
+   },
+   "decided_unit": "2026-12-03",
+   "bridge_revision": 4
+  },
+  {
+   "run_id": "scheduled__2026-12-03T05:00:00+00:00",
+   "entry_point": "er.evaluate",
+   "status": "success",
+   "started_at": "2026-12-03 05:00:41",
+   "ended_at": "2026-12-03 05:00:42",
+   "row_count": 6
+  },
+  {
+   "run_id": "scheduled__2026-12-03T05:00:00+00:00",
+   "entry_point": "er.export_queue",
+   "status": "success",
+   "started_at": "2026-12-03 05:00:45",
+   "ended_at": "2026-12-03 05:00:49",
+   "row_count": 300
+  },
+  {
+   "run_id": "scheduled__2026-12-03T16:30:00+00:00",
+   "entry_point": "er.resolve",
+   "status": "success",
+   "started_at": "2026-12-03 17:17:08",
+   "ended_at": "2026-12-03 17:18:37",
+   "row_count": 258122,
+   "run_kind": "incremental",
+   "units_read": 25,
+   "strings_read": 778596,
+   "strings_added": 258122,
+   "commits": 1,
+   "peak_memory_mib": 1929.1,
+   "seconds": {
+    "read": 27.889,
+    "total": 88.37,
+    "inputs": 1.401,
+    "evaluate": 0.0,
+    "decide_and_commit": 58.326
+   },
+   "decided_unit": "2026-12-03",
+   "bridge_revision": 5
+  },
+  {
+   "run_id": "manual__2026-12-03T17:20:31.867997+00:00",
+   "entry_point": "er.resolve",
+   "status": "success",
+   "started_at": "2026-12-03 17:20:34",
+   "ended_at": "2026-12-03 17:21:21",
+   "row_count": 131372,
+   "run_kind": "incremental",
+   "units_read": 10,
+   "strings_read": 447776,
+   "strings_added": 131372,
+   "commits": 1,
+   "peak_memory_mib": 2331.6,
+   "seconds": {
+    "read": 13.244,
+    "total": 46.549,
+    "inputs": 1.336,
+    "evaluate": 0.0,
+    "decide_and_commit": 31.223
+   },
+   "decided_unit": "2026-12-03",
+   "bridge_revision": 6
+  },
+  {
+   "run_id": "scheduled__2026-12-03T18:30:00+00:00",
+   "entry_point": "er.resolve",
+   "status": "success",
+   "started_at": "2026-12-03 19:14:19",
+   "ended_at": "2026-12-03 19:14:36",
+   "row_count": 3495,
+   "run_kind": "incremental",
+   "units_read": 4,
+   "strings_read": 22951,
+   "strings_added": 3495,
+   "commits": 1,
+   "peak_memory_mib": 2110.6,
+   "seconds": {
+    "read": 4.816,
+    "total": 16.539,
+    "inputs": 1.475,
+    "evaluate": 0.0,
+    "decide_and_commit": 9.434
+   },
+   "decided_unit": "2026-12-03",
+   "bridge_revision": 7
+  },
+  {
+   "run_id": "scheduled__2026-12-03T19:30:00+00:00",
+   "entry_point": "er.resolve",
+   "status": "success",
+   "started_at": "2026-12-03 19:38:00",
+   "ended_at": "2026-12-03 19:38:06",
+   "row_count": 0,
+   "run_kind": "incremental",
+   "units_read": 0,
+   "strings_read": 0,
+   "strings_added": 0,
+   "commits": 0,
+   "peak_memory_mib": 464.7,
+   "seconds": {
+    "read": 1.085,
+    "total": 6.279,
+    "inputs": 3.139,
+    "evaluate": 0.0,
+    "decide_and_commit": 0.798
+   },
+   "decided_unit": null,
+   "bridge_revision": 7
+  }
+ ]
+}

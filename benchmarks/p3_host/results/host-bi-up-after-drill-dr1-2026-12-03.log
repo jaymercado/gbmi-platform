@@ -1,0 +1,316 @@
+The output of make host-bi-up on 2026-12-03 after drill DR1: the start of Metabase on the AWS host with the release 0e423ed,
+the provisioning of the questions and of the three dashboards, and the check, with 39 days of news in the marts.
+
+The command 4eab9532-4a23-4cab-b5d1-b76ab54eea0a runs on the host, with a limit of 1800 seconds.
+19:44:41 1/3 start Metabase of the release 0e423ed2da120404f1923e651ab977e01639a155
+19:45:43 2/3 provision the questions and the dashboards
+{
+  "database_id": 1,
+  "cards": {
+    "Filter values: watchlist companies": 1,
+    "Filter values: SIC divisions": 2,
+    "Filter values: CAMEO root codes": 3,
+    "Filter values: countries": 4,
+    "Watchlist: stories and articles by day": 5,
+    "Watchlist: mean tone by day": 6,
+    "Watchlist: completeness of the news feed by day": 7,
+    "Watchlist: stories": 8,
+    "Watchlist: filings": 9,
+    "Watchlist: newest annual revenue, net income and total assets": 10,
+    "Industry: stories by day and division": 11,
+    "Industry: mean tone by division": 12,
+    "Industry: industries with the most stories": 13,
+    "Industry: companies mentioned by day and division": 14,
+    "Industry: median change of revenue, watchlist companies only": 15,
+    "Industry: GDELT events by day and CAMEO root code": 16,
+    "Industry: GDELT events by country": 17,
+    "GDELT events by CAMEO root code": 18,
+    "Health: completeness by day and feed": 19,
+    "Health: days with files which are not loaded": 20,
+    "Health: runs and failed runs by day and entry point": 21,
+    "Health: duration of the builds": 22,
+    "Health: quality results by gate": 23,
+    "Health: entity resolution, the published match version": 24,
+    "Health: age of the newest build of each mart": 25
+  },
+  "dashboards": {
+    "Watchlist: news, filings and financials": 1,
+    "Industry: news and events": 2,
+    "Pipeline health": 3
+  },
+  "dashboard_paths": {
+    "Watchlist: news, filings and financials": "/dashboard/1",
+    "Industry: news and events": "/dashboard/2",
+    "Pipeline health": "/dashboard/3"
+  },
+  "removed_dashboards": []
+}
+19:45:59 3/3 check the dashboards
+{
+  "passed": true,
+  "problems": [],
+  "dashboards": {
+    "Watchlist: news, filings and financials": {
+      "problems": [],
+      "id": 1,
+      "questions": {
+        "Watchlist: stories and articles by day": {
+          "rows": 39
+        },
+        "Watchlist: mean tone by day": {
+          "rows": 39
+        },
+        "Watchlist: completeness of the news feed by day": {
+          "rows": 39
+        },
+        "Watchlist: stories": {
+          "rows": 200
+        },
+        "Watchlist: filings": {
+          "rows": 200
+        },
+        "Watchlist: newest annual revenue, net income and total assets": {
+          "rows": 147
+        }
+      },
+      "filters": {
+        "company": {
+          "values": [
+            "ADVANCED MICRO DEVICES INC",
+            "AMAZON COM INC"
+          ],
+          "questions": 6,
+          "changes": [
+            "Watchlist: stories and articles by day",
+            "Watchlist: mean tone by day",
+            "Watchlist: stories",
+            "Watchlist: filings",
+            "Watchlist: newest annual revenue, net income and total assets"
+          ]
+        },
+        "date_from": {
+          "values": [
+            "2026-10-26",
+            "2026-12-04"
+          ],
+          "questions": 5,
+          "changes": [
+            "Watchlist: stories and articles by day",
+            "Watchlist: mean tone by day",
+            "Watchlist: completeness of the news feed by day",
+            "Watchlist: stories",
+            "Watchlist: filings"
+          ]
+        },
+        "date_to": {
+          "values": [
+            "2026-12-03",
+            "2026-10-25"
+          ],
+          "questions": 5,
+          "changes": [
+            "Watchlist: stories and articles by day",
+            "Watchlist: mean tone by day",
+            "Watchlist: completeness of the news feed by day",
+            "Watchlist: stories",
+            "Watchlist: filings"
+          ]
+        }
+      },
+      "comparison": {
+        "question": "Watchlist: stories and articles by day",
+        "filter": {
+          "company": "ADVANCED MICRO DEVICES INC"
+        },
+        "column": "stories",
+        "through_metabase": 1375.0,
+        "direct_as_bi": 1375.0
+      }
+    },
+    "Industry: news and events": {
+      "problems": [],
+      "id": 2,
+      "questions": {
+        "Industry: stories by day and division": {
+          "rows": 391
+        },
+        "Industry: mean tone by division": {
+          "rows": 11
+        },
+        "Industry: industries with the most stories": {
+          "rows": 25
+        },
+        "Industry: companies mentioned by day and division": {
+          "rows": 391
+        },
+        "Industry: median change of revenue, watchlist companies only": {
+          "rows": 5
+        },
+        "Industry: GDELT events by day and CAMEO root code": {
+          "rows": 782
+        },
+        "Industry: GDELT events by country": {
+          "rows": 25
+        },
+        "GDELT events by CAMEO root code": {
+          "rows": 21
+        }
+      },
+      "filters": {
+        "division": {
+          "values": [
+            "Agriculture, Forestry, and Fishing",
+            "Construction"
+          ],
+          "questions": 5,
+          "changes": [
+            "Industry: stories by day and division",
+            "Industry: mean tone by division",
+            "Industry: industries with the most stories",
+            "Industry: companies mentioned by day and division"
+          ]
+        },
+        "date_from": {
+          "values": [
+            "2026-10-26",
+            "2026-12-04"
+          ],
+          "questions": 7,
+          "changes": [
+            "Industry: stories by day and division",
+            "Industry: mean tone by division",
+            "Industry: industries with the most stories",
+            "Industry: companies mentioned by day and division",
+            "Industry: GDELT events by day and CAMEO root code",
+            "Industry: GDELT events by country",
+            "GDELT events by CAMEO root code"
+          ]
+        },
+        "date_to": {
+          "values": [
+            "2026-12-03",
+            "2026-10-25"
+          ],
+          "questions": 7,
+          "changes": [
+            "Industry: stories by day and division",
+            "Industry: mean tone by division",
+            "Industry: industries with the most stories",
+            "Industry: companies mentioned by day and division",
+            "Industry: GDELT events by day and CAMEO root code",
+            "Industry: GDELT events by country",
+            "GDELT events by CAMEO root code"
+          ]
+        },
+        "event_root_code": {
+          "values": [
+            "04",
+            "01"
+          ],
+          "questions": 3,
+          "changes": [
+            "Industry: GDELT events by day and CAMEO root code",
+            "Industry: GDELT events by country",
+            "GDELT events by CAMEO root code"
+          ]
+        },
+        "country": {
+          "values": [
+            "United States",
+            "India"
+          ],
+          "questions": 3,
+          "changes": [
+            "Industry: GDELT events by day and CAMEO root code",
+            "Industry: GDELT events by country",
+            "GDELT events by CAMEO root code"
+          ]
+        }
+      },
+      "comparison": {
+        "question": "GDELT events by CAMEO root code",
+        "filter": {
+          "event_root_code": "04"
+        },
+        "column": "events",
+        "through_metabase": 1010091.0,
+        "direct_as_bi": 1010091.0
+      }
+    },
+    "Pipeline health": {
+      "problems": [],
+      "id": 3,
+      "questions": {
+        "Health: completeness by day and feed": {
+          "rows": 156
+        },
+        "Health: days with files which are not loaded": {
+          "rows": 4
+        },
+        "Health: runs and failed runs by day and entry point": {
+          "rows": 68
+        },
+        "Health: duration of the builds": {
+          "rows": 31
+        },
+        "Health: quality results by gate": {
+          "rows": 5
+        },
+        "Health: entity resolution, the published match version": {
+          "rows": 1
+        },
+        "Health: age of the newest build of each mart": {
+          "rows": 17
+        }
+      },
+      "filters": {
+        "date_from": {
+          "values": [
+            "2026-10-26",
+            "2026-12-04"
+          ],
+          "questions": 5,
+          "changes": [
+            "Health: completeness by day and feed",
+            "Health: days with files which are not loaded",
+            "Health: runs and failed runs by day and entry point",
+            "Health: duration of the builds",
+            "Health: quality results by gate"
+          ]
+        },
+        "date_to": {
+          "values": [
+            "2026-12-03",
+            "2026-10-25"
+          ],
+          "questions": 5,
+          "changes": [
+            "Health: completeness by day and feed",
+            "Health: days with files which are not loaded",
+            "Health: runs and failed runs by day and entry point",
+            "Health: duration of the builds",
+            "Health: quality results by gate"
+          ]
+        }
+      },
+      "comparison": {
+        "question": "Health: runs and failed runs by day and entry point",
+        "filter": {
+          "date_from": "2026-10-26"
+        },
+        "column": "runs",
+        "through_metabase": 1533.0,
+        "direct_as_bi": 1533.0
+      }
+    }
+  }
+}
+19:46:20 Metabase is up on 127.0.0.1:3000 of the host
+
+ Container gbmi-metabase-1  Creating
+ Container gbmi-metabase-1  Created
+ Container gbmi-metabase-1  Starting
+ Container gbmi-metabase-1  Started
+ Container gbmi-metabase-1  Waiting
+ Container gbmi-metabase-1  Healthy
+

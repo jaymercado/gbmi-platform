@@ -1,0 +1,623 @@
+{
+ "runs": 5,
+ "target_seconds": 2.0,
+ "Watchlist: news, filings and financials": {
+  "Watchlist: stories and articles by day": {
+   "without_a_filter": {
+    "rows": 39,
+    "median_seconds": 0.065,
+    "highest_seconds": 0.085,
+    "seconds": [
+     0.065,
+     0.06,
+     0.059,
+     0.085,
+     0.067
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "company": "ADVANCED MICRO DEVICES INC",
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 39,
+    "median_seconds": 0.066,
+    "highest_seconds": 0.069,
+    "seconds": [
+     0.068,
+     0.069,
+     0.066,
+     0.063,
+     0.064
+    ]
+   }
+  },
+  "Watchlist: mean tone by day": {
+   "without_a_filter": {
+    "rows": 39,
+    "median_seconds": 0.07,
+    "highest_seconds": 0.077,
+    "seconds": [
+     0.062,
+     0.07,
+     0.077,
+     0.066,
+     0.074
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "company": "ADVANCED MICRO DEVICES INC",
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 39,
+    "median_seconds": 0.068,
+    "highest_seconds": 0.069,
+    "seconds": [
+     0.067,
+     0.069,
+     0.069,
+     0.068,
+     0.065
+    ]
+   }
+  },
+  "Watchlist: completeness of the news feed by day": {
+   "without_a_filter": {
+    "rows": 39,
+    "median_seconds": 0.065,
+    "highest_seconds": 0.076,
+    "seconds": [
+     0.076,
+     0.067,
+     0.063,
+     0.061,
+     0.065
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "company": "ADVANCED MICRO DEVICES INC",
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 39,
+    "median_seconds": 0.079,
+    "highest_seconds": 0.088,
+    "seconds": [
+     0.082,
+     0.088,
+     0.079,
+     0.068,
+     0.075
+    ]
+   }
+  },
+  "Watchlist: stories": {
+   "without_a_filter": {
+    "rows": 200,
+    "median_seconds": 0.396,
+    "highest_seconds": 0.481,
+    "seconds": [
+     0.396,
+     0.381,
+     0.481,
+     0.391,
+     0.414
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "company": "ADVANCED MICRO DEVICES INC",
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 200,
+    "median_seconds": 0.127,
+    "highest_seconds": 0.182,
+    "seconds": [
+     0.127,
+     0.131,
+     0.122,
+     0.182,
+     0.126
+    ]
+   }
+  },
+  "Watchlist: filings": {
+   "without_a_filter": {
+    "rows": 200,
+    "median_seconds": 0.143,
+    "highest_seconds": 0.223,
+    "seconds": [
+     0.137,
+     0.132,
+     0.143,
+     0.223,
+     0.17
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "company": "ADVANCED MICRO DEVICES INC",
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 22,
+    "median_seconds": 0.132,
+    "highest_seconds": 0.163,
+    "seconds": [
+     0.163,
+     0.132,
+     0.157,
+     0.083,
+     0.131
+    ]
+   }
+  },
+  "Watchlist: newest annual revenue, net income and total assets": {
+   "without_a_filter": {
+    "rows": 147,
+    "median_seconds": 0.085,
+    "highest_seconds": 0.093,
+    "seconds": [
+     0.085,
+     0.087,
+     0.084,
+     0.085,
+     0.093
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "company": "ADVANCED MICRO DEVICES INC"
+    },
+    "rows": 3,
+    "median_seconds": 0.079,
+    "highest_seconds": 0.092,
+    "seconds": [
+     0.084,
+     0.092,
+     0.078,
+     0.079,
+     0.075
+    ]
+   }
+  }
+ },
+ "Industry: news and events": {
+  "Industry: stories by day and division": {
+   "without_a_filter": {
+    "rows": 391,
+    "median_seconds": 0.083,
+    "highest_seconds": 0.103,
+    "seconds": [
+     0.064,
+     0.103,
+     0.087,
+     0.083,
+     0.069
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "division": "Agriculture, Forestry, and Fishing",
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 37,
+    "median_seconds": 0.074,
+    "highest_seconds": 0.097,
+    "seconds": [
+     0.076,
+     0.071,
+     0.097,
+     0.074,
+     0.067
+    ]
+   }
+  },
+  "Industry: mean tone by division": {
+   "without_a_filter": {
+    "rows": 11,
+    "median_seconds": 0.061,
+    "highest_seconds": 0.077,
+    "seconds": [
+     0.056,
+     0.065,
+     0.077,
+     0.061,
+     0.059
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "division": "Agriculture, Forestry, and Fishing",
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 1,
+    "median_seconds": 0.066,
+    "highest_seconds": 0.087,
+    "seconds": [
+     0.069,
+     0.087,
+     0.066,
+     0.064,
+     0.062
+    ]
+   }
+  },
+  "Industry: industries with the most stories": {
+   "without_a_filter": {
+    "rows": 25,
+    "median_seconds": 0.067,
+    "highest_seconds": 0.078,
+    "seconds": [
+     0.062,
+     0.067,
+     0.064,
+     0.07,
+     0.078
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "division": "Agriculture, Forestry, and Fishing",
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 4,
+    "median_seconds": 0.073,
+    "highest_seconds": 0.084,
+    "seconds": [
+     0.073,
+     0.073,
+     0.072,
+     0.067,
+     0.084
+    ]
+   }
+  },
+  "Industry: companies mentioned by day and division": {
+   "without_a_filter": {
+    "rows": 391,
+    "median_seconds": 0.067,
+    "highest_seconds": 0.069,
+    "seconds": [
+     0.065,
+     0.067,
+     0.069,
+     0.067,
+     0.068
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "division": "Agriculture, Forestry, and Fishing",
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 37,
+    "median_seconds": 0.062,
+    "highest_seconds": 0.066,
+    "seconds": [
+     0.062,
+     0.065,
+     0.062,
+     0.066,
+     0.062
+    ]
+   }
+  },
+  "Industry: median change of revenue, watchlist companies only": {
+   "without_a_filter": {
+    "rows": 5,
+    "median_seconds": 0.06,
+    "highest_seconds": 0.068,
+    "seconds": [
+     0.058,
+     0.06,
+     0.062,
+     0.068,
+     0.06
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "division": "Agriculture, Forestry, and Fishing"
+    },
+    "rows": 0,
+    "median_seconds": 0.064,
+    "highest_seconds": 0.073,
+    "seconds": [
+     0.064,
+     0.059,
+     0.064,
+     0.073,
+     0.065
+    ]
+   }
+  },
+  "Industry: GDELT events by day and CAMEO root code": {
+   "without_a_filter": {
+    "rows": 782,
+    "median_seconds": 0.186,
+    "highest_seconds": 0.237,
+    "seconds": [
+     0.178,
+     0.186,
+     0.175,
+     0.237,
+     0.21
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03",
+     "event_root_code": "04",
+     "country": "United States"
+    },
+    "rows": 39,
+    "median_seconds": 0.095,
+    "highest_seconds": 0.1,
+    "seconds": [
+     0.091,
+     0.098,
+     0.1,
+     0.09,
+     0.095
+    ]
+   }
+  },
+  "Industry: GDELT events by country": {
+   "without_a_filter": {
+    "rows": 25,
+    "median_seconds": 0.185,
+    "highest_seconds": 0.35,
+    "seconds": [
+     0.128,
+     0.239,
+     0.185,
+     0.35,
+     0.122
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03",
+     "event_root_code": "04",
+     "country": "United States"
+    },
+    "rows": 1,
+    "median_seconds": 0.092,
+    "highest_seconds": 0.093,
+    "seconds": [
+     0.091,
+     0.092,
+     0.093,
+     0.09,
+     0.092
+    ]
+   }
+  },
+  "GDELT events by CAMEO root code": {
+   "without_a_filter": {
+    "rows": 21,
+    "median_seconds": 0.08,
+    "highest_seconds": 0.094,
+    "seconds": [
+     0.072,
+     0.078,
+     0.094,
+     0.08,
+     0.092
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03",
+     "event_root_code": "04",
+     "country": "United States"
+    },
+    "rows": 1,
+    "median_seconds": 0.086,
+    "highest_seconds": 0.091,
+    "seconds": [
+     0.091,
+     0.084,
+     0.082,
+     0.086,
+     0.089
+    ]
+   }
+  }
+ },
+ "Pipeline health": {
+  "Health: completeness by day and feed": {
+   "without_a_filter": {
+    "rows": 156,
+    "median_seconds": 0.065,
+    "highest_seconds": 0.066,
+    "seconds": [
+     0.059,
+     0.065,
+     0.059,
+     0.066,
+     0.066
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 156,
+    "median_seconds": 0.059,
+    "highest_seconds": 0.067,
+    "seconds": [
+     0.067,
+     0.063,
+     0.059,
+     0.058,
+     0.059
+    ]
+   }
+  },
+  "Health: days with files which are not loaded": {
+   "without_a_filter": {
+    "rows": 4,
+    "median_seconds": 0.059,
+    "highest_seconds": 0.078,
+    "seconds": [
+     0.058,
+     0.078,
+     0.057,
+     0.059,
+     0.06
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 4,
+    "median_seconds": 0.07,
+    "highest_seconds": 0.087,
+    "seconds": [
+     0.063,
+     0.087,
+     0.064,
+     0.07,
+     0.072
+    ]
+   }
+  },
+  "Health: runs and failed runs by day and entry point": {
+   "without_a_filter": {
+    "rows": 68,
+    "median_seconds": 0.052,
+    "highest_seconds": 0.066,
+    "seconds": [
+     0.066,
+     0.051,
+     0.055,
+     0.05,
+     0.052
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 68,
+    "median_seconds": 0.058,
+    "highest_seconds": 0.084,
+    "seconds": [
+     0.084,
+     0.054,
+     0.058,
+     0.059,
+     0.055
+    ]
+   }
+  },
+  "Health: duration of the builds": {
+   "without_a_filter": {
+    "rows": 31,
+    "median_seconds": 0.056,
+    "highest_seconds": 0.065,
+    "seconds": [
+     0.053,
+     0.058,
+     0.055,
+     0.056,
+     0.065
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 31,
+    "median_seconds": 0.067,
+    "highest_seconds": 0.082,
+    "seconds": [
+     0.062,
+     0.082,
+     0.069,
+     0.067,
+     0.057
+    ]
+   }
+  },
+  "Health: quality results by gate": {
+   "without_a_filter": {
+    "rows": 5,
+    "median_seconds": 0.051,
+    "highest_seconds": 0.052,
+    "seconds": [
+     0.052,
+     0.051,
+     0.052,
+     0.05,
+     0.051
+    ]
+   },
+   "with_every_filter": {
+    "filters": {
+     "date_from": "2026-10-26",
+     "date_to": "2026-12-03"
+    },
+    "rows": 5,
+    "median_seconds": 0.066,
+    "highest_seconds": 0.081,
+    "seconds": [
+     0.066,
+     0.066,
+     0.081,
+     0.063,
+     0.058
+    ]
+   }
+  },
+  "Health: entity resolution, the published match version": {
+   "without_a_filter": {
+    "rows": 1,
+    "median_seconds": 0.068,
+    "highest_seconds": 0.083,
+    "seconds": [
+     0.063,
+     0.083,
+     0.066,
+     0.083,
+     0.068
+    ]
+   }
+  },
+  "Health: age of the newest build of each mart": {
+   "without_a_filter": {
+    "rows": 17,
+    "median_seconds": 0.058,
+    "highest_seconds": 0.096,
+    "seconds": [
+     0.096,
+     0.054,
+     0.058,
+     0.051,
+     0.062
+    ]
+   }
+  }
+ },
+ "highest_seconds_of_all_calls": 0.481,
+ "every_call_within_the_target": true
+}

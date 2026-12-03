@@ -1,0 +1,18 @@
+{
+  "drill": "DR1",
+  "phase": "assert",
+  "from": "2026-10-26",
+  "to": "2026-11-26",
+  "commands": "dags",
+  "status": "done",
+  "error": null,
+  "started_at": "2026-12-03T19:07:22+00:00",
+  "ended_at": "2026-12-03T19:07:24+00:00",
+  "facts": {
+    "partitions": 72,
+    "partitions_compared": 72,
+    "lowest_completeness": 1,
+    "problems": []
+  },
+  "stored": "s3://gbmi-prod-ops-<account>/artifacts/drills/dr1_assert_20261203T190724Z.json"
+}

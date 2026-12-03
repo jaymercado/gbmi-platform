@@ -1,0 +1,107 @@
+{
+ "read_at": "2026-12-03T20:02:05+00:00",
+ "source": "er",
+ "note": "The results of the checks which each commit of entity resolution records in ops.dq_result, counted by check and status.",
+ "checks": [
+  {
+   "gate": "G3",
+   "check_name": "accepted_company_in_snapshot",
+   "table_name": "er_org_match",
+   "status": "passed",
+   "results": 8,
+   "runs": 7,
+   "first_result_at": "2026-12-03 02:13:55",
+   "last_result_at": "2026-12-03 19:14:35"
+  },
+  {
+   "gate": "G3",
+   "check_name": "alias_normal_form",
+   "table_name": "ref_company_alias",
+   "status": "passed",
+   "results": 1,
+   "runs": 1,
+   "first_result_at": "2026-12-03 02:13:05",
+   "last_result_at": "2026-12-03 02:13:05"
+  },
+  {
+   "gate": "G3",
+   "check_name": "decision_counts",
+   "table_name": "er_org_match",
+   "status": "passed",
+   "results": 8,
+   "runs": 7,
+   "first_result_at": "2026-12-03 02:13:55",
+   "last_result_at": "2026-12-03 19:14:35"
+  },
+  {
+   "gate": "G3",
+   "check_name": "key_not_null",
+   "table_name": "er_org_match",
+   "status": "passed",
+   "results": 8,
+   "runs": 7,
+   "first_result_at": "2026-12-03 02:13:55",
+   "last_result_at": "2026-12-03 19:14:35"
+  },
+  {
+   "gate": "G3",
+   "check_name": "key_not_null",
+   "table_name": "ref_company_alias",
+   "status": "passed",
+   "results": 1,
+   "runs": 1,
+   "first_result_at": "2026-12-03 02:13:05",
+   "last_result_at": "2026-12-03 02:13:05"
+  },
+  {
+   "gate": "G3",
+   "check_name": "key_unique",
+   "table_name": "er_org_match",
+   "status": "passed",
+   "results": 8,
+   "runs": 7,
+   "first_result_at": "2026-12-03 02:13:55",
+   "last_result_at": "2026-12-03 19:14:35"
+  },
+  {
+   "gate": "G3",
+   "check_name": "key_unique",
+   "table_name": "ref_company_alias",
+   "status": "passed",
+   "results": 1,
+   "runs": 1,
+   "first_result_at": "2026-12-03 02:13:05",
+   "last_result_at": "2026-12-03 02:13:05"
+  },
+  {
+   "gate": "G3",
+   "check_name": "one_decision_for_a_string",
+   "table_name": "er_org_match",
+   "status": "passed",
+   "results": 8,
+   "runs": 7,
+   "first_result_at": "2026-12-03 02:13:55",
+   "last_result_at": "2026-12-03 19:14:35"
+  },
+  {
+   "gate": "G3",
+   "check_name": "unit_membership",
+   "table_name": "er_org_match",
+   "status": "passed",
+   "results": 8,
+   "runs": 7,
+   "first_result_at": "2026-12-03 02:13:55",
+   "last_result_at": "2026-12-03 19:14:35"
+  },
+  {
+   "gate": "G3",
+   "check_name": "unit_membership",
+   "table_name": "ref_company_alias",
+   "status": "passed",
+   "results": 1,
+   "runs": 1,
+   "first_result_at": "2026-12-03 02:13:05",
+   "last_result_at": "2026-12-03 02:13:05"
+  }
+ ]
+}

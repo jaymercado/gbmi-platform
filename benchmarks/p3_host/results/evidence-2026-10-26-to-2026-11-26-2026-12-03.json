@@ -1,0 +1,2064 @@
+{
+ "evaluated_at": "2026-12-03T19:51:22+00:00",
+ "window": {
+  "from": "2026-10-26",
+  "to": "2026-11-26"
+ },
+ "news_days": {
+  "first_day": "2026-10-26",
+  "last_day": "2026-12-03",
+  "days": 39,
+  "days_without_rows_from_the_first_day_of_phase_p1_on": [],
+  "rows_by_day": [
+   {
+    "day": "2026-10-26",
+    "fct_news_document": 101215,
+    "fct_news_org_mention": 229058
+   },
+   {
+    "day": "2026-10-27",
+    "fct_news_document": 117445,
+    "fct_news_org_mention": 261712
+   },
+   {
+    "day": "2026-10-28",
+    "fct_news_document": 120123,
+    "fct_news_org_mention": 268887
+   },
+   {
+    "day": "2026-10-29",
+    "fct_news_document": 119299,
+    "fct_news_org_mention": 268047
+   },
+   {
+    "day": "2026-10-30",
+    "fct_news_document": 108415,
+    "fct_news_org_mention": 245063
+   },
+   {
+    "day": "2026-10-31",
+    "fct_news_document": 62008,
+    "fct_news_org_mention": 138042
+   },
+   {
+    "day": "2026-11-01",
+    "fct_news_document": 54361,
+    "fct_news_org_mention": 121656
+   },
+   {
+    "day": "2026-11-02",
+    "fct_news_document": 102905,
+    "fct_news_org_mention": 236736
+   },
+   {
+    "day": "2026-11-03",
+    "fct_news_document": 113571,
+    "fct_news_org_mention": 260644
+   },
+   {
+    "day": "2026-11-04",
+    "fct_news_document": 125779,
+    "fct_news_org_mention": 291651
+   },
+   {
+    "day": "2026-11-05",
+    "fct_news_document": 116472,
+    "fct_news_org_mention": 269607
+   },
+   {
+    "day": "2026-11-06",
+    "fct_news_document": 112318,
+    "fct_news_org_mention": 260941
+   },
+   {
+    "day": "2026-11-07",
+    "fct_news_document": 64211,
+    "fct_news_org_mention": 143030
+   },
+   {
+    "day": "2026-11-08",
+    "fct_news_document": 52071,
+    "fct_news_org_mention": 109630
+   },
+   {
+    "day": "2026-11-09",
+    "fct_news_document": 97057,
+    "fct_news_org_mention": 219741
+   },
+   {
+    "day": "2026-11-10",
+    "fct_news_document": 114410,
+    "fct_news_org_mention": 267300
+   },
+   {
+    "day": "2026-11-11",
+    "fct_news_document": 109390,
+    "fct_news_org_mention": 256661
+   },
+   {
+    "day": "2026-11-12",
+    "fct_news_document": 109111,
+    "fct_news_org_mention": 262857
+   },
+   {
+    "day": "2026-11-13",
+    "fct_news_document": 104883,
+    "fct_news_org_mention": 246842
+   },
+   {
+    "day": "2026-11-14",
+    "fct_news_document": 62192,
+    "fct_news_org_mention": 144483
+   },
+   {
+    "day": "2026-11-15",
+    "fct_news_document": 50459,
+    "fct_news_org_mention": 104715
+   },
+   {
+    "day": "2026-11-16",
+    "fct_news_document": 96610,
+    "fct_news_org_mention": 212448
+   },
+   {
+    "day": "2026-11-17",
+    "fct_news_document": 115340,
+    "fct_news_org_mention": 268113
+   },
+   {
+    "day": "2026-11-18",
+    "fct_news_document": 118241,
+    "fct_news_org_mention": 272214
+   },
+   {
+    "day": "2026-11-19",
+    "fct_news_document": 119181,
+    "fct_news_org_mention": 276085
+   },
+   {
+    "day": "2026-11-20",
+    "fct_news_document": 111526,
+    "fct_news_org_mention": 254250
+   },
+   {
+    "day": "2026-11-21",
+    "fct_news_document": 63550,
+    "fct_news_org_mention": 138284
+   },
+   {
+    "day": "2026-11-22",
+    "fct_news_document": 52109,
+    "fct_news_org_mention": 107978
+   },
+   {
+    "day": "2026-11-23",
+    "fct_news_document": 100164,
+    "fct_news_org_mention": 223196
+   },
+   {
+    "day": "2026-11-24",
+    "fct_news_document": 111522,
+    "fct_news_org_mention": 248426
+   },
+   {
+    "day": "2026-11-25",
+    "fct_news_document": 112593,
+    "fct_news_org_mention": 260378
+   },
+   {
+    "day": "2026-11-26",
+    "fct_news_document": 88072,
+    "fct_news_org_mention": 195786
+   },
+   {
+    "day": "2026-11-27",
+    "fct_news_document": 80766,
+    "fct_news_org_mention": 179586
+   },
+   {
+    "day": "2026-11-28",
+    "fct_news_document": 57522,
+    "fct_news_org_mention": 124215
+   },
+   {
+    "day": "2026-11-29",
+    "fct_news_document": 52862,
+    "fct_news_org_mention": 107498
+   },
+   {
+    "day": "2026-11-30",
+    "fct_news_document": 99794,
+    "fct_news_org_mention": 219934
+   },
+   {
+    "day": "2026-12-01",
+    "fct_news_document": 117664,
+    "fct_news_org_mention": 263435
+   },
+   {
+    "day": "2026-12-02",
+    "fct_news_document": 115497,
+    "fct_news_org_mention": 265402
+   },
+   {
+    "day": "2026-12-03",
+    "fct_news_document": 88634,
+    "fct_news_org_mention": 205422
+   }
+  ]
+ },
+ "companies": {
+  "watchlist_companies": 50,
+  "watchlist_companies_with_a_matched_mention": 49,
+  "rows_of_the_sec_marts": {
+   "dim_company": 18190,
+   "fct_filing": 233237,
+   "fct_filing_item": 8044,
+   "fct_financial_fact": 1256624,
+   "fct_financial_metric": 22734
+  }
+ },
+ "completeness": {
+  "days": 32,
+  "lowest_completeness_of_a_day": 1.0,
+  "rows": [
+   {
+    "day": "2026-10-26",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-26",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-26",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-26",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-27",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-27",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-27",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-27",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-28",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-28",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-28",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-28",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-29",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-29",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-29",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-29",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-30",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-30",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-30",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-30",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-31",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-31",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-31",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-10-31",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-01",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-01",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-01",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-01",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-02",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-02",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-02",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-02",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-03",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-03",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-03",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-03",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-04",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-04",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-04",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-04",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-05",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-05",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-05",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-05",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-06",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-06",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-06",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-06",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-07",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-07",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-07",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-07",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-08",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-08",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-08",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-08",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-09",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-09",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-09",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-09",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-10",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-10",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-10",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-10",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-11",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-11",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-11",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-11",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-12",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-12",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-12",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-12",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-13",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-13",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-13",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-13",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-14",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-14",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-14",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-14",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-15",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-15",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-15",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-15",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-16",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-16",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-16",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-16",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-17",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-17",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-17",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-17",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-18",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-18",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-18",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-18",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-19",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-19",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-19",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-19",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-20",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-20",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-20",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-20",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-21",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-21",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-21",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-21",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-22",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-22",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-22",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-22",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-23",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-23",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-23",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-23",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-24",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-24",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-24",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-24",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-25",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-25",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-25",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-25",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-26",
+    "feed": "all",
+    "calendar_slots": 288,
+    "loaded_slots": 288,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-26",
+    "feed": "export",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-26",
+    "feed": "gkg",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   },
+   {
+    "day": "2026-11-26",
+    "feed": "mentions",
+    "calendar_slots": 96,
+    "loaded_slots": 96,
+    "confirmed_missing_slots": 0,
+    "quarantined_slots": 0,
+    "completeness": 1.0
+   }
+  ]
+ },
+ "silver_rows_of_the_window": [
+  {
+   "table_name": "gdelt_event",
+   "days": 32,
+   "rows": 3314783,
+   "rows_in_phase_p1_on_the_laptop": 3102544
+  },
+  {
+   "table_name": "gdelt_gkg_doc",
+   "days": 32,
+   "rows": 3106603,
+   "rows_in_phase_p1_on_the_laptop": 2905938
+  },
+  {
+   "table_name": "gdelt_gkg_org",
+   "days": 32,
+   "rows": 7064461,
+   "rows_in_phase_p1_on_the_laptop": 6608297
+  },
+  {
+   "table_name": "gdelt_mention",
+   "days": 32,
+   "rows": 8748518,
+   "rows_in_phase_p1_on_the_laptop": 8235535
+  }
+ ],
+ "accounting": {
+  "loaded_files": 9216,
+  "unbalanced_files": 0,
+  "files_in_another_state": 0
+ },
+ "entity_resolution": {
+  "status": {
+   "check": {
+    "match_version": "ma5f18dfa2d7f",
+    "strings_of_the_news": 980388,
+    "decisions": 980388,
+    "strings_with_two_decisions": 0,
+    "strings_without_a_decision": 0,
+    "units_not_read_yet": 0
+   },
+   "alias_snapshot": {
+    "alias_snapshot_id": "a20261202b1eac7",
+    "sec_snapshot_date": "2026-12-02",
+    "rows": 26498,
+    "companies": 7965,
+    "ambiguous_rows": 13131,
+    "curated_left_out": 0,
+    "counts": {
+     "by_type": {
+      "curated": 70,
+      "sec_name": 7965,
+      "former_name": 6208,
+      "sec_name_base": 6968,
+      "former_name_base": 5287
+     },
+     "curated_by_kind": {
+      "brand": 8,
+      "short_name": 56,
+      "subsidiary": 6
+     },
+     "ambiguous_by_reason": {
+      "one_word": 2496,
+      "former_name": 11495,
+      "marked_in_seed": 3,
+      "shared_by_companies": 114
+     },
+     "names_without_alias": 0,
+     "curated_not_yet_valid": 0
+    },
+    "promoted_at": "2026-12-03 02:13:05.572459+00:00"
+   },
+   "match_version": "ma5f18dfa2d7f",
+   "publication": {
+    "match_version": "ma5f18dfa2d7f",
+    "bridge_revision": 7,
+    "run_kind": "incremental",
+    "decided_unit": null,
+    "read_through_version_id": 1418,
+    "strings_added": 0,
+    "decisions": {
+     "auto_accept": 5770,
+     "accepted_override": 128,
+     "rejected_negative": 303,
+     "rejected_override": 171,
+     "needs_review": 15696,
+     "unmatched": 958320
+    },
+    "published_at": "2026-12-03 19:38:06.389498+00:00"
+   }
+  },
+  "match_versions": [
+   {
+    "match_version": "ma5f18dfa2d7f",
+    "state": "published",
+    "alias_snapshot_id": "a20261202b1eac7",
+    "overrides": "53a121aaf095352bc186d7b4bdfb44e0c710e3f90ec68e3ba2a5c221d4eea507",
+    "created_at": "2026-12-03 02:13:06.609832+00:00",
+    "published_at": "2026-12-03 02:13:55.795319+00:00",
+    "retired_at": null,
+    "pipeline_version": "0e423ed2da120404f1923e651ab977e01639a155"
+   }
+  ],
+  "publications": [
+   {
+    "publication_id": 1,
+    "match_version": "ma5f18dfa2d7f",
+    "bridge_revision": 1,
+    "run_kind": "full",
+    "strings_added": 209791,
+    "auto_accept": 1544,
+    "accepted_override": 125,
+    "rejected_negative": 270,
+    "rejected_override": 171,
+    "needs_review": 2652,
+    "unmatched": 205029,
+    "published_at": "2026-12-03 02:13:55.797386+00:00",
+    "run_id": "er_resolve_first__20261203T021249"
+   },
+   {
+    "publication_id": 2,
+    "match_version": "ma5f18dfa2d7f",
+    "bridge_revision": 1,
+    "run_kind": "incremental",
+    "strings_added": 0,
+    "auto_accept": 1544,
+    "accepted_override": 125,
+    "rejected_negative": 270,
+    "rejected_override": 171,
+    "needs_review": 2652,
+    "unmatched": 205029,
+    "published_at": "2026-12-03 02:30:20.387393+00:00",
+    "run_id": "scheduled__2026-12-03T02:30:00+00:00"
+   },
+   {
+    "publication_id": 3,
+    "match_version": "ma5f18dfa2d7f",
+    "bridge_revision": 2,
+    "run_kind": "incremental",
+    "strings_added": 1297,
+    "auto_accept": 1549,
+    "accepted_override": 125,
+    "rejected_negative": 272,
+    "rejected_override": 171,
+    "needs_review": 2664,
+    "unmatched": 206307,
+    "published_at": "2026-12-03 03:30:08.727245+00:00",
+    "run_id": "scheduled__2026-12-03T03:30:00+00:00"
+   },
+   {
+    "publication_id": 4,
+    "match_version": "ma5f18dfa2d7f",
+    "bridge_revision": 3,
+    "run_kind": "incremental",
+    "strings_added": 258076,
+    "auto_accept": 3679,
+    "accepted_override": 128,
+    "rejected_negative": 280,
+    "rejected_override": 171,
+    "needs_review": 7370,
+    "unmatched": 457536,
+    "published_at": "2026-12-03 04:54:56.808055+00:00",
+    "run_id": "scheduled__2026-12-03T04:30:00+00:00"
+   },
+   {
+    "publication_id": 5,
+    "match_version": "ma5f18dfa2d7f",
+    "bridge_revision": 4,
+    "run_kind": "incremental",
+    "strings_added": 118235,
+    "auto_accept": 4569,
+    "accepted_override": 128,
+    "rejected_negative": 283,
+    "rejected_override": 171,
+    "needs_review": 10250,
+    "unmatched": 571998,
+    "published_at": "2026-12-03 05:00:37.851162+00:00",
+    "run_id": "scheduled__2026-12-03T05:00:00+00:00"
+   },
+   {
+    "publication_id": 6,
+    "match_version": "ma5f18dfa2d7f",
+    "bridge_revision": 5,
+    "run_kind": "incremental",
+    "strings_added": 258122,
+    "auto_accept": 5576,
+    "accepted_override": 128,
+    "rejected_negative": 289,
+    "rejected_override": 171,
+    "needs_review": 14553,
+    "unmatched": 824804,
+    "published_at": "2026-12-03 17:18:37.209094+00:00",
+    "run_id": "scheduled__2026-12-03T16:30:00+00:00"
+   },
+   {
+    "publication_id": 7,
+    "match_version": "ma5f18dfa2d7f",
+    "bridge_revision": 6,
+    "run_kind": "incremental",
+    "strings_added": 131372,
+    "auto_accept": 5769,
+    "accepted_override": 128,
+    "rejected_negative": 303,
+    "rejected_override": 171,
+    "needs_review": 15671,
+    "unmatched": 954851,
+    "published_at": "2026-12-03 17:21:21.116840+00:00",
+    "run_id": "manual__2026-12-03T17:20:31.867997+00:00"
+   },
+   {
+    "publication_id": 8,
+    "match_version": "ma5f18dfa2d7f",
+    "bridge_revision": 7,
+    "run_kind": "incremental",
+    "strings_added": 3495,
+    "auto_accept": 5770,
+    "accepted_override": 128,
+    "rejected_negative": 303,
+    "rejected_override": 171,
+    "needs_review": 15696,
+    "unmatched": 958320,
+    "published_at": "2026-12-03 19:14:35.989193+00:00",
+    "run_id": "scheduled__2026-12-03T18:30:00+00:00"
+   },
+   {
+    "publication_id": 9,
+    "match_version": "ma5f18dfa2d7f",
+    "bridge_revision": 7,
+    "run_kind": "incremental",
+    "strings_added": 0,
+    "auto_accept": 5770,
+    "accepted_override": 128,
+    "rejected_negative": 303,
+    "rejected_override": 171,
+    "needs_review": 15696,
+    "unmatched": 958320,
+    "published_at": "2026-12-03 19:38:06.389498+00:00",
+    "run_id": "scheduled__2026-12-03T19:30:00+00:00"
+   }
+  ],
+  "scheduled_runs": [
+   {
+    "run_id": "scheduled__2026-12-03T02:30:00+00:00",
+    "status": "success",
+    "started_at": "2026-12-03 02:30:16.351842+00:00",
+    "duration_ms": 4070,
+    "row_count": 0,
+    "tries": 1
+   },
+   {
+    "run_id": "scheduled__2026-12-03T03:30:00+00:00",
+    "status": "success",
+    "started_at": "2026-12-03 03:30:01.847755+00:00",
+    "duration_ms": 6899,
+    "row_count": 1297,
+    "tries": 1
+   },
+   {
+    "run_id": "scheduled__2026-12-03T04:30:00+00:00",
+    "status": "success",
+    "started_at": "2026-12-03 04:53:41.424233+00:00",
+    "duration_ms": 75450,
+    "row_count": 258076,
+    "tries": 1
+   },
+   {
+    "run_id": "scheduled__2026-12-03T05:00:00+00:00",
+    "status": "success",
+    "started_at": "2026-12-03 05:00:02.376202+00:00",
+    "duration_ms": 35509,
+    "row_count": 118235,
+    "tries": 1
+   },
+   {
+    "run_id": "scheduled__2026-12-03T16:30:00+00:00",
+    "status": "success",
+    "started_at": "2026-12-03 17:17:08.841657+00:00",
+    "duration_ms": 88406,
+    "row_count": 258122,
+    "tries": 1
+   },
+   {
+    "run_id": "scheduled__2026-12-03T18:30:00+00:00",
+    "status": "success",
+    "started_at": "2026-12-03 19:14:19.452880+00:00",
+    "duration_ms": 16557,
+    "row_count": 3495,
+    "tries": 1
+   },
+   {
+    "run_id": "scheduled__2026-12-03T19:30:00+00:00",
+    "status": "success",
+    "started_at": "2026-12-03 19:38:00.120446+00:00",
+    "duration_ms": 6323,
+    "row_count": 0,
+    "tries": 1
+   }
+  ],
+  "scheduled_runs_with_success_in_a_row_at_the_end": 7
+ },
+ "mart_builds": {
+  "scheduled_runs": [
+   {
+    "run_id": "scheduled__2026-12-03T01:40:00+00:00",
+    "mode": "daily",
+    "started_at": "2026-12-03 02:15:19.380978+00:00",
+    "status": "success",
+    "tries_of_the_plan": 1,
+    "tries_of_the_record": 1,
+    "days_of_the_plan": [
+     "2026-11-27",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-11-30",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03"
+    ],
+    "days_built": {
+     "fct_news_document": [
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03"
+     ],
+     "fct_news_org_mention": [
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03"
+     ]
+    },
+    "no_day_outside_the_plan": true
+   },
+   {
+    "run_id": "scheduled__2026-12-03T02:40:00+00:00",
+    "mode": "hourly",
+    "started_at": "2026-12-03 02:40:03.152944+00:00",
+    "status": "success",
+    "tries_of_the_plan": 1,
+    "tries_of_the_record": 1,
+    "days_of_the_plan": [
+     "2026-12-03"
+    ],
+    "days_built": {
+     "fct_news_document": [
+      "2026-12-03"
+     ],
+     "fct_news_org_mention": [
+      "2026-12-03"
+     ]
+    },
+    "no_day_outside_the_plan": true
+   },
+   {
+    "run_id": "scheduled__2026-12-03T03:40:00+00:00",
+    "mode": "hourly",
+    "started_at": "2026-12-03 03:40:02.513385+00:00",
+    "status": "success",
+    "tries_of_the_plan": 1,
+    "tries_of_the_record": 1,
+    "days_of_the_plan": [
+     "2026-12-03"
+    ],
+    "days_built": {
+     "fct_news_document": [
+      "2026-12-03"
+     ],
+     "fct_news_org_mention": [
+      "2026-12-03"
+     ]
+    },
+    "no_day_outside_the_plan": true
+   },
+   {
+    "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+    "mode": "hourly",
+    "started_at": "2026-12-03 05:01:36.108307+00:00",
+    "status": "success",
+    "tries_of_the_plan": 1,
+    "tries_of_the_record": 1,
+    "days_of_the_plan": [
+     "2026-10-26",
+     "2026-10-27",
+     "2026-10-28",
+     "2026-10-29",
+     "2026-10-30",
+     "2026-10-31",
+     "2026-11-01",
+     "2026-11-02",
+     "2026-11-03",
+     "2026-11-04"
+    ],
+    "days_built": {
+     "fct_news_document": [
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04"
+     ],
+     "fct_news_org_mention": [
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04"
+     ]
+    },
+    "no_day_outside_the_plan": true
+   },
+   {
+    "run_id": "scheduled__2026-12-03T07:00:00+00:00",
+    "mode": "daily",
+    "started_at": "2026-12-03 07:00:02.629460+00:00",
+    "status": "success",
+    "tries_of_the_plan": 1,
+    "tries_of_the_record": 1,
+    "days_of_the_plan": [
+     "2026-11-05",
+     "2026-11-06",
+     "2026-11-26",
+     "2026-12-03"
+    ],
+    "days_built": {
+     "fct_news_document": [
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-26",
+      "2026-12-03"
+     ],
+     "fct_news_org_mention": [
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-26",
+      "2026-12-03"
+     ]
+    },
+    "no_day_outside_the_plan": true
+   },
+   {
+    "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+    "mode": "hourly",
+    "started_at": "2026-12-03 17:24:27.052583+00:00",
+    "status": "success",
+    "tries_of_the_plan": 1,
+    "tries_of_the_record": 1,
+    "days_of_the_plan": [
+     "2026-11-07",
+     "2026-11-08",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-14",
+     "2026-11-15",
+     "2026-11-16"
+    ],
+    "days_built": {
+     "fct_news_document": [
+      "2026-11-07",
+      "2026-11-08",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-15",
+      "2026-11-16"
+     ],
+     "fct_news_org_mention": [
+      "2026-11-07",
+      "2026-11-08",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-15",
+      "2026-11-16"
+     ]
+    },
+    "no_day_outside_the_plan": true
+   },
+   {
+    "run_id": "scheduled__2026-12-03T17:40:00+00:00",
+    "mode": "hourly",
+    "started_at": "2026-12-03 17:40:09.933313+00:00",
+    "status": "success",
+    "tries_of_the_plan": 1,
+    "tries_of_the_record": 1,
+    "days_of_the_plan": [],
+    "days_built": {
+     "fct_news_document": [],
+     "fct_news_org_mention": []
+    },
+    "no_day_outside_the_plan": true
+   },
+   {
+    "run_id": "scheduled__2026-12-03T18:40:00+00:00",
+    "mode": "hourly",
+    "started_at": "2026-12-03 18:55:38.757012+00:00",
+    "status": "success",
+    "tries_of_the_plan": 1,
+    "tries_of_the_record": 1,
+    "days_of_the_plan": [
+     "2026-12-03"
+    ],
+    "days_built": {
+     "fct_news_document": [
+      "2026-12-03"
+     ],
+     "fct_news_org_mention": [
+      "2026-12-03"
+     ]
+    },
+    "no_day_outside_the_plan": true
+   },
+   {
+    "run_id": "scheduled__2026-12-03T19:40:00+00:00",
+    "mode": "hourly",
+    "started_at": "2026-12-03 19:40:03.034943+00:00",
+    "status": "success",
+    "tries_of_the_plan": 1,
+    "tries_of_the_record": 1,
+    "days_of_the_plan": [
+     "2026-12-03"
+    ],
+    "days_built": {
+     "fct_news_document": [
+      "2026-12-03"
+     ],
+     "fct_news_org_mention": [
+      "2026-12-03"
+     ]
+    },
+    "no_day_outside_the_plan": true
+   }
+  ],
+  "scheduled_runs_with_success_in_a_row_at_the_end": {
+   "daily": 2,
+   "hourly": 7
+  },
+  "runs_with_a_day_outside_the_plan": [],
+  "watermarks": [
+   {
+    "model": "bridge_org_company",
+    "partitions": 1,
+    "first_partition": "all",
+    "last_partition": "all",
+    "newest_build": "2026-12-03 19:44:29.879216+00:00"
+   },
+   {
+    "model": "dim_cameo_event",
+    "partitions": 1,
+    "first_partition": "all",
+    "last_partition": "all",
+    "newest_build": "2026-12-03 07:08:45.522999+00:00"
+   },
+   {
+    "model": "dim_company",
+    "partitions": 1,
+    "first_partition": "all",
+    "last_partition": "all",
+    "newest_build": "2026-12-03 07:08:45.499346+00:00"
+   },
+   {
+    "model": "dim_country",
+    "partitions": 1,
+    "first_partition": "all",
+    "last_partition": "all",
+    "newest_build": "2026-12-03 07:08:45.525410+00:00"
+   },
+   {
+    "model": "dim_date",
+    "partitions": 1,
+    "first_partition": "all",
+    "last_partition": "all",
+    "newest_build": "2026-12-03 07:08:45.520213+00:00"
+   },
+   {
+    "model": "dim_industry",
+    "partitions": 1,
+    "first_partition": "all",
+    "last_partition": "all",
+    "newest_build": "2026-12-03 07:08:45.516893+00:00"
+   },
+   {
+    "model": "dim_news_source",
+    "partitions": 1,
+    "first_partition": "all",
+    "last_partition": "all",
+    "newest_build": "2026-12-03 19:44:29.882039+00:00"
+   },
+   {
+    "model": "fct_company_news_daily",
+    "partitions": 3,
+    "first_partition": "202610",
+    "last_partition": "202612",
+    "newest_build": "2026-12-03 19:44:29.884769+00:00"
+   },
+   {
+    "model": "fct_company_news_story_daily",
+    "partitions": 3,
+    "first_partition": "202610",
+    "last_partition": "202612",
+    "newest_build": "2026-12-03 19:44:29.888166+00:00"
+   },
+   {
+    "model": "fct_filing",
+    "partitions": 1,
+    "first_partition": "all",
+    "last_partition": "all",
+    "newest_build": "2026-12-03 07:08:45.504967+00:00"
+   },
+   {
+    "model": "fct_filing_item",
+    "partitions": 1,
+    "first_partition": "all",
+    "last_partition": "all",
+    "newest_build": "2026-12-03 07:08:45.508095+00:00"
+   },
+   {
+    "model": "fct_financial_fact",
+    "partitions": 1,
+    "first_partition": "all",
+    "last_partition": "all",
+    "newest_build": "2026-12-03 07:08:45.511162+00:00"
+   },
+   {
+    "model": "fct_financial_metric",
+    "partitions": 1,
+    "first_partition": "all",
+    "last_partition": "all",
+    "newest_build": "2026-12-03 07:08:45.513990+00:00"
+   },
+   {
+    "model": "fct_gdelt_event_daily",
+    "partitions": 3,
+    "first_partition": "202610",
+    "last_partition": "202612",
+    "newest_build": "2026-12-03 19:44:29.875884+00:00"
+   },
+   {
+    "model": "fct_industry_news_daily",
+    "partitions": 3,
+    "first_partition": "202610",
+    "last_partition": "202612",
+    "newest_build": "2026-12-03 19:44:29.894012+00:00"
+   },
+   {
+    "model": "fct_news_document",
+    "partitions": 39,
+    "first_partition": "2026-10-26",
+    "last_partition": "2026-12-03",
+    "newest_build": "2026-12-03 19:44:29.865476+00:00"
+   },
+   {
+    "model": "fct_news_org_mention",
+    "partitions": 39,
+    "first_partition": "2026-10-26",
+    "last_partition": "2026-12-03",
+    "newest_build": "2026-12-03 19:44:29.872613+00:00"
+   }
+  ]
+ }
+}

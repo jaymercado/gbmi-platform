@@ -17,7 +17,7 @@ The report answers one question of the week 4 plan: do the services of the MVP f
 3. **The full load of the SEC facts in groups needs 1,078 MiB in its process**, against 1,883 MiB for the load in one commit in phase P2. The group size stays 10.
 4. **Metabase keeps its heap of 640 MiB and its limit of 1,300 MiB.** With a heap of 512 MiB the processes of Metabase held 1,054 to 1,096 MiB, and the check of the dashboards and every question passed. The export of a dashboard as a PDF file then ended with a fatal error of the Java runtime: the heap was full. With 640 MiB the three PDF files were written, and the container sits at its limit of 1,300 MiB while Metabase works.
 5. **The DAG processor needs more than 500 MiB.** The container reached its limit 484 times in the first 39 minutes of the release. Under a lifted limit its highest total was 513 MiB. The final limit is 600 MiB, and the API server, which peaked at 397 MiB, gives the memory: its limit falls from 700 to 500 MiB.
-6. **The first runs used the CPU credits faster than the host earns them:** 66 credits in 45 minutes, against 27 earned. The balance fell from 864 to 825 credits. Routine hours are measured in WP-15.
+6. **The first runs used the CPU credits faster than the host earns them:** 66 credits in 45 minutes, against 27 earned. The balance fell from 864 to 825 credits. In the 50 minutes which followed, with one hourly run of each DAG and Metabase, the host used 27 credits and earned 30. Drill DR1 used more than the host earned; a night of routine hours is read for the close-out.
 
 ## Deployment 1
 
@@ -125,8 +125,11 @@ The host earns 36 CPU credits an hour and can hold 864.
 |---|---:|---:|---:|---:|
 | 2026-12-02 17:00 to 2026-12-03 01:00, the release of phase P2 | 14.2% | about 17 an hour | 36 an hour | 864, the maximum |
 | 2026-12-03 02:10 to 02:50, deployment 1 and the first runs | 69.5% | 65.7 | 27 | 825 |
+| 2026-12-03 03:00 to 03:50, one hourly run of `er_resolve` and one of `marts_build`, with Metabase | 29.6% | 27.1 | 30 | 828 |
+| 2026-12-03 03:50 to 08:00, drill DR1 (parts 1 to 4), the SEC jobs and the two daily runs | 38.0% | 196.1 | 150 | 781 |
+| 2026-12-03 16:10 to 19:55, drill DR1 (part 5), with nine stops of the host | 59.2% in the 28 periods with a reading | 172.6 in the 28 periods | — | 674 |
 
-The 45 minutes hold work which a routine hour does not have: the first full run of `er_resolve`, two daily mart runs, a full facts load and the first start of Metabase. One hourly mart run used both vCPUs for about four minutes. The balance of routine hours, with one run of `er_resolve` and one of `marts_build` each hour beside the GDELT jobs, is read in WP-15. No surplus credit was used or charged.
+The 45 minutes hold work which a routine hour does not have: the first full run of `er_resolve`, two daily mart runs, a full facts load and the first start of Metabase. One hourly mart run used both vCPUs for about four minutes. The third row is the nearest to a routine hour so far: one run of `er_resolve` and one of `marts_build` beside the GDELT jobs, with Metabase, used about as many credits as the host earned. The last two rows hold drill DR1 (status report, section WP-15). CloudWatch has no reading for a period of five minutes which a stop of the host cuts: the last row counts 28 of 45 periods, so its credits are a lower bound, and the balance is the firm number. The balance of a night of routine hours is read for the close-out. No surplus credit was used or charged.
 
 ## The planned limits beside the measured values
 
@@ -152,11 +155,11 @@ The last deployment of the week sets the final limits. WP-15 reads the highest v
 - The DAG processor ran for 64 minutes under the lifted limit before the reading.
 - The first full run of `er_resolve` decided 209,791 strings. A full run after the drill decides the strings of 39 days; on the laptop a full run of 887,506 strings peaked at 1,279 MiB in the process.
 - The counters of a container count from the start of the container. Deployment 1 started every container at 02:05 UTC.
-- No final limit is tried yet: the running containers have the limits of deployment 1, and the DAG processor the lifted limit.
+- No final limit was tried during the measurement: the containers had the limits of deployment 1, and the DAG processor the lifted limit. Since 2026-12-03 at 19:13:50 UTC the running containers of the DAG processor and of the API server have their final limits for a trial (status report, section WP-15).
 
 ## Raw results
 
-Every file is in `benchmarks/p3_host/results/` and carries the date 2026-12-03 in its name.
+Every file is in `benchmarks/p3_host/results/` and carries the date 2026-12-03 in its name. The folder also holds the files of drill DR1 and of the evidence of the MVP; the status report names each of the files in its section WP-15.
 
 | File | Content | Made with |
 |---|---|---|
@@ -168,5 +171,6 @@ Every file is in `benchmarks/p3_host/results/` and carries the date 2026-12-03 i
 | `host-bi-up-…log`, `question-seconds-on-the-host-…json`, `metabase-heap-512-…txt`, `dashboard-check-on-the-host-heap-512-…json`, `question-seconds-on-the-host-heap-512-during-a-mart-build-…json` | The first start of Metabase with the provisioning and the check; the seconds of each question; the measurement with the smaller heap | `make host-bi-up`, `benchmarks/p3_marts/question_seconds.py`, `monitoring/metabase/check.py` |
 | `metabase-pdf-export-…txt` | The export of the dashboards as PDF files with both heaps: the limit of 1,200 MiB, the failed request with the lines of the log, the three files with the heap of 640 MiB, and the counters of the container at each step | `benchmarks/p3_host/dashboard_pdf.py`, commands on the host |
 | `dag-processor-limit-…txt` | The counters of the DAG processor and the lifted limit | Commands on the host |
-| `cloudwatch-2026-12-02T16-to-2026-12-03T03.json` | CPU use, CPU credits, memory, swap and disk of the host in periods of five minutes | `benchmarks/p2_host/cloudwatch_metrics.py` |
-| `instance-events-2026-11-28-to-2026-12-03.json` | Each stop and start of the host from CloudTrail, with the interruptions by the Spot service for each day | `benchmarks/p3_host/instance_events.py` |
+| `cloudwatch-2026-12-02T16-to-2026-12-03T03.json`, `cloudwatch-2026-12-03T03-to-2026-12-03T08.json`, `cloudwatch-2026-12-03T16-to-2026-12-03T20.json` | CPU use, CPU credits, memory, swap and disk of the host in periods of five minutes | `benchmarks/p2_host/cloudwatch_metrics.py` |
+| `instance-events-2026-11-28-to-2026-12-03.json`, `instance-events-2026-11-28-to-2026-12-03-second-reading.json` | Each stop and start of the host from CloudTrail, with the interruptions by the Spot service for each day; the second reading is of 20:07 UTC | `benchmarks/p3_host/instance_events.py` |
+| `runs-at-each-stop-2026-11-28-to-2026-12-03.json`, `dag-runs-of-the-host-2026-11-28-to-2026-12-03.ndjson` | The DAG runs in flight at each stop of the host, and the run list of Airflow | `benchmarks/p3_host/runs_at_a_stop.py`; `airflow dags list-runs` for each DAG |

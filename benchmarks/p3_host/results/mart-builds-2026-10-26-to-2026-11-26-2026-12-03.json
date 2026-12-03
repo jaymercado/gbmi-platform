@@ -1,0 +1,3625 @@
+{
+  "from": "2026-10-26",
+  "partitions": [
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "8478134978790064054",
+          "mart_build_id": 67,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 101215,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1067,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "8478134978790064054",
+          "mart_build_id": 130,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 101215,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1067,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-10-26"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "10030448674739481068",
+          "mart_build_id": 68,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 117445,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1071,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "10030448674739481068",
+          "mart_build_id": 131,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 117445,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1071,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-10-27"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "7176859828454302183",
+          "mart_build_id": 69,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 120123,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1143,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "7176859828454302183",
+          "mart_build_id": 132,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 120123,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1143,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-10-28"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "8821186959292797377",
+          "mart_build_id": 70,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 119299,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1147,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "8821186959292797377",
+          "mart_build_id": 133,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 119299,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1147,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-10-29"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "13877765105778210344",
+          "mart_build_id": 71,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 108415,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1151,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13877765105778210344",
+          "mart_build_id": 134,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 108415,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1151,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-10-30"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "3497551046656274066",
+          "mart_build_id": 72,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 62008,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1174,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "3497551046656274066",
+          "mart_build_id": 135,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 62008,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1174,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-10-31"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "5706076358546471068",
+          "mart_build_id": 73,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 54361,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1178,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "5706076358546471068",
+          "mart_build_id": 136,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 54361,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1178,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-01"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "13854580649481430102",
+          "mart_build_id": 74,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 102905,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1182,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13854580649481430102",
+          "mart_build_id": 137,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 102905,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1182,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-02"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "9117025804944864309",
+          "mart_build_id": 75,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 113571,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1186,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "9117025804944864309",
+          "mart_build_id": 138,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 113571,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1186,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-03"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "10399370106913357396",
+          "mart_build_id": 76,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 125779,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1190,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "10399370106913357396",
+          "mart_build_id": 139,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 125779,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1190,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-04"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "5111606598076717937",
+          "mart_build_id": 110,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 116472,
+          "run_id": "scheduled__2026-12-03T07:00:00+00:00",
+          "run_mode": "daily",
+          "silver_partition_version_id": 1197,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "5111606598076717937",
+          "mart_build_id": 163,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 116472,
+          "run_id": "dr1__20261203T071521__2",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1197,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-05"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "18312985807282489147",
+          "mart_build_id": 111,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 112318,
+          "run_id": "scheduled__2026-12-03T07:00:00+00:00",
+          "run_mode": "daily",
+          "silver_partition_version_id": 1201,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "18312985807282489147",
+          "mart_build_id": 164,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 112318,
+          "run_id": "dr1__20261203T071521__2",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1201,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-06"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "7470366354312733263",
+          "mart_build_id": 176,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 64211,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1239,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "7470366354312733263",
+          "mart_build_id": 249,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 64211,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1239,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "7470366354312733263",
+          "mart_build_id": 278,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 64211,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1239,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-07"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "13540025027645068028",
+          "mart_build_id": 177,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 52071,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1243,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13540025027645068028",
+          "mart_build_id": 250,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 52071,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1243,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13540025027645068028",
+          "mart_build_id": 279,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 52071,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1243,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-08"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "4207833133913616688",
+          "mart_build_id": 178,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 97057,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1247,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "4207833133913616688",
+          "mart_build_id": 251,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 97057,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1247,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "4207833133913616688",
+          "mart_build_id": 280,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 97057,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1247,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-09"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "3583761247574133024",
+          "mart_build_id": 179,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 114410,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1254,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "3583761247574133024",
+          "mart_build_id": 252,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 114410,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1254,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "3583761247574133024",
+          "mart_build_id": 281,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 114410,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1254,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-10"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "2773252992228831566",
+          "mart_build_id": 180,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 109390,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1258,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "2773252992228831566",
+          "mart_build_id": 253,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 109390,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1258,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "2773252992228831566",
+          "mart_build_id": 282,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 109390,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1258,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-11"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "10511397307860732118",
+          "mart_build_id": 181,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 109111,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1262,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "10511397307860732118",
+          "mart_build_id": 254,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 109111,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1262,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "10511397307860732118",
+          "mart_build_id": 283,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 109111,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1262,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-12"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "17630388984391474773",
+          "mart_build_id": 182,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 104883,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1266,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "17630388984391474773",
+          "mart_build_id": 255,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 104883,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1266,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "17630388984391474773",
+          "mart_build_id": 284,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 104883,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1266,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-13"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "10433564765106006172",
+          "mart_build_id": 183,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 62192,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1270,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "10433564765106006172",
+          "mart_build_id": 256,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 62192,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1270,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "10433564765106006172",
+          "mart_build_id": 285,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 62192,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1270,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-14"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "6622812396842394635",
+          "mart_build_id": 184,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 50459,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1282,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "6622812396842394635",
+          "mart_build_id": 257,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 50459,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1282,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "6622812396842394635",
+          "mart_build_id": 286,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 50459,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1282,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-15"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "2532637911538254107",
+          "mart_build_id": 185,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 96610,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1306,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "2532637911538254107",
+          "mart_build_id": 258,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 96610,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1306,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "2532637911538254107",
+          "mart_build_id": 287,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 96610,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1306,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-16"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "4788873182811923232",
+          "mart_build_id": 206,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 115340,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1345,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "4788873182811923232",
+          "mart_build_id": 307,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 115340,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1345,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "4788873182811923232",
+          "mart_build_id": 344,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 115340,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1345,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-17"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "14215605375864357386",
+          "mart_build_id": 207,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 118241,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1351,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "14215605375864357386",
+          "mart_build_id": 308,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 118241,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1351,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "14215605375864357386",
+          "mart_build_id": 345,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 118241,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1351,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-18"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "17406153239373126609",
+          "mart_build_id": 208,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 119181,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1355,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "17406153239373126609",
+          "mart_build_id": 309,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 119181,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1355,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "17406153239373126609",
+          "mart_build_id": 346,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 119181,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1355,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-19"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "17178265427230295766",
+          "mart_build_id": 209,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 111526,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1364,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "17178265427230295766",
+          "mart_build_id": 310,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 111526,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1364,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "17178265427230295766",
+          "mart_build_id": 347,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 111526,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1364,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-20"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "9294992112055400394",
+          "mart_build_id": 210,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 63550,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1368,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "9294992112055400394",
+          "mart_build_id": 311,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 63550,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1368,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "9294992112055400394",
+          "mart_build_id": 348,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 63550,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1368,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-21"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "6569514133004459689",
+          "mart_build_id": 211,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 52109,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1372,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "6569514133004459689",
+          "mart_build_id": 312,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 52109,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1372,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "6569514133004459689",
+          "mart_build_id": 349,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 52109,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1372,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-22"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "13211788436112881867",
+          "mart_build_id": 212,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 100164,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1376,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13211788436112881867",
+          "mart_build_id": 313,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 100164,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1376,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13211788436112881867",
+          "mart_build_id": 350,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 100164,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1376,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-23"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "3049830490343808710",
+          "mart_build_id": 213,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 111522,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1380,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "3049830490343808710",
+          "mart_build_id": 314,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 111522,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1380,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "3049830490343808710",
+          "mart_build_id": 351,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 111522,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1380,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-24"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "14111007314700620845",
+          "mart_build_id": 214,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 112593,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1384,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "14111007314700620845",
+          "mart_build_id": 315,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 112593,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1384,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "14111007314700620845",
+          "mart_build_id": 352,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 112593,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1384,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-25"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "15961076201141431930",
+          "mart_build_id": 112,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 73095,
+          "run_id": "scheduled__2026-12-03T07:00:00+00:00",
+          "run_mode": "daily",
+          "silver_partition_version_id": 1131,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "8494404956157822858",
+          "mart_build_id": 215,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 88072,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1388,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "8494404956157822858",
+          "mart_build_id": 316,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 88072,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1388,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "8494404956157822858",
+          "mart_build_id": 353,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 88072,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1388,
+          "silver_tables": [
+            "gdelt_gkg_doc"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_document",
+      "partition": "2026-11-26"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "1866051022369674440",
+          "mart_build_id": 77,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 229058,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1068,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "1866051022369674440",
+          "mart_build_id": 140,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 229058,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1068,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-10-26"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "4769713811192177546",
+          "mart_build_id": 78,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 261712,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1072,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "4769713811192177546",
+          "mart_build_id": 141,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 261712,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1072,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-10-27"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "12424510398306057177",
+          "mart_build_id": 79,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 268887,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1144,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "12424510398306057177",
+          "mart_build_id": 142,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 268887,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1144,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-10-28"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "11863726020448944783",
+          "mart_build_id": 80,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 268047,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1148,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "11863726020448944783",
+          "mart_build_id": 143,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 268047,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1148,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-10-29"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "3054022911216298875",
+          "mart_build_id": 81,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 245063,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1152,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "3054022911216298875",
+          "mart_build_id": 144,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 245063,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1152,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-10-30"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "2301193202148472791",
+          "mart_build_id": 82,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 138042,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1175,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "2301193202148472791",
+          "mart_build_id": 145,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 138042,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1175,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-10-31"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "15561265187408705265",
+          "mart_build_id": 83,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 121656,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1179,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "15561265187408705265",
+          "mart_build_id": 146,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 121656,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1179,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-01"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "6905355941601314283",
+          "mart_build_id": 84,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 236736,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1183,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "6905355941601314283",
+          "mart_build_id": 147,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 236736,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1183,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-02"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "11901063284434694962",
+          "mart_build_id": 85,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 260644,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1187,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "11901063284434694962",
+          "mart_build_id": 148,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 260644,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1187,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-03"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "6770784482666395789",
+          "mart_build_id": 86,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 291651,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1191,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "6770784482666395789",
+          "mart_build_id": 149,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 291651,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1191,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-04"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "1165677887973672388",
+          "mart_build_id": 114,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 269607,
+          "run_id": "scheduled__2026-12-03T07:00:00+00:00",
+          "run_mode": "daily",
+          "silver_partition_version_id": 1198,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "1165677887973672388",
+          "mart_build_id": 165,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 269607,
+          "run_id": "dr1__20261203T071521__2",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1198,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-05"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "6923684882339093657",
+          "mart_build_id": 115,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 260941,
+          "run_id": "scheduled__2026-12-03T07:00:00+00:00",
+          "run_mode": "daily",
+          "silver_partition_version_id": 1202,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "6923684882339093657",
+          "mart_build_id": 166,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 260941,
+          "run_id": "dr1__20261203T071521__2",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1202,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-06"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "17847849864940626381",
+          "mart_build_id": 186,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 143030,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1240,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "17847849864940626381",
+          "mart_build_id": 259,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 143030,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1240,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "17847849864940626381",
+          "mart_build_id": 288,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 143030,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1240,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-07"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "13532673841708480766",
+          "mart_build_id": 187,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 109630,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1244,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13532673841708480766",
+          "mart_build_id": 260,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 109630,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1244,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13532673841708480766",
+          "mart_build_id": 289,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 109630,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1244,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-08"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "8435167632237722339",
+          "mart_build_id": 188,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 219741,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1248,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "8435167632237722339",
+          "mart_build_id": 261,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 219741,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1248,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "8435167632237722339",
+          "mart_build_id": 290,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 219741,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1248,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-09"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "6324683541643677297",
+          "mart_build_id": 189,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 267300,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1255,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "6324683541643677297",
+          "mart_build_id": 262,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 267300,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1255,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "6324683541643677297",
+          "mart_build_id": 291,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 267300,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1255,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-10"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "5204117598097564915",
+          "mart_build_id": 190,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 256661,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1259,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "5204117598097564915",
+          "mart_build_id": 263,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 256661,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1259,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "5204117598097564915",
+          "mart_build_id": 292,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 256661,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1259,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-11"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "11823499419665754646",
+          "mart_build_id": 191,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 262857,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1263,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "11823499419665754646",
+          "mart_build_id": 264,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 262857,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1263,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "11823499419665754646",
+          "mart_build_id": 293,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 262857,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1263,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-12"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "13238735929991882698",
+          "mart_build_id": 192,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 246842,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1267,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13238735929991882698",
+          "mart_build_id": 265,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 246842,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1267,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13238735929991882698",
+          "mart_build_id": 294,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 246842,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1267,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-13"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "5451757928293925681",
+          "mart_build_id": 193,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 144483,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1271,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "5451757928293925681",
+          "mart_build_id": 266,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 144483,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1271,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "5451757928293925681",
+          "mart_build_id": 295,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 144483,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1271,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-14"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "4635232455174486297",
+          "mart_build_id": 194,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 104715,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1283,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "4635232455174486297",
+          "mart_build_id": 267,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 104715,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1283,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "4635232455174486297",
+          "mart_build_id": 296,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 104715,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1283,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-15"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "3627705496992219456",
+          "mart_build_id": 195,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 212448,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1307,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "3627705496992219456",
+          "mart_build_id": 268,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 212448,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1307,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "3627705496992219456",
+          "mart_build_id": 297,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 212448,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1307,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-16"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "8208091577648966024",
+          "mart_build_id": 216,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 268113,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1346,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "8208091577648966024",
+          "mart_build_id": 317,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 268113,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1346,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "8208091577648966024",
+          "mart_build_id": 354,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 268113,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1346,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-17"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "13885073527587662406",
+          "mart_build_id": 217,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 272214,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1352,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13885073527587662406",
+          "mart_build_id": 318,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 272214,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1352,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "13885073527587662406",
+          "mart_build_id": 355,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 272214,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1352,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-18"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "12912330636320226164",
+          "mart_build_id": 218,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 276085,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1356,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "12912330636320226164",
+          "mart_build_id": 319,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 276085,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1356,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "12912330636320226164",
+          "mart_build_id": 356,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 276085,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1356,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-19"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "11065147282229582159",
+          "mart_build_id": 219,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 254250,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1365,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "11065147282229582159",
+          "mart_build_id": 320,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 254250,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1365,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "11065147282229582159",
+          "mart_build_id": 357,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 254250,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1365,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-20"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "8737894846126560402",
+          "mart_build_id": 220,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 138284,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1369,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "8737894846126560402",
+          "mart_build_id": 321,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 138284,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1369,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "8737894846126560402",
+          "mart_build_id": 358,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 138284,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1369,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-21"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "589805981219531401",
+          "mart_build_id": 221,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 107978,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1373,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "589805981219531401",
+          "mart_build_id": 322,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 107978,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1373,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "589805981219531401",
+          "mart_build_id": 359,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 107978,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1373,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-22"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "9742166803334039675",
+          "mart_build_id": 222,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 223196,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1377,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "9742166803334039675",
+          "mart_build_id": 323,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 223196,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1377,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "9742166803334039675",
+          "mart_build_id": 360,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 223196,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1377,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-23"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "6105797885498887573",
+          "mart_build_id": 223,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 248426,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1381,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "6105797885498887573",
+          "mart_build_id": 324,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 248426,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1381,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "6105797885498887573",
+          "mart_build_id": 361,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 248426,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1381,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-24"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "7898927826970202298",
+          "mart_build_id": 224,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 260378,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1385,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "7898927826970202298",
+          "mart_build_id": 325,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 260378,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1385,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "7898927826970202298",
+          "mart_build_id": 362,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 260378,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1385,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-25"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "12346510025722540770",
+          "mart_build_id": 116,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 164067,
+          "run_id": "scheduled__2026-12-03T07:00:00+00:00",
+          "run_mode": "daily",
+          "silver_partition_version_id": 1132,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "17831533261330166710",
+          "mart_build_id": 225,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 195786,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "17831533261330166710",
+          "mart_build_id": 326,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 195786,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "17831533261330166710",
+          "mart_build_id": 363,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 195786,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_news_org_mention",
+      "partition": "2026-11-26"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "9093202825625231084",
+          "mart_build_id": 87,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 63662,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1172,
+          "silver_tables": [
+            "gdelt_event"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "9093202825625231084",
+          "mart_build_id": 150,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 63662,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1172,
+          "silver_tables": [
+            "gdelt_event"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_gdelt_event_daily",
+      "partition": "202610"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": null,
+          "content_digest": "12491009346922332929",
+          "mart_build_id": 167,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 108273,
+          "run_id": "dr1__20261203T071521__2",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1199,
+          "silver_tables": [
+            "gdelt_event"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "7098419508030014340",
+          "mart_build_id": 196,
+          "match_version": null,
+          "reason": "stale",
+          "row_count": 299571,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1386,
+          "silver_tables": [
+            "gdelt_event"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "7098419508030014340",
+          "mart_build_id": 269,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 299571,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1386,
+          "silver_tables": [
+            "gdelt_event"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "7098419508030014340",
+          "mart_build_id": 298,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 299571,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1386,
+          "silver_tables": [
+            "gdelt_event"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "7098419508030014340",
+          "mart_build_id": 327,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 299571,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1386,
+          "silver_tables": [
+            "gdelt_event"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": null,
+          "content_digest": "7098419508030014340",
+          "mart_build_id": 364,
+          "match_version": null,
+          "reason": "named",
+          "row_count": 299571,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1386,
+          "silver_tables": [
+            "gdelt_event"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_gdelt_event_daily",
+      "partition": "202611"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": 4,
+          "content_digest": "8527800116343177386",
+          "mart_build_id": 92,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "holds_a_day_of_the_run",
+          "row_count": 5132,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1175,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 4,
+          "content_digest": "8527800116343177386",
+          "mart_build_id": 121,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "month_with_data",
+          "row_count": 5132,
+          "run_id": "scheduled__2026-12-03T07:00:00+00:00",
+          "run_mode": "daily",
+          "silver_partition_version_id": 1175,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 4,
+          "content_digest": "8527800116343177386",
+          "mart_build_id": 154,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 5132,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1175,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_company_news_daily",
+      "partition": "202610"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": 6,
+          "content_digest": "14494519677235095205",
+          "mart_build_id": 200,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "holds_a_day_of_the_run",
+          "row_count": 17283,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "393526760674553184",
+          "mart_build_id": 229,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "holds_a_day_of_the_run",
+          "row_count": 23014,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "393526760674553184",
+          "mart_build_id": 272,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 23014,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "393526760674553184",
+          "mart_build_id": 301,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 23014,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "393526760674553184",
+          "mart_build_id": 330,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 23014,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "393526760674553184",
+          "mart_build_id": 367,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 23014,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_company_news_daily",
+      "partition": "202611"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": 4,
+          "content_digest": "12506541243276799111",
+          "mart_build_id": 95,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "holds_a_day_of_the_run",
+          "row_count": 101755,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1175,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 4,
+          "content_digest": "12506541243276799111",
+          "mart_build_id": 124,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "month_with_data",
+          "row_count": 101755,
+          "run_id": "scheduled__2026-12-03T07:00:00+00:00",
+          "run_mode": "daily",
+          "silver_partition_version_id": 1175,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 4,
+          "content_digest": "12506541243276799111",
+          "mart_build_id": 157,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 101755,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1175,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_company_news_story_daily",
+      "partition": "202610"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": 6,
+          "content_digest": "10103026585956612598",
+          "mart_build_id": 202,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "holds_a_day_of_the_run",
+          "row_count": 327814,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "5379393951221848123",
+          "mart_build_id": 231,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "holds_a_day_of_the_run",
+          "row_count": 484315,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "5379393951221848123",
+          "mart_build_id": 274,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 484315,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "5379393951221848123",
+          "mart_build_id": 303,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 484315,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "5379393951221848123",
+          "mart_build_id": 332,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 484315,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "5379393951221848123",
+          "mart_build_id": 369,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 484315,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_company_news_story_daily",
+      "partition": "202611"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": 4,
+          "content_digest": "9222475166176689051",
+          "mart_build_id": 98,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "holds_a_day_of_the_run",
+          "row_count": 1328,
+          "run_id": "scheduled__2026-12-03T04:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1175,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 4,
+          "content_digest": "9222475166176689051",
+          "mart_build_id": 127,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "month_with_data",
+          "row_count": 1328,
+          "run_id": "scheduled__2026-12-03T07:00:00+00:00",
+          "run_mode": "daily",
+          "silver_partition_version_id": 1175,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 4,
+          "content_digest": "9222475166176689051",
+          "mart_build_id": 160,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 1328,
+          "run_id": "dr1__20261203T071026__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1175,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_industry_news_daily",
+      "partition": "202610"
+    },
+    {
+      "builds": [
+        {
+          "bridge_revision": 6,
+          "content_digest": "1855013932222587623",
+          "mart_build_id": 204,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "holds_a_day_of_the_run",
+          "row_count": 4491,
+          "run_id": "scheduled__2026-12-03T16:40:00+00:00",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "291610818252051066",
+          "mart_build_id": 233,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "holds_a_day_of_the_run",
+          "row_count": 6230,
+          "run_id": "dr1__20261203T173002__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "291610818252051066",
+          "mart_build_id": 276,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 6230,
+          "run_id": "dr1__20261203T174649__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "291610818252051066",
+          "mart_build_id": 305,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 6230,
+          "run_id": "dr1__20261203T180140__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "291610818252051066",
+          "mart_build_id": 334,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 6230,
+          "run_id": "dr1__20261203T182420__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        },
+        {
+          "bridge_revision": 6,
+          "content_digest": "291610818252051066",
+          "mart_build_id": 371,
+          "match_version": "ma5f18dfa2d7f",
+          "reason": "named",
+          "row_count": 6230,
+          "run_id": "dr1__20261203T190022__1",
+          "run_mode": "hourly",
+          "silver_partition_version_id": 1389,
+          "silver_tables": [
+            "gdelt_gkg_doc",
+            "gdelt_gkg_org"
+          ],
+          "status": "built"
+        }
+      ],
+      "model": "fct_industry_news_daily",
+      "partition": "202611"
+    }
+  ],
+  "to": "2026-11-26"
+}
