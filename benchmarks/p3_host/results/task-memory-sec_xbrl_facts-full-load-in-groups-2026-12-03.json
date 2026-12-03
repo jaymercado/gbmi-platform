@@ -1,0 +1,272 @@
+{
+ "label": "sec_xbrl_facts_full_in_groups",
+ "started_at": "2026-12-03T02:34:58+00:00",
+ "finished_at": "2026-12-03T02:36:58+00:00",
+ "seconds": 119.8,
+ "interval_seconds": 0.2,
+ "samples": 599,
+ "ended_by": "stop file",
+ "container_limit_mib": 3000.0,
+ "container_at_start_mib": {
+  "total": 941.6,
+  "anonymous": 822.1,
+  "file": 83.7,
+  "swap": 0.0
+ },
+ "container_peak_mib": {
+  "total": 2061.6,
+  "anonymous": 1833.2,
+  "file": 83.7,
+  "swap": 0.0
+ },
+ "container_peak_at_second": {
+  "total": 78.0,
+  "anonymous": 78.0,
+  "file": 110.8,
+  "swap": 0.0
+ },
+ "anonymous_peak_above_start_mib": 1011.0,
+ "container_peak_since_its_start_mib": 2179.5,
+ "limit_events": {
+  "high": 0,
+  "max": 0,
+  "oom": 0,
+  "oom_kill": 0
+ },
+ "new_processes": 15,
+ "largest_new_processes": [
+  {
+   "command": "/opt/venvs/gbmi/bin/python /tmp/venv-callzowbmxit/script.py /tmp/venv-callzowbmxit/script.in /tmp/venv-callzowbmxit/script.out /tmp/venv-callzowbmxit/string_arg",
+   "first_seen_second": 6.6,
+   "last_seen_second": 111.0,
+   "peak_resident_mib": 1078.1,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- 01a239c1-619e-7161-91a8-8bc0ee272297",
+   "first_seen_second": 6.4,
+   "last_seen_second": 111.6,
+   "peak_resident_mib": 250.6,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- 01a239c1-619f-7ede-9cba-9bad6af80646",
+   "first_seen_second": 112.8,
+   "last_seen_second": 114.6,
+   "peak_resident_mib": 244.9,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags trigger sec_xbrl_facts --run-id sec_xbrl_facts_full_in_groups__20261203T023500 --conf {\"fu",
+   "first_seen_second": 2.0,
+   "last_seen_second": 7.0,
+   "peak_resident_mib": 194.7,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags state sec_xbrl_facts sec_xbrl_facts_full_in_groups__20261203T023500",
+   "first_seen_second": 99.4,
+   "last_seen_second": 105.0,
+   "peak_resident_mib": 174.6,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags state sec_xbrl_facts sec_xbrl_facts_full_in_groups__20261203T023500",
+   "first_seen_second": 68.7,
+   "last_seen_second": 74.0,
+   "peak_resident_mib": 174.6,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags state sec_xbrl_facts sec_xbrl_facts_full_in_groups__20261203T023500",
+   "first_seen_second": 115.2,
+   "last_seen_second": 119.4,
+   "peak_resident_mib": 174.6,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags state sec_xbrl_facts sec_xbrl_facts_full_in_groups__20261203T023500",
+   "first_seen_second": 7.2,
+   "last_seen_second": 12.6,
+   "peak_resident_mib": 174.6,
+   "peak_swap_mib": 0.0
+  }
+ ],
+ "series_columns": [
+  "second",
+  "total_mib",
+  "anonymous_mib",
+  "file_mib",
+  "swap_mib"
+ ],
+ "series": [
+  [
+   0.0,
+   941.6,
+   822.1,
+   83.7,
+   0.0
+  ],
+  [
+   5.0,
+   1075.1,
+   954.8,
+   83.7,
+   0.0
+  ],
+  [
+   10.0,
+   1203.7,
+   1081.7,
+   83.7,
+   0.0
+  ],
+  [
+   15.0,
+   1212.9,
+   1086.7,
+   83.7,
+   0.0
+  ],
+  [
+   20.0,
+   1244.4,
+   1116.8,
+   83.7,
+   0.0
+  ],
+  [
+   25.0,
+   1408.4,
+   1278.5,
+   83.7,
+   0.0
+  ],
+  [
+   30.1,
+   1411.9,
+   1276.8,
+   83.7,
+   0.0
+  ],
+  [
+   35.1,
+   1557.6,
+   1364.9,
+   83.7,
+   0.0
+  ],
+  [
+   40.1,
+   1566.9,
+   1363.8,
+   83.7,
+   0.0
+  ],
+  [
+   45.1,
+   1493.4,
+   1290.2,
+   83.7,
+   0.0
+  ],
+  [
+   50.1,
+   1543.6,
+   1336.1,
+   83.7,
+   0.0
+  ],
+  [
+   55.1,
+   1948.6,
+   1731.9,
+   83.7,
+   0.0
+  ],
+  [
+   60.1,
+   1482.1,
+   1263.4,
+   83.7,
+   0.0
+  ],
+  [
+   65.1,
+   1542.9,
+   1320.6,
+   83.7,
+   0.0
+  ],
+  [
+   70.1,
+   1711.3,
+   1482.7,
+   83.7,
+   0.0
+  ],
+  [
+   75.2,
+   1640.8,
+   1414.9,
+   83.7,
+   0.0
+  ],
+  [
+   80.2,
+   1736.5,
+   1488.1,
+   83.7,
+   0.0
+  ],
+  [
+   85.2,
+   1620.3,
+   1384.6,
+   83.7,
+   0.0
+  ],
+  [
+   90.2,
+   1602.6,
+   1366.8,
+   83.7,
+   0.0
+  ],
+  [
+   95.2,
+   1757.8,
+   1513.9,
+   83.7,
+   0.0
+  ],
+  [
+   100.2,
+   1589.7,
+   1355.7,
+   83.7,
+   0.0
+  ],
+  [
+   105.0,
+   1735.1,
+   1502.2,
+   83.7,
+   0.0
+  ],
+  [
+   110.0,
+   1697.8,
+   1467.9,
+   83.7,
+   0.0
+  ],
+  [
+   115.0,
+   942.2,
+   822.8,
+   83.7,
+   0.0
+  ]
+ ]
+}

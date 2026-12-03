@@ -1,0 +1,21 @@
+The memory limit of the DAG processor container on the AWS host, 2026-12-03.
+
+The release 0e423ed gives the container 500 MiB. After the first runs of the release (the first
+run of er_resolve, two daily runs and one hourly run of marts_build, one full facts load), the
+counters of the container showed the limit reached 484 times and no process ended by the kernel.
+
+before: limit_mib=500 current_mib=320 peak_mib=500 events: low 0 high 0 max 484 oom 0 oom_kill 0 oom_group_kill 0 
+anon 309743616 file 9404416 shmem 0 
+updated
+after: limit_mib=800 inspect_mib=800
+at_utc: 2026-12-03T02:45:52Z
+gbmi-airflow-apiserver-1 | Up 39 minutes (healthy)
+gbmi-airflow-dag-processor-1 | Up 39 minutes (healthy)
+gbmi-airflow-scheduler-1 | Up 39 minutes (healthy)
+gbmi-clickhouse-1 | Up 40 minutes (healthy)
+gbmi-metabase-1 | Up 7 seconds (health: starting)
+gbmi-postgres-1 | Up 40 minutes (healthy)
+
+The limit of the running container is 800 MiB from 02:45:52 UTC on, set with docker update for
+the measurement of the memory which the container needs. The release value comes back with the
+next deployment, which sets the final limits.

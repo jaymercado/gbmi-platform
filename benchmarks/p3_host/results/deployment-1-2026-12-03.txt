@@ -1,0 +1,177 @@
+The output of deployment 1 on the AWS host (make host-deploy-log, read on 2026-12-03): the release 0e423ed.
+
+------------------------------------------
+|          GetCommandInvocation          |
++-----------+----------------------------+
+|  Ended    |  2026-12-03T02:09:38.377Z  |
+|  ExitCode |  0                         |
+|  Started  |  2026-12-03T02:05:21.377Z  |
+|  Status   |  Success                   |
++-----------+----------------------------+
+=== deployment of 0e423ed2da120404f1923e651ab977e01639a155, started 2026-12-03T02:05:21Z
+02:05:22 1/5 render the environment file
+render_env: wrote 22 variables to /etc/gbmi/env (source of the SEC client: live)
+02:05:23 2/5 pull the images
+ airflow-init Skipped - Image is already being pulled by airflow-triggerer 
+ airflow-dag-processor Skipped - Image is already being pulled by airflow-triggerer 
+ airflow-apiserver Skipped - Image is already being pulled by airflow-triggerer 
+ airflow-scheduler Skipped - Image is already being pulled by airflow-triggerer 
+ dbt-manifest Skipped - Image is already being pulled by airflow-triggerer 
+ clickhouse Skipped - Image is already being pulled by clickhouse-init 
+ ops-migrate Skipped - Image is already being pulled by airflow-triggerer 
+ postgres Skipped - Image is already being pulled by postgres-roles 
+ airflow-triggerer Pulling 
+ postgres-roles Pulling 
+ clickhouse-init Pulling 
+ postgres-roles Pulled 
+ clickhouse-init Pulled 
+ airflow-triggerer Pulled 
+02:05:35 3/5 start the stack
+ Container gbmi-postgres-1  Recreate
+ Container gbmi-clickhouse-1  Recreate
+ Container gbmi-dbt-manifest-1  Recreate
+ Container gbmi-dbt-manifest-1  Recreated
+ Container gbmi-postgres-1  Recreated
+ Container gbmi-ops-migrate-1  Recreate
+ Container gbmi-airflow-init-1  Recreate
+ Container gbmi-ops-migrate-1  Recreated
+ Container gbmi-postgres-roles-1  Recreate
+ Container gbmi-postgres-roles-1  Recreated
+ Container gbmi-airflow-init-1  Recreated
+ Container gbmi-clickhouse-1  Recreated
+ Container gbmi-clickhouse-init-1  Recreate
+ Container gbmi-clickhouse-init-1  Recreated
+ Container gbmi-airflow-dag-processor-1  Recreate
+ Container gbmi-airflow-scheduler-1  Recreate
+ Container gbmi-airflow-apiserver-1  Recreate
+ Container gbmi-airflow-triggerer-1  Stopping
+ Container gbmi-airflow-triggerer-1  Stopped
+ Container gbmi-airflow-triggerer-1  Removing
+ Container gbmi-airflow-triggerer-1  Removed
+ Container gbmi-airflow-dag-processor-1  Recreated
+ Container gbmi-airflow-scheduler-1  Recreated
+ Container gbmi-airflow-apiserver-1  Recreated
+ Container gbmi-dbt-manifest-1  Starting
+ Container gbmi-clickhouse-1  Starting
+ Container gbmi-postgres-1  Starting
+ Container gbmi-postgres-1  Started
+ Container gbmi-postgres-1  Waiting
+ Container gbmi-postgres-1  Waiting
+ Container gbmi-dbt-manifest-1  Started
+ Container gbmi-clickhouse-1  Started
+ Container gbmi-clickhouse-1  Waiting
+ Container gbmi-postgres-1  Healthy
+ Container gbmi-airflow-init-1  Starting
+ Container gbmi-postgres-1  Healthy
+ Container gbmi-ops-migrate-1  Starting
+ Container gbmi-clickhouse-1  Healthy
+ Container gbmi-clickhouse-init-1  Starting
+ Container gbmi-ops-migrate-1  Started
+ Container gbmi-ops-migrate-1  Waiting
+ Container gbmi-airflow-init-1  Started
+ Container gbmi-clickhouse-init-1  Started
+ Container gbmi-ops-migrate-1  Exited
+ Container gbmi-postgres-roles-1  Starting
+ Container gbmi-postgres-roles-1  Started
+ Container gbmi-postgres-1  Waiting
+ Container gbmi-clickhouse-init-1  Waiting
+ Container gbmi-ops-migrate-1  Waiting
+ Container gbmi-postgres-roles-1  Waiting
+ Container gbmi-airflow-init-1  Waiting
+ Container gbmi-dbt-manifest-1  Waiting
+ Container gbmi-clickhouse-init-1  Waiting
+ Container gbmi-ops-migrate-1  Waiting
+ Container gbmi-postgres-roles-1  Waiting
+ Container gbmi-airflow-init-1  Waiting
+ Container gbmi-dbt-manifest-1  Waiting
+ Container gbmi-postgres-1  Waiting
+ Container gbmi-ops-migrate-1  Waiting
+ Container gbmi-postgres-roles-1  Waiting
+ Container gbmi-airflow-init-1  Waiting
+ Container gbmi-dbt-manifest-1  Waiting
+ Container gbmi-postgres-1  Waiting
+ Container gbmi-clickhouse-init-1  Waiting
+ Container gbmi-dbt-manifest-1  Waiting
+ Container gbmi-postgres-1  Waiting
+ Container gbmi-clickhouse-init-1  Waiting
+ Container gbmi-ops-migrate-1  Waiting
+ Container gbmi-postgres-roles-1  Waiting
+ Container gbmi-airflow-init-1  Waiting
+ Container gbmi-postgres-roles-1  Exited
+ Container gbmi-clickhouse-init-1  Exited
+ Container gbmi-postgres-roles-1  Exited
+ Container gbmi-postgres-1  Healthy
+ Container gbmi-ops-migrate-1  Exited
+ Container gbmi-postgres-roles-1  Exited
+ Container gbmi-clickhouse-init-1  Exited
+ Container gbmi-postgres-roles-1  Exited
+ Container gbmi-ops-migrate-1  Exited
+ Container gbmi-clickhouse-init-1  Exited
+ Container gbmi-postgres-1  Healthy
+ Container gbmi-postgres-1  Healthy
+ Container gbmi-ops-migrate-1  Exited
+ Container gbmi-clickhouse-init-1  Exited
+ Container gbmi-postgres-1  Healthy
+ Container gbmi-ops-migrate-1  Exited
+ Container gbmi-dbt-manifest-1  Exited
+ Container gbmi-dbt-manifest-1  Exited
+ Container gbmi-dbt-manifest-1  Exited
+ Container gbmi-dbt-manifest-1  Exited
+ Container gbmi-airflow-init-1  Exited
+ Container gbmi-airflow-init-1  Exited
+ Container gbmi-airflow-dag-processor-1  Starting
+ Container gbmi-airflow-init-1  Exited
+ Container gbmi-airflow-apiserver-1  Starting
+ Container gbmi-airflow-init-1  Exited
+ Container gbmi-airflow-scheduler-1  Starting
+ Container gbmi-airflow-dag-processor-1  Started
+ Container gbmi-airflow-apiserver-1  Started
+ Container gbmi-airflow-scheduler-1  Started
+ Container gbmi-airflow-apiserver-1  Waiting
+ Container gbmi-airflow-scheduler-1  Waiting
+ Container gbmi-airflow-init-1  Waiting
+ Container gbmi-clickhouse-1  Waiting
+ Container gbmi-postgres-roles-1  Waiting
+ Container gbmi-airflow-dag-processor-1  Waiting
+ Container gbmi-clickhouse-init-1  Waiting
+ Container gbmi-ops-migrate-1  Waiting
+ Container gbmi-postgres-1  Waiting
+ Container gbmi-dbt-manifest-1  Waiting
+ Container gbmi-postgres-roles-1  Exited
+ Container gbmi-postgres-1  Healthy
+ Container gbmi-clickhouse-init-1  Exited
+ Container gbmi-clickhouse-1  Healthy
+ Container gbmi-dbt-manifest-1  Exited
+ Container gbmi-ops-migrate-1  Exited
+ Container gbmi-airflow-init-1  Exited
+ Container gbmi-airflow-scheduler-1  Healthy
+ Container gbmi-airflow-dag-processor-1  Healthy
+ Container gbmi-airflow-apiserver-1  Healthy
+02:07:02 4/5 smoke test
+smoke: stack gbmi, mode host
+PASS  long-running services are healthy
+PASS  the one-shot services finished with exit code 0 (init, migrations, roles, manifest)
+PASS  no container has restarted
+PASS  no service uses an anonymous volume
+PASS  no DAG import errors
+PASS  pools sec_api, silver_writer and heavy exist with one slot
+PASS  ClickHouse reports version 26.8
+PASS  ClickHouse databases and roles exist
+PASS  ClickHouse users dbt, bi and gbmi can log in
+PASS  PostgreSQL databases airflow, gbmi and metabase exist
+PASS  the newest migration file is applied in the schema ops
+PASS  ClickHouse reads PostgreSQL through postgresql()
+PASS  the dbt user reads the ledger through the named collection pg_ops
+PASS  Airflow, gbmi and dbt environments are isolated
+PASS  the host runs no triggerer
+PASS  a failed task is tried again three times
+PASS  the pipeline version is the commit of the release
+PASS  Glue, S3 and the pinned read through the lake role answer (gbmi lake check)
+PASS  ClickHouse cannot write to the lake without credentials
+PASS  ClickHouse cannot write to the lake with the lake role
+PASS  no run of marts_build runs or waits, and marts_build is paused for the tracer
+PASS  the tracer DAG lands and builds one live hour on S3 and Glue
+PASS  marts_build has the pause state again which the smoke test found (paused: True)
+smoke: all checks passed
+02:09:38 5/5 record the deployed release
+02:09:38 DEPLOYED 0e423ed2da120404f1923e651ab977e01639a155
