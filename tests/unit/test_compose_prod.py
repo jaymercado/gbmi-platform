@@ -268,16 +268,16 @@ def test_the_memory_limits_fit_a_host_with_eight_gigabytes(host: dict[str, Any])
     }
 
     assert limits == {
-        "airflow-apiserver": 700,
-        "airflow-scheduler": 3000,
-        "airflow-dag-processor": 500,
+        "airflow-apiserver": 500,
+        "airflow-scheduler": 2400,
+        "airflow-dag-processor": 600,
         "postgres": 400,
         "clickhouse": 2000,
     }
-    # 6,600 MiB for the five services which the host starts, of 7,808 MiB; Metabase starts on
-    # demand only (week 3 plan, WP-10 step 4). The scheduler and the DAG processor have the
-    # limits which the measurements of phase P2 gave (docs/reports/p2-host-measurements.md).
-    assert sum(limits.values()) == 6600
+    # 5,900 MiB for the five services which the host starts, of 7,808 MiB; Metabase starts on
+    # demand only (week 3 plan, WP-10 step 4). The limits follow the measurements of phase P3
+    # (docs/reports/p3-host-measurements.md; week 4 plan, change C69).
+    assert sum(limits.values()) == 5900
 
 
 def test_the_toolbox_of_the_host_carries_no_variable_of_the_tests(host: dict[str, Any]) -> None:
@@ -324,8 +324,8 @@ def test_metabase_starts_on_demand_with_a_limit_of_its_own(tmp_path: Path) -> No
     total = sum(
         int(service.get("mem_limit", 0)) for service in services.values() if starts(service)
     )
-    # 7,900 MiB with Metabase while phase P3 measures Metabase on the host; the last deployment
-    # of the week sets the final limits (week 4 plan, change C43).
-    assert total == 7900 * 1024 * 1024
+    # 7,200 MiB with Metabase: the limits of the services which run at the same time fit the
+    # 7,808 MiB of the host (week 4 plan, exit-gate row 13 and change C69).
+    assert total == 7200 * 1024 * 1024
     # The heap of Metabase stays below the limit of the container.
     assert "-Xmx640m" in metabase["environment"]["JAVA_OPTS"]

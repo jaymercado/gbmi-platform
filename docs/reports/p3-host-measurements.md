@@ -4,6 +4,7 @@
 |---|---|
 | **Phase** | P3, week 4, work package WP-14 (week 4 plan §3.3 "Memory on the host", changes C42, C43 and C69; exit-gate row 13) |
 | **Measured** | 2026-12-03 from 02:05 to 04:00 UTC, on the AWS host: a `t4g.large` spot instance in `us-east-1d` with 2 vCPUs, 7,808 MiB of memory and 2 GiB of swap |
+| **Later readings** | 2026-12-03 from 16:00 to 21:50 UTC, during and after drill DR1, with 39 days of news: the section "The final limits beside the readings with 39 days" |
 | **Release** | `0e423ed`, deployed on 2026-12-03 at 02:09 UTC (deployment 1 of the week). ClickHouse 26.8.51.4, Airflow 3.4.0, Metabase v0.65.7.4 |
 | **Data of the host** | The GDELT days from 2026-11-27 on, seven days with the current day; the SEC data of 7,965 companies and of the 50 watchlist companies |
 | **Raw results** | `benchmarks/p3_host/results/`; the last section lists each file |
@@ -13,10 +14,10 @@ The report answers one question of the week 4 plan: do the services of the MVP f
 ## The answer in short
 
 1. **The stack of the MVP fits the host.** With Metabase running, the host had 3.8 to 4.2 GiB of memory available. No process was ended by the kernel. The host moved 50 MiB to its swap file in the minutes in which Metabase sat at its limit beside a mart build and the downloads of a backfill.
-2. **The scheduler container needs 2,180 MiB at its highest point**, in the first full run of `er_resolve`. The final limit is 2,400 MiB.
+2. **The scheduler container needs 2,180 MiB at its highest point**, in the first full run of `er_resolve`. The final limit is 2,400 MiB. The catch-up of `er_resolve` after a backfill needs more, 3,410 MiB after drill DR1, and runs under a lifted limit.
 3. **The full load of the SEC facts in groups needs 1,078 MiB in its process**, against 1,883 MiB for the load in one commit in phase P2. The group size stays 10.
 4. **Metabase keeps its heap of 640 MiB and its limit of 1,300 MiB.** With a heap of 512 MiB the processes of Metabase held 1,054 to 1,096 MiB, and the check of the dashboards and every question passed. The export of a dashboard as a PDF file then ended with a fatal error of the Java runtime: the heap was full. With 640 MiB the three PDF files were written, and the container sits at its limit of 1,300 MiB while Metabase works.
-5. **The DAG processor needs more than 500 MiB.** The container reached its limit 484 times in the first 39 minutes of the release. Under a lifted limit its highest total was 513 MiB. The final limit is 600 MiB, and the API server, which peaked at 397 MiB, gives the memory: its limit falls from 700 to 500 MiB.
+5. **The DAG processor needs more than 500 MiB.** The container reached its limit 484 times in the first 39 minutes of the release. Under a lifted limit of 800 MiB its highest total was 513 MiB in the first hour and 601 MiB during drill DR1. The final limit is 600 MiB, and the API server, which peaked at 397 MiB, gives the memory: its limit falls from 700 to 500 MiB. On trial at 600 MiB the container reaches the limit for moments, in which the kernel takes back page cache; no memory of a process moved to the swap file.
 6. **The first runs used the CPU credits faster than the host earns them:** 66 credits in 45 minutes, against 27 earned. The balance fell from 864 to 825 credits. In the 50 minutes which followed, with one hourly run of each DAG and Metabase, the host used 27 credits and earned 30. Drill DR1 used more than the host earned; a night of routine hours is read for the close-out.
 
 ## Deployment 1
@@ -115,7 +116,7 @@ The DAG processor parses the nine DAG files in a loop. Two of the files build ta
 | From 02:45:52 UTC on | The limit of the running container is 800 MiB (`docker update`), to measure the need without the limit |
 | At 03:50 UTC, after 64 minutes under the limit of 800 MiB | Highest total 513 MiB; 290 to 325 MiB in use between two parses; no further time at the limit |
 
-The container works at 500 MiB, and the kernel takes its memory back several times a minute. The final limit is 600 MiB. The reading under the lifted limit goes on until the last deployment of the week.
+The container works at 500 MiB, and the kernel takes its memory back several times a minute. The final limit is 600 MiB. The reading under the lifted limit went on until 2026-12-03 at 19:13:50 UTC; the section "The final limits beside the readings with 39 days" has the later readings.
 
 ## CPU and CPU credits
 
@@ -146,7 +147,26 @@ The 45 minutes hold work which a routine hour does not have: the first full run 
 
 The rule of the plan stays: the limits of the services which run at the same time add up to at most 7,200 MiB, which leaves 600 MiB for the system. Change C43 named two pairs for the scheduler and Metabase, each with 3,600 MiB together. The measurement asks for the larger value of both: Metabase needs the heap of 640 MiB for the export of a dashboard and then 1,300 MiB, and the scheduler container peaked 220 MiB below 2,400 MiB with seven days of news. The pair gets 3,700 MiB, and the API server gives the memory: its limit falls by 200 MiB, 100 MiB for the pair and 100 MiB for the DAG processor (change C69).
 
-The last deployment of the week sets the final limits. WP-15 reads the highest values again after drill DR1, with 39 days of news in the marts; a value of the table which such a reading contradicts changes before the last deployment, and the P3 status report names the change.
+The last deployment of the week sets the final limits. WP-15 read the highest values again after drill DR1, with 39 days of news in the marts. The next section sets the readings beside the final limits: no value of the table changes.
+
+## The final limits beside the readings with 39 days
+
+Drill DR1 brought the news of the host from seven days to 39 days (P3 status report, section WP-15). The table sets the readings of the drill and of the hours after the drill beside each final limit. Every time is a UTC time of 2026-12-03, and every value is in MiB. A reading without another word is the highest total of the container since its start.
+
+| Container | Final limit | Readings with 39 days of news | Result |
+|---|---:|---|---|
+| `airflow-scheduler` | 2,400 | The daily run of `marts_build` at 07:00: 1,851. One hourly run of `er_resolve` and one of `marts_build` in the 32 minutes after the start of the host at 20:32:46: 1,943. The decision of the 980,118 strings in a script which only reads: 1,135 in its process, against 1,101 for the first full run with 209,791 strings. The catch-up of `er_resolve` after the backfill: 3,410, under a lifted limit of 4,500 | The limit is above each routine reading. The catch-up after a backfill runs under a lifted limit (runbook `backfill-days-on-the-host.md`, rule 7) |
+| `clickhouse` | 2,000 | 2,002, and 4,339 times at the limit, in the 21 minutes after a start with three mart runs; 297 in the processes at the reading; no process ended | The kernel takes page cache back at the limit. The limit stays |
+| `airflow-dag-processor` | 600 | 601 under the lifted limit of 800. Under the final limit, since 19:13:50: 581 and no time at the limit in the 15 minutes after the start of 19:36:59; 600 and 119 times at the limit in the 32 minutes after the start of 20:32:46 | The limit stays (below) |
+| `airflow-apiserver` | 500 | 418 under the limit of 700. Under the final limit, since 19:13:50: 403 and 413 after the same two starts, and no time at the limit | The limit stays |
+| `postgres` | 400 | 246 with Metabase, 200 without | The limit stays |
+| `metabase` | 1,300, heap 640 | At the limit while the dashboards are checked and read, as with seven days; up to 1,237 in the processes; 49 MiB of the host in the swap file | The limit stays |
+
+**The DAG processor at 600 MiB.** The counters of the control group of the container were read at 21:05, 33 minutes after the start of the container (`dag-processor-at-the-final-limit-2026-12-03.txt`). The container had been at the limit 119 times, each time between 20:43 and 21:04. In the 119 times the kernel took back 5,560 pages, 22 MiB; no memory of a process was in the swap file, and the processes of the container had waited 6 milliseconds for memory in all. In a sample of 150 seconds with a reading every half second, the total moved between 397 and 503 MiB: 256 to 361 MiB in the processes, 117 MiB of page cache and 24 to 26 MiB of kernel memory. In the first two minutes after the next start of the host, at 21:45:45, the total rose to 504 MiB without a time at the limit. With 500 MiB the container was at its limit several times a minute. With 600 MiB the container reaches the limit for moments, at a cost which the counters put at some milliseconds. The limit stays 600 MiB.
+
+**The scheduler container** keeps the lifted limit of 4,500 MiB until the end of the UTC date of the catch-up (status report, section WP-15, finding 2). The last deployment of the week creates the container with 2,400 MiB, and the status report has the reading after the deployment.
+
+**A full run of `er_resolve`** happens only under a new match version, so no full run with the strings of 39 days exists on the host. A full run writes its decisions in blocks of 200,000 rows, and its process grows slowly with the number of strings: 1,101 MiB for 209,791 strings on the host, 1,279 MiB for 887,506 strings on the laptop (status report, section WP-12). The processes of the scheduler container hold about 820 MiB before a task starts, so a full run of such a size needs about 2,100 MiB in the container, 300 MiB below the limit. The runbook `review-round-and-match-version.md` names the reading after a full run and the step when the container reaches its limit.
 
 ## Limits of the report
 
@@ -155,7 +175,8 @@ The last deployment of the week sets the final limits. WP-15 reads the highest v
 - The DAG processor ran for 64 minutes under the lifted limit before the reading.
 - The first full run of `er_resolve` decided 209,791 strings. A full run after the drill decides the strings of 39 days; on the laptop a full run of 887,506 strings peaked at 1,279 MiB in the process.
 - The counters of a container count from the start of the container. Deployment 1 started every container at 02:05 UTC.
-- No final limit was tried during the measurement: the containers had the limits of deployment 1, and the DAG processor the lifted limit. Since 2026-12-03 at 19:13:50 UTC the running containers of the DAG processor and of the API server have their final limits for a trial (status report, section WP-15).
+- No final limit was tried during the measurement of deployment 1: the containers had the limits of deployment 1, and the DAG processor the lifted limit. Since 2026-12-03 at 19:13:50 UTC the running containers of the DAG processor and of the API server have their final limits for a trial. The scheduler container keeps a lifted limit until the end of the UTC date of the catch-up after drill DR1, and gets its final limit with the last deployment; the status report has the reading after the deployment.
+- A full run of `er_resolve` with the strings of 39 days is not measured on the host: a full run happens only under a new match version.
 
 ## Raw results
 
@@ -171,6 +192,7 @@ Every file is in `benchmarks/p3_host/results/` and carries the date 2026-12-03 i
 | `host-bi-up-…log`, `question-seconds-on-the-host-…json`, `metabase-heap-512-…txt`, `dashboard-check-on-the-host-heap-512-…json`, `question-seconds-on-the-host-heap-512-during-a-mart-build-…json` | The first start of Metabase with the provisioning and the check; the seconds of each question; the measurement with the smaller heap | `make host-bi-up`, `benchmarks/p3_marts/question_seconds.py`, `monitoring/metabase/check.py` |
 | `metabase-pdf-export-…txt` | The export of the dashboards as PDF files with both heaps: the limit of 1,200 MiB, the failed request with the lines of the log, the three files with the heap of 640 MiB, and the counters of the container at each step | `benchmarks/p3_host/dashboard_pdf.py`, commands on the host |
 | `dag-processor-limit-…txt` | The counters of the DAG processor and the lifted limit | Commands on the host |
+| `container-counters-under-two-final-limits-…json`, `container-counters-under-two-final-limits-second-reading-…json`, `dag-processor-at-the-final-limit-…txt` | The counters of each container with the DAG processor and the API server under their final limits, at 19:51 and at 21:04 UTC; the control group of the DAG processor at its final limit, with two samples of the memory | `benchmarks/p2_host/container_counters.py`, commands on the host |
 | `cloudwatch-2026-12-02T16-to-2026-12-03T03.json`, `cloudwatch-2026-12-03T03-to-2026-12-03T08.json`, `cloudwatch-2026-12-03T16-to-2026-12-03T20.json` | CPU use, CPU credits, memory, swap and disk of the host in periods of five minutes | `benchmarks/p2_host/cloudwatch_metrics.py` |
 | `instance-events-2026-11-28-to-2026-12-03.json`, `instance-events-2026-11-28-to-2026-12-03-second-reading.json` | Each stop and start of the host from CloudTrail, with the interruptions by the Spot service for each day; the second reading is of 20:07 UTC | `benchmarks/p3_host/instance_events.py` |
 | `runs-at-each-stop-2026-11-28-to-2026-12-03.json`, `dag-runs-of-the-host-2026-11-28-to-2026-12-03.ndjson` | The DAG runs in flight at each stop of the host, and the run list of Airflow | `benchmarks/p3_host/runs_at_a_stop.py`; `airflow dags list-runs` for each DAG |

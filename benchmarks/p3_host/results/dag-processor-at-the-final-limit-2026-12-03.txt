@@ -1,0 +1,53 @@
+# The DAG processor of the host under its final limit of 600 MiB (2026-12-03, UTC).
+# The control group of the container: the events at the limit, the swap, the pressure and a sample
+# of the memory with a reading every half second. Values of the samples in MiB.
+
+## First reading: the container had started at 20:32:46
+
+cgroup /sys/fs/cgroup/system.slice/docker-d1ea029abd72d6c5a1ad04882... at 21:05:47
+events before: low 0 high 0 max 119 oom 0 oom_kill 0 oom_group_kill 0
+swap.current 0 swap.max 629145600 peak 629145600 max 629145600
+pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=6232 full avg10=0.00 avg60=0.00 avg300=0.00 total=5522
+current min 396.6 max 502.9 last 400.4
+anon min 255.8 max 360.8 last 259.5
+file min 117.0 max 117.1 last 117.1
+kernel min 23.8 max 26.0 last 23.8
+swap min 0.0 max 0.0 last 0.0
+shmem min 0.0 max 0.0 last 0.0
+samples 300 top totals: [(502.9, 360.8, 117.0, 24.9, 0.0), (502.7, 359.5, 117.0, 26.0, 0.0), (501.0, 358.7, 117.1, 25.0, 0.0)]
+pgscan 11223 pgsteal 5560 workingset_refault_anon 0 workingset_refault_file 81 pswpin? 0 0
+events after: low 0 high 0 max 119 oom 0 oom_kill 0 oom_group_kill 0
+pressure after: some avg10=0.00 avg60=0.00 avg300=0.00 total=6232 full avg10=0.00 avg60=0.00 avg300=0.00 total=5522
+PID                 RSS                 ELAPSED             COMMAND
+2670                1084                2124                /usr/bin/dumb-init -- /entrypoint dag-processor
+2818                336028              2124                /home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dag-processor
+end 21:08:17
+
+## Second reading: the first two minutes after the start of the host at 21:45:45
+
+now 21:45:57 up-since 2026-12-03 21:45:45
+counters 2146 bytes 1790 at 21:45:58
+airflow-apiserver 500.0 87.3 87.3 57.4 0 0
+airflow-dag-processor 600.0 89.4 89.4 57.3 0 0
+airflow-scheduler 4500.0 94.5 94.5 57.5 0 0
+clickhouse 2000.0 396.1 396.1 79.6 0 0
+postgres 400.0 49.5 49.9 4.1 0 0
+host 6987.9 0.0
+cgroup /sys/fs/cgroup/system.slice/docker-d1ea029abd72d6c5a1ad04882... at 21:45:58
+events before: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0
+swap.current 0 swap.max 629145600 peak 96419840 max 629145600
+pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=0 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+current min 69.7 max 504.1 last 407.9
+anon min 8.7 max 344.5 last 249.4
+file min 26.4 max 135.0 last 135.0
+kernel min 6.5 max 25.4 last 23.2
+swap min 0.0 max 0.0 last 0.0
+shmem min 0.0 max 0.0 last 0.0
+samples 240 top totals: [(504.1, 344.5, 135.0, 24.3, 0.0), (503.3, 343.8, 135.0, 24.3, 0.0), (498.7, 338.0, 135.0, 25.4, 0.0)]
+pgscan 0 pgsteal 0 workingset_refault_anon 0 workingset_refault_file 0 pswpin? 0 0
+events after: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0
+pressure after: some avg10=0.00 avg60=0.00 avg300=0.00 total=0 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+PID                 RSS                 ELAPSED             COMMAND
+2665                1076                125                 /usr/bin/dumb-init -- /entrypoint dag-processor
+2829                327164              125                 /home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dag-processor
+end 21:47:58
