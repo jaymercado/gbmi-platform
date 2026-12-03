@@ -1,0 +1,110 @@
+The state of the AWS host before deployment 1, read on 2026-12-03 from 01:12 UTC on
+through Systems Manager (commands on the host, as the root user of the host).
+
+== the host
+uptime_since_utc: 2026-12-02 16:00:25
+now_utc: 2026-12-03T01:12:21Z
+deployed: adc6b1a3b2c764df017bdc106fcd298d5561ca15
+previous: 66cd70bfb268f7ccfb459ed955e4a4fa41d777e6
+66cd70bfb268f7ccfb459ed955e4a4fa41d777e6
+adc6b1a3b2c764df017bdc106fcd298d5561ca15
+gbmi-airflow-apiserver-1 | Up 9 hours (healthy) | ghcr.io/jaymercado/gbmi-airflow:adc6b1a3b2c764df017bdc106fcd298d5561ca15
+gbmi-airflow-dag-processor-1 | Up 9 hours (healthy) | ghcr.io/jaymercado/gbmi-airflow:adc6b1a3b2c764df017bdc106fcd298d5561ca15
+gbmi-airflow-scheduler-1 | Up 9 hours (healthy) | ghcr.io/jaymercado/gbmi-airflow:adc6b1a3b2c764df017bdc106fcd298d5561ca15
+gbmi-airflow-triggerer-1 | Up 9 hours (healthy) | ghcr.io/jaymercado/gbmi-airflow:adc6b1a3b2c764df017bdc106fcd298d5561ca15
+gbmi-clickhouse-1 | Up 9 hours (healthy) | clickhouse/clickhouse-server:26.8
+gbmi-postgres-1 | Up 9 hours (healthy) | postgres:17
+               total        used        free      shared  buff/cache   available
+Mem:            7807        2341        3441          34        2025        5228
+Swap:           2047           0        2047
+/dev/nvme0n1p1   50G   11G   40G  21% /
+ -7 a1d70e4c46c44391aa63212e0d3df0b8 Tue 2026-12-01 18:44:42 UTC Tue 2026-12-01 19:13:19 UTC
+ -6 77c271d55d714b8986154d4ee01c297e Tue 2026-12-01 19:17:49 UTC Tue 2026-12-01 19:57:48 UTC
+ -5 58247c1eed8a4ca09e65c22c176df928 Tue 2026-12-01 20:00:26 UTC Tue 2026-12-01 20:06:49 UTC
+ -4 54b01bf3001342b793ba7c8744c7c39c Tue 2026-12-01 20:09:39 UTC Tue 2026-12-01 21:28:50 UTC
+ -3 07a15da3de0243768afa27d28a6bc790 Tue 2026-12-01 21:33:57 UTC Tue 2026-12-01 22:50:54 UTC
+ -2 de60af35322e423b8d10bd3701ab1f1c Tue 2026-12-01 23:02:43 UTC Tue 2026-12-01 23:14:48 UTC
+ -1 24c6fd6fef904adc9c73724592e47d7e Tue 2026-12-01 23:17:13 UTC Wed 2026-12-02 08:00:29 UTC
+  0 7a33cf5d358c45f19835303ab9c03fd6 Wed 2026-12-02 16:00:25 UTC Thu 2026-12-03 01:12:07 UTC
+
+== clickhouse
+{"columns": [["date", "Date"], ["action_geo_country_code", "String"], ["event_root_code", "String"], ["actor1_type1_code", "String"], ["events", "UInt64"], ["mentions", "Int64"], ["mean_tone", "Nullable(Float64)"], ["_silver_snapshot_id", "Int64"], ["_pipeline_version", "String"], ["_built_at", "DateTime64(3, 'UTC')"], ["_dbt_invocation_id", "String"]], "keys": [["date, action_geo_country_code, event_root_code, actor1_type1_code", "(toYYYYMM(date))", "date, action_geo_country_code, event_root_code, actor1_type1_code", "MergeTree"]], "tables": [["lake", "gdelt_event", "IcebergS3", 256314], ["lake", "sec_company_former_name", "IcebergS3", 6489], ["lake", "sec_company_snapshot", "IcebergS3", 31906], ["lake", "sec_filing_detail", "IcebergS3", 96684], ["lake", "sec_filing_index", "IcebergS3", 137361], ["lake", "sec_xbrl_fact", "IcebergS3", 1256003], ["marts", "dim_company", "MergeTree", 18176], ["marts", "fct_filing", "MergeTree", 227961], ["marts", "fct_filing_item", "MergeTree", 8044], ["marts", "fct_financial_fact", "MergeTree", 1256003], ["marts", "fct_financial_metric", "MergeTree", 22725], ["marts", "fct_gdelt_event_daily", "MergeTree", 32736], ["ops", "ops_slot_status_daily", "MergeTree", 24]], "version": "26.8.49.6", "event_months": [[202611, 32736, "2026-11-27", "2026-11-30"]]}
+== dags
+[["gdelt_ingest", "False"], ["gdelt_silver_daily", "False"], ["gdelt_silver_hourly", "False"], ["marts_build", "False"], ["sec_filings", "False"], ["sec_reference_daily", "False"], ["sec_xbrl_facts", "False"], ["tracer_gdelt_events", "False"]]
+== circuit
+{
+  "blocked_until": null,
+  "events": [],
+  "http_status": null,
+  "locked": false,
+  "open_count": 0,
+  "opened_at": null,
+  "reason": null,
+  "source": "sec",
+  "state": "closed"
+}
+== migrations
+    "applied_at": "2026-11-28T15:59:45.893893+00:00",
+    "file": "0003_runs_and_quality.sql",
+    "state": "applied"
+  },
+  {
+    "applied_at": "2026-11-28T15:59:45.931521+00:00",
+    "file": "0004_sec_objects.sql",
+    "state": "applied"
+  },
+  {
+    "applied_at": "2026-11-28T15:59:45.936712+00:00",
+    "file": "0005_partition_units.sql",
+    "state": "applied"
+  }
+]
+== sec runs
+sec.filings | 2026-11-30 Mon 08:30 | success | 96326 | 16664 |  |  | 51
+sec.reference | 2026-11-30 Mon 09:30 | success | 7988 | 15980 |  |  | 1
+sec.facts | 2026-11-30 Mon 10:30 | success | 0 | 1840 | companies with a new filing since their last facts load | 0 | 0
+sec.filings | 2026-12-01 Tue 05:30 | success | 101400 | 20047 |  |  | 52
+sec.reference | 2026-12-01 Tue 06:00 | success | 7965 | 17711 |  |  | 8
+sec.facts | 2026-12-01 Tue 06:30 | success | 25528 | 6551 | companies with a new filing since their last facts load | 1 | 1
+sec.filings | 2026-12-02 Wed 05:30 | success | 101413 | 19977 |  |  | 52
+sec.reference | 2026-12-02 Wed 06:00 | success | 7965 | 15938 |  |  | 1
+sec.facts | 2026-12-02 Wed 06:30 | success | 22941 | 7024 | companies with a new filing since their last facts load | 3 | 3
+== marts_build runs
+marts.build | 2026-11-30 11:47 | success | 1522949 | 191
+marts.build | 2026-12-01 07:02 | success | 1528183 | 184
+marts.build | 2026-12-02 07:02 | success | 1532909 | 196
+== ledger days
+2026-11-27 | loaded | 288
+2026-11-28 | loaded | 288
+2026-11-29 | loaded | 288
+2026-11-30 | loaded | 288
+2026-12-01 | loaded | 288
+2026-12-02 | loaded | 288
+2026-12-03 | loaded | 18
+
+== the structure of marts.fct_gdelt_event_daily against the contract of the release 0e423ed
+columns of the contract which the table does not hold: none
+columns of the table which the contract does not hold: none
+columns with another type: none
+sorting key, partition key and engine of the table: date, action_geo_country_code, event_root_code, actor1_type1_code; toYYYYMM(date); MergeTree
+order_by, partition_by and engine of the model: (date, action_geo_country_code, event_root_code, actor1_type1_code); toYYYYMM(date); MergeTree()
+
+== the copy of the operational database
+dump_bytes: 1320549
+dump_sha256: 5818027ccd2886de1ed1ff8edf712ac4d69dec6f503e1634cd034105a0e10a02
+dump_entries: 11
+put_object: done
+object_bytes: 1320549
+object_last_modified: 2026-12-03T01:16:41+00:00
+taken_at_utc: 2026-12-03T01:16:41Z
+object: backups/gbmi-2026-12-03-before-deployment-1.dump of the ops bucket
+
+== marts_build before the deployment
+running: []
+queued: []
+============+==========
+marts_build | False    
+                       
+after_running: []
+is_paused: True
+at_utc: 2026-12-03T01:17:35Z

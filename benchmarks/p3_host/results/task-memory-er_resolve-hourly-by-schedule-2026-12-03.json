@@ -1,0 +1,363 @@
+{
+ "label": "er_resolve-hourly-by-schedule",
+ "started_at": "2026-12-03T03:27:31+00:00",
+ "finished_at": "2026-12-03T03:30:32+00:00",
+ "seconds": 181.0,
+ "interval_seconds": 0.2,
+ "samples": 905,
+ "ended_by": "stop file",
+ "container_limit_mib": 3000.0,
+ "container_at_start_mib": {
+  "total": 956.8,
+  "anonymous": 832.1,
+  "file": 89.5,
+  "swap": 0.0
+ },
+ "container_peak_mib": {
+  "total": 1276.7,
+  "anonymous": 1123.3,
+  "file": 93.1,
+  "swap": 0.0
+ },
+ "container_peak_at_second": {
+  "total": 155.3,
+  "anonymous": 155.3,
+  "file": 163.6,
+  "swap": 0.0
+ },
+ "anonymous_peak_above_start_mib": 291.2,
+ "container_peak_since_its_start_mib": 2179.5,
+ "limit_events": {
+  "high": 0,
+  "max": 0,
+  "oom": 0,
+  "oom_kill": 0
+ },
+ "new_processes": 24,
+ "largest_new_processes": [
+  {
+   "command": "/opt/venvs/gbmi/bin/python /tmp/venv-callk80uddkz/script.py /tmp/venv-callk80uddkz/script.in /tmp/venv-callk80uddkz/script.out /tmp/venv-callk80uddkz/string_arg",
+   "first_seen_second": 148.7,
+   "last_seen_second": 157.1,
+   "peak_resident_mib": 380.6,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- 01a239f3-ab2e-7405-aefd-172a0efa5cfb",
+   "first_seen_second": 158.5,
+   "last_seen_second": 165.2,
+   "peak_resident_mib": 250.4,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- 01a239f3-ab2d-75e5-bbfa-86acd01192dd",
+   "first_seen_second": 148.5,
+   "last_seen_second": 157.7,
+   "peak_resident_mib": 244.8,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- LocalExecutor: 01a239f3-ab2f-74d7-82dc-08108ea4dab2",
+   "first_seen_second": 160.7,
+   "last_seen_second": 168.8,
+   "peak_resident_mib": 244.8,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- 01a239f3-ab30-7efd-9eef-c32062aa23c0",
+   "first_seen_second": 165.0,
+   "last_seen_second": 170.4,
+   "peak_resident_mib": 244.7,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags state er_resolve scheduled__2026-12-03T03:30:00+00:00",
+   "first_seen_second": 145.3,
+   "last_seen_second": 149.7,
+   "peak_resident_mib": 174.6,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags state er_resolve scheduled__2026-12-03T03:30:00+00:00",
+   "first_seen_second": 176.6,
+   "last_seen_second": 180.8,
+   "peak_resident_mib": 174.6,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags state er_resolve scheduled__2026-12-03T03:30:00+00:00",
+   "first_seen_second": 29.4,
+   "last_seen_second": 33.4,
+   "peak_resident_mib": 174.6,
+   "peak_swap_mib": 0.0
+  }
+ ],
+ "series_columns": [
+  "second",
+  "total_mib",
+  "anonymous_mib",
+  "file_mib",
+  "swap_mib"
+ ],
+ "series": [
+  [
+   0.0,
+   956.8,
+   832.1,
+   89.5,
+   0.0
+  ],
+  [
+   5.0,
+   954.4,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   10.0,
+   954.5,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   15.0,
+   977.4,
+   850.6,
+   91.9,
+   0.0
+  ],
+  [
+   20.0,
+   954.3,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   25.0,
+   954.5,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   30.0,
+   995.3,
+   868.3,
+   91.9,
+   0.0
+  ],
+  [
+   35.0,
+   954.5,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   40.1,
+   954.3,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   45.1,
+   1033.6,
+   906.1,
+   91.9,
+   0.0
+  ],
+  [
+   50.1,
+   954.5,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   55.1,
+   954.5,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   60.1,
+   1056.8,
+   929.4,
+   91.9,
+   0.0
+  ],
+  [
+   65.1,
+   954.5,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   70.1,
+   954.5,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   75.1,
+   1068.1,
+   940.7,
+   91.9,
+   0.0
+  ],
+  [
+   80.1,
+   954.5,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   85.1,
+   954.3,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   90.1,
+   1076.5,
+   949.1,
+   91.9,
+   0.0
+  ],
+  [
+   95.1,
+   954.5,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   100.1,
+   954.3,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   105.1,
+   1093.7,
+   966.1,
+   91.9,
+   0.0
+  ],
+  [
+   110.1,
+   954.3,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   115.1,
+   954.5,
+   827.6,
+   91.9,
+   0.0
+  ],
+  [
+   120.1,
+   1095.9,
+   968.3,
+   91.9,
+   0.0
+  ],
+  [
+   125.1,
+   954.5,
+   827.8,
+   91.9,
+   0.0
+  ],
+  [
+   130.1,
+   954.7,
+   827.8,
+   91.9,
+   0.0
+  ],
+  [
+   135.1,
+   1019.6,
+   891.7,
+   91.9,
+   0.0
+  ],
+  [
+   140.1,
+   954.7,
+   827.8,
+   91.9,
+   0.0
+  ],
+  [
+   145.1,
+   954.5,
+   827.8,
+   91.9,
+   0.0
+  ],
+  [
+   150.1,
+   1088.6,
+   958.9,
+   92.9,
+   0.0
+  ],
+  [
+   155.1,
+   1276.4,
+   1123.1,
+   93.1,
+   0.0
+  ],
+  [
+   160.1,
+   1088.1,
+   958.1,
+   93.1,
+   0.0
+  ],
+  [
+   165.2,
+   1125.3,
+   995.5,
+   93.1,
+   0.0
+  ],
+  [
+   170.2,
+   955.8,
+   827.8,
+   93.1,
+   0.0
+  ],
+  [
+   175.2,
+   956.0,
+   827.8,
+   93.1,
+   0.0
+  ],
+  [
+   180.2,
+   1097.2,
+   968.5,
+   93.1,
+   0.0
+  ]
+ ]
+}

@@ -1,0 +1,1392 @@
+{
+ "read_at": "2026-12-03T01:14:52+00:00",
+ "from": "2026-11-28",
+ "to": "2026-12-03",
+ "source": "CloudTrail management events, read with aws cloudtrail lookup-events",
+ "events": [
+  {
+   "time": "2026-11-28T15:05:07Z",
+   "event": "RunInstances",
+   "caller": "root_user",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-28T23:24:54Z",
+   "event": "StopInstances",
+   "caller": "root_user",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-28T23:25:47Z",
+   "event": "StartInstances",
+   "caller": "root_user",
+   "result": "Client.IncorrectSpotRequestState"
+  },
+  {
+   "time": "2026-11-28T23:26:34Z",
+   "event": "StartInstances",
+   "caller": "root_user",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-29T00:00:21Z",
+   "event": "StopInstances",
+   "caller": "schedule",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-29T00:02:08Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-29T08:00:20Z",
+   "event": "StartInstances",
+   "caller": "schedule",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-29T18:11:16Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-29T18:12:16Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-29T18:12:22Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T00:00:21Z",
+   "event": "StopInstances",
+   "caller": "schedule",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T08:00:21Z",
+   "event": "StartInstances",
+   "caller": "schedule",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T09:52:02Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T09:53:02Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T09:53:57Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T09:58:57Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T09:59:57Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T10:00:47Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T12:13:27Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T12:14:27Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T12:15:27Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T12:15:38Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T13:35:30Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T13:36:30Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T13:37:30Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T13:38:00Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T14:12:28Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T14:13:28Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T14:14:28Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T14:18:30Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T14:52:36Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T14:53:36Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T14:54:36Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T14:55:36Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T14:55:49Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T15:57:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T15:58:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T15:59:57Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:00:20Z",
+   "event": "StartInstances",
+   "caller": "schedule",
+   "result": "Client.IncorrectSpotRequestState"
+  },
+  {
+   "time": "2026-11-30T16:00:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:01:30Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:24:14Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:25:13Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:26:13Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:27:13Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:28:13Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:31:25Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:43:31Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:44:31Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:45:31Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:46:31Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:47:31Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:52:24Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:58:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T16:59:57Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:00:57Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:01:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:02:57Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:03:57Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:04:29Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:51:07Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:52:07Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:53:07Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:54:07Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:55:07Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:56:07Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:57:07Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:58:07Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T17:58:31Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:15:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:16:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:17:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:18:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:19:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:20:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:21:58Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:22:47Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:49:45Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:50:45Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:51:45Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:52:45Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:53:45Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:54:45Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:55:45Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T18:56:37Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:35:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:36:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:37:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:38:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:39:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:40:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:40:43Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:53:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:54:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:55:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:56:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:57:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:58:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T19:59:29Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:01:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:02:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:03:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:04:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:05:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:06:25Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:27:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:28:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:29:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:30:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:31:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:32:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:35:40Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:44:19Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:45:19Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:46:19Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:47:19Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:48:19Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T20:49:19Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:18:37Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:40:40Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:41:40Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:42:40Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:43:40Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:44:40Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:44:51Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:50:18Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:51:17Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:52:17Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:53:17Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:54:17Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T21:55:17Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T22:10:39Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T22:13:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T22:14:12Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T22:15:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T22:16:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T22:17:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-11-30T22:17:49Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T08:00:21Z",
+   "event": "StopInstances",
+   "caller": "schedule",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:00:20Z",
+   "event": "StartInstances",
+   "caller": "schedule",
+   "result": "Server.InsufficientInstanceCapacity"
+  },
+  {
+   "time": "2026-12-01T16:01:20Z",
+   "event": "StartInstances",
+   "caller": "schedule",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:17:12Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:18:12Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:19:12Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:20:12Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:21:12Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:33:36Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:43:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:44:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:45:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:46:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:47:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:47:32Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:49:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:50:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:51:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:52:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:53:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:54:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:54:52Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:58:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T16:59:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:00:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:01:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:02:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:03:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:06:43Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:15:10Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:16:10Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:17:10Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:18:10Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:19:10Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:19:44Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:30:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:31:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:32:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:33:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:34:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:35:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:35:20Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:46:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:47:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:48:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:49:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:50:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T17:51:44Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T18:22:38Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T18:37:14Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T18:38:14Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T18:39:14Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T18:40:14Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T18:41:14Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T18:44:36Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T19:13:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T19:14:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T19:15:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T19:16:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T19:17:11Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T19:17:40Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T19:57:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T19:58:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T19:59:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T20:00:18Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T20:06:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T20:07:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T20:08:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T20:09:34Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T21:28:42Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T21:29:42Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T21:30:42Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T21:31:42Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T21:32:42Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T21:33:15Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T22:50:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T22:51:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T22:52:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T22:53:41Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T23:02:35Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T23:14:40Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T23:15:40Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T23:16:40Z",
+   "event": "StopInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-01T23:17:07Z",
+   "event": "StartInstances",
+   "caller": "spot_service",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-02T08:00:21Z",
+   "event": "StopInstances",
+   "caller": "schedule",
+   "result": "ok"
+  },
+  {
+   "time": "2026-12-02T16:00:20Z",
+   "event": "StartInstances",
+   "caller": "schedule",
+   "result": "ok"
+  }
+ ],
+ "days": [
+  {
+   "day": "2026-11-28",
+   "RunInstances by root_user": 1,
+   "StartInstances by root_user": 1,
+   "StopInstances by root_user": 1
+  },
+  {
+   "day": "2026-11-29",
+   "StartInstances by schedule": 1,
+   "StartInstances by spot_service": 1,
+   "StopInstances by schedule": 1,
+   "StopInstances by spot_service": 3,
+   "interruptions by the Spot service": 1
+  },
+  {
+   "day": "2026-11-30",
+   "StartInstances by schedule": 1,
+   "StartInstances by spot_service": 21,
+   "StopInstances by schedule": 1,
+   "StopInstances by spot_service": 104,
+   "interruptions by the Spot service": 21
+  },
+  {
+   "day": "2026-12-01",
+   "StartInstances by schedule": 1,
+   "StartInstances by spot_service": 14,
+   "StopInstances by schedule": 1,
+   "StopInstances by spot_service": 67,
+   "interruptions by the Spot service": 14
+  },
+  {
+   "day": "2026-12-02",
+   "StartInstances by schedule": 1,
+   "StopInstances by schedule": 1
+  },
+  {
+   "day": "2026-12-03"
+  }
+ ]
+}

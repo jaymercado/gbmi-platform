@@ -6,9 +6,10 @@ Three seeds are built from files of their source; the fourth is written once:
   line, then one line for each event code, with a tab between the code and the description.
 * ``fips_country.csv`` from the lookup file ``FIPS.country.txt`` of GDELT: no header line, one
   line for each FIPS 10-4 country code, with a tab between the code and the name.
-* ``sic_code.csv``: the SIC codes of the SEC with the industry title. Until the SIC code list
-  of the SEC is recorded, the seed holds the codes of the newest company snapshot of a stack
-  (the fallback of the week 4 plan 3.3), and the office column is empty.
+* ``sic_code.csv`` from the recorded SIC code list page of the SEC: one table with the code,
+  the office of the SEC and the industry title. The command ``sic-from-snapshot`` is the
+  fallback of the week 4 plan 3.3 for a stack without the recorded page: the codes of the
+  newest company snapshot, with an empty office column.
 * ``sic_division.csv`` holds the ten divisions of the SIC manual and is no output of the tool;
   the command ``check`` reads the file.
 
@@ -16,6 +17,7 @@ Three seeds are built from files of their source; the fourth is written once:
 
 Usage:
     uv run python tools/build_lookup_seeds.py gdelt --cameo FILE --fips FILE
+    uv run python tools/build_lookup_seeds.py sic-from-page FILE
     make toolbox CMD="python tools/build_lookup_seeds.py sic-from-snapshot"
     uv run python tools/build_lookup_seeds.py check
 """
@@ -29,6 +31,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
+from html.parser import HTMLParser
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -45,6 +48,10 @@ CAMEO_SOURCE_HEADER = ("CAMEOEVENTCODE", "EVENTDESCRIPTION")
 _EVENT_CODE = re.compile(r"[0-9]{2,4}")
 _COUNTRY_CODE = re.compile(r"[A-Z]{2}")
 _SIC = re.compile(r"[0-9]{4}")
+#: The header of the table of the SIC code list page of the SEC, and a code as the page writes
+#: the code: without a zero in front.
+PAGE_HEADER = ("SIC Code", "Office", "Industry Title")
+_PAGE_CODE = re.compile(r"[0-9]{3,4}")
 #: A cell which the seed reader of dbt takes for a missing value.
 _READ_AS_MISSING = frozenset({"", "na", "n/a", "none", "null", "."})
 
@@ -123,6 +130,65 @@ def sic_rows(companies: Iterable[tuple[str | None, str | None]]) -> list[tuple[s
         (text, _), *_ = sorted(texts[code].items(), key=lambda item: (-item[1], item[0]))
         rows.append((code, "", text))
     return rows
+
+
+class _TableRows(HTMLParser):
+    """The rows of the tables of a page: the text of each cell, with single spaces."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.rows: list[list[str]] = []
+        self._row: list[str] | None = None
+        self._cell: list[str] | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "tr":
+            self._row = []
+        elif tag in ("td", "th") and self._row is not None:
+            self._cell = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in ("td", "th") and self._row is not None and self._cell is not None:
+            self._row.append(" ".join("".join(self._cell).split()))
+            self._cell = None
+        elif tag == "tr" and self._row is not None:
+            self.rows.append(self._row)
+            self._row = None
+
+    def handle_data(self, data: str) -> None:
+        if self._cell is not None:
+            self._cell.append(data)
+
+
+def page_rows(text: str) -> list[tuple[str, str, str]]:
+    """The rows of the SIC seed from the SIC code list page of the SEC, in the order of the codes.
+
+    The page holds one table with the header "SIC Code", "Office" and "Industry Title". The
+    page writes a code without a zero in front ("100"); the seed writes four digits. The
+    office and the title stay as the page gives them.
+    """
+    parser = _TableRows()
+    parser.feed(text)
+    if list(PAGE_HEADER) not in parser.rows:
+        raise SeedError(f"the SIC page holds no table with the header {', '.join(PAGE_HEADER)}")
+    rows = []
+    for number, cells in enumerate(parser.rows[parser.rows.index(list(PAGE_HEADER)) + 1 :], 1):
+        if len(cells) != len(PAGE_HEADER):
+            raise SeedError(f"the SIC page, row {number}: not three cells")
+        code, office, title = cells
+        if not _PAGE_CODE.fullmatch(code):
+            raise SeedError(
+                f"the SIC page, row {number}: {code!r} is no code of three or four digits"
+            )
+        if office.lower() in _READ_AS_MISSING or title.lower() in _READ_AS_MISSING:
+            raise SeedError(
+                f"the SIC page, row {number}: the code {code} has no office or no title"
+            )
+        rows.append((code.zfill(4), office, title))
+    if not rows:
+        raise SeedError("the SIC page holds no code")
+    _unique([(code, title) for code, _, title in rows], "the SIC page")
+    return sorted(rows)
 
 
 def snapshot_companies() -> tuple[str, list[tuple[str | None, str | None]]]:
@@ -206,6 +272,10 @@ def check(seeds: Path = SEEDS) -> dict[str, int]:
             raise SeedError(f"{SIC_FILE}: the major group of {row['sic']} lies in no division")
     if codes != sorted(set(codes)):
         raise SeedError(f"{SIC_FILE}: the codes are not in order, or a code stands twice")
+    # The seed from the page names an office for every code; the fallback seed names none.
+    with_office = [row["sic"] for row in sic if row["office"].strip()]
+    if with_office and len(with_office) != len(sic):
+        raise SeedError(f"{SIC_FILE}: {len(sic) - len(with_office)} codes have no office")
     return {
         CAMEO_FILE: len(cameo),
         FIPS_FILE: len(fips),
@@ -220,6 +290,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
     gdelt = commands.add_parser("gdelt", help="the two seeds from the lookup files of GDELT")
     gdelt.add_argument("--cameo", type=Path, required=True, help="CAMEO.eventcodes.txt")
     gdelt.add_argument("--fips", type=Path, required=True, help="FIPS.country.txt")
+    page = commands.add_parser("sic-from-page", help="the SIC seed from the recorded SIC page")
+    page.add_argument("page", type=Path, help="the recorded page of the SIC code list")
     commands.add_parser("sic-from-snapshot", help="the SIC seed from the company snapshot")
     commands.add_parser("check", help="hold the four seeds against their rules")
     for command in commands.choices.values():
@@ -234,6 +306,10 @@ def main(arguments: Sequence[str] | None = None) -> int:
             )
             (options.seeds / FIPS_FILE).write_text(seed_text(FIPS_HEADER, fips), encoding="utf-8")
             print(f"{CAMEO_FILE}: {len(cameo)} codes; {FIPS_FILE}: {len(fips)} codes")
+        elif options.command == "sic-from-page":
+            rows = page_rows(options.page.read_text(encoding="utf-8"))
+            (options.seeds / SIC_FILE).write_text(seed_text(SIC_HEADER, rows), encoding="utf-8")
+            print(f"{SIC_FILE}: {len(rows)} codes from the page {options.page.name}")
         elif options.command == "sic-from-snapshot":
             day, companies = snapshot_companies()
             rows = sic_rows(companies)

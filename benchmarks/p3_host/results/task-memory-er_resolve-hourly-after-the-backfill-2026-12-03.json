@@ -1,0 +1,209 @@
+{
+ "label": "er-hourly-large-unit",
+ "started_at": "2026-12-03T19:13:57+00:00",
+ "finished_at": "2026-12-03T19:15:11+00:00",
+ "seconds": 73.5,
+ "interval_seconds": 0.2,
+ "samples": 368,
+ "ended_by": "stop file",
+ "container_limit_mib": 4500.0,
+ "container_at_start_mib": {
+  "total": 1079.0,
+  "anonymous": 799.4,
+  "file": 235.8,
+  "swap": 0.0
+ },
+ "container_peak_mib": {
+  "total": 3177.0,
+  "anonymous": 2832.9,
+  "file": 236.0,
+  "swap": 0.0
+ },
+ "container_peak_at_second": {
+  "total": 34.3,
+  "anonymous": 34.3,
+  "file": 73.5,
+  "swap": 0.0
+ },
+ "anonymous_peak_above_start_mib": 2033.4,
+ "container_peak_since_its_start_mib": 3177.3,
+ "limit_events": {
+  "high": 0,
+  "max": 0,
+  "oom": 0,
+  "oom_kill": 0
+ },
+ "new_processes": 14,
+ "largest_new_processes": [
+  {
+   "command": "/opt/venvs/gbmi/bin/python /tmp/venv-call8og0n75n/script.py /tmp/venv-call8og0n75n/script.in /tmp/venv-call8og0n75n/script.out /tmp/venv-call8og0n75n/string_arg",
+   "first_seen_second": 20.6,
+   "last_seen_second": 38.9,
+   "peak_resident_mib": 2110.7,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- LocalExecutor: 01a23d54-32c0-7f42-b26a-3f76d2a1521f",
+   "first_seen_second": 20.4,
+   "last_seen_second": 44.3,
+   "peak_resident_mib": 243.5,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- LocalExecutor: 01a23d54-32c2-7d3b-84f8-79963bc7c653",
+   "first_seen_second": 42.1,
+   "last_seen_second": 49.3,
+   "peak_resident_mib": 243.5,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- 01a23d54-32c3-7bf1-a0fa-bd9424ca56c1",
+   "first_seen_second": 44.9,
+   "last_seen_second": 45.1,
+   "peak_resident_mib": 243.5,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "airflow worker -- 01a23d54-32c1-7ea4-b4fb-e84b05da5663",
+   "first_seen_second": 39.9,
+   "last_seen_second": 46.9,
+   "peak_resident_mib": 243.5,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags list -o json",
+   "first_seen_second": 20.4,
+   "last_seen_second": 25.6,
+   "peak_resident_mib": 193.3,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags unpause er_resolve",
+   "first_seen_second": 16.0,
+   "last_seen_second": 20.2,
+   "peak_resident_mib": 175.8,
+   "peak_swap_mib": 0.0
+  },
+  {
+   "command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags list-runs er_resolve -o json",
+   "first_seen_second": 25.8,
+   "last_seen_second": 30.6,
+   "peak_resident_mib": 175.3,
+   "peak_swap_mib": 0.0
+  }
+ ],
+ "series_columns": [
+  "second",
+  "total_mib",
+  "anonymous_mib",
+  "file_mib",
+  "swap_mib"
+ ],
+ "series": [
+  [
+   0.0,
+   1079.0,
+   799.4,
+   235.8,
+   0.0
+  ],
+  [
+   5.0,
+   1079.2,
+   799.6,
+   235.8,
+   0.0
+  ],
+  [
+   10.0,
+   1079.5,
+   799.6,
+   235.8,
+   0.0
+  ],
+  [
+   15.0,
+   1079.1,
+   799.6,
+   235.8,
+   0.0
+  ],
+  [
+   20.0,
+   1221.5,
+   941.0,
+   235.8,
+   0.0
+  ],
+  [
+   25.0,
+   1567.7,
+   1263.5,
+   235.9,
+   0.0
+  ],
+  [
+   30.0,
+   1655.3,
+   1335.3,
+   235.9,
+   0.0
+  ],
+  [
+   35.1,
+   2734.0,
+   2367.3,
+   235.9,
+   0.0
+  ],
+  [
+   40.1,
+   1169.7,
+   888.5,
+   235.9,
+   0.0
+  ],
+  [
+   45.1,
+   1120.2,
+   839.0,
+   235.9,
+   0.0
+  ],
+  [
+   50.1,
+   1079.2,
+   799.7,
+   235.9,
+   0.0
+  ],
+  [
+   55.1,
+   1192.4,
+   911.8,
+   235.9,
+   0.0
+  ],
+  [
+   60.1,
+   1079.6,
+   799.7,
+   235.9,
+   0.0
+  ],
+  [
+   65.1,
+   1079.5,
+   799.7,
+   235.9,
+   0.0
+  ],
+  [
+   70.1,
+   1079.5,
+   799.7,
+   235.9,
+   0.0
+  ]
+ ]
+}

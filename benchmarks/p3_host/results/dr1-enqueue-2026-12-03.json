@@ -1,0 +1,27 @@
+{
+  "drill": "DR1",
+  "phase": "enqueue",
+  "from": "2026-10-26",
+  "to": "2026-11-26",
+  "commands": "dags",
+  "status": "done",
+  "error": null,
+  "started_at": "2026-12-03T03:50:49+00:00",
+  "ended_at": "2026-12-03T03:50:55+00:00",
+  "facts": {
+    "enqueue": {
+      "created": 9216,
+      "from": "2026-10-26",
+      "in_the_master_list": 9216,
+      "listed": 9216,
+      "reserved_for": null,
+      "slots": 9216,
+      "to": "2026-11-26"
+    },
+    "slots": {
+      "listed": 9216
+    },
+    "days_with_a_slot_which_is_still_expected": []
+  },
+  "stored": "s3://gbmi-prod-ops-<account>/artifacts/drills/dr1_enqueue_20261203T035055Z.json"
+}

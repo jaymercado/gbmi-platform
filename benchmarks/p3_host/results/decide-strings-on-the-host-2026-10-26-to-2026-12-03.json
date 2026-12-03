@@ -1,0 +1,36 @@
+{
+  "window": [
+    "2026-10-26",
+    "2026-12-03"
+  ],
+  "days": 39,
+  "alias_snapshot_id": "a20261202b1eac7",
+  "aliases": 25029,
+  "match_version": "ma5f18dfa2d7f",
+  "review_threshold": 92.0,
+  "distinct_strings": 980118,
+  "rows_built": 980118,
+  "rows_of_a_block": 200000,
+  "megabytes_of_the_largest_block": 116.5,
+  "memory_of_the_blocking": "512MB",
+  "seconds_inputs": 1.29,
+  "seconds_read": 37.3,
+  "seconds_decide": 164.79,
+  "strings_a_second": 5948,
+  "peak_memory_mib": 1134.5,
+  "decisions": {
+    "accepted_override": 128,
+    "auto_accept": 5770,
+    "needs_review": 15695,
+    "rejected_negative": 303,
+    "rejected_override": 171,
+    "unmatched": 958051
+  },
+  "methods": {
+    "exact": 7089,
+    "fuzzy": 14376,
+    "negative_list": 303,
+    "none": 958051,
+    "override": 299
+  }
+}

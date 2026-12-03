@@ -1,0 +1,26 @@
+{
+ "files": [
+  {
+   "dashboard": "Watchlist: news, filings and financials",
+   "http_status": 200,
+   "seconds": 44.1,
+   "bytes": 480254,
+   "file": "watchlist-news-filings-and-financials.pdf"
+  },
+  {
+   "dashboard": "Industry: news and events",
+   "http_status": 200,
+   "seconds": 31.0,
+   "bytes": 501656,
+   "file": "industry-news-and-events.pdf"
+  },
+  {
+   "dashboard": "Pipeline health",
+   "http_status": 200,
+   "seconds": 12.9,
+   "bytes": 312230,
+   "file": "pipeline-health.pdf"
+  }
+ ],
+ "problems": []
+}

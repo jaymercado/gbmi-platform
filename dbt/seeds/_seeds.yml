@@ -229,11 +229,10 @@ seeds:
                   - held_out
   - name: sic_code
     description: >
-      The SIC codes of the SEC with the industry title of each code (blueprint 4.4). Until the SIC
-      code list of the SEC is recorded, the seed holds the codes of the company snapshot of
-      2026-11-28, and the column office is empty (week 4 plan 3.3). Source: U.S. Securities and
-      Exchange Commission, EDGAR, https://www.sec.gov/. dbt/seeds/ATTRIBUTION.md says how the file
-      is built.
+      The SIC codes of the SEC with the office and the industry title of each code (blueprint
+      4.4): the 444 codes of the SIC code list page of the SEC, recorded on 2026-12-03 with one
+      request (week 4 plan 3.3). Source: U.S. Securities and Exchange Commission,
+      https://www.sec.gov/. dbt/seeds/ATTRIBUTION.md says how the file is built.
     columns:
       - name: sic
         description: >
@@ -243,8 +242,8 @@ seeds:
           - unique
       - name: office
         description: >
-          The office of the SEC which reviews the filings of the industry. Empty while the seed
-          comes from the company snapshot.
+          The office of the SEC which reviews the filings of the industry, as the code list
+          names the office.
       - name: industry_title
         description: >
           Title of the industry as the SEC writes the title.

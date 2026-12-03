@@ -12,20 +12,20 @@ The exit gate of the week 4 plan (§2). A row changes from "Open" to "Holds" wit
 
 | # | Criterion | State | Evidence |
 |---|---|---|---|
-| 1 | Thirty consecutive days of GDELT data and the SEC data of the 50 watchlist companies are queryable in the marts on the AWS host. The 30 days are 2026-10-26 to 2026-11-24, the window of phase P1, and every day from 2026-11-25 to the day before the reading follows without a gap | Open | — |
-| 2 | The completeness is at least 99.5% for each of the 30 days, for the three feeds together, and the accounting is 100% | Open | — |
-| 3 | The watchlist dashboard and the industry dashboard answer the use cases UC-1 and UC-2 with working filters. The MVP shows the news, the filings and the financial metrics of UC-1; the signals of UC-1 belong to P6 (BP §3.3, FR-13) | Open | — |
-| 4 | Drill DR1 (the 30-day backfill) passes on the host, and drill DR2 (kill and rerun) passes, each with identical checksums | Open | — |
-| 5 | `make demo` runs from end to end on the recorded files in CI, with entity resolution, the news marts and the three dashboards | Open | — |
+| 1 | Thirty consecutive days of GDELT data and the SEC data of the 50 watchlist companies are queryable in the marts on the AWS host. The 30 days are 2026-10-26 to 2026-11-24, the window of phase P1, and every day from 2026-11-25 to the day before the reading follows without a gap | Holds | `benchmarks/p3_host/results/evidence-2026-10-26-to-2026-11-24-2026-12-03.json`, written by `benchmarks/p3_host/evidence.py` on the host on 2026-12-03 at 19:50 UTC: the two news facts hold rows for each day from 2026-10-26 to 2026-12-03, 39 days without a gap. For the 30 days, silver holds 3,102,544 events, 8,235,535 mentions, 2,905,938 documents and 6,608,297 organisation rows, the counts of phase P1 on the laptop. 49 of the 50 watchlist companies have a matched mention, and the five SEC marts hold 18,190 rows of companies, 233,237 filings, 8,044 filing items, 1,256,624 financial facts and 22,734 financial metrics. Section WP-15 |
+| 2 | The completeness is at least 99.5% for each of the 30 days, for the three feeds together, and the accounting is 100% | Holds | The same file: for each of the 30 days the completeness of the three feeds together is 1.0, 288 of 288 slots. The accounting query counts 8,640 loaded files, none with raw lines which differ from the parsed rows plus the quarantined rows, and no slot in another state. Each of the 30 days ended more than 72 hours before the reading. Section WP-15 |
+| 3 | The watchlist dashboard and the industry dashboard answer the use cases UC-1 and UC-2 with working filters. The MVP shows the news, the filings and the financial metrics of UC-1; the signals of UC-1 belong to P6 (BP §3.3, FR-13) | Holds | On the host with 39 days of news, on 2026-12-03: `make host-bi-up` ran the provisioning and the check of the three dashboards, and a second run of the check at 19:46 UTC passed with no problem in its list (`benchmarks/p3_host/results/dashboard-check-on-the-host-after-drill-dr1-2026-12-03.json`): every question answers, each filter changes the result of a question for two values, and one result of each dashboard equals the direct query of the user `bi`. The watchlist dashboard shows the news, the filings and the financial metrics of a company (UC-1), and the industry dashboard the news and the events of an industry (UC-2). One PDF file of each dashboard is in `artifacts/p3_dashboards/` of the ops bucket. The same check runs in `make demo` and in the workflow `e2e` (`tests/e2e/test_dashboards.py`). Sections WP-11, WP-12 and WP-15 |
+| 4 | Drill DR1 (the 30-day backfill) passes on the host, and drill DR2 (kill and rerun) passes, each with identical checksums | Holds | Drill DR1 on the host for the 32 days 2026-10-26 to 2026-11-26, which hold the 30 days of phase P1: the phases `enqueue`, `drain`, `silver`, `marts`, `rebuild` and `assert`. For each of the 72 partitions of the two facts, of the events mart and of the three aggregates, the two newest builds read the same inputs and have the same content digest, and the completeness of each of the 32 days is 1.0 (`benchmarks/p3_host/results/dr1-assert-2026-10-26-to-2026-11-26-2026-12-03.json`). The Spot service stopped the host seven times during the last part of the drill, and each phase went on from the state. Drill DR2 passes on the demo stack and in the workflow `e2e` (row 12). Section WP-15 |
+| 5 | `make demo` runs from end to end on the recorded files in CI, with entity resolution, the news marts and the three dashboards | Holds | The job "integration tests and make demo" of the workflow `e2e` runs `make demo` on the recorded files for every pull request and for `main`: the run of entity resolution, the news marts with the bridge, the review round trip, and `tests/e2e/test_dashboards.py` with the three dashboards, 63 end-to-end tests. On the laptop `make demo` passes from an empty demo stack (sections WP-11 and WP-13). Pull requests #11 and #12 (sections WP-10 and WP-11) |
 | 6 | The data dictionary is published, and the README states the measured volume and runtime | Open | — |
-| 7 | Entity resolution v1 runs by schedule on the host: alias dictionary (SEC names, former names, curated aliases of the 50 watchlist companies), negative list, cascade and review queue. Each distinct organisation string of the units of `gdelt_gkg_org` which the newest publication has read has exactly one decision in the published match version, and each accepted CIK is a CIK of the universe | Open | — |
-| 8 | The gold set v1 holds at least 400 labelled strings (BP §11.2 asks for at least 200) in a tuning half and a held-out half, and the first precision measurement is recorded | Open | — |
-| 9 | The review round trip works: export of the queue, decisions in the file, import, pull request, new match version, changed bridge | Open | — |
+| 7 | Entity resolution v1 runs by schedule on the host: alias dictionary (SEC names, former names, curated aliases of the 50 watchlist companies), negative list, cascade and review queue. Each distinct organisation string of the units of `gdelt_gkg_org` which the newest publication has read has exactly one decision in the published match version, and each accepted CIK is a CIK of the universe | Holds | `er_resolve` runs by schedule on the host since 2026-12-03: seven scheduled runs in a row with success, six hourly runs and the daily run of 05:00 UTC. One slot, 17:30, has no run, since the DAG was paused for drill DR1 (section WP-15, "Scheduled runs"). `gbmi er status --check` at 19:50 UTC: 980,388 distinct strings in the units which the newest publication has read, each with exactly one decision in the published match version `ma5f18dfa2d7f`; none without a decision, none with two, no unit unread. The check `accepted_company_in_snapshot` passed before each commit, and the alias snapshot holds companies of the universe only. The version holds the alias snapshot (SEC names, former names and the curated aliases of the 50 watchlist companies), the negative list and the override rows, and the daily run exports the review queue. Sections WP-14 and WP-15 |
+| 8 | The gold set v1 holds at least 400 labelled strings (BP §11.2 asks for at least 200) in a tuning half and a held-out half, and the first precision measurement is recorded | Holds | `dbt/seeds/er_gold_label.csv` holds 400 labelled strings: the 200 strings of the first sheet as the tuning half and the 200 strings of the second sheet as the held-out half (section WP-04). The first precision measurement is recorded (section WP-05; after the review round, section WP-12). The daily run of the host wrote the six rows of `ops.er_eval_run` on 2026-12-03 (section WP-15): on the held-out half the variant `automatic` accepts 79 strings, each correct, a precision of 1.000 with the 95% Wilson interval 0.954 to 1.000, a recall of 0.681, and 15.5% of the strings in the review queue. Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3 |
+| 9 | The review round trip works: export of the queue, decisions in the file, import, pull request, new match version, changed bridge | Holds | The first review round on the working stack: the export of the queue, 300 decided strings in two files, the import, pull request #13 with the 300 override rows, the new match version `mb7d84d1970e6` and a bridge which grew from 5,643 to 5,772 strings (section WP-12). The demo repeats the round trip on the recorded files in every run of the workflow `e2e` (section WP-08). On the host, the published match version `ma5f18dfa2d7f` carries the override digest of the version `mb7d84d1970e6`, so the version holds the same 300 override rows, and the daily run of 2026-12-03 wrote the queue file `artifacts/er/review_queue_2026-12-03_ma5f18dfa2d7f.csv` to the ops bucket (section WP-15) |
 | 10 | The incremental contract of BP §7.7 is complete: `ops.mart_watermark` exists; an hourly run builds the stale days of the two facts, at most 10 days in one run, and no other day; a run without a stale day replaces no partition of a fact; ADR-006 is accepted | Open | — |
 | 11 | One mart build reads `gdelt_gkg_doc` and `gdelt_gkg_org` in the same state | Holds | `tests/dags/test_dags.py`: the task `plan` of `marts_build` holds the pool `silver_writer`. `tests/integration/warehouse/test_pin_consistency.py`: a build of the recorded hour stops between the two commits; the plan leaves the day out, and `ops.dq_result` holds the failed check `pin_consistency`; after a complete build the next plan takes the day. Pull request #10 (section WP-09) |
 | 12 | The mart halves of the drills DR2 and DR8 pass | Holds | `make drill DR=2` and `make drill DR=8` run the silver part and the mart half; both pass on the demo stack and in the job "make demo and the drills" of the workflow `e2e`. DR2: the dbt process is killed before and after the swap of a partition, and the next run of `marts_build` ends with the content digest of the undisturbed build. DR8: two builds of six partitions from the same inputs have equal content digests. Pull request #11 (section WP-10) |
 | 13 | Metabase is measured on the host; the memory limits of the services which run at the same time add up to at most 7,200 MiB after the last deployment; the full load of the SEC facts works in groups of companies | Open | — |
-| 14 | The pipeline health dashboard v1 shows the completeness, the runs, the quality results of the gates G1 to G3, the numbers of entity resolution and the age of each mart | Open | — |
+| 14 | The pipeline health dashboard v1 shows the completeness, the runs, the quality results of the gates G1 to G3, the numbers of entity resolution and the age of each mart | Holds | The pipeline health dashboard has seven questions: the completeness by day and feed, the days with files which are not loaded, the runs and the failed runs by day and entry point, the duration of the builds, the quality results by gate, the decisions of the published match version of entity resolution by kind with the size of the review queue and the newest precision, and the age of the newest build of each mart. The check of row 3 passed for the dashboard on the host on 2026-12-03 and passes in the workflow `e2e`; the PDF file is in `artifacts/p3_dashboards/` of the ops bucket. Sections WP-11 and WP-15 |
 | 15 | ADR-008 exists; three runbooks exist (backfill of days on the host; mart build failed or stale; review round and match version); the two new silver tables have a contract file; the version pins are re-verified on the start date; the five workflows are green on `main` after the last merge; `make redact-check` passes; the last commit of the week is deployed | Open | — |
 
 ## Work packages
@@ -47,8 +47,8 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 11 | Dashboards | 2026-12-02 | 2026-12-02 | #12 | Done |
 | 12 | The 30 days on the laptop | 2026-12-02 | 2026-12-02 | #13, #14 | Done |
 | 13 | Host code: facts in groups, limits, Metabase commands | 2026-12-02 | 2026-12-02 | #15 | Done |
-| 14 | Deployment and first runs on the host | — | — | — | Open |
-| 15 | Drill DR1 and the evidence of the MVP on the host | — | — | — | Open |
+| 14 | Deployment and first runs on the host | 2026-12-02 | 2026-12-03 | #16 | Done |
+| 15 | Drill DR1 and the evidence of the MVP on the host | 2026-12-03 | 2026-12-03 | #17 | Done |
 | 16 | Documentation: dictionary, README, decision records, runbooks | — | — | — | Open |
 | 17 | Status report and close-out | — | — | — | Open |
 
@@ -733,3 +733,214 @@ The five points which stay as they are:
 With the repairs of the review: `make lint`, `make test` (1,525 tests), `make test-dags` (44 tests), `make integration` (143 tests), `make host-rehearsal` (94 checks) and `make redact-check` pass. `make demo` passes from an empty demo stack, with 63 end-to-end tests, and the four drills pass on the demo stack. `make docs`, `make dbt-build` and `make images` pass.
 
 **Not measured yet.** The facts load in groups, Metabase with its first start, and the mart build on the host (WP-14); drill DR1 on the host with the runbook, with the first dry run of a backfill on the host (WP-15).
+
+## Deployment 1 and the first runs on the host (WP-14)
+
+The measurements of the work package are in `docs/reports/p3-host-measurements.md`. The section gives the steps, the results in short and what the first hours on the host changed.
+
+**Before the deployment (steps 1 to 4).** The host ran release `adc6b1a` since its start of 2026-12-02 at 16:00:25 UTC, with every GDELT slot from 2026-11-27 on loaded and the circuit of the SEC closed (`benchmarks/p3_host/results/host-before-deployment-1-2026-12-03.txt`).
+
+- **The open check of the P2 status report.** Each scheduled run of the three SEC pipelines from 2026-11-30 to 2026-12-02 ended with success. The facts task selected the companies with a new filing since their last load: none on Monday, one on Tuesday and three on Wednesday.
+- **The events mart keeps its table (change C34).** The table `marts.fct_gdelt_event_daily` of the host has the eleven columns with the types of the contract of the new release, and the sorting key, the partition key and the engine of the model. No table was renamed.
+- **The stops and the starts of the host** come from CloudTrail through the new script `benchmarks/p3_host/instance_events.py`. The Spot service repeats its stop call about once a minute while an interruption lasts, so the script counts a stop call which follows a start: 1 interruption on 2026-11-29, 21 on 2026-11-30, 14 on 2026-12-01 and none on 2026-12-02. The P2 host report has a new section with the numbers. The week 4 plan asks for a decision of the owner on on-demand capacity when a day has more than 8 stops (§10): the owner received the numbers on 2026-12-03. The host stays on spot capacity; 2026-12-02 and the first hours of 2026-12-03 had no interruption.
+- **The copy.** One `pg_dump` of the operational database went to `backups/gbmi-2026-12-03-before-deployment-1.dump` of the ops bucket (1,320,549 bytes, eleven tables with data) at 01:16:41 UTC.
+- **The pause.** `marts_build` was paused at 01:17:35 UTC, at a moment without a run.
+
+**Deployment 1 (step 5).** The workflows `e2e` and `images` had passed for `0e423ed` on `main`. `make deploy` started the run at 01:17:55 UTC; after the approval of the owner the deployment ran on the host from 02:05:21 to 02:09:38 UTC, and the smoke test passed with 23 checks. Read back on the host: `DEPLOYED` names `0e423ed`; five running containers and no container of the triggerer; the limits 700, 500, 3,000, 2,000 and 400 MiB for the API server, the DAG processor, the scheduler, ClickHouse and PostgreSQL; eight applied migration files; nine DAGs without an import error; ClickHouse 26.8.51.4.
+
+**First runs (step 6; change C41).**
+
+| Run | Start (UTC) | Seconds | Result |
+|---|---|---:|---|
+| `er_resolve`, by hand with `promote_aliases` | 02:12:58 | 65 | Alias snapshot `a20261202b1eac7`: 26,498 aliases of 7,965 companies. Match version `ma5f18dfa2d7f`: 209,791 strings, none without a decision and none with two |
+| `marts_build`, the scheduled run of the slot 01:40 | 02:15:17 | 583 | The run started when the DAG was switched on, and took the daily path, because the stack had no finished daily build: the dimensions, the SEC marts and the news marts of the seven days |
+| `marts_build`, by hand in the mode `daily` | 02:25:01 | 560 | The run had waited behind the scheduled run; no day was stale |
+| `er_resolve`, by schedule | 02:30:00 | 250 | Success, beside the daily mart run |
+| `marts_build`, by schedule, an hourly run | 02:40:00 | 261 | Success; the 64 tasks of the core group were skipped |
+| `er_resolve`, by schedule | 03:30:00 | 17 | Success |
+| `marts_build`, by schedule, an hourly run | 03:40:00 | 271 | Success |
+
+Both DAGs ran by schedule. The decisions of the first match version of the host: `auto_accept` 1,544, `accepted_override` 125, `rejected_override` 171, `rejected_negative` 270, `needs_review` 2,652, `unmatched` 205,029. The version holds the override rows of the first review round: 125 of the 129 accepted strings and all 171 rejected strings occur in the seven days of news of the host. The evaluation of the version on the host equals the laptop for the variant `automatic`: 19 of 19 accepted strings correct on the tuning half and 79 of 79 on the held-out half. Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.
+
+**The SIC code list (change C44).** One request went to the page "Standard Industrial Classification (SIC) Code List" of the SEC at 02:22:46 UTC, from the scheduler container of the host through the fair-access client: one attempt, no probe and no redirect. The answer had the status 200 and 109,398 bytes, and the circuit stayed closed. The raw page is in `artifacts/sec/sic-code-list-2026-12-03.html` of the ops bucket. The new command `sic-from-page` of `tools/build_lookup_seeds.py` reads the table of the page: the seed `sic_code.csv` now holds the 444 codes of the page with the office and the title of each code, in place of the fallback seed of WP-07 (change C58), and the check of the tool asks for an office for every code or for none. On the demo stack `dim_industry` has an office for each of the 444 codes. The host gets the seed with the next deployment.
+
+**The full facts load in groups (the one load by hand of the week).** `sec_xbrl_facts` with the parameter `full` ran at 02:35:04 UTC: 50 companies in 5 groups, 1,256,624 rows, 50 requests with at most 2 in one second, each with the status 200. The process peaked at 1,078 MiB, against 1,883 MiB for the load in one commit in phase P2; the group size stays 10.
+
+**Measurement (step 7; changes C43 and C69).**
+
+| Container | Limit of deployment 1, MiB | Measured | Final limit, MiB |
+|---|---:|---|---:|
+| Scheduler | 3,000 | Highest total 2,180 MiB, in the first full run of `er_resolve` | 2,400 |
+| Metabase | 1,300, heap 640 | Heap 640: up to 1,244 MiB in the processes, at its limit, every function works. Heap 512: 1,054 to 1,096 MiB, and no PDF file of a dashboard | 1,300, heap 640 |
+| ClickHouse | 2,000 | Highest total 1,064 MiB on seven days of news | 2,000 |
+| DAG processor | 500 | At its limit 484 times in 39 minutes; 513 MiB under a lifted limit | 600 |
+| API server | 700 | Highest total 397 MiB | 500 |
+| PostgreSQL | 400 | Highest total 262 MiB, with Metabase | 400 |
+
+- The final limits add up to 7,200 MiB with Metabase and to 5,900 MiB without. The last deployment of the week sets the limits (WP-17), and exit-gate row 13 stays open until the limits are read back.
+- **Metabase.** `make host-bi-up` started Metabase on the host for the first time: healthy after 87 seconds, the provisioning and the check of the three dashboards passed, and every call of the 21 questions stayed below 0.4 seconds, also while an hourly mart build ran.
+- **The smaller heap does not carry the export of a dashboard.** Change C43 named a heap of 512 MiB as one of two candidates. With the heap, the request for the PDF file of the watchlist dashboard got no answer in 300 seconds, and the log of Metabase shows a fatal error of the Java runtime, "OutOfMemory encountered: Java heap space". With the heap of 640 MiB the three files were written in 68, 28 and 14 seconds (`benchmarks/p3_host/dashboard_pdf.py`, the script for the files of WP-15).
+- **The DAG processor** worked at its limit of 500 MiB from the first mart run on: the two DAG files with task groups of dbt read a manifest of 47 models. The limit of the running container is 800 MiB since 02:45:52 UTC, for the reading of the need.
+- **CPU credits.** The first runs used 66 credits in 45 minutes, against 27 earned, and the balance fell from 864 to 825. WP-15 reads routine hours.
+
+**A defect of a host command.** `make host-deploy-log` answered "no deployment was sent to the host yet" after the deployment. Systems Manager cuts the list of the commands into pages before the filter for the document: the first page held no deployment, and the tool read the first page only. The tool now takes the first command id of all pages; two tests with a stand-in for the AWS command cover the newest deployment behind a page without one, and three answers without a deployment.
+
+**Checks.** `make lint`, `make test` (1,549 tests) and `make redact-check` pass. With the new seed, `make demo` passes on the demo stack with 63 end-to-end tests, and `make docs` and `make dbt-build` pass.
+
+**Not measured yet.** No final limit is tried on the host. The mart build, a full run of `er_resolve` and the DAG processor with the 39 days after drill DR1, and the CPU credits of routine hours (WP-15).
+
+## Drill DR1 on the host and the evidence of the MVP (WP-15)
+
+The raw results are in `benchmarks/p3_host/results/`: the summary of each phase of the drill as the drill stored the summary in the ops bucket, the evidence files, and the readings of the memory.
+
+**The plan of the drill and the hours of the host.** The range of the drill is 2026-10-26 to 2026-11-26: the 30 days of phase P1 and the two days before the first day which the host had loaded by itself (2026-11-27). The host runs from 16:00 to 08:00 UTC, and no phase starts between 05:00 and 07:10 UTC, the hours of the SEC jobs and of the two daily runs. The drill therefore ran in parts. Each phase reads the state first and does only the work which is left, so a later part needs no setting.
+
+| Part | Phase | Days | Start and end (UTC) | Result |
+|---|---|---|---|---|
+| 1 | `enqueue` | 32 | 2026-12-03 03:50:49 to 03:50:55 | 9,216 ledger rows |
+| 1 | `drain` | 32 | 2026-12-03 03:52:38 to 04:05:29 | 9,216 slots verified, none quarantined |
+| 2 | `silver` | 2026-10-26 to 2026-11-06 | 2026-12-03 04:07:23 to 04:49:20 | 12 day builds |
+| 3 | `rebuild` | 2026-10-26 to 2026-11-06 | 2026-12-03 07:10:06 to 07:19:53 | 2 runs of `marts_build` |
+| 3 | `assert` | 2026-10-26 to 2026-11-06 | 2026-12-03 07:20:15 to 07:20:17 | 32 partitions compared, no difference |
+| 4 | `silver` | 2026-11-07 to 2026-11-14 | 2026-12-03 07:20:54 to 07:41:51 | 8 day builds |
+| 5 | `silver` | 2026-11-15 to 2026-11-26 | 2026-12-03 16:09:40 to 17:12:08 | 12 day builds |
+| 5 | `marts` | 32 | 2026-12-03 17:23:28 to 17:45:42 | No unit unread and no stale day |
+| 5 | `rebuild` | 32 | 2026-12-03 17:46:21 to 19:05:24 | 4 runs of `marts_build` |
+| 5 | `assert` | 32 | 2026-12-03 19:07:22 to 19:07:24 | 72 partitions compared, no difference |
+
+During part 5 the Spot service of AWS stopped the host seven times (finding 3). The phases `silver` and `rebuild` were started four times each; the table gives the first start and the end of each phase.
+
+**`enqueue` and `drain` (step 2).** The phase `enqueue` created 9,216 ledger rows: 96 slots of three feeds for each of the 32 days. The master list of GDELT named every file, and no slot stayed `expected`. The phase `drain` started seven runs of `gdelt_ingest` with a batch limit of 1,500 files, each run of a full batch in 76 to 121 seconds, and the scheduled run of 03:53 took 200 files more. After the phase every one of the 9,216 slots was `verified` against the size and the MD5 hash of the master list; no slot was `quarantined`.
+
+**`silver` (step 3).** Each part of the phase is one backfill of Airflow for `gdelt_silver_daily` with one active run at a time; the dry run named the days without a day build and no other day. The run of a date builds the day before, the three feeds one after another. The 32 day builds took 7,291 seconds together, 121.5 minutes (`silver-backfill-runs-2026-12-03.json`). A day build took 115 to 213 seconds on the host, with five exceptions: the build of 2026-10-28 with 520 seconds, which is the first finding; three builds with a stop of the host inside, with 632, 929 and 546 seconds (finding 3); and the build of 2026-11-18 with 290 seconds, whose first task waited two minutes for the pool `silver_writer` behind the hourly job after a start of the host. For each of the 30 days of phase P1, the rows of events, of mentions and of documents in silver equal the rows which phase P1 committed on the laptop for the day (`benchmarks/b2_transform/results/ledger-durations-2026-10-26-to-2026-11-24.json`); the evidence file below holds the four totals. The file `silver-days-2026-10-26-to-2026-11-26-2026-12-03.json` holds the rows and the content digest of each table for each of the 32 days.
+
+**Finding 1: the routine job of the current day builds hours of a back-filled day.** `gdelt_silver_hourly` counts a verified slot of the trailing seven days as pending. On 2026-12-03 at 04:11 UTC the slots of 2026-11-26 from 04:00 UTC on lay inside the seven days: the run built 48 hour units, the highest number of one run, and held the pool `silver_writer` from 04:13:31 to 04:19:01 UTC. The third day build of the backfill waited for the pool and took 8 minutes 41 seconds. The run of 04:26 built the units which were left. No data is wrong: the day build of 2026-11-26 replaces the hour units of the day. The runbook now names the effect.
+
+**The two DAGs between the parts.** `er_resolve` and `marts_build` were paused from 04:06 UTC on, at a moment without a run, for the first part of the phase `silver`. After the part both DAGs were switched on again, so the daily runs of 2026-12-03 ran by schedule:
+
+| Run | Start (UTC) | Seconds | Result |
+|---|---|---:|---|
+| `er_resolve`, the run of the slot 04:30, started when the DAG was switched on | 04:53:39 | 86 | 30 units read; 258,076 strings decided |
+| `er_resolve`, the daily run | 05:00:00 | 51 | 6 units read; 118,235 strings decided; the evaluation on the gold set; the export of the review queue |
+| `marts_build`, the run of the slot 04:40, started when the DAG was switched on | 05:01:34 | 283 | The ten days 2026-10-26 to 2026-11-04 of the two facts, the largest number of one run |
+| `marts_build`, the daily run | 07:00:00 | 526 | The days 2026-11-05, 2026-11-06, 2026-11-26 and 2026-12-03 of the two facts, the dimensions, the SEC marts and three months of the three aggregates. The day 2026-11-26 held the hour units of finding 1 |
+
+After the two runs of `er_resolve`, each of the 587,399 distinct strings of the news of the host had exactly one decision, and no unit was unread (`gbmi er status --check` at 05:01 UTC). The three SEC jobs ran by schedule at 05:30, 06:00 and 06:30 UTC, each with success. During the daily run of `marts_build` the scheduler container rose from 967 MiB to 1,851 MiB (1,654 MiB without the page cache) under its limit of 3,000 MiB, with no event at the limit (`task-memory-marts_build-daily-by-schedule-2026-12-03.json`).
+
+**An early second build of twelve days (step 5, first part).** Before the rest of the range was built, the phases `rebuild` and `assert` ran for the twelve days which had one build: the host stops at 08:00 UTC, and a defect of the digests on real data of the host should show before the long part of the drill. `er_resolve` was paused at 07:09:50 UTC, after the daily run of `marts_build`, and stayed paused until the last phase of the drill. The phase `rebuild` named the twelve days in two runs of `marts_build`, ten days and two days. The phase `assert` compared 32 partitions: twelve days of each of the two facts, the two months of the events mart and the two months of each of the three aggregates. For every partition the two newest builds read the same inputs and have the same number of rows and the same content digest.
+
+**The evaluation by schedule (step 8).** The daily run of 05:00 UTC wrote six rows to `ops.er_eval_run` (`er-evaluation-by-schedule-2026-12-03.json`). The rows equal the rows of the first run of the host, and equal the rows of the working stack after the review round (section WP-12) in every count, also by stratum and by alias type: the match version `ma5f18dfa2d7f` of the host holds the override rows of the first review round: the registry row of the version carries the override digest of the version `mb7d84d1970e6` of the working stack (`benchmarks/p3_marts/results/er-match-versions.json`).
+
+| Variant | Half | Accepted | Correct | Precision, with the 95% Wilson interval | Recall | Share in the review queue |
+|---|---|---:|---:|---|---:|---:|
+| `automatic` | tuning | 19 | 19 | 1.000 (0.832 to 1.000) | 0.760 | 0.030 |
+| `automatic` | held-out | 79 | 79 | 1.000 (0.954 to 1.000) | 0.681 | 0.155 |
+| `without_lists` | tuning | 19 | 19 | 1.000 (0.832 to 1.000) | 0.760 | 0.035 |
+| `without_lists` | held-out | 79 | 79 | 1.000 (0.954 to 1.000) | 0.681 | 0.155 |
+| `effective` | tuning | 22 | 22 | 1.000 (0.851 to 1.000) | 0.880 | 0.010 |
+| `effective` | held-out | 98 | 98 | 1.000 (0.962 to 1.000) | 0.845 | 0.065 |
+
+Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3. The variant `effective` counts the decisions of the review round, which come from the same source as the labels, and is no independent check.
+
+**Finding 2: a run of `er_resolve` after a backfill needs memory for the whole unit of its date.** A run on the published version reads every row of the unit of its UTC date of `er_org_match`, adds the new decisions and replaces the unit in one commit. On a routine day the unit holds the new strings of the day: the run of 03:30 UTC added 1,297 strings and needed 381 MiB in its process. After a backfill, every string of the new days is decided on one date:
+
+| Run of 2026-12-03 (UTC) | Strings added | Rows of the unit after the run | Peak of the process, MiB | Highest total of the scheduler container, MiB |
+|---|---:|---:|---:|---:|
+| 03:30, a routine hour | 1,297 | 1,297 | 381 | — |
+| The slot 04:30, after 12 days of the backfill | 258,076 | 259,373 | 1,265 | 2,241 |
+| 05:00 | 118,235 | 377,608 | 1,406 | 2,501 |
+| The slot 16:30, after the other 20 days of the backfill | 258,122 | 635,730 | 1,929 | — |
+| 17:20, a second run for the units which were left | 131,372 | 767,102 | 2,332 | 3,410, the highest of the two runs |
+| The slot 18:30, a routine hour again | 3,495 | 770,597 | 2,111 | 3,177 |
+| The slot 19:30, without a new string | 0 | 770,597 | 465 | — |
+
+For the last part of the drill, the limit of the scheduler container was lifted from 3,000 MiB to 4,500 MiB with `docker update` at 17:16:55 UTC, before `er_resolve` was switched on and while Metabase was stopped. The first run of the catch-up took 25 units with 258,122 new strings, at the bound of 250,000 strings for one run (change C55), and a second run, started with `airflow dags trigger`, took the 10 units which were left. The container held at most 3,410 MiB and reached no limit. Every later run of the same UTC date which finds a new string reads the unit again: the run of the slot 18:30 added 3,495 strings, needed 2,111 MiB in its process and lifted the container from 1,079 MiB to 3,177 MiB (`task-memory-er_resolve-hourly-after-the-backfill-2026-12-03.json`). A run without a new string does not read the unit. The unit of the next UTC date starts empty. The rule for a backfill follows: the limit of the scheduler container is lifted before the catch-up and set back after the last run of the UTC date. The runbook `backfill-days-on-the-host.md` gets the rule with the documentation of the week (WP-16), and a bound for the rows of the unit of a catch-up is an open item for week 5. The numbers of each run are in `er-runs-on-the-host-2026-12-03.json`.
+
+**The decision of every string on the host.** `benchmarks/p3_er/decide_strings.py`, which only reads, decided the 980,118 distinct strings of the 39 days of the host in 165 seconds, 5,948 strings a second, in blocks of 200,000 rows and with a peak of 1,135 MiB in its process (`decide-strings-on-the-host-2026-10-26-to-2026-12-03.json`). On the laptop the same script decided the 817,447 strings of 30 days in 50 seconds, 16,498 strings a second, with a peak of 1,291 MiB (section WP-05).
+
+**`marts` (step 4).** `er_resolve` was switched on at 17:17 UTC, after the last day build, and read the units which waited in two runs: 25 units and 10 units, 389,494 strings together (table of finding 2). At 17:22:23 UTC `gbmi er status --check` counted 976,893 distinct strings, each with exactly one decision, and no unit which the publication had not read. `er_resolve` was paused again at 17:22 UTC, at a moment without a run. The phase `marts` then switched `marts_build` on. The 20 days 2026-11-07 to 2026-11-26 had no build. The run of the slot 16:40, which Airflow started when the DAG was switched on, built the ten days 2026-11-07 to 2026-11-16 in 328 seconds. The first run of the phase built the ten days 2026-11-17 to 2026-11-26 in 286 seconds, and the second run built 2026-12-02 and 2026-12-03, two days of the routine jobs which were stale, in 282 seconds. The run of the slot 17:40 found no stale day and replaced no partition of a fact. After the phase no day was stale and no partition was set aside. The file `mart-builds-by-run-2026-12-03.json` lists the partitions which each run of the day built.
+
+**`rebuild` and `assert` for the 32 days (step 5).** The twelve days 2026-10-26 to 2026-11-06 had their second build since the morning. The phase `rebuild` named the other 20 days, ten days in each run. Three stops of the host fell into the phase, and the phase was started four times (finding 3). Each start read the days without a second build at that moment. A run which a stop had cut was still open at the next start and had recorded no build, so the next start named the days of the cut run again: two runs named 2026-11-07 to 2026-11-16, and two runs named 2026-11-17 to 2026-11-26. Each of the four runs ended with success, and each partition of the 20 days has three builds from the same inputs with one content digest. A second call of the phase at 19:06:18 UTC found nothing to do. The phase `assert` compared 72 partitions: 32 days of each of the two facts, the two months of the events mart and the two months of each of the three aggregates. For every partition the two newest builds read the same inputs and have the same number of rows and the same content digest, and the completeness of each of the 32 days is 1.0 (`dr1-assert-2026-10-26-to-2026-11-26-2026-12-03.json`; `mart-builds-2026-10-26-to-2026-11-26-2026-12-03.json` holds the newest builds of each partition). A pair of builds is compared when both builds read the same inputs: the same version of the silver units and, for an aggregate, the same match version and the same revision of the bridge. `er_resolve` was switched on again at 19:14 UTC; `marts_build` was switched on since the phase `marts`.
+
+**Finding 3: the Spot service stopped the host seven times during the last part of the drill, and the work went on after each start.** Between the start of the host at 16:00:21 UTC and the end of the drill at 19:07:24 UTC, the Spot service of AWS stopped the host seven times and started the host again after 4 to 25 minutes: the host was stopped for 69 of the 187 minutes. For three of the stops the status of the Spot request was read during the stop, and named the reason each time: no Spot capacity which matches the request was available. Airflow keeps a backfill and each run in its database. After a start, the scheduler started the tasks again which the stop had cut, and the backfill went on with the next day. Ten runs were in flight at the seven stops, and each of the ten ended with success: three day builds of the backfill, one scheduled day build, three runs of `gdelt_silver_hourly` and three runs of `marts_build` of the phase `rebuild`. A phase of the drill ends when the host stops, and was started again after each start: a phase reads the state first and waits for a run which is still open. No partition was set aside: a run of `marts_build` which a stop cuts records its builds when the run ends after the start. The script `benchmarks/p3_host/runs_at_a_stop.py` reads the stops from the CloudTrail events and the runs in flight from the run list of Airflow (`runs-at-each-stop-2026-11-28-to-2026-12-03.json`).
+
+**Evidence (step 6).** `benchmarks/p3_host/evidence.py` ran in the scheduler container of the host on 2026-12-03 at 19:50 UTC, after the drill: once for the 30 days of phase P1 (`evidence-2026-10-26-to-2026-11-24-2026-12-03.json`) and once for the 32 days of the drill (`evidence-2026-10-26-to-2026-11-26-2026-12-03.json`).
+
+- **Days of news (exit-gate row 1).** `fct_news_document` and `fct_news_org_mention` hold rows for each of the 39 days from 2026-10-26 to 2026-12-03, without a gap: 3,719,342 documents and 8,429,953 mentions of organisations. The day 2026-12-03 was the day in progress.
+- **Silver rows.** The 30 days hold 3,102,544 events, 8,235,535 mentions, 2,905,938 documents and 6,608,297 organisation rows: the counts of phase P1 on the laptop for each of the four tables. The 32 days hold 3,314,783 events, 8,748,518 mentions, 3,106,603 documents and 7,064,461 organisation rows.
+- **Companies.** 49 of the 50 watchlist companies have a matched mention in the news. The five SEC marts hold 18,190 rows of companies, 233,237 filings, 8,044 filing items, 1,256,624 financial facts and 22,734 financial metrics.
+- **Completeness and accounting (row 2).** The completeness of each of the 30 days is 1.0 for the three feeds together, 288 of 288 slots, and also for each of the 32 days. The accounting query counts 8,640 loaded files for the 30 days and 9,216 for the 32 days: no file has raw lines which differ from the parsed rows plus the quarantined rows, and no slot is in another state. Each of the 30 days ended more than 72 hours before the reading.
+- **Entity resolution (row 7).** `gbmi er status --check`: 980,388 distinct strings in the units which the newest publication has read and 980,388 decisions in the published match version `ma5f18dfa2d7f`; no string without a decision, no string with two, no unit unread. The decisions: `auto_accept` 5,770, `accepted_override` 128, `rejected_override` 171, `rejected_negative` 303, `needs_review` 15,696, `unmatched` 958,320. The bridge holds 5,898 strings of 4,200 companies; 12.8% of the mentions and 19.5% of the documents carry an accepted string (`er-numbers-on-the-host-2026-12-03.json`). Each run checks before each commit that an accepted string names a company of the promoted alias snapshot (check `accepted_company_in_snapshot`); a failed check stops the run before the commit. `ops.dq_result` holds eight results of the check from the seven runs which added a string, each `passed` (`quality-results-of-entity-resolution-2026-12-03.json`). The promoted alias snapshot `a20261202b1eac7` holds aliases of the 7,965 companies of the SEC reference data and of no other company, so each accepted CIK is a CIK of the universe.
+- **Mart builds (row 10).** For each of the nine scheduled runs of `marts_build` the days which `ops.mart_build` records as built equal the days of the plan of the run, and no run built a day outside its plan. `ops.mart_watermark` holds 17 marts.
+
+**Dashboards on the host (step 7).** `make host-bi-up` started Metabase on the host at 19:44:41 UTC, with the 39 days in the marts. The provisioning kept the 21 questions and the three dashboards, and the check passed (`host-bi-up-after-drill-dr1-2026-12-03.log`). A second run of the check at 19:46:33 UTC passed with no problem in its list (`dashboard-check-on-the-host-after-drill-dr1-2026-12-03.json`): every question answers, each filter changes the result of a question for two values, and one result of each dashboard equals the direct query of the user `bi`.
+
+| Dashboard | Questions | Filters, with the questions which each filter changed | Through Metabase and as the user `bi` |
+|---|---:|---|---|
+| Watchlist: news, filings and financials | 6 | Company 5; first day 5; last day 5 | The stories of one company: 1,375 and 1,375 |
+| Industry: news and events | 8 | Division 4; first day 7; last day 7; CAMEO root code 3; country 3 | The events of one root code: 1,010,091 and 1,010,091 |
+| Pipeline health | 7 | First day 5; last day 5 | The runs since 2026-10-26: 1,533 and 1,533 |
+
+- **Seconds.** `benchmarks/p3_marts/question_seconds.py` called each of the 21 questions five times without a filter and, for the 19 questions with a filter, five times with every filter. The highest of all calls took 0.48 seconds, the list of the stories of the watchlist dashboard without a filter; the target of blueprint §3.4 is 2 seconds (`question-seconds-on-the-host-after-drill-dr1-2026-12-03.json`).
+- **PDF files.** `benchmarks/p3_host/dashboard_pdf.py` wrote one file of each dashboard in 44, 31 and 13 seconds. The three files are in `artifacts/p3_dashboards/` of the ops bucket (`dashboard-pdf-files-after-drill-dr1-2026-12-03.json`).
+- **Memory.** Metabase worked at its limit of 1,300 MiB: its processes held 1,149 MiB after the start with the provisioning and the first check, and 1,237 MiB after the questions and the three PDF files, and no process was ended (`container-counters-with-metabase-before-the-readings-2026-12-03.json` and `container-counters-with-metabase-after-the-readings-2026-12-03.json`). `make host-bi-down` removed the container after the readings.
+- **The pipeline health dashboard (exit-gate row 14)** has seven questions: the completeness by day and feed, the days with files which are not loaded, the runs and the failed runs by day and entry point, the duration of the builds, the quality results by gate, the published match version of entity resolution, and the age of the newest build of each mart.
+
+**Scheduled runs (step 8).** `er_resolve` has a slot at minute 30 of the hours 16 to 4 UTC and, for the daily run, at 05:00 UTC. `marts_build` has a slot at minute 40 of the same hours and, for the daily run, at 07:00 UTC. The evidence file counts the scheduled runs with success in a row at the end of the run list of each DAG: seven runs of `er_resolve`, six hourly runs and the daily run, and nine runs of `marts_build`, seven hourly runs and two runs on the daily path. Each of the 733 DAG runs of the host since 2026-11-28 ended with success.
+
+| Slot of `er_resolve` (UTC) | Start (UTC) | Seconds | Strings decided |
+|---|---|---:|---:|
+| 02:30 | 02:30:00 | 250 | 0 |
+| 03:30 | 03:30:00 | 17 | 1,297 |
+| 04:30 | 04:53:39 | 86 | 258,076 |
+| 05:00, the daily run | 05:00:00 | 51 | 118,235 |
+| 16:30 | 17:17:07 | 97 | 258,122 |
+| 18:30 | 19:14:17 | 26 | 3,495 |
+| 19:30 | 19:37:38 | 44 | 0 |
+
+| Slot of `marts_build` (UTC) | Start (UTC) | Seconds | Path | Days of the plan |
+|---|---|---:|---|---|
+| 01:40 | 02:15:17 | 583 | daily | 2026-11-27 to 2026-12-03, 7 days |
+| 02:40 | 02:40:00 | 261 | hourly | 2026-12-03 |
+| 03:40 | 03:40:00 | 271 | hourly | 2026-12-03 |
+| 04:40 | 05:01:34 | 284 | hourly | 2026-10-26 to 2026-11-04, 10 days |
+| 07:00, the daily run | 07:00:00 | 526 | daily | 2026-11-05, 2026-11-06, 2026-11-26 and 2026-12-03 |
+| 16:40 | 17:24:24 | 328 | hourly | 2026-11-07 to 2026-11-16, 10 days |
+| 17:40 | 17:40:08 | 302 | hourly | None: no day was stale |
+| 18:40 | 18:55:27 | 287 | hourly | 2026-12-03 |
+| 19:40 | 19:40:00 | 271 | hourly | 2026-12-03 |
+
+The seconds are the seconds of the DAG run, with the wait for a pool. For each run of `marts_build`, the days which `ops.mart_build` records for the two facts equal the days of the plan. The run of the slot 01:40 took the daily path as the first run of the stack (change C41, section WP-14).
+
+Not every slot started on time, and the day is no routine night. The slots 04:30, 16:30 and 18:30 of `er_resolve` and the slots 04:40 and 16:40 of `marts_build` started when the DAG was switched on after a part of the drill: Airflow then starts one run for the newest past slot. The slot 17:30 of `er_resolve` has no run, since the DAG was paused for the phases `marts` and `rebuild`. The slot 19:30 of `er_resolve` and the slot 18:40 of `marts_build` fell into a stop of the host and started after the start. The close-out reads the runs of a night without a drill.
+
+The daily run of `er_resolve` wrote the evaluation (above) and the review queue of the day, `artifacts/er/review_queue_2026-12-03_ma5f18dfa2d7f.csv` in the ops bucket.
+
+**Memory and CPU during the drill.** Section WP-14 left four readings for the work package.
+
+- **The mart build with 39 days.** A run of `marts_build` with ten days took 278 to 328 seconds on the host, and a run with one day 261 to 287 seconds. In the 21 minutes after the start of the host at 18:51:58 UTC, which hold three runs of `marts_build`, ClickHouse worked at its limit of 2,000 MiB: the kernel took memory back 4,339 times and ended no process, and the processes of ClickHouse held 297 MiB at the reading; the rest of the total was page cache (`container-counters-after-drill-dr1-2026-12-03.json`).
+- **A full decision of the strings** needs 1,135 MiB in one process on the host (above). The catch-up after a backfill needs more, which is finding 2.
+- **The DAG processor** reached 601 MiB under its lifted limit of 800 MiB in the same 21 minutes. Since 19:13:50 UTC the running containers of the DAG processor and of the API server have their final limits of 600 MiB and 500 MiB for a trial. In the 15 minutes after the start of the host at 19:36:59 UTC, with the scheduled runs of the slots 19:30 and 19:40, the DAG processor reached 581 MiB and the API server 403 MiB, each without an event at its limit (`container-counters-under-two-final-limits-2026-12-03.json`). The trial goes on, and the scheduler container follows after the last run of the UTC date (finding 2); the host measurement report gets the result with the close-out.
+- **CPU credits.** The host earns 36 credits an hour and holds at most 864. In the 50 minutes before the drill, with one run of `er_resolve`, one hourly run of `marts_build` and Metabase beside the GDELT jobs, the host used 27 credits and earned 30. The drill used more than the host earned: the balance fell from 826 credits at 03:00 UTC to 781 at 08:00 UTC, and from 779 at 16:10 UTC to 674 at 19:50 UTC. No surplus credit was used or charged (`cloudwatch-2026-12-03T03-to-2026-12-03T08.json`, `cloudwatch-2026-12-03T16-to-2026-12-03T20.json`). Routine hours without a drill are read for the close-out.
+
+**The week on the host (step 9).** CloudTrail was read again on 2026-12-03 at 20:07 UTC (`instance-events-2026-11-28-to-2026-12-03-second-reading.json`). `benchmarks/p3_host/runs_at_a_stop.py` sets the 733 DAG runs of the host since 2026-11-28 (`dag-runs-of-the-host-2026-11-28-to-2026-12-03.ndjson`, read at 20:03 UTC) beside each stop (`runs-at-each-stop-2026-11-28-to-2026-12-03.json`). A run is in flight at a stop when the run had not ended at the first stop call and had started before the start which followed.
+
+| UTC day | Stops by the schedule | Interruptions by the Spot service | Minutes from the first stop call to the start, summed | Runs in flight at an interruption |
+|---|---:|---:|---:|---:|
+| 2026-11-29 | 1 | 1 | 1 | 0 |
+| 2026-11-30 | 1 | 21 | 151 | 1 |
+| 2026-12-01 | 1 | 14 | 116 | 0 |
+| 2026-12-02 | 1 | 0 | 0 | 0 |
+| 2026-12-03, up to the reading | 1 | 10 | 86 | 10 |
+
+The table leaves out one stop and start by command on 2026-11-28, a test of phase P2. All 46 interruptions began between 09:52 and 23:14 UTC, 29 of the 46 between 16:00 and 20:00 UTC. On the three nights on which the host ran from 00:00 to 08:00 UTC, 2026-12-01 to 2026-12-03, no interruption fell into the eight hours. Eleven runs were in flight at an interruption: the ten runs of finding 3, and the tracer run of a smoke test on 2026-11-30, which started two seconds after a stop call. Each of the eleven ended with success after the start. No run was in flight at a stop by the schedule.
+
+The day 2026-12-03 was not over at the reading. The host was stopped again when CloudTrail was read: an eleventh interruption began at 20:05 UTC, and the Spot request named the reason, no Spot capacity which matches the request. The close-out counts the whole day.
+
+The week 4 plan asks for a decision of the owner on on-demand capacity when a day has more than 8 stops (§10). The day passed the bound with the interruption of 19:19 UTC. The numbers of the day are with the owner: the interruptions, the minutes without the host, and the price of an hour of the instance, 0.0224 USD as a Spot instance of the zone and 0.0672 USD on demand (read on 2026-12-03). The decision is open, and the host stays a Spot instance until the decision.
+
+The budget `gbmi-prod-monthly` of 30 USD a month shows 1.47 USD for December, the amount which AWS computed on 2026-12-03 at 09:16 UTC.
+
+**Checks.** `make lint`, `make test` (1,555 tests) and `make redact-check` pass.
+
+**Left after the work package.** Exit-gate rows 6 and 10 wait for the documentation of the week (WP-16): row 10 names ADR-006, which is provisional until then. Rows 13 and 15 wait for the last deployment of the week (WP-17). The close-out reads the runs and the CPU credits of a night without a drill, tries the final limit of the scheduler container, counts the interruptions of the whole day 2026-12-03 and states the decision on on-demand capacity.

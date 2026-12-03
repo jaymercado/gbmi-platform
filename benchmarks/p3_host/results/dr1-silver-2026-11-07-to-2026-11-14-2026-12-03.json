@@ -1,0 +1,42 @@
+{
+  "drill": "DR1",
+  "phase": "silver",
+  "from": "2026-11-07",
+  "to": "2026-11-14",
+  "commands": "dags",
+  "status": "done",
+  "error": null,
+  "started_at": "2026-12-03T07:20:54+00:00",
+  "ended_at": "2026-12-03T07:41:51+00:00",
+  "facts": {
+    "days": 8,
+    "built_by_the_phase": [
+      "2026-11-07",
+      "2026-11-08",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-14"
+    ],
+    "waited_for_a_running_backfill": false,
+    "backfill": {
+      "from": "2026-11-07",
+      "to": "2026-11-14",
+      "days": [
+        "2026-11-07",
+        "2026-11-08",
+        "2026-11-09",
+        "2026-11-10",
+        "2026-11-11",
+        "2026-11-12",
+        "2026-11-13",
+        "2026-11-14"
+      ],
+      "command": "airflow backfill create --dag-id gdelt_silver_daily --from-date 2026-11-08T16:25:00+00:00 --to-date 2026-11-15T16:25:00+00:00 --max-active-runs 1 --reprocess-behavior failed"
+    },
+    "days_without_a_day_build": []
+  },
+  "stored": "s3://gbmi-prod-ops-<account>/artifacts/drills/dr1_silver_20261203T074151Z.json"
+}

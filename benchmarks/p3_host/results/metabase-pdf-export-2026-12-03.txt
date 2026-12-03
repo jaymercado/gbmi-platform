@@ -1,0 +1,59 @@
+The export of a dashboard as a PDF file on the AWS host, with two heaps of Metabase (2026-12-03, release 0e423ed).
+The script benchmarks/p3_host/dashboard_pdf.py asks Metabase for one PDF file of each of the three dashboards
+(POST /api/dashboard/<id>/pdf) and writes the files into a folder of the host. Times in UTC.
+
+== Metabase with a heap of 512 MiB (METABASE_JAVA_OPTS="-Xms256m -Xmx512m"), container started at 02:50:20
+03:08:06 the limit of the running container is set from 1,300 MiB to 1,200 MiB (docker update)
+counters at 03:08: {"limit_mib":1200,"swap_limit_mib":0,"in_use_mib":1197.2,"highest_since_start_mib":1257.1,"anonymous_mib":1059.5,"file_mib":130.6,"swap_mib":0,"times_at_limit":0,"out_of_memory_events":0,"out_of_memory_kills":0}
+03:40:54 to 03:41:28 the 21 questions, each five times without a filter and five times with every filter, while the
+  scheduled run of marts_build of 03:40 ran: highest call 0.327 seconds
+  (question-seconds-on-the-host-heap-512-during-a-mart-build-2026-12-03.json)
+counters at 03:45, after the scheduled runs of 03:30 and 03:40: {"limit_mib":1200,"swap_limit_mib":1200,"in_use_mib":1178,"highest_since_start_mib":1257.1,"anonymous_mib":1072.9,"file_mib":98,"swap_mib":0,"times_at_limit":21,"out_of_memory_events":0,"out_of_memory_kills":0}
+03:45:02 the check of the dashboards (monitoring.metabase.check): passed, no problem
+03:45:14 the request for the PDF file of the dashboard "Watchlist: news, filings and financials":
+  no answer in 300 seconds (httpx.ReadTimeout); no file was written
+counters at 03:50: {"limit_mib":1200,"swap_limit_mib":1200,"in_use_mib":1164.2,"highest_since_start_mib":1257.1,"anonymous_mib":1096.3,"file_mib":60.2,"swap_mib":0,"times_at_limit":406,"out_of_memory_events":0,"out_of_memory_kills":0}
+the log of the Metabase container from 03:45 on (docker logs):
+  2026-12-03 03:45:16,306 WARN ttf.CmapSubtable :: Format 14 cmap table is not supported and will be ignored
+  Aborting due to java.lang.OutOfMemoryError: Java heap space
+  # A fatal error has been detected by the Java Runtime Environment:
+  #  Internal Error (debug.cpp:289), pid=1, tid=45
+  #  fatal error: OutOfMemory encountered: Java heap space
+  # JRE version: OpenJDK Runtime Environment Temurin-25.0.5.1+2 (25.0.5.1+2) (build 25.0.5.1+2-LTS)
+  # Core dump will be written.
+state of the container at 03:52:02, before the container was removed: running restarts=0 oom=false
+
+== Metabase with the heap of the release, 640 MiB, and the limit of 1,300 MiB
+03:52:13 the container starts; healthy at 03:54:06
+JAVA_OPTS=-Xms256m -Xmx640m
+limit_mib: 1300
+03:54:07 the three PDF files, while a run of gdelt_ingest downloaded 1,500 files of the backfill:
+{
+ "files": [
+  {
+   "dashboard": "Watchlist: news, filings and financials",
+   "http_status": 200,
+   "seconds": 67.8,
+   "bytes": 458620,
+   "file": "watchlist-news-filings-and-financials.pdf"
+  },
+  {
+   "dashboard": "Industry: news and events",
+   "http_status": 200,
+   "seconds": 27.5,
+   "bytes": 464772,
+   "file": "industry-news-and-events.pdf"
+  },
+  {
+   "dashboard": "Pipeline health",
+   "http_status": 200,
+   "seconds": 13.9,
+   "bytes": 315114,
+   "file": "pipeline-health.pdf"
+  }
+ ],
+ "problems": []
+}
+state of the container at 03:55:59: running restarts=0
+counters at 03:55: {"limit_mib":1300,"swap_limit_mib":1300,"in_use_mib":1287.3,"highest_since_start_mib":1300,"anonymous_mib":1244.3,"file_mib":36.3,"swap_mib":0.2,"times_at_limit":1579,"out_of_memory_events":0,"out_of_memory_kills":0}
+03:58:00 Metabase is stopped (make host-bi-down)

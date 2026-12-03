@@ -1,0 +1,82 @@
+The state of entity resolution on the AWS host after the first run of er_resolve (2026-12-03, run er_resolve_first__20261203T021249):
+gbmi er status --check, the runs of the DAG, the rows of ops.er_eval_run and the counters of the containers.
+
+{
+  "alias_snapshot": {
+    "alias_snapshot_id": "a20261202b1eac7",
+    "ambiguous_rows": 13131,
+    "companies": 7965,
+    "counts": {
+      "ambiguous_by_reason": {
+        "former_name": 11495,
+        "marked_in_seed": 3,
+        "one_word": 2496,
+        "shared_by_companies": 114
+      },
+      "by_type": {
+        "curated": 70,
+        "former_name": 6208,
+        "former_name_base": 5287,
+        "sec_name": 7965,
+        "sec_name_base": 6968
+      },
+      "curated_by_kind": {
+        "brand": 8,
+        "short_name": 56,
+        "subsidiary": 6
+      },
+      "curated_not_yet_valid": 0,
+      "names_without_alias": 0
+    },
+    "curated_left_out": 0,
+    "promoted_at": "2026-12-03 02:13:05.572459+00:00",
+    "rows": 26498,
+    "sec_snapshot_date": "2026-12-02"
+  },
+  "check": {
+    "decisions": 209791,
+    "match_version": "ma5f18dfa2d7f",
+    "strings_of_the_news": 209791,
+    "strings_with_two_decisions": 0,
+    "strings_without_a_decision": 0,
+    "units_not_read_yet": 0
+  },
+  "match_version": "ma5f18dfa2d7f",
+  "publication": {
+    "bridge_revision": 1,
+    "decided_unit": "full",
+    "decisions": {
+      "accepted_override": 125,
+      "auto_accept": 1544,
+      "needs_review": 2652,
+      "rejected_negative": 270,
+      "rejected_override": 171,
+      "unmatched": 205029
+    },
+    "match_version": "ma5f18dfa2d7f",
+    "published_at": "2026-12-03 02:13:55.797386+00:00",
+    "read_through_version_id": 1036,
+    "run_kind": "full",
+    "strings_added": 209791
+  }
+}
+== runs of er_resolve
+[["er_resolve_first__20261203T021249", "success", "2026-12-03T02:12:58.160098+00:00", "2026-12-03T02:14:03.246752+00:00"]]
+== evaluation rows
+ma5f18dfa2d7f | automatic | tuning | 19 | 19 | 1.000 | 0.832 | 0.760 | 6 | publication_allowed
+ma5f18dfa2d7f | automatic | held_out | 79 | 79 | 1.000 | 0.954 | 0.681 | 31 | gate_advisory
+ma5f18dfa2d7f | without_lists | tuning | 19 | 19 | 1.000 | 0.832 | 0.760 | 7 | 
+ma5f18dfa2d7f | without_lists | held_out | 79 | 79 | 1.000 | 0.954 | 0.681 | 31 | 
+ma5f18dfa2d7f | effective | tuning | 22 | 22 | 1.000 | 0.851 | 0.880 | 2 | 
+ma5f18dfa2d7f | effective | held_out | 98 | 98 | 1.000 | 0.962 | 0.845 | 13 | 
+== counters after the run
+{"read_at": "2026-12-03T02:14:05+00:00", "project": "gbmi", "containers": {"airflow-apiserver": {"limit_mib": 700.0, "swap_limit_mib": 700.0, "in_use_mib": 379.8, "highest_since_start_mib": 384.8, "anonymous_mib": 311.6, "file_mib": 52.3, "swap_mib": 0.0, "times_at_limit": 0, "out_of_memory_events": 0, "out_of_memory_kills": 0}, "airflow-dag-processor": {"limit_mib": 500.0, "swap_limit_mib": 500.0, "in_use_mib": 378.1, "highest_since_start_mib": 490.2, "anonymous_mib": 262.9, "file_mib": 95.4, "swap_mib": 0.0, "times_at_limit": 0, "out_of_memory_events": 0, "out_of_memory_kills": 0}, "airflow-scheduler": {"limit_mib": 3000.0, "swap_limit_mib": 3000.0, "in_use_mib": 919.6, "highest_since_start_mib": 2179.5, "anonymous_mib": 809.7, "file_mib": 76.2, "swap_mib": 0.0, "times_at_limit": 0, "out_of_memory_events": 0, "out_of_memory_kills": 0}, "clickhouse": {"limit_mib": 2000.0, "swap_limit_mib": 2000.0, "in_use_mib": 273.8, "highest_since_start_mib": 283.5, "anonymous_mib": 169.8, "file_mib": 92.5, "swap_mib": 0.0, "times_at_limit": 0, "out_of_memory_events": 0, "out_of_memory_kills": 0}, "postgres": {"limit_mib": 400.0, "swap_limit_mib": 400.0, "in_use_mib": 59.9, "highest_since_start_mib": 67.3, "anonymous_mib": 25.9, "file_mib": 30.1, "swap_mib": 0.0, "times_at_limit": 0, "out_of_memory_events": 0, "out_of_memory_kills": 0}}, "host": {"seconds_since_start": 36820, "memory_total_mib": 7807.9, "memory_available_mib": 5351.7, "page_cache_mib": 2603.8, "swap_total_mib": 2048.0, "swap_used_mib": 0.0, "moved_to_swap_since_start_mib": 0.3, "read_from_swap_since_start_mib": 0.0}}
+
+== the measured run
+triggered: er_resolve_first__20261203T021249 rc=0
+unpaused: er_resolve rc=0
+state: success, {"promote_aliases": true}
+seconds: 67
+ended_utc: 2026-12-03T02:14:05Z
+[["resolve", "success", "2026-12-03T02:12:58.238054+00:00", "2026-12-03T02:13:56.685441+00:00"], ["evaluate", "success", "2026-12-03T02:13:57.137800+00:00", "2026-12-03T02:13:58.840081+00:00"], ["export_queue", "success", "2026-12-03T02:13:59.837296+00:00", "2026-12-03T02:14:01.672726+00:00"], ["summary", "success", "2026-12-03T02:14:02.130071+00:00", "2026-12-03T02:14:02.589248+00:00"]]
+task_memory: {"label": "er_resolve_first", "started_at": "2026-12-03T02:12:47+00:00", "finished_at": "2026-12-03T02:14:05+00:00", "seconds": 77.8, "interval_seconds": 0.2, "samples": 389, "ended_by": "stop file", "container_limit_mib": 3000.0, "container_at_start_mib": {"total": 925.2, "anonymous": 815.3, "file": 76.0, "swap": 0.0}, "container_peak_mib": {"total": 2178.6, "anonymous": 1986.3, "file": 76.2, "swap": 0.0}, "container_peak_at_second": {"total": 62.3, "anonymous": 62.5, "file": 77.8, "swap": 0.0}, "anonymous_peak_above_start_mib": 1171.1, "container_peak_since_its_start_mib": 2179.5, "limit_events": {"high": 0, "max": 0, "oom": 0, "oom_kill": 0}, "new_processes": 16, "largest_new_processes": [{"command": "/opt/venvs/gbmi/bin/python /tmp/venv-callinpg2rox/script.py /tmp/venv-callinpg2rox/script.in /tmp/venv-callinpg2rox/script.out /tmp/venv-callinpg2rox/string_arg", "first_seen_second": 11.2, "last_seen_second": 68.8, "peak_resident_mib": 1100.8, "peak_swap_mib": 0.0}, {"command": "airflow worker -- LocalExecutor: 01a239ad-117a-7cdc-aad0-b68cb9d4c32b", "first_seen_second": 72.6, "last_seen_second": 77.8, "peak_resident_mib": 250.5, "peak_swap_mib": 0.0}, {"command": "airflow worker -- 01a239ad-1178-7118-8d72-56af046b78e0", "first_seen_second": 11.0, "last_seen_second": 69.4, "peak_resident_mib": 244.9, "peak_swap_mib": 0.0}, {"command": "airflow worker -- 01a239ad-117b-7426-89d2-9918fc1228f4", "first_seen_second": 75.0, "last_seen_second": 77.8, "peak_resident_mib": 244.9, "peak_swap_mib": 0.0}, {"command": "airflow worker -- 01a239ad-1179-72d4-b5c1-ed6ffd79c964", "first_seen_second": 70.0, "last_seen_second": 71.4, "peak_resident_mib": 244.8, "peak_swap_mib": 0.0}, {"command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags trigger er_resolve --run-id er_resolve_first__20261203T021249 --conf {\"promote_aliases\":tr", "first_seen_second": 2.0, "last_seen_second": 6.8, "peak_resident_mib": 194.7, "peak_swap_mib": 0.0}, {"command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags unpause er_resolve", "first_seen_second": 7.2, "last_seen_second": 11.4, "peak_resident_mib": 175.2, "peak_swap_mib": 0.0}, {"command": "/home/airflow/.local/bin/python /home/airflow/.local/bin/airflow dags state er_resolve er_resolve_first__20261203T021249", "first_seen_second": 26.7, "last_seen_second": 31.9, "peak_resident_mib": 174.6, "peak_swap_mib": 0.0}], "series_columns": ["second", "total_mib", "anonymous_mib", "file_mib", "swap_mib"]}
