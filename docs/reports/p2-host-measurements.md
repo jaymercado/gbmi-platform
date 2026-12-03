@@ -236,6 +236,26 @@ The counts hold every commit of the host until 17:26 UTC, the commits of the mea
 3. **The late export files and GKG files.** The two freshness targets of the blueprint are not met on the host while a cache answers "not found" for new files. A candidate: when a listed file answers with the status 404, ask the second address once. The candidate needs a measurement over several days before a decision.
 4. **The reference task of a bulk day takes 19 minutes** each Sunday, because the task writes and reads 7,988 documents one after the other. The task is far below its time limit of 90 minutes. Requests to S3 in parallel would shorten the task.
 
+## After the period of the report: the interruptions by the Spot service
+
+The report covers 2026-11-29 from 08:00 to 17:30 UTC, and the Spot service did not stop the host in the period. The section was added in phase P3 (week 4 plan, WP-14). The numbers come from the events `StopInstances` and `StartInstances` of CloudTrail, read on 2026-12-03 with `benchmarks/p3_host/instance_events.py`.
+
+An **interruption** is a stop of the running instance by the Spot service. The Spot service repeats the stop call about once a minute until the instance starts again: the table counts the stop calls which follow a start, not every stop call.
+
+| Day (UTC) | The host runs by the schedule | Interruptions | Seconds without the host for one interruption | Without the host on the day |
+|---|---|---:|---|---:|
+| 2026-11-29 | 08:00 to 24:00 | 1, at 18:11:16 | 66 | 66 seconds |
+| 2026-11-30 | 08:00 to 08:00 of the next day: the new hours of the host began on the day | 21, from 09:52 to 22:13 | 110 to 2,058 | 9,081 seconds, 2.5 hours |
+| 2026-12-01 | 16:00 to 08:00 of the next day | 14, from 16:17 to 23:14 | 147 to 2,154 | 6,947 seconds, 1.9 hours |
+| 2026-12-02 | 16:00 to 08:00 of the next day | 0 | | |
+
+- **2026-11-29.** The Spot service stopped the instance at 18:11:16 UTC, after the last measurement of the report, and started the instance again at 18:12:22 UTC. No number of the report changes.
+- **2026-11-30.** The first six interruptions, until 14:55 UTC, are fact F13 of the week 4 plan; fifteen more followed until 22:13 UTC. The first run of the deployment of the day failed during an interruption (P2 status report).
+- **A start by the schedule can fail.** On 2026-11-30 the Spot service had stopped the instance at 15:57:58 UTC, and the start call of the schedule at 16:00:20 UTC was refused (`IncorrectSpotRequestState`); the Spot service started the instance at 16:01:30 UTC. On 2026-12-01 the start call of 16:00:20 UTC found no capacity (`InsufficientInstanceCapacity`), and the second call of the schedule, at 16:01:20 UTC, started the instance.
+- **What the numbers add to the answer to risk R4.** The memory and the CPU credits of the host were enough on the measured day. The capacity of the zone was not always there: on two of the five days the host was away for up to 36 minutes at a time. After each start the unit of the host starts the deployed release, and the routine jobs look back seven days, so an interruption delays a run and loses no data. A long step, such as a deployment or a backfill, has to be able to start again (week 4 plan, §3.3).
+
+The P3 host report and the P3 status report count the interruptions of each day of week 4.
+
 ## Limits of the report
 
 - **One day.** The live period is one Sunday. A Sunday is the heaviest day of the SEC pipelines (the archive and the full facts load) and a light day of GDELT. The GKG day of the three builds is a Friday with 80,766 lines; the largest GKG day of the benchmark window has 125,779 lines.
@@ -263,3 +283,4 @@ Every file lies in `benchmarks/p2_host/results/`.
 | `task-durations-2026-11-29.txt` | The day units of the two GKG days, and the durations of the tasks and runs which the report names | Four queries |
 | `latency-2026-11-29.json` | The three latencies of the 102 files | `benchmarks/p1_backfill/latency.py` |
 | `gdelt-not-found-probe-2026-11-29.txt` | The answers of the GDELT file server to the host and to the laptop | `curl` |
+| `benchmarks/p3_host/results/instance-events-2026-11-28-to-2026-12-03.json` | Each stop and start of the instance from 2026-11-28 to 2026-12-03, with the caller and the result of each call, and the interruptions of each day. The file of the section which was added in phase P3 | `benchmarks/p3_host/instance_events.py` |

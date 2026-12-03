@@ -111,6 +111,72 @@ def test_a_sic_code_which_is_no_code_of_four_digits_is_refused() -> None:
         tool.sic_rows([("737", "Too short")])
 
 
+PAGE = """<!doctype html><html><body><h1>Standard Industrial Classification (SIC) Code List</h1>
+<table class="list"><thead>
+<tr><th>SIC Code</th><th>Office</th><th>Industry Title</th></tr></thead><tbody>
+<tr><td>7372</td><td>Office of Technology</td><td>SERVICES-PREPACKAGED SOFTWARE</td></tr>
+<tr><td>100</td><td>Industrial Applications and Services</td><td>AGRICULTURAL
+    PRODUCTION-CROPS</td></tr>
+<tr><td>200</td><td>Industrial Applications and Services</td>
+    <td>AGRICULTURAL PROD-LIVESTOCK &amp; ANIMAL SPECIALTIES</td></tr>
+</tbody></table></body></html>"""
+
+
+def test_the_sic_page_gives_one_row_for_each_code_with_four_digits_in_order() -> None:
+    # The page writes a code without a zero in front, and an ampersand as an entity.
+    assert tool.page_rows(PAGE) == [
+        ("0100", "Industrial Applications and Services", "AGRICULTURAL PRODUCTION-CROPS"),
+        (
+            "0200",
+            "Industrial Applications and Services",
+            "AGRICULTURAL PROD-LIVESTOCK & ANIMAL SPECIALTIES",
+        ),
+        ("7372", "Office of Technology", "SERVICES-PREPACKAGED SOFTWARE"),
+    ]
+
+
+def page_with(row: str) -> str:
+    return PAGE.replace("</tbody>", row + "</tbody>")
+
+
+@pytest.mark.parametrize(
+    ("text", "message"),
+    [
+        ("<html><body><p>Access is checked</p></body></html>", "no table with the header"),
+        (PAGE.replace("<th>Office</th>", "<th>Division</th>"), "no table with the header"),
+        (
+            page_with("<tr><td>73</td><td>Office</td><td>TOO SHORT</td></tr>"),
+            "three or four digits",
+        ),
+        (page_with("<tr><td>7373</td><td></td><td>NO OFFICE</td></tr>"), "no office or no title"),
+        (page_with("<tr><td>7373</td><td>Office of Technology</td></tr>"), "not three cells"),
+        (page_with("<tr><td>7372</td><td>Office</td><td>TWICE</td></tr>"), "stand in two lines"),
+        (PAGE.split("<tbody>")[0] + "<tbody></tbody></table>", "holds no code"),
+    ],
+)
+def test_a_sic_page_which_breaks_a_rule_is_refused(text: str, message: str) -> None:
+    with pytest.raises(tool.SeedError, match=message):
+        tool.page_rows(text)
+
+
+def test_the_command_sic_from_page_writes_the_seed(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    page = tmp_path / "sic-code-list.html"
+    page.write_text(PAGE, encoding="utf-8")
+
+    assert tool.main(["sic-from-page", str(page), "--seeds", str(tmp_path)]) == 0
+
+    assert (tmp_path / tool.SIC_FILE).read_text(encoding="utf-8") == (
+        "sic,office,industry_title\n"
+        "0100,Industrial Applications and Services,AGRICULTURAL PRODUCTION-CROPS\n"
+        "0200,Industrial Applications and Services,"
+        "AGRICULTURAL PROD-LIVESTOCK & ANIMAL SPECIALTIES\n"
+        "7372,Office of Technology,SERVICES-PREPACKAGED SOFTWARE\n"
+    )
+    assert "3 codes from the page sic-code-list.html" in capsys.readouterr().out
+
+
 def test_a_seed_is_written_as_csv_with_quotes_where_a_cell_holds_a_comma() -> None:
     text = tool.seed_text(tool.FIPS_HEADER, tool.fips_rows(FIPS))
 
@@ -148,6 +214,8 @@ def test_the_check_reads_the_four_seeds(tmp_path: Path) -> None:
         ("sic_code.csv", "sic,office,industry_title\n1500,,Building\n", "lies in no division"),
         ("sic_code.csv", "sic,office,industry_title\n7372,,B\n1000,,A\n", "not in order"),
         ("sic_code.csv", "sic,office,industry_title\n1000,,\n", "with a title"),
+        # The seed from the page names an office for every code; the fallback seed names none.
+        ("sic_code.csv", "sic,office,industry_title\n1000,An office,A\n7372,,B\n", "no office"),
         ("sic_code.csv", "sic,industry_title\n1000,Metal\n", "the header is not"),
         (
             "sic_division.csv",

@@ -216,9 +216,15 @@ case "${1:-}" in
     # Systems Manager keeps the first 24,000 characters of the output of a command. The host
     # scripts print the steps of a deployment and no value of a secret.
     id="$(instance)"
+    # The answer of list-commands comes in pages, and Systems Manager filters after it has cut
+    # the pages: a page can hold no deployment, and the output then has an empty line or the
+    # word None for the page. The first identifier of the whole answer is the newest
+    # deployment.
     command="$(aws ssm list-commands --filters "key=DocumentName,value=gbmi-prod-deploy" \
-      --max-items 1 --query 'Commands[0].CommandId' --output text | head -1)"
-    if [ -z "$command" ] || [ "$command" = "None" ]; then
+      --query 'Commands[].CommandId' --output text \
+      | tr '\t' '\n' \
+      | awk 'length($0) == 36 && $0 ~ /^[0-9a-f-]+$/ && !found { print; found = 1 }')"
+    if [ -z "$command" ]; then
       echo "no deployment was sent to the host yet"
       exit 0
     fi

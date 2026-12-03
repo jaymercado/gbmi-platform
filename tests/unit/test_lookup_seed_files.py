@@ -38,6 +38,17 @@ def test_the_four_seeds_follow_their_rules() -> None:
     assert counts[tool.SIC_FILE] >= 400
 
 
+def test_the_sic_seed_is_the_code_list_of_the_sec_with_an_office_for_each_code() -> None:
+    codes = rows(tool.SIC_FILE)
+
+    # The SIC code list page of the SEC, recorded on 2026-12-03: 444 codes.
+    assert len(codes) == 444
+    assert all(row["office"].strip() for row in codes)
+    by_code = {row["sic"]: row for row in codes}
+    assert by_code["0100"]["industry_title"] == "AGRICULTURAL PRODUCTION-CROPS"
+    assert by_code["7372"]["office"] == "Office of Technology"
+
+
 def test_the_event_codes_have_twenty_root_codes() -> None:
     codes = [row["event_code"] for row in rows(tool.CAMEO_FILE)]
 

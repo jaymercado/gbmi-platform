@@ -47,7 +47,7 @@ The order is the order of the week 4 plan (§6). Changes C47 and C48 give WP-12 
 | 11 | Dashboards | 2026-12-02 | 2026-12-02 | #12 | Done |
 | 12 | The 30 days on the laptop | 2026-12-02 | 2026-12-02 | #13, #14 | Done |
 | 13 | Host code: facts in groups, limits, Metabase commands | 2026-12-02 | 2026-12-02 | #15 | Done |
-| 14 | Deployment and first runs on the host | — | — | — | Open |
+| 14 | Deployment and first runs on the host | 2026-12-02 | 2026-12-03 | #16 | Done |
 | 15 | Drill DR1 and the evidence of the MVP on the host | — | — | — | Open |
 | 16 | Documentation: dictionary, README, decision records, runbooks | — | — | — | Open |
 | 17 | Status report and close-out | — | — | — | Open |
@@ -733,3 +733,58 @@ The five points which stay as they are:
 With the repairs of the review: `make lint`, `make test` (1,525 tests), `make test-dags` (44 tests), `make integration` (143 tests), `make host-rehearsal` (94 checks) and `make redact-check` pass. `make demo` passes from an empty demo stack, with 63 end-to-end tests, and the four drills pass on the demo stack. `make docs`, `make dbt-build` and `make images` pass.
 
 **Not measured yet.** The facts load in groups, Metabase with its first start, and the mart build on the host (WP-14); drill DR1 on the host with the runbook, with the first dry run of a backfill on the host (WP-15).
+
+## Deployment 1 and the first runs on the host (WP-14)
+
+The measurements of the work package are in `docs/reports/p3-host-measurements.md`. The section gives the steps, the results in short and what the first hours on the host changed.
+
+**Before the deployment (steps 1 to 4).** The host ran release `adc6b1a` since its start of 2026-12-02 at 16:00:25 UTC, with every GDELT slot from 2026-11-27 on loaded and the circuit of the SEC closed (`benchmarks/p3_host/results/host-before-deployment-1-2026-12-03.txt`).
+
+- **The open check of the P2 status report.** Each scheduled run of the three SEC pipelines from 2026-11-30 to 2026-12-02 ended with success. The facts task selected the companies with a new filing since their last load: none on Monday, one on Tuesday and three on Wednesday.
+- **The events mart keeps its table (change C34).** The table `marts.fct_gdelt_event_daily` of the host has the eleven columns with the types of the contract of the new release, and the sorting key, the partition key and the engine of the model. No table was renamed.
+- **The stops and the starts of the host** come from CloudTrail through the new script `benchmarks/p3_host/instance_events.py`. The Spot service repeats its stop call about once a minute while an interruption lasts, so the script counts a stop call which follows a start: 1 interruption on 2026-11-29, 21 on 2026-11-30, 14 on 2026-12-01 and none on 2026-12-02. The P2 host report has a new section with the numbers. The week 4 plan asks for a decision of the owner on on-demand capacity when a day has more than 8 stops (§10): the owner received the numbers on 2026-12-03. The host stays on spot capacity; 2026-12-02 and the first hours of 2026-12-03 had no interruption.
+- **The copy.** One `pg_dump` of the operational database went to `backups/gbmi-2026-12-03-before-deployment-1.dump` of the ops bucket (1,320,549 bytes, eleven tables with data) at 01:16:41 UTC.
+- **The pause.** `marts_build` was paused at 01:17:35 UTC, at a moment without a run.
+
+**Deployment 1 (step 5).** The workflows `e2e` and `images` had passed for `0e423ed` on `main`. `make deploy` started the run at 01:17:55 UTC; after the approval of the owner the deployment ran on the host from 02:05:21 to 02:09:38 UTC, and the smoke test passed with 23 checks. Read back on the host: `DEPLOYED` names `0e423ed`; five running containers and no container of the triggerer; the limits 700, 500, 3,000, 2,000 and 400 MiB for the API server, the DAG processor, the scheduler, ClickHouse and PostgreSQL; eight applied migration files; nine DAGs without an import error; ClickHouse 26.8.51.4.
+
+**First runs (step 6; change C41).**
+
+| Run | Start (UTC) | Seconds | Result |
+|---|---|---:|---|
+| `er_resolve`, by hand with `promote_aliases` | 02:12:58 | 65 | Alias snapshot `a20261202b1eac7`: 26,498 aliases of 7,965 companies. Match version `ma5f18dfa2d7f`: 209,791 strings, none without a decision and none with two |
+| `marts_build`, the scheduled run of the slot 01:40 | 02:15:17 | 583 | The run started when the DAG was switched on, and took the daily path, because the stack had no finished daily build: the dimensions, the SEC marts and the news marts of the seven days |
+| `marts_build`, by hand in the mode `daily` | 02:25:01 | 560 | The run had waited behind the scheduled run; no day was stale |
+| `er_resolve`, by schedule | 02:30:00 | 250 | Success, beside the daily mart run |
+| `marts_build`, by schedule, an hourly run | 02:40:00 | 261 | Success; the 64 tasks of the core group were skipped |
+| `er_resolve`, by schedule | 03:30:00 | 17 | Success |
+| `marts_build`, by schedule, an hourly run | 03:40:00 | 271 | Success |
+
+Both DAGs ran by schedule. The decisions of the first match version of the host: `auto_accept` 1,544, `accepted_override` 125, `rejected_override` 171, `rejected_negative` 270, `needs_review` 2,652, `unmatched` 205,029. The version holds the override rows of the first review round: 125 of the 129 accepted strings and all 171 rejected strings occur in the seven days of news of the host. The evaluation of the version on the host equals the laptop for the variant `automatic`: 19 of 19 accepted strings correct on the tuning half and 79 of 79 on the held-out half. Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.
+
+**The SIC code list (change C44).** One request went to the page "Standard Industrial Classification (SIC) Code List" of the SEC at 02:22:46 UTC, from the scheduler container of the host through the fair-access client: one attempt, no probe and no redirect. The answer had the status 200 and 109,398 bytes, and the circuit stayed closed. The raw page is in `artifacts/sec/sic-code-list-2026-12-03.html` of the ops bucket. The new command `sic-from-page` of `tools/build_lookup_seeds.py` reads the table of the page: the seed `sic_code.csv` now holds the 444 codes of the page with the office and the title of each code, in place of the fallback seed of WP-07 (change C58), and the check of the tool asks for an office for every code or for none. On the demo stack `dim_industry` has an office for each of the 444 codes. The host gets the seed with the next deployment.
+
+**The full facts load in groups (the one load by hand of the week).** `sec_xbrl_facts` with the parameter `full` ran at 02:35:04 UTC: 50 companies in 5 groups, 1,256,624 rows, 50 requests with at most 2 in one second, each with the status 200. The process peaked at 1,078 MiB, against 1,883 MiB for the load in one commit in phase P2; the group size stays 10.
+
+**Measurement (step 7; changes C43 and C69).**
+
+| Container | Limit of deployment 1, MiB | Measured | Final limit, MiB |
+|---|---:|---|---:|
+| Scheduler | 3,000 | Highest total 2,180 MiB, in the first full run of `er_resolve` | 2,400 |
+| Metabase | 1,300, heap 640 | Heap 640: up to 1,244 MiB in the processes, at its limit, every function works. Heap 512: 1,054 to 1,096 MiB, and no PDF file of a dashboard | 1,300, heap 640 |
+| ClickHouse | 2,000 | Highest total 1,064 MiB on seven days of news | 2,000 |
+| DAG processor | 500 | At its limit 484 times in 39 minutes; 513 MiB under a lifted limit | 600 |
+| API server | 700 | Highest total 397 MiB | 500 |
+| PostgreSQL | 400 | Highest total 262 MiB, with Metabase | 400 |
+
+- The final limits add up to 7,200 MiB with Metabase and to 5,900 MiB without. The last deployment of the week sets the limits (WP-17), and exit-gate row 13 stays open until the limits are read back.
+- **Metabase.** `make host-bi-up` started Metabase on the host for the first time: healthy after 87 seconds, the provisioning and the check of the three dashboards passed, and every call of the 21 questions stayed below 0.4 seconds, also while an hourly mart build ran.
+- **The smaller heap does not carry the export of a dashboard.** Change C43 named a heap of 512 MiB as one of two candidates. With the heap, the request for the PDF file of the watchlist dashboard got no answer in 300 seconds, and the log of Metabase shows a fatal error of the Java runtime, "OutOfMemory encountered: Java heap space". With the heap of 640 MiB the three files were written in 68, 28 and 14 seconds (`benchmarks/p3_host/dashboard_pdf.py`, the script for the files of WP-15).
+- **The DAG processor** worked at its limit of 500 MiB from the first mart run on: the two DAG files with task groups of dbt read a manifest of 47 models. The limit of the running container is 800 MiB since 02:45:52 UTC, for the reading of the need.
+- **CPU credits.** The first runs used 66 credits in 45 minutes, against 27 earned, and the balance fell from 864 to 825. WP-15 reads routine hours.
+
+**A defect of a host command.** `make host-deploy-log` answered "no deployment was sent to the host yet" after the deployment. Systems Manager cuts the list of the commands into pages before the filter for the document: the first page held no deployment, and the tool read the first page only. The tool now takes the first command id of all pages; two tests with a stand-in for the AWS command cover the newest deployment behind a page without one, and three answers without a deployment.
+
+**Checks.** `make lint`, `make test` (1,549 tests) and `make redact-check` pass. With the new seed, `make demo` passes on the demo stack with 63 end-to-end tests, and `make docs` and `make dbt-build` pass.
+
+**Not measured yet.** No final limit is tried on the host. The mart build, a full run of `er_resolve` and the DAG processor with the 39 days after drill DR1, and the CPU credits of routine hours (WP-15).

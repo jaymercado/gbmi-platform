@@ -1,0 +1,88 @@
+{
+ "read_at": "2026-12-03T03:45:02+00:00",
+ "project": "gbmi",
+ "containers": {
+  "airflow-apiserver": {
+   "limit_mib": 700.0,
+   "swap_limit_mib": 700.0,
+   "in_use_mib": 371.7,
+   "highest_since_start_mib": 396.6,
+   "anonymous_mib": 323.9,
+   "file_mib": 32.1,
+   "swap_mib": 0.0,
+   "times_at_limit": 0,
+   "out_of_memory_events": 0,
+   "out_of_memory_kills": 0
+  },
+  "airflow-dag-processor": {
+   "limit_mib": 800.0,
+   "swap_limit_mib": 800.0,
+   "in_use_mib": 324.9,
+   "highest_since_start_mib": 512.8,
+   "anonymous_mib": 294.7,
+   "file_mib": 10.3,
+   "swap_mib": 1.8,
+   "times_at_limit": 484,
+   "out_of_memory_events": 0,
+   "out_of_memory_kills": 0
+  },
+  "airflow-scheduler": {
+   "limit_mib": 3000.0,
+   "swap_limit_mib": 3000.0,
+   "in_use_mib": 951.7,
+   "highest_since_start_mib": 2179.5,
+   "anonymous_mib": 802.3,
+   "file_mib": 112.5,
+   "swap_mib": 17.9,
+   "times_at_limit": 0,
+   "out_of_memory_events": 0,
+   "out_of_memory_kills": 0
+  },
+  "clickhouse": {
+   "limit_mib": 2000.0,
+   "swap_limit_mib": 2000.0,
+   "in_use_mib": 472.9,
+   "highest_since_start_mib": 1064.4,
+   "anonymous_mib": 280.8,
+   "file_mib": 171.2,
+   "swap_mib": 0.0,
+   "times_at_limit": 0,
+   "out_of_memory_events": 0,
+   "out_of_memory_kills": 0
+  },
+  "metabase": {
+   "limit_mib": 1200.0,
+   "swap_limit_mib": 1200.0,
+   "in_use_mib": 1178.0,
+   "highest_since_start_mib": 1257.1,
+   "anonymous_mib": 1072.9,
+   "file_mib": 98.0,
+   "swap_mib": 0.0,
+   "times_at_limit": 21,
+   "out_of_memory_events": 0,
+   "out_of_memory_kills": 0
+  },
+  "postgres": {
+   "limit_mib": 400.0,
+   "swap_limit_mib": 400.0,
+   "in_use_mib": 208.6,
+   "highest_since_start_mib": 262.4,
+   "anonymous_mib": 70.7,
+   "file_mib": 127.3,
+   "swap_mib": 0.0,
+   "times_at_limit": 0,
+   "out_of_memory_events": 0,
+   "out_of_memory_kills": 0
+  }
+ },
+ "host": {
+  "seconds_since_start": 42277,
+  "memory_total_mib": 7807.9,
+  "memory_available_mib": 4111.5,
+  "page_cache_mib": 3200.3,
+  "swap_total_mib": 2048.0,
+  "swap_used_mib": 19.7,
+  "moved_to_swap_since_start_mib": 20.0,
+  "read_from_swap_since_start_mib": 0.9
+ }
+}
