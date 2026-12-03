@@ -157,8 +157,9 @@ models:
       - name: office
         data_type: "Nullable(String)"
         description: >
-          The office of the SEC which reviews the filings of the industry. NULL while the seed of
-          the codes comes from the company snapshot, and for a code which the seed does not hold.
+          The office of the SEC which reviews the filings of the industry, from the SIC code list
+          of the SEC. NULL for a code which the seed does not hold and for the row without a
+          code.
       - name: major_group
         data_type: String
         description: >
