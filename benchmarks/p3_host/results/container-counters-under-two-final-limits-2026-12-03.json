@@ -1,0 +1,76 @@
+{
+ "read_at": "2026-12-03T19:51:59+00:00",
+ "project": "gbmi",
+ "containers": {
+  "airflow-apiserver": {
+   "limit_mib": 500.0,
+   "swap_limit_mib": 500.0,
+   "in_use_mib": 398.5,
+   "highest_since_start_mib": 403.4,
+   "anonymous_mib": 312.7,
+   "file_mib": 67.4,
+   "swap_mib": 0.0,
+   "times_at_limit": 0,
+   "out_of_memory_events": 0,
+   "out_of_memory_kills": 0
+  },
+  "airflow-dag-processor": {
+   "limit_mib": 600.0,
+   "swap_limit_mib": 600.0,
+   "in_use_mib": 417.1,
+   "highest_since_start_mib": 580.6,
+   "anonymous_mib": 253.3,
+   "file_mib": 139.7,
+   "swap_mib": 0.0,
+   "times_at_limit": 0,
+   "out_of_memory_events": 0,
+   "out_of_memory_kills": 0
+  },
+  "airflow-scheduler": {
+   "limit_mib": 4500.0,
+   "swap_limit_mib": 4500.0,
+   "in_use_mib": 1075.9,
+   "highest_since_start_mib": 2796.3,
+   "anonymous_mib": 789.8,
+   "file_mib": 242.6,
+   "swap_mib": 0.0,
+   "times_at_limit": 0,
+   "out_of_memory_events": 0,
+   "out_of_memory_kills": 0
+  },
+  "clickhouse": {
+   "limit_mib": 2000.0,
+   "swap_limit_mib": 2000.0,
+   "in_use_mib": 1196.6,
+   "highest_since_start_mib": 1322.6,
+   "anonymous_mib": 260.3,
+   "file_mib": 905.5,
+   "swap_mib": 0.0,
+   "times_at_limit": 0,
+   "out_of_memory_events": 0,
+   "out_of_memory_kills": 0
+  },
+  "postgres": {
+   "limit_mib": 400.0,
+   "swap_limit_mib": 400.0,
+   "in_use_mib": 194.4,
+   "highest_since_start_mib": 245.8,
+   "anonymous_mib": 29.5,
+   "file_mib": 154.9,
+   "swap_mib": 0.0,
+   "times_at_limit": 0,
+   "out_of_memory_events": 0,
+   "out_of_memory_kills": 0
+  }
+ },
+ "host": {
+  "seconds_since_start": 900,
+  "memory_total_mib": 7807.9,
+  "memory_available_mib": 5046.4,
+  "page_cache_mib": 2183.8,
+  "swap_total_mib": 2048.0,
+  "swap_used_mib": 0.0,
+  "moved_to_swap_since_start_mib": 49.4,
+  "read_from_swap_since_start_mib": 3.3
+ }
+}

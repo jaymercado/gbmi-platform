@@ -1,0 +1,844 @@
+{
+  "days": [
+    {
+      "built": true,
+      "day": "2026-10-26",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "03f713a0d7b1dc6d",
+          "partition_version_id": 1065,
+          "rows": 108055
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "321fea4734e43e59",
+          "partition_version_id": 1067,
+          "rows": 101215
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "7cf481a2e8023ac8",
+          "partition_version_id": 1068,
+          "rows": 229058
+        },
+        "gdelt_mention": {
+          "content_digest": "6a95d4eeedfe4a73",
+          "partition_version_id": 1066,
+          "rows": 270721
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-10-27",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "f6a1a7b05538a703",
+          "partition_version_id": 1069,
+          "rows": 119106
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "bd1ee2a302aa8096",
+          "partition_version_id": 1071,
+          "rows": 117445
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "513dc4e44430fa9a",
+          "partition_version_id": 1072,
+          "rows": 261712
+        },
+        "gdelt_mention": {
+          "content_digest": "2abe2b7b623466a3",
+          "partition_version_id": 1070,
+          "rows": 313559
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-10-28",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "1d69932ba92faa51",
+          "partition_version_id": 1141,
+          "rows": 123196
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "55b441199bf77fd9",
+          "partition_version_id": 1143,
+          "rows": 120123
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "d507d719d9209bd6",
+          "partition_version_id": 1144,
+          "rows": 268887
+        },
+        "gdelt_mention": {
+          "content_digest": "2543d6f4bf47229c",
+          "partition_version_id": 1142,
+          "rows": 327033
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-10-29",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "cd72b280f277a1ba",
+          "partition_version_id": 1145,
+          "rows": 118962
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "8aafa58eb3252c3e",
+          "partition_version_id": 1147,
+          "rows": 119299
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "9fd5bcec9e5225ba",
+          "partition_version_id": 1148,
+          "rows": 268047
+        },
+        "gdelt_mention": {
+          "content_digest": "9604cff7fbb09eb8",
+          "partition_version_id": 1146,
+          "rows": 304229
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-10-30",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "75e639b2ef7b02d0",
+          "partition_version_id": 1149,
+          "rows": 114106
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "c9809d0675e0a373",
+          "partition_version_id": 1151,
+          "rows": 108415
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "cd70f2759a300065",
+          "partition_version_id": 1152,
+          "rows": 245063
+        },
+        "gdelt_mention": {
+          "content_digest": "ec7f680a1a31c80c",
+          "partition_version_id": 1150,
+          "rows": 287859
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-10-31",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "7f4ea43fb62ca4be",
+          "partition_version_id": 1172,
+          "rows": 73394
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "ccfe87c6d115b00f",
+          "partition_version_id": 1174,
+          "rows": 62008
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "3fdcf0d50e32d5ac",
+          "partition_version_id": 1175,
+          "rows": 138042
+        },
+        "gdelt_mention": {
+          "content_digest": "f6dda40dff26d268",
+          "partition_version_id": 1173,
+          "rows": 204344
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-01",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "3cba9f94fe62d285",
+          "partition_version_id": 1176,
+          "rows": 63401
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "63e615a8903da36f",
+          "partition_version_id": 1178,
+          "rows": 54361
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "c7ff75c776477de5",
+          "partition_version_id": 1179,
+          "rows": 121656
+        },
+        "gdelt_mention": {
+          "content_digest": "a8ece6daa69b20fa",
+          "partition_version_id": 1177,
+          "rows": 165020
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-02",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "f968eb9494e5e795",
+          "partition_version_id": 1180,
+          "rows": 103574
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "9b3554770dcb72e6",
+          "partition_version_id": 1182,
+          "rows": 102905
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "a5d28ce8251407b5",
+          "partition_version_id": 1183,
+          "rows": 236736
+        },
+        "gdelt_mention": {
+          "content_digest": "5251ec31c560ece1",
+          "partition_version_id": 1181,
+          "rows": 271057
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-03",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "ff0d196016317e8f",
+          "partition_version_id": 1184,
+          "rows": 119006
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "ef48fc5db396c2b0",
+          "partition_version_id": 1186,
+          "rows": 113571
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "fd3a59a1200f2fc5",
+          "partition_version_id": 1187,
+          "rows": 260644
+        },
+        "gdelt_mention": {
+          "content_digest": "0a407b0a1368f167",
+          "partition_version_id": 1185,
+          "rows": 318384
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-04",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "f03c0dacf6888e05",
+          "partition_version_id": 1188,
+          "rows": 125229
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "cf4e6cd136355379",
+          "partition_version_id": 1190,
+          "rows": 125779
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "01cf6b4bbaf39146",
+          "partition_version_id": 1191,
+          "rows": 291651
+        },
+        "gdelt_mention": {
+          "content_digest": "77537a23fb6f5a76",
+          "partition_version_id": 1189,
+          "rows": 348557
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-05",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "00c222e4dc8dda1c",
+          "partition_version_id": 1195,
+          "rows": 117148
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "22fb32b0101500a9",
+          "partition_version_id": 1197,
+          "rows": 116472
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "5790344820a7c6b2",
+          "partition_version_id": 1198,
+          "rows": 269607
+        },
+        "gdelt_mention": {
+          "content_digest": "13fd6a85f34eb622",
+          "partition_version_id": 1196,
+          "rows": 315800
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-06",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "2deb8ebec8a7c253",
+          "partition_version_id": 1199,
+          "rows": 113498
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "b5f9aeab893e7303",
+          "partition_version_id": 1201,
+          "rows": 112318
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "ecfe7b66a4257eb5",
+          "partition_version_id": 1202,
+          "rows": 260941
+        },
+        "gdelt_mention": {
+          "content_digest": "a0c28e42526213cf",
+          "partition_version_id": 1200,
+          "rows": 310958
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-07",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "cdba4327d7c1e98d",
+          "partition_version_id": 1237,
+          "rows": 71638
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "b079bb14d6903f07",
+          "partition_version_id": 1239,
+          "rows": 64211
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "617f63ea0ee06618",
+          "partition_version_id": 1240,
+          "rows": 143030
+        },
+        "gdelt_mention": {
+          "content_digest": "aa556dd746b2d5f3",
+          "partition_version_id": 1238,
+          "rows": 201881
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-08",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "0cf4f0ae90b51ac7",
+          "partition_version_id": 1241,
+          "rows": 57162
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "ef509135457b4845",
+          "partition_version_id": 1243,
+          "rows": 52071
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "15ce7446d9cd9e97",
+          "partition_version_id": 1244,
+          "rows": 109630
+        },
+        "gdelt_mention": {
+          "content_digest": "b86710c393e200c2",
+          "partition_version_id": 1242,
+          "rows": 177090
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-09",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "a380fbbe61ca1b75",
+          "partition_version_id": 1245,
+          "rows": 102962
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "4df1c44ac894771a",
+          "partition_version_id": 1247,
+          "rows": 97057
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "37c3b729c0dcd7cb",
+          "partition_version_id": 1248,
+          "rows": 219741
+        },
+        "gdelt_mention": {
+          "content_digest": "4b30734f86f02f5e",
+          "partition_version_id": 1246,
+          "rows": 299630
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-10",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "45cb80585b61e3a9",
+          "partition_version_id": 1252,
+          "rows": 124504
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "95332b89b31e8127",
+          "partition_version_id": 1254,
+          "rows": 114410
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "bd1a55ff55123a7b",
+          "partition_version_id": 1255,
+          "rows": 267300
+        },
+        "gdelt_mention": {
+          "content_digest": "bf749f270a981e41",
+          "partition_version_id": 1253,
+          "rows": 337691
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-11",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "06d65c88b53b85aa",
+          "partition_version_id": 1256,
+          "rows": 118737
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "f561ebbd0fef18f5",
+          "partition_version_id": 1258,
+          "rows": 109390
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "942341e56494463a",
+          "partition_version_id": 1259,
+          "rows": 256661
+        },
+        "gdelt_mention": {
+          "content_digest": "e85cd65038ac958a",
+          "partition_version_id": 1257,
+          "rows": 315167
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-12",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "65cd5bacd6228ae7",
+          "partition_version_id": 1260,
+          "rows": 120768
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "0f81cd73e7635146",
+          "partition_version_id": 1262,
+          "rows": 109111
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "d69a0fe93da62633",
+          "partition_version_id": 1263,
+          "rows": 262857
+        },
+        "gdelt_mention": {
+          "content_digest": "0a54e7bc55a3e96f",
+          "partition_version_id": 1261,
+          "rows": 339711
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-13",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "f470beff1be4949e",
+          "partition_version_id": 1264,
+          "rows": 111095
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "09a90e3d15594b8c",
+          "partition_version_id": 1266,
+          "rows": 104883
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "fab41fb541d69899",
+          "partition_version_id": 1267,
+          "rows": 246842
+        },
+        "gdelt_mention": {
+          "content_digest": "27e635cdb27f9968",
+          "partition_version_id": 1265,
+          "rows": 303462
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-14",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "b3a861de52ba44d9",
+          "partition_version_id": 1268,
+          "rows": 74232
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "568a9ce42a7efb75",
+          "partition_version_id": 1270,
+          "rows": 62192
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "6c01c58e4bdd3e42",
+          "partition_version_id": 1271,
+          "rows": 144483
+        },
+        "gdelt_mention": {
+          "content_digest": "60d7c0082c5d3b4a",
+          "partition_version_id": 1269,
+          "rows": 176668
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-15",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "1555a370243ee12d",
+          "partition_version_id": 1280,
+          "rows": 61540
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "50be25a010bfed4f",
+          "partition_version_id": 1282,
+          "rows": 50459
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "fac89f23e155de08",
+          "partition_version_id": 1283,
+          "rows": 104715
+        },
+        "gdelt_mention": {
+          "content_digest": "b05dbb661053a206",
+          "partition_version_id": 1281,
+          "rows": 136756
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-16",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "e0def97a971da8de",
+          "partition_version_id": 1304,
+          "rows": 107963
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "7d064b6d04ec8790",
+          "partition_version_id": 1306,
+          "rows": 96610
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "96dd3a7e225d1fb2",
+          "partition_version_id": 1307,
+          "rows": 212448
+        },
+        "gdelt_mention": {
+          "content_digest": "6e71aa4386534b24",
+          "partition_version_id": 1305,
+          "rows": 269321
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-17",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "868cf204167778f6",
+          "partition_version_id": 1341,
+          "rows": 127432
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "c30b4b40d86e7743",
+          "partition_version_id": 1345,
+          "rows": 115340
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "7f049ffbfb922930",
+          "partition_version_id": 1346,
+          "rows": 268113
+        },
+        "gdelt_mention": {
+          "content_digest": "83f7896f6ad90e28",
+          "partition_version_id": 1343,
+          "rows": 346787
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-18",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "9786f7e5d1e8e1b0",
+          "partition_version_id": 1349,
+          "rows": 128905
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "3a6b280cd07514a0",
+          "partition_version_id": 1351,
+          "rows": 118241
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "8a3ea4bb96455a4a",
+          "partition_version_id": 1352,
+          "rows": 272214
+        },
+        "gdelt_mention": {
+          "content_digest": "ccf77f296825f4d9",
+          "partition_version_id": 1350,
+          "rows": 348367
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-19",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "26d7ec54494c5e61",
+          "partition_version_id": 1353,
+          "rows": 130634
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "333232c2e4d94fea",
+          "partition_version_id": 1355,
+          "rows": 119181
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "6c4c8afe55ae1361",
+          "partition_version_id": 1356,
+          "rows": 276085
+        },
+        "gdelt_mention": {
+          "content_digest": "2a6bf955b0d95936",
+          "partition_version_id": 1354,
+          "rows": 349294
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-20",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "e3b71457b5d621c0",
+          "partition_version_id": 1362,
+          "rows": 119392
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "a1bedfaa87972290",
+          "partition_version_id": 1364,
+          "rows": 111526
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "660cce890be9ab5d",
+          "partition_version_id": 1365,
+          "rows": 254250
+        },
+        "gdelt_mention": {
+          "content_digest": "c505067fe527387a",
+          "partition_version_id": 1363,
+          "rows": 314347
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-21",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "cddadcf7de9d5a2a",
+          "partition_version_id": 1366,
+          "rows": 73341
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "262fc391f96b4d77",
+          "partition_version_id": 1368,
+          "rows": 63550
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "458d7d7f0e6eed62",
+          "partition_version_id": 1369,
+          "rows": 138284
+        },
+        "gdelt_mention": {
+          "content_digest": "247c206cc79de267",
+          "partition_version_id": 1367,
+          "rows": 170469
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-22",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "fc935dafd670070e",
+          "partition_version_id": 1370,
+          "rows": 59805
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "5c8000191808b9aa",
+          "partition_version_id": 1372,
+          "rows": 52109
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "e51cf97c9c319b2d",
+          "partition_version_id": 1373,
+          "rows": 107978
+        },
+        "gdelt_mention": {
+          "content_digest": "06c25d336f47926b",
+          "partition_version_id": 1371,
+          "rows": 146721
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-23",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "fdee2a6e766e4951",
+          "partition_version_id": 1374,
+          "rows": 101301
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "4d9eb512af091eb1",
+          "partition_version_id": 1376,
+          "rows": 100164
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "c3547ff61d4fd1fe",
+          "partition_version_id": 1377,
+          "rows": 223196
+        },
+        "gdelt_mention": {
+          "content_digest": "1bb2450481e1839d",
+          "partition_version_id": 1375,
+          "rows": 263477
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-24",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "49bd916393871801",
+          "partition_version_id": 1378,
+          "rows": 112458
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "7ad37a289f17764d",
+          "partition_version_id": 1380,
+          "rows": 111522
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "67bf14a234cf790f",
+          "partition_version_id": 1381,
+          "rows": 248426
+        },
+        "gdelt_mention": {
+          "content_digest": "1f0ab67b5f562ca0",
+          "partition_version_id": 1379,
+          "rows": 301175
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-25",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "c38b848a25b9f89c",
+          "partition_version_id": 1382,
+          "rows": 116928
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "c7722a986358c90c",
+          "partition_version_id": 1384,
+          "rows": 112593
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "2a9e8a75359fa980",
+          "partition_version_id": 1385,
+          "rows": 260378
+        },
+        "gdelt_mention": {
+          "content_digest": "694c90b848c3fa89",
+          "partition_version_id": 1383,
+          "rows": 286772
+        }
+      }
+    },
+    {
+      "built": true,
+      "day": "2026-11-26",
+      "tables": {
+        "gdelt_event": {
+          "content_digest": "3b80ec0717a6a370",
+          "partition_version_id": 1386,
+          "rows": 95311
+        },
+        "gdelt_gkg_doc": {
+          "content_digest": "0e7d729bccf9320c",
+          "partition_version_id": 1388,
+          "rows": 88072
+        },
+        "gdelt_gkg_org": {
+          "content_digest": "3810d91a69e23d57",
+          "partition_version_id": 1389,
+          "rows": 195786
+        },
+        "gdelt_mention": {
+          "content_digest": "bdd4bdc619576561",
+          "partition_version_id": 1387,
+          "rows": 226211
+        }
+      }
+    }
+  ],
+  "from": "2026-10-26",
+  "tables": [
+    "gdelt_event",
+    "gdelt_mention",
+    "gdelt_gkg_doc",
+    "gdelt_gkg_org"
+  ],
+  "to": "2026-11-26"
+}
