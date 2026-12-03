@@ -6,7 +6,9 @@ WP-15 step 9).
 The script asks CloudTrail for the management events StopInstances, StartInstances and
 RunInstances of a range of UTC days, through the AWS CLI of the laptop and its sign-in, and
 prints one JSON document: each event with its time, its name, who called and the result, and
-for each day the number of stops and starts by caller.
+for each day the number of stops and starts by caller. The Spot service repeats its stop call
+while an interruption lasts, so a day also has the number of interruptions: the stop calls of
+the Spot service which follow a start of the instance.
 
 A caller is one of four: the schedule of the host (the role of EventBridge Scheduler), the
 Spot service of AWS, the root user (a command of an operator or of Terraform), or another
@@ -76,14 +78,27 @@ def event_rows(answers: list[dict[str, Any]], instance_id: str | None) -> list[d
     return sorted(rows, key=lambda row: (row["time"], row["event"]))
 
 
+INTERRUPTIONS = "interruptions by the Spot service"
+
+
 def by_day(rows: list[dict[str, str]], first: date, last: date) -> list[dict[str, Any]]:
-    """For each UTC day of the range: the events which succeeded, counted by name and caller."""
+    """For each UTC day of the range: the events which succeeded, counted by name and caller,
+    and the interruptions. An interruption is a stop call of the Spot service which follows a
+    start of the instance: the service repeats the call while the interruption lasts, and
+    also calls after a stop by the schedule."""
     counts: dict[str, Counter[str]] = {}
+    running = False
     for row in rows:
-        if row["result"] == "ok":
-            counts.setdefault(row["time"][:10], Counter())[
-                f"{row['event']} by {row['caller']}"
-            ] += 1
+        if row["result"] != "ok":
+            continue
+        found = counts.setdefault(row["time"][:10], Counter())
+        found[f"{row['event']} by {row['caller']}"] += 1
+        if row["event"] == "StopInstances":
+            if running and row["caller"] == SPOT:
+                found[INTERRUPTIONS] += 1
+            running = False
+        else:
+            running = True
     days = []
     day = first
     while day <= last:

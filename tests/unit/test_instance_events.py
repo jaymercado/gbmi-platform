@@ -75,7 +75,11 @@ ANSWERS = [
         "Events": [
             event("2026-12-01T08:00:21Z", "StopInstances", SCHEDULER),
             event("2026-12-01T19:11:02Z", "StopInstances", SPOT),
+            # The Spot service repeats its call while the interruption lasts.
+            event("2026-12-01T19:12:02Z", "StopInstances", SPOT),
             event("2026-12-02T08:00:20Z", "StopInstances", SCHEDULER),
+            # A call of the Spot service which follows the stop by the schedule.
+            event("2026-12-02T08:02:08Z", "StopInstances", SPOT),
             event("2026-12-01T10:00:00Z", "StopInstances", ROOT, instance=OTHER),
         ]
     },
@@ -108,17 +112,19 @@ def test_each_event_is_one_row_with_the_kind_of_the_caller_and_the_result() -> N
             "root_user",
             "Client.IncorrectSpotRequestState",
         ),
+        ("2026-12-01T19:12:02Z", "StopInstances", "spot_service", "ok"),
         ("2026-12-01T19:12:30Z", "StartInstances", "spot_service", "ok"),
         ("2026-12-02T08:00:20Z", "StopInstances", "schedule", "ok"),
+        ("2026-12-02T08:02:08Z", "StopInstances", "spot_service", "ok"),
     ]
 
 
 def test_an_event_of_another_instance_is_left_out_only_with_an_instance_id() -> None:
-    assert len(instance_events.event_rows(ANSWERS, HOST)) == 6
-    assert len(instance_events.event_rows(ANSWERS, None)) == 7
+    assert len(instance_events.event_rows(ANSWERS, HOST)) == 8
+    assert len(instance_events.event_rows(ANSWERS, None)) == 9
 
 
-def test_the_days_count_the_events_which_succeeded_by_caller() -> None:
+def test_the_days_count_the_events_which_succeeded_and_one_interruption_for_its_calls() -> None:
     rows = instance_events.event_rows(ANSWERS, HOST)
 
     days = instance_events.by_day(rows, date(2026, 11, 30), date(2026, 12, 2))
@@ -130,9 +136,15 @@ def test_the_days_count_the_events_which_succeeded_by_caller() -> None:
             "StartInstances by schedule": 1,
             "StartInstances by spot_service": 1,
             "StopInstances by schedule": 1,
+            "StopInstances by spot_service": 2,
+            "interruptions by the Spot service": 1,
+        },
+        # The call of the Spot service after the stop by the schedule is no interruption.
+        {
+            "day": "2026-12-02",
+            "StopInstances by schedule": 1,
             "StopInstances by spot_service": 1,
         },
-        {"day": "2026-12-02", "StopInstances by schedule": 1},
     ]
 
 
