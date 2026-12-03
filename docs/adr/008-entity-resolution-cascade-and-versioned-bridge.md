@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Date** | 2026-12-02 |
-| **Status** | **Provisional** on 2026-12-02: decided and measured on the laptop. The record becomes "accepted for version 1, with an advisory gate until P6" with the evidence of the AWS host (week 4 plan, WP-15) |
+| **Date** | 2026-12-02; the evidence of the AWS host added on 2026-12-03 |
+| **Status** | **Accepted for version 1, with an advisory gate until P6**, on 2026-12-03: decided and measured on the laptop on 2026-12-02, and run by schedule on the AWS host since 2026-12-03 |
 | **Sources** | Blueprint §3.4, §4.4, §5.6, §7.4 and §8.8; week 4 plan §3.3, differences D56, D58, D63, D64, D70 and D72, changes C29, C55, C56 and C65; findings F16 and F21 of the week 4 plan |
-| **Related** | The runbook `docs/runbooks/review-round-and-match-version.md`; the contracts `docs/contracts/ref_company_alias.yaml` and `docs/contracts/er_org_match.yaml`; the labelling rules in `config/labelling/README.md`; ADR-006 (partition replacement) |
+| **Related** | The runbooks `docs/runbooks/review-round-and-match-version.md` and `docs/runbooks/backfill-days-on-the-host.md`; the contracts `docs/contracts/ref_company_alias.yaml` and `docs/contracts/er_org_match.yaml`; the labelling rules in `config/labelling/README.md`; ADR-006 (partition replacement) |
 
 ## Context
 
@@ -43,7 +43,7 @@ The fuzzy stage never accepts: a candidate of the fuzzy stage is a proposal for 
 
 **5. The match version names the inputs of the decisions.** The version is the letter `m` and 12 hexadecimal characters of a hash over the promoted alias snapshot, the negative list, the ambiguity list, the decisions in force of the override seed, the review threshold and three version constants of the code. The Git commit is no part of the hash (difference D58). The registry `ops.er_match_version` holds each version with its inputs and a state; one version is published. A run whose inputs equal a retired version publishes the retired version again.
 
-**6. Decisions live in the lake, and the marts read a bridge.** The decision table `er_org_match` holds one row for each string and match version: the decision, the method, the alias, the score and up to three candidates as evidence. The mart `bridge_org_company` holds one row for each accepted string of the published version. A news aggregate joins the mentions to the bridge, and each recorded mart build names the match version and the revision of the bridge among its inputs.
+**6. Decisions live in the lake, and the marts read a bridge.** The decision table `er_org_match` holds one row for each string and match version: the decision, the method, the alias, the score and up to three candidates as evidence. The mart `bridge_org_company` holds one row for each accepted string of the published version. A news aggregate joins the mentions to the bridge, and each recorded build of a news aggregate names the match version and the revision of the bridge among its inputs.
 
 **7. A review round corrects decisions through the override seed.** `gbmi er export-queue` writes the strings with the most mentions which wait for a review or have no match; `gbmi er import-decisions` checks a filled file and appends the decisions to the seed; the change reaches a stack through a pull request. No review decision is copied into the gold set.
 
@@ -51,7 +51,7 @@ The fuzzy stage never accepts: a candidate of the fuzzy stage is a proposal for 
 
 **9. The strings have two sides.** A string whose identifier ends with 0 to 7 is on the open side: the profile and the tuning read the open side, and a curated list takes a string only from the open side or from the first gold sheet. The second sheet of the gold set is drawn from the other side, without the strings of the first sheet. The errors of the held-out half are counted and not read one by one.
 
-**10. A run is bounded.** An incremental run reads at most 48 units of `gdelt_gkg_org` and stops taking units at 250,000 new strings. A full run of a new match version writes the decisions in blocks of 200,000 rows (change C55).
+**10. A run is bounded.** An incremental run reads at most 48 units of `gdelt_gkg_org` and stops taking units at 250,000 new strings. A full run of a new match version writes the decisions in blocks of 200,000 rows (change C55). One bound is missing: a run on the published version replaces the decisions of its UTC date as one unit and holds the unit in memory. After a backfill, the unit of one date holds every new string of the back-filled days (Consequences).
 
 ## Alternatives considered
 
@@ -73,11 +73,12 @@ The fuzzy stage never accepts: a candidate of the fuzzy stage is a proposal for 
 - **Harder.** A one-word name and a former name wait for a review unless a curated alias names the string, and 14,942 strings wait after the first review round. Brands and subsidiaries need curation, one row for each name. A new match version makes every news aggregate stale, and the daily run rebuilds every month with data.
 - **Given up.** Recall. After the first review round, 12.8% of the mentions and 19.6% of the documents of 34 days link to a company. The platform shows the news which names a company by a name the dictionary knows, and no more.
 - **A limit of the source which the decision does not remove.** An article names a news agency also when the agency is the source of the article. After the review round accepted the name of the news agency of Thomson Reuters, the documents of the company rose from 257 to 58,775: the counts of a company do not separate an article about the company from an article of the agency.
+- **A limit which the host showed.** The decisions of one UTC date are one unit of the decision table, and a run replaces the unit as a whole. In a routine hour the unit is small: a run which added 1,297 strings needed 381 MiB in its process. After the backfill of drill DR1, the runs of one date decided 770,597 strings, and the largest run held 2,332 MiB in its process (`docs/reports/p3-entity-resolution-and-mvp.md`, section WP-15). The backfill runbook lifts the memory limit of the scheduler container for the catch-up. A unit to which a run can append is an open item of phase P4.
 - **A limit of the measurement.** Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3. A label, a list row and a decision can share an error, and the variant `effective` is no second measurement from another source. The precision below is the precision on the gold sample: the strata have different sampling rates, so the number describes the sample and not every string of the news.
 
 ## Evidence
 
-Every number comes from the working stack of the laptop and stands in the P3 status report (`docs/reports/p3-entity-resolution-and-mvp.md`, sections WP-03, WP-04, WP-05 and WP-12), with the raw results under `benchmarks/`.
+Every number stands in the P3 status report (`docs/reports/p3-entity-resolution-and-mvp.md`), with the raw results under `benchmarks/`. The first table comes from the working stack of the laptop (sections WP-03, WP-04, WP-05 and WP-12), the second table from the AWS host (sections WP-14 and WP-15).
 
 | What | Result |
 |---|---|
@@ -94,14 +95,24 @@ Every number comes from the working stack of the laptop and stands in the P3 sta
 | A returned input | A run which returned to the threshold 92 published the retired version again and decided no string a second time |
 | Tests | The unit tests of `gbmi.er` (coverage 95%), the ledger tests of the run and of the review, and the end-to-end modules of the demo for the run of entity resolution, for the news marts with the bridge, and for the review round trip |
 
-Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.
+### On the AWS host
 
-The evidence of the AWS host is not in the record yet: the first match version of the host, the runs by schedule and the first evaluation of the host (week 4 plan, WP-15).
+| What | Result |
+|---|---|
+| The first match version of the host (`ma5f18dfa2d7f`, 2026-12-03) | The alias snapshot `a20261202b1eac7` holds 26,498 aliases of 7,965 companies. The first run decided 209,791 strings of seven days of news in 65 seconds, each with one decision: 1,544 `auto_accept`, 125 `accepted_override`, 171 `rejected_override`, 270 `rejected_negative`, 2,652 `needs_review` and 205,029 `unmatched` |
+| The override rows of the first review round | 125 of the 129 accepted strings and all 171 rejected strings occur in the seven days of news of the host |
+| The runs by schedule | Seven scheduled runs in a row with success on 2026-12-03, six hourly runs and the daily run of 05:00 UTC; a run took 17 to 250 seconds |
+| The check of the decisions (`gbmi er status --check`) | With 39 days of news on 2026-12-03: 980,388 distinct strings in the units which the newest publication has read, each with exactly one decision; none without a decision, none with two, no unit unread |
+| The evaluation by schedule (the daily run of 05:00 UTC on 2026-12-03) | The six rows equal the rows of the laptop after the review round in every count, also by stratum and by alias type. `automatic`: 19 of 19 accepted strings correct on the tuning half and 79 of 79 on the held-out half (precision 1.000, 0.954 to 1.000; recall 0.681). `effective`: recall 0.880 and 0.845 |
+| The catch-up after the backfill of drill DR1 | Four runs decided the 765,805 new strings of the 32 back-filled days, 51 to 97 seconds for a run. The largest run needed 2,332 MiB in its process, and the scheduler container held at most 3,410 MiB under a limit which was lifted to 4,500 MiB |
+| The bridge and the watchlist | The bridge holds 5,898 strings of 4,200 companies. 12.8% of the mentions and 19.5% of the documents carry an accepted string, and 49 of the 50 watchlist companies have a matched mention |
+
+Limits of the gold labels: one source made the labels of both sheets, the curated lists and the review decisions; the labels are not reviewed; the gate is advisory in P3.
 
 ## Status
 
-**Provisional** on 2026-12-02. The decision holds for version 1 of entity resolution. Three points are open and have a phase:
+**Accepted for version 1, with an advisory gate until P6**, on 2026-12-03. The decision holds for version 1 of entity resolution, and the evidence of the AWS host is in the record. Three points are open and have a phase:
 
-- the evidence of the host, in phase P3 (WP-15);
+- a unit of the decision table to which a run can append, so the memory of a catch-up after a backfill is bounded, in phase P4;
 - a review of the gold labels, and the gold set of 800 strings with a labelling from a second source, in phase P6: only then can the gate bind;
 - a matcher which accepts more than an equal alias, measured against the cascade on the larger gold set.

@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Date** | 2026-11-25; changed on 2026-12-01 (one list for each model, and the first build with a list) and on 2026-12-02 (one statement for each partition; the plan, the record and the watermarks) |
-| **Status** | **Provisional** — the materialisation, the watermarks and the builds of the aggregates are implemented, tested and measured on the laptop. The record becomes *accepted* with the second build of every partition of drill DR1 on the AWS host (week 4 plan, WP-15) |
+| **Date** | 2026-11-25; changed on 2026-12-01 (one list for each model, and the first build with a list) and on 2026-12-02 (one statement for each partition; the plan, the record and the watermarks); accepted on 2026-12-03 |
+| **Status** | **Accepted** on 2026-12-03 — the materialisation, the watermarks and the builds of the aggregates are implemented, tested and measured on the laptop, and drill DR1 on the AWS host gave every partition of 32 days a second build with the same content digest (week 4 plan, WP-15) |
 | **Sources** | Blueprint §5.6, §7.7; week 1 plan WP-08; week 4 plan §3.3 (differences D62, D77 and D78; changes C33, C60, C61, C67 and C68) |
-| **Related** | TD-08 (blueprint §6.2); risk R2; the drills DR1, DR2 and DR8; the runbook `docs/runbooks/mart-build-failed-or-stale.md` |
+| **Related** | TD-08 (blueprint §6.2); risk R2; the drills DR1, DR2 and DR8; the runbooks `docs/runbooks/mart-build-failed-or-stale.md` and `docs/runbooks/backfill-days-on-the-host.md` |
 
 ## Context
 
@@ -37,7 +37,7 @@ Until phase P3 one variable, `partitions`, held one list for a whole run, and th
 The DAG `marts_build` gives the materialisation its lists and keeps the proof of each build (`gbmi.warehouse.build`).
 
 6. **One statement builds one partition** (change C67). With a list of two partitions or more, the materialisation replaces the list in the compiled SQL of the model with a list of one partition, once for each distinct partition: the staging table gets one insert for each partition. A model therefore computes the rows of a partition from the rows of the same partition of its input. A model whose SQL does not hold the list is built with one statement.
-7. **The task `plan` decides the partitions, and `ops.mart_build` holds each decision.** A day of a news fact is stale when silver holds a newer partition version of the day than the watermark of the partition names, or when the partition has no watermark. One run takes at most 10 stale days, the oldest first. The plan pins the tables of the lake under the pool `silver_writer` and writes one row for each planned partition, with the inputs of the build: the silver version, the match version of entity resolution, the revision of the bridge and, for an aggregate, the newest build of each fact which the month reads.
+7. **The task `plan` decides the partitions, and `ops.mart_build` holds each decision.** A day of a news fact is stale when silver holds a newer partition version of the day than the watermark of the partition names, or when the partition has no watermark. One run takes at most 10 stale days, the oldest first. The plan pins the tables of the lake under the pool `silver_writer` and writes one row for each planned partition, with the inputs of the build: the silver version; for a mart which reads the bridge, the match version of entity resolution and the revision of the bridge; and, for an aggregate, the newest build of each fact which the month reads.
 8. **The task `record` writes the result and the watermark.** The task reads the rows and the **content digest** of each planned partition from ClickHouse: the digest is the sum of one hash for each row over the business columns, so the order of the rows does not matter. The task writes the result to `ops.mart_build` once, and the copy of the newest build to `ops.mart_watermark`. A run which fails writes no watermark: the next run plans the same partitions again.
 9. **An aggregate is replaced by month.** A daily run builds the three news aggregates for every month with data. An hourly run builds the months which hold a day of the run or one of the trailing three days of the clock of the run. A mart which is rebuilt in full has the one partition `all` and a watermark like every other mart.
 10. **A partition which three runs planned without a recorded build is set aside** (difference D78, change C61). A plan leaves the partition out and writes a failed check; a run which names a day of the partition builds the partition again.
@@ -109,6 +109,18 @@ The plan, the record and the drills, from the P3 status report (`docs/reports/p3
 | Drill DR1 for two days on the working stack | After the phases `marts` and `rebuild`, each of the 8 partitions has two comparable builds with one content digest |
 | The rules of the plan | 25 unit tests without a database: the mode of a run, the stale rule, the limit of days, the months of the aggregates and the set-aside rule; ledger tests of the plan and of the record against PostgreSQL |
 
+### Phase P3 on the AWS host
+
+The runs by schedule and drill DR1 on the host, from the P3 status report (`docs/reports/p3-entity-resolution-and-mvp.md`, section WP-15), with the raw results under `benchmarks/p3_host/results/`:
+
+| What | Result |
+|---|---|
+| A first build with a list on real data | The first run of `marts_build` on the host created the two news facts from a list of seven days, 2026-11-27 to 2026-12-03: `ops.mart_build` records the seven days for the run and no other day |
+| The hourly runs by schedule | Seven hourly runs by schedule on 2026-12-03, each with success. For each run the days which `ops.mart_build` records equal the days of the plan: ten days in each of two runs after a backfill (284 and 328 seconds), one day in four runs (261 to 287 seconds), and no day in one run, which replaced no partition of a fact |
+| The daily run by schedule | The daily run of 07:00 UTC on 2026-12-03 built four days of the two facts, the dimensions, the SEC marts and three months of the three aggregates in 526 seconds |
+| Drill DR1, the second build | The phase `assert` compared 72 partitions of the 32 days: 64 day partitions of the two facts, the two months of the events mart and six months of the three aggregates. The two newest builds of each partition read the same inputs and have the same number of rows and the same content digest. Three stops of the host fell into the phase `rebuild`: the cut runs ended after the start, and the partitions of 20 days have three builds with one content digest |
+| The memory of the builds | A run with ten days took 278 to 328 seconds. ClickHouse works at its limit of 2,000 MiB during such runs: in 21 minutes with three runs the kernel took memory back 4,339 times and ended no process |
+
 ## Status
 
-**Provisional.** This is the draft that blueprint §16.4 asks for when a spike takes its fallback. The materialisation is decided on the evidence above. The lists for each model and the first build with a list are implemented and tested since 2026-12-01; the plan, the record, the watermarks and the builds of the aggregates since 2026-12-02 (blueprint §7.7, items 2, 5 and 7). One piece of evidence is open: the second build of every partition of the 32 days of drill DR1 on the AWS host, with one content digest for each pair of builds (week 4 plan, WP-15). The record becomes *accepted* with that result.
+**Accepted** on 2026-12-03. The record started as the draft that blueprint §16.4 asks for when a spike takes its fallback. The materialisation is decided on the evidence above. The lists for each model and the first build with a list are implemented and tested since 2026-12-01; the plan, the record, the watermarks and the builds of the aggregates since 2026-12-02 (blueprint §7.7, items 2, 5 and 7). The last piece of evidence came with drill DR1 on the AWS host: the second build of every partition of the 32 days, with one content digest for each pair of builds (week 4 plan, WP-15). The stock strategy `insert_overwrite` stays in the test suite as a strict expected failure (Consequences).
