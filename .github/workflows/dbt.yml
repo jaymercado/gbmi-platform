@@ -59,6 +59,12 @@ jobs:
       - name: Parse the main project
         run: uv run --project dbt dbt parse --project-dir dbt --profiles-dir dbt/profiles
 
+      # The data dictionary (week 4 plan, change C50): every model and every column of a mart
+      # has a description, every mart names its grain, and each model of week 4 has its
+      # parents. make docs runs the same check against the file of the site.
+      - name: Check the descriptions, the grains and the lineage of the models
+        run: python3 tools/docs_check.py manifest dbt/target/manifest.json
+
       # The same folder holds the proof that dbt unit tests run on the adapter (week 3 plan,
       # finding F18): tests/integration/dbt/test_f18_unit_tests.py.
       - name: Build-twice test (spike SK3, tests T1 to T6) and dbt unit tests (finding F18)

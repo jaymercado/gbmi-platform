@@ -406,6 +406,7 @@ _docs: _other-stack-stopped
 	$(TOOLBOX) dbt docs generate --static --project-dir dbt --profiles-dir dbt/profiles
 	@rm -rf site && mkdir -p site
 	@cp dbt/target/static_index.html site/index.html
+	@python3 tools/docs_check.py site site/index.html
 	@python3 tools/site_check.py site
 	@echo "The documentation site is in site/index.html"
 

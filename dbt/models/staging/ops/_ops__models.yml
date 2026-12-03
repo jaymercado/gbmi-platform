@@ -48,6 +48,40 @@ models:
         description: Lines which passed gate G2, for a loaded slot.
       - name: quarantined_rows
         description: Lines which gate G2 rejected, for a loaded slot.
+      - name: expected_bytes
+        description: >
+          Size of the file in bytes, as the file list of the source names the size. Empty before the
+          list names the file.
+      - name: attempts
+        description: >
+          Failed downloads since the slot was last listed.
+      - name: listed_at
+        description: >
+          Time at which the file list of the source named the file (UTC).
+      - name: published_at
+        description: >
+          Upload time of the file at the source, from the HTTP header Last-Modified (UTC). Empty
+          when bronze already held the file.
+      - name: verified_at
+        description: >
+          Time at which the downloaded file passed the check of its size and its MD5 hash (UTC).
+      - name: loaded_at
+        description: >
+          Time at which a silver build recorded the rows of the file as loaded (UTC).
+      - name: silver_snapshot_id
+        description: >
+          The Iceberg snapshot of the commit which loaded the rows of the file.
+      - name: decided_by
+        description: >
+          Who confirmed a slot as missing: auto, or the name which an operator command gave. Empty
+          for every other state.
+      - name: reserved_for
+        description: >
+          A claim on the slot, for example spark_backfill: the routine silver jobs skip a reserved
+          slot.
+      - name: updated_at
+        description: >
+          Time of the last change of the row, on the clock of the database (UTC).
 
   - name: stg_ops__er_match_version
     description: >
