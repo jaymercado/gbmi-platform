@@ -96,6 +96,22 @@ def test_a_run_is_in_flight_when_the_run_started_before_and_had_not_ended() -> N
     assert set(found[0]) == {"dag", "run_id", "state", "start", "end"}
 
 
+def test_a_run_which_starts_between_the_stop_call_and_the_halt_is_in_flight() -> None:
+    at = runs_at_a_stop.moment("2026-12-01T19:11:02Z")
+    following = runs_at_a_stop.moment("2026-12-01T19:15:30Z")
+    runs = [
+        *RUNS,
+        # Started two seconds after the stop call, before the instance halted.
+        run("tracer_gdelt_events", "2026-12-01T19:11:04+00:00", "2026-12-01T19:24:00+00:00"),
+    ]
+
+    with_the_start = runs_at_a_stop.in_flight(runs, at, following)
+    without_a_start = runs_at_a_stop.in_flight(runs, at)
+
+    assert [row["dag"] for row in with_the_start] == ["gdelt_silver_hourly", "tracer_gdelt_events"]
+    assert [row["dag"] for row in without_a_start] == ["gdelt_silver_hourly"]
+
+
 def test_the_document_counts_the_stops_and_the_runs_in_flight_for_each_day() -> None:
     document = runs_at_a_stop.document(EVENTS, RUNS)
 

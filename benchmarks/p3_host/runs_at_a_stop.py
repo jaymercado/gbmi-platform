@@ -9,10 +9,12 @@ fields which ``airflow dags list-runs <dag> -o json`` prints in the scheduler co
 
 A stop is a stop call which succeeded and follows a start of the instance: the Spot service
 repeats its call while an interruption lasts, and a repeated call is no stop. A run was in
-flight at a stop when the run started before the stop and had not ended at the stop. The
-document lists each stop with its caller, the start which followed and the runs in flight with
-the state of each run at the reading, and counts for each UTC day the stops by caller and the
-runs in flight by state.
+flight at a stop when the run had not ended at the stop call and started before the start which
+followed the stop: the instance halts some seconds after the call, a run can still start in
+these seconds, and no run starts while the instance is stopped. For a stop without a later
+start in the document, the run started before the stop call. The document lists each stop with
+its caller, the start which followed and the runs in flight with the state of each run at the
+reading, and counts for each UTC day the stops by caller and the runs in flight by state.
 
 The standard library only.
 """
@@ -54,11 +56,15 @@ def stops(events: list[dict[str, str]]) -> list[dict[str, Any]]:
     return found
 
 
-def in_flight(runs: list[dict[str, Any]], at: datetime) -> list[dict[str, Any]]:
-    """The runs which started before the time and had not ended at the time, the oldest first."""
+def in_flight(
+    runs: list[dict[str, Any]], at: datetime, next_start: datetime | None = None
+) -> list[dict[str, Any]]:
+    """The runs which had not ended at the time of the stop call and which started before the
+    start which followed, or before the call when no start followed; the oldest first."""
+    limit = next_start or at
     found = []
     for run in runs:
-        if not run.get("start") or moment(run["start"]) >= at:
+        if not run.get("start") or moment(run["start"]) >= limit:
             continue
         if run.get("end") and moment(run["end"]) <= at:
             continue
@@ -81,7 +87,8 @@ def document(events: dict[str, Any], runs: list[dict[str, Any]]) -> dict[str, An
     """The stops of the events document, each with the runs in flight."""
     found = stops(events["events"])
     for stop in found:
-        stop["runs_in_flight"] = in_flight(runs, moment(stop["time"]))
+        following = moment(stop["next_start"]) if stop["next_start"] else None
+        stop["runs_in_flight"] = in_flight(runs, moment(stop["time"]), following)
     starts = sorted(run["start"] for run in runs if run.get("start"))
     return {
         "events_read_at": events.get("read_at"),
