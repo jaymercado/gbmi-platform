@@ -98,7 +98,7 @@ Each finding has one kind of change. Every change is a row of a seed file in `db
    - On the laptop, after the merge, with the files of `main`: `make toolbox CMD="gbmi er resolve"`, or one run of the DAG `er_resolve`.
    - On the host the seeds are a part of the image: the new match version comes with the deployment of the merge commit (runbook [deploy and roll back](deploy-and-roll-back.md)), in the first run of `er_resolve` after the deployment.
 
-6. **The marts.** Every run of `marts_build` builds `bridge_org_company` again. An hourly run builds the aggregates of the current month; the daily run builds the aggregates of every month with data. So the news of an accepted string reaches every month with the next daily run, or with one run by hand in the mode `daily` (runbook [a mart build failed](mart-build-failed-or-stale.md), recovery A).
+6. **The marts.** Every run of `marts_build` builds `bridge_org_company` again. An hourly run builds the aggregates of each month which holds a day of the run or one of the three days before the run; the daily run builds the aggregates of every month with data. So the news of an accepted string reaches every month with the next daily run, or with one run by hand in the mode `daily` (runbook [a mart build failed](mart-build-failed-or-stale.md), recovery A).
 
 ### B. A new alias, and a new alias snapshot
 
