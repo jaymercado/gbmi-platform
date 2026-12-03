@@ -132,7 +132,9 @@ services:
     environment:
       <<: *host-env
     restart: unless-stopped
-    mem_limit: 700m
+    # The container held about 400 MiB on the host in phase P3
+    # (docs/reports/p3-host-measurements.md).
+    mem_limit: 500m
     logging: *host-logging
 
   airflow-scheduler:
@@ -143,9 +145,12 @@ services:
     environment:
       <<: *host-env
     restart: unless-stopped
-    # The scheduler container also runs the tasks. The full load of the SEC facts needs 2.6 GiB
-    # in the container (docs/reports/p2-host-measurements.md).
-    mem_limit: 3000m
+    # The scheduler container also runs the tasks. On the host in phase P3 a routine run
+    # brought the container to about 1,900 MiB and the first full run of er_resolve to about
+    # 2,200 MiB (docs/reports/p3-host-measurements.md). The catch-up of er_resolve after a
+    # backfill needs more: the runbook backfill-days-on-the-host.md lifts the limit for the
+    # catch-up.
+    mem_limit: 2400m
     logging: *host-logging
 
   airflow-dag-processor:
@@ -156,9 +161,9 @@ services:
     environment:
       <<: *host-env
     restart: unless-stopped
-    # The limit of the laptop stack. With 400 MiB the container reached its limit 1,206 times
-    # in nine hours (docs/reports/p2-host-measurements.md).
-    mem_limit: 500m
+    # With 500 MiB the container reached its limit 484 times in 39 minutes after the first
+    # deployment of phase P3 (docs/reports/p3-host-measurements.md).
+    mem_limit: 600m
     logging: *host-logging
 
   # The host starts no triggerer: no DAG of the platform uses a deferred task (week 4 plan 3.3,
