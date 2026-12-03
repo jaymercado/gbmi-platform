@@ -1,0 +1,437 @@
+{
+  "what": "The rows of ops.er_eval_run on the AWS host: the evaluation of the first run by hand and the evaluation of the first daily run by schedule. Counts only.",
+  "read_at_utc": "2026-12-03T05:07:12Z",
+  "release": "0e423ed",
+  "rows_of_the_first_run": [
+    {
+      "evaluation_id": "a59b24b547fc40faa4bb04dc5ebbff65",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "automatic",
+      "half": "tuning",
+      "gold_strings": 200,
+      "in_universe": 25,
+      "accepted": 19,
+      "correct": 19,
+      "needs_review": 6,
+      "precision_observed": 1,
+      "precision_low": 0.8318,
+      "precision_high": 1,
+      "recall": 0.76,
+      "review_queue_rate": 0.03,
+      "verdict": "publication_allowed",
+      "run_id": "er_resolve_first__20261203T021249",
+      "evaluated_at_utc": "2026-12-03 02:13:55"
+    },
+    {
+      "evaluation_id": "a59b24b547fc40faa4bb04dc5ebbff65",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "automatic",
+      "half": "held_out",
+      "gold_strings": 200,
+      "in_universe": 116,
+      "accepted": 79,
+      "correct": 79,
+      "needs_review": 31,
+      "precision_observed": 1,
+      "precision_low": 0.9536,
+      "precision_high": 1,
+      "recall": 0.681,
+      "review_queue_rate": 0.155,
+      "verdict": "gate_advisory",
+      "run_id": "er_resolve_first__20261203T021249",
+      "evaluated_at_utc": "2026-12-03 02:13:55"
+    },
+    {
+      "evaluation_id": "a59b24b547fc40faa4bb04dc5ebbff65",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "without_lists",
+      "half": "tuning",
+      "gold_strings": 200,
+      "in_universe": 25,
+      "accepted": 19,
+      "correct": 19,
+      "needs_review": 7,
+      "precision_observed": 1,
+      "precision_low": 0.8318,
+      "precision_high": 1,
+      "recall": 0.76,
+      "review_queue_rate": 0.035,
+      "verdict": null,
+      "run_id": "er_resolve_first__20261203T021249",
+      "evaluated_at_utc": "2026-12-03 02:13:55"
+    },
+    {
+      "evaluation_id": "a59b24b547fc40faa4bb04dc5ebbff65",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "without_lists",
+      "half": "held_out",
+      "gold_strings": 200,
+      "in_universe": 116,
+      "accepted": 79,
+      "correct": 79,
+      "needs_review": 31,
+      "precision_observed": 1,
+      "precision_low": 0.9536,
+      "precision_high": 1,
+      "recall": 0.681,
+      "review_queue_rate": 0.155,
+      "verdict": null,
+      "run_id": "er_resolve_first__20261203T021249",
+      "evaluated_at_utc": "2026-12-03 02:13:55"
+    },
+    {
+      "evaluation_id": "a59b24b547fc40faa4bb04dc5ebbff65",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "effective",
+      "half": "tuning",
+      "gold_strings": 200,
+      "in_universe": 25,
+      "accepted": 22,
+      "correct": 22,
+      "needs_review": 2,
+      "precision_observed": 1,
+      "precision_low": 0.8513,
+      "precision_high": 1,
+      "recall": 0.88,
+      "review_queue_rate": 0.01,
+      "verdict": null,
+      "run_id": "er_resolve_first__20261203T021249",
+      "evaluated_at_utc": "2026-12-03 02:13:55"
+    },
+    {
+      "evaluation_id": "a59b24b547fc40faa4bb04dc5ebbff65",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "effective",
+      "half": "held_out",
+      "gold_strings": 200,
+      "in_universe": 116,
+      "accepted": 98,
+      "correct": 98,
+      "needs_review": 13,
+      "precision_observed": 1,
+      "precision_low": 0.9623,
+      "precision_high": 1,
+      "recall": 0.8448,
+      "review_queue_rate": 0.065,
+      "verdict": null,
+      "run_id": "er_resolve_first__20261203T021249",
+      "evaluated_at_utc": "2026-12-03 02:13:55"
+    }
+  ],
+  "rows_of_the_run_by_schedule": [
+    {
+      "evaluation_id": "6e3edf14e3294a6982fc0e6b58d849cb",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "automatic",
+      "half": "tuning",
+      "gold_strings": 200,
+      "in_universe": 25,
+      "accepted": 19,
+      "correct": 19,
+      "needs_review": 6,
+      "precision_observed": 1,
+      "precision_low": 0.8318,
+      "precision_high": 1,
+      "recall": 0.76,
+      "review_queue_rate": 0.03,
+      "verdict": "publication_allowed",
+      "run_id": "scheduled__2026-12-03T05:00:00+00:00",
+      "evaluated_at_utc": "2026-12-03 05:00:42",
+      "detail": {
+        "by_stratum": {
+          "top": {
+            "correct": 18,
+            "accepted": 18,
+            "in_universe": 23,
+            "gold_strings": 100
+          },
+          "random": {
+            "correct": 1,
+            "accepted": 1,
+            "in_universe": 2,
+            "gold_strings": 100
+          }
+        },
+        "by_alias_type": {
+          "curated": {
+            "errors": 0,
+            "accepted": 19
+          }
+        }
+      }
+    },
+    {
+      "evaluation_id": "6e3edf14e3294a6982fc0e6b58d849cb",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "automatic",
+      "half": "held_out",
+      "gold_strings": 200,
+      "in_universe": 116,
+      "accepted": 79,
+      "correct": 79,
+      "needs_review": 31,
+      "precision_observed": 1,
+      "precision_low": 0.9536,
+      "precision_high": 1,
+      "recall": 0.681,
+      "review_queue_rate": 0.155,
+      "verdict": "gate_advisory",
+      "run_id": "scheduled__2026-12-03T05:00:00+00:00",
+      "evaluated_at_utc": "2026-12-03 05:00:42",
+      "detail": {
+        "by_stratum": {
+          "random": {
+            "correct": 0,
+            "accepted": 0,
+            "in_universe": 2,
+            "gold_strings": 30
+          },
+          "short_name": {
+            "correct": 1,
+            "accepted": 1,
+            "in_universe": 15,
+            "gold_strings": 40
+          },
+          "alias_equal": {
+            "correct": 77,
+            "accepted": 77,
+            "in_universe": 94,
+            "gold_strings": 100
+          },
+          "high_volume": {
+            "correct": 1,
+            "accepted": 1,
+            "in_universe": 5,
+            "gold_strings": 30
+          }
+        },
+        "by_alias_type": {
+          "curated": {
+            "errors": 0,
+            "accepted": 6
+          },
+          "sec_name": {
+            "errors": 0,
+            "accepted": 39
+          },
+          "sec_name_base": {
+            "errors": 0,
+            "accepted": 34
+          }
+        }
+      }
+    },
+    {
+      "evaluation_id": "6e3edf14e3294a6982fc0e6b58d849cb",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "without_lists",
+      "half": "tuning",
+      "gold_strings": 200,
+      "in_universe": 25,
+      "accepted": 19,
+      "correct": 19,
+      "needs_review": 7,
+      "precision_observed": 1,
+      "precision_low": 0.8318,
+      "precision_high": 1,
+      "recall": 0.76,
+      "review_queue_rate": 0.035,
+      "verdict": null,
+      "run_id": "scheduled__2026-12-03T05:00:00+00:00",
+      "evaluated_at_utc": "2026-12-03 05:00:42",
+      "detail": {
+        "by_stratum": {
+          "top": {
+            "correct": 18,
+            "accepted": 18,
+            "in_universe": 23,
+            "gold_strings": 100
+          },
+          "random": {
+            "correct": 1,
+            "accepted": 1,
+            "in_universe": 2,
+            "gold_strings": 100
+          }
+        },
+        "by_alias_type": {
+          "curated": {
+            "errors": 0,
+            "accepted": 19
+          }
+        }
+      }
+    },
+    {
+      "evaluation_id": "6e3edf14e3294a6982fc0e6b58d849cb",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "without_lists",
+      "half": "held_out",
+      "gold_strings": 200,
+      "in_universe": 116,
+      "accepted": 79,
+      "correct": 79,
+      "needs_review": 31,
+      "precision_observed": 1,
+      "precision_low": 0.9536,
+      "precision_high": 1,
+      "recall": 0.681,
+      "review_queue_rate": 0.155,
+      "verdict": null,
+      "run_id": "scheduled__2026-12-03T05:00:00+00:00",
+      "evaluated_at_utc": "2026-12-03 05:00:42",
+      "detail": {
+        "by_stratum": {
+          "random": {
+            "correct": 0,
+            "accepted": 0,
+            "in_universe": 2,
+            "gold_strings": 30
+          },
+          "short_name": {
+            "correct": 1,
+            "accepted": 1,
+            "in_universe": 15,
+            "gold_strings": 40
+          },
+          "alias_equal": {
+            "correct": 77,
+            "accepted": 77,
+            "in_universe": 94,
+            "gold_strings": 100
+          },
+          "high_volume": {
+            "correct": 1,
+            "accepted": 1,
+            "in_universe": 5,
+            "gold_strings": 30
+          }
+        },
+        "by_alias_type": {
+          "curated": {
+            "errors": 0,
+            "accepted": 6
+          },
+          "sec_name": {
+            "errors": 0,
+            "accepted": 39
+          },
+          "sec_name_base": {
+            "errors": 0,
+            "accepted": 34
+          }
+        }
+      }
+    },
+    {
+      "evaluation_id": "6e3edf14e3294a6982fc0e6b58d849cb",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "effective",
+      "half": "tuning",
+      "gold_strings": 200,
+      "in_universe": 25,
+      "accepted": 22,
+      "correct": 22,
+      "needs_review": 2,
+      "precision_observed": 1,
+      "precision_low": 0.8513,
+      "precision_high": 1,
+      "recall": 0.88,
+      "review_queue_rate": 0.01,
+      "verdict": null,
+      "run_id": "scheduled__2026-12-03T05:00:00+00:00",
+      "evaluated_at_utc": "2026-12-03 05:00:42",
+      "detail": {
+        "by_stratum": {
+          "top": {
+            "correct": 21,
+            "accepted": 21,
+            "in_universe": 23,
+            "gold_strings": 100
+          },
+          "random": {
+            "correct": 1,
+            "accepted": 1,
+            "in_universe": 2,
+            "gold_strings": 100
+          }
+        },
+        "by_alias_type": {
+          "curated": {
+            "errors": 0,
+            "accepted": 19
+          },
+          "override": {
+            "errors": 0,
+            "accepted": 3
+          }
+        }
+      }
+    },
+    {
+      "evaluation_id": "6e3edf14e3294a6982fc0e6b58d849cb",
+      "match_version": "ma5f18dfa2d7f",
+      "variant": "effective",
+      "half": "held_out",
+      "gold_strings": 200,
+      "in_universe": 116,
+      "accepted": 98,
+      "correct": 98,
+      "needs_review": 13,
+      "precision_observed": 1,
+      "precision_low": 0.9623,
+      "precision_high": 1,
+      "recall": 0.8448,
+      "review_queue_rate": 0.065,
+      "verdict": null,
+      "run_id": "scheduled__2026-12-03T05:00:00+00:00",
+      "evaluated_at_utc": "2026-12-03 05:00:42",
+      "detail": {
+        "by_stratum": {
+          "random": {
+            "correct": 0,
+            "accepted": 0,
+            "in_universe": 2,
+            "gold_strings": 30
+          },
+          "short_name": {
+            "correct": 9,
+            "accepted": 9,
+            "in_universe": 15,
+            "gold_strings": 40
+          },
+          "alias_equal": {
+            "correct": 84,
+            "accepted": 84,
+            "in_universe": 94,
+            "gold_strings": 100
+          },
+          "high_volume": {
+            "correct": 5,
+            "accepted": 5,
+            "in_universe": 5,
+            "gold_strings": 30
+          }
+        },
+        "by_alias_type": {
+          "curated": {
+            "errors": 0,
+            "accepted": 6
+          },
+          "override": {
+            "errors": 0,
+            "accepted": 19
+          },
+          "sec_name": {
+            "errors": 0,
+            "accepted": 39
+          },
+          "sec_name_base": {
+            "errors": 0,
+            "accepted": 34
+          }
+        }
+      }
+    }
+  ]
+}
